@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Headphones, CheckCircle2, Play, Sliders, FileText, ExternalLink, ChevronDown, ChevronUp, Pencil } from 'lucide-react';
+import { ArrowLeft, Headphones, CheckCircle2, Play, Sliders, FileText, ExternalLink, ChevronDown, ChevronUp, Pencil, Film } from 'lucide-react';
 
 const IS_LOCAL =
   typeof window !== 'undefined' &&
@@ -14,6 +14,7 @@ export default function SubjectView({
   onOpenGraphTrainer,
 }) {
   const [showPdfs, setShowPdfs] = useState(false);
+  const [showChapterVideo, setShowChapterVideo] = useState(false);
   const doneCount = subject.lessons.filter((l) => completedLessons.includes(l.id)).length;
   const pct = Math.round((doneCount / subject.lessons.length) * 100);
   const nextIdx = subject.lessons.findIndex((l) => !completedLessons.includes(l.id));
@@ -51,24 +52,42 @@ export default function SubjectView({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0 self-start">
+            <button
+              onClick={() => setShowChapterVideo((v) => !v)}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#ff4458] hover:bg-[#ff5a6c] text-xs font-extrabold text-white cursor-pointer shadow"
+            >
+              <Film className="w-4 h-4" />
+              {showChapterVideo ? 'Kapitelvideo ausblenden' : `Neues ${subject.short}-Kapitelvideo (HD)`}
+            </button>
             {subject.id === 'wp' && onOpenGraphTrainer && (
               <button
                 onClick={onOpenGraphTrainer}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-xs font-extrabold text-slate-950 cursor-pointer shadow"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-xs font-extrabold text-slate-950 cursor-pointer shadow"
               >
                 <Pencil className="w-4 h-4" />
-                Graphen selbst zeichnen (9 Modelle)
+                Graphen zeichnen (9)
               </button>
             )}
             <button
               onClick={() => onOpenPodcast(subject.id)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-white cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#202c33] hover:bg-[#2a3942] border border-[#2f3e46] text-xs font-bold text-[#e9edef] cursor-pointer"
             >
               <Headphones className="w-4 h-4" style={{ color: subject.color }} />
-              Fach-Podcast anhören
+              Podcast
             </button>
           </div>
         </div>
+
+        {showChapterVideo && (
+          <div className="relative z-10 mt-5 rounded-2xl overflow-hidden border border-[#222e35] bg-black">
+            <video
+              controls
+              playsInline
+              className="w-full max-h-[460px]"
+              src={`${import.meta.env.BASE_URL}videos/${subject.id}-chapter.mp4`}
+            />
+          </div>
+        )}
 
         {/* Mastery bar */}
         <div className="relative z-10 mt-5 space-y-1.5">

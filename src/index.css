@@ -1,12 +1,23 @@
 @import "tailwindcss";
 
+:root {
+  --wa-bg: #0b141a;
+  --wa-panel: #111b21;
+  --wa-hover: #202c33;
+  --wa-border: #222e35;
+  --wa-green: #00a884;
+  --tinder-flame: #ff4458;
+}
+
 @layer base {
   body {
+    background-color: var(--wa-bg);
+    color: #e9edef;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
   }
 }
 
-/* Smooth custom scrollbar */
+/* Smooth minimal scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -15,25 +26,30 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
+  background: rgba(134, 150, 160, 0.25);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.45);
+  background: rgba(134, 150, 160, 0.45);
 }
 
 @keyframes pulseRing {
-  0%, 100% { transform: scale(1); opacity: 0.85; }
-  50% { transform: scale(1.06); opacity: 1; }
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.04); opacity: 1; }
 }
 .animate-pulse-soft {
   animation: pulseRing 2.6s ease-in-out infinite;
 }
 
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 .animate-slide-up {
-  animation: slideUp 0.28s ease-out both;
+  animation: slideUp 0.24s ease-out both;
+}
+
+@keyframes breatheAura {
+  0%, 100% { transform: scale(0.82); opacity: 0.14; }
+  45% { transform: scale(1.22); opacity: 0.26; }
 }

@@ -232,22 +232,20 @@ export default function AnimatedExplainer({
             <button
               onClick={() => setMode('pdf')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer ${
-                mode === 'pdf' ? 'bg-emerald-600 text-white shadow' : 'text-slate-400 hover:text-white'
+                mode === 'pdf' ? 'bg-[#00a884] text-[#0b141a] shadow' : 'text-[#8696a0] hover:text-white'
               }`}
             >
               <FileText className="w-3.5 h-3.5" /> {lesson.profPdf.label}
             </button>
           )}
-          {IS_LOCAL && lesson.originalVideo && (
-            <button
-              onClick={() => setMode('original')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer ${
-                mode === 'original' ? 'bg-slate-700 text-white shadow' : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              <Film className="w-3.5 h-3.5" /> {lesson.originalVideo.label}
-            </button>
-          )}
+          <button
+            onClick={() => setMode('chapter-mp4')}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer ${
+              mode === 'chapter-mp4' ? 'bg-[#ff4458] text-white shadow' : 'text-[#8696a0] hover:text-white'
+            }`}
+          >
+            <Film className="w-3.5 h-3.5" /> Neues {subject.short} Kapitelvideo (HD)
+          </button>
         </div>
 
         {/* ELI12 / Alltagshaken Toggle */}
@@ -567,15 +565,16 @@ export default function AnimatedExplainer({
           />
         </div>
       ) : (
-        <div className="rounded-2xl overflow-hidden border border-slate-800 bg-black">
+        <div className="rounded-2xl overflow-hidden border border-[#222e35] bg-black">
           <video
             ref={videoRef}
             controls
-            className="w-full max-h-[420px]"
-            src={`/local-video/${lesson.originalVideo.subjectKey}`}
+            playsInline
+            className="w-full max-h-[460px]"
+            src={`${import.meta.env.BASE_URL}videos/${subject.id}-chapter.mp4`}
           />
-          <div className="px-4 py-2.5 bg-slate-900 border-t border-slate-800 flex items-center justify-between text-xs text-slate-300">
-            <span>Optionales Kapitel-Video – automatisch gesprungen zu <strong>{lesson.originalVideo.label}</strong></span>
+          <div className="px-4 py-2.5 bg-[#111b21] border-t border-[#222e35] flex items-center justify-between text-xs text-[#aebac1]">
+            <span>🎬 Animiertes SimpleClub-Kapitelvideo ({subject.short} · 1080p HD, komplett neu erstellt)</span>
           </div>
         </div>
       )}
