@@ -1,0 +1,620 @@
+export const prmSubject = {
+  id: 'prm',
+  short: 'PRM',
+  name: 'Project Management',
+  prof: 'Prof. Dr. Sabine Jaritz',
+  color: '#10b981',
+  gradient: 'from-emerald-500 to-teal-600',
+  badge: 'Open Book · Digital (EN)',
+  examInfo: '90 Min digital (CIP-Pool), Englisch, eigene PDFs erlaubt · Wortlimits beachten!',
+  profTip: 'Finden statt auswendig – AUSSER Scrum! 5 True/False-Regeln: 1. Falsche Rolle = False · 2. Absolute Wörter (always/only/all) = meist False · 3. Mehr Regeln lösen kein Mindset-Problem · 4. Wert statt Menge · 5. Gemino: Hybrid ist top bei Stakeholder Success!',
+  videoKey: 'prm',
+  officialPdfs: [
+    { label: 'Topic 01–03 – Relevance, Traditional vs. Agile, Agility (Prof. Jaritz)', path: '02_Project Management - Methods and Tools/01_Vorlesung/Topic 01-03.pdf' },
+    { label: 'Topic 04a–c – Scrum Fundamentals, Master & Velocity (NEU ELO!)', path: '02_Project Management - Methods and Tools/01_Vorlesung/Topic 04c - Scrum Velocity.pdf' },
+    { label: 'Scrum Guide 2020 (Official EN)', path: '02_Project Management - Methods and Tools/03_Scrum Guide und Zertifizierung/Scrum Guide 2020 (EN).pdf' },
+    { label: 'Topic 06–08 – Scaling, Consulting & Change Management', path: '02_Project Management - Methods and Tools/01_Vorlesung/Topic 06-08.pdf' },
+    { label: 'Topic 09–10 – OKR & Planning/Monitoring Tools', path: '02_Project Management - Methods and Tools/01_Vorlesung/Topic 10.pdf' },
+    { label: 'vhb Modul 05 – Earned Value Methodology (EN)', path: '02_Project Management - Methods and Tools/02_Methoden-Module vhb/English/05 Earned Value.pdf' },
+    { label: 'Topic 13 – Project Portfolio Management', path: '02_Project Management - Methods and Tools/01_Vorlesung/Topic 13.pdf' },
+    { label: 'Topic 14 – Slides Prof. Rosan Chow: Design Thinking Workshop (NEU ELO!)', path: '02_Project Management - Methods and Tools/01_Vorlesung/Topic 14 - Design Thinking und Codesign/Slides Chow - Design Thinking Workshop.pdf' },
+    { label: 'Topic 15 – PM Certifications', path: '02_Project Management - Methods and Tools/01_Vorlesung/Topic 15.pdf' },
+  ],
+  lessons: [
+    {
+      id: 'prm-1',
+      title: 'Traditional vs. Agile, Stacey Matrix & Gemino',
+      subtitle: 'Wann welcher Ansatz passt – und warum Hybrid stark ist',
+      duration: '8 Min',
+      xp: 60,
+      profPdf: { path: '02_Project Management - Methods and Tools/01_Vorlesung/Topic 01-03.pdf', page: 16, label: 'Prof. Jaritz Topic 01–03 (PDF)' },
+      originalVideo: { subjectKey: 'prm', startSec: 117, label: 'Kapitel-Video S. 2 (01:57)' },
+      scenes: [
+        {
+          badge: 'Topic 1 & 2',
+          title: 'Projects, Ambidexterity & Iron Triangle',
+          bullets: [
+            'Project = temporary & unique (explore) vs. Operations = ongoing & repetitive (exploit)',
+            'Organizational Ambidexterity = explore + exploit gleichzeitig beherrschen',
+            'Iron Triangle: Traditional = Scope fix (plan-driven) · Agile = Time & Cost fix, Scope flexibel (value-driven)'
+          ],
+          highlight: 'Agil: Risk fällt früh, Value steigt früh, Visibility konstant hoch!',
+          caption: '5 Projektphasen: Initiation → Planning → Execution → Control → Closure.'
+        },
+        {
+          badge: 'Stacey Matrix',
+          title: 'What (Agreement) × How (Certainty)',
+          bullets: [
+            'Simple (nah/nah) → Traditional',
+            'Complicated → Traditional ODER Agile',
+            'Complex (fern) → Agile!',
+            'Anarchy (Chaos) → KEINE Methode, erst Klarheit schaffen!'
+          ],
+          highlight: 'Alternative aus Gastvortrag: Dynaxity (Dynamics × Complexity)',
+          caption: 'Falle: Bei Anarchy ist „Agile anwenden“ FALSE! Und Methoden schließen sich nicht aus (Hybrid).'
+        },
+        {
+          badge: 'Pflichtpaper Gemino 2021',
+          title: 'Ist Hybrid eine „poor second choice“?',
+          bullets: [
+            '52,2 % der 477 untersuchten Projekte waren Hybrid (32,9 % Traditional, 14,9 % Agile)',
+            'Budget/Time & Scope/Quality: KEIN signifikanter Unterschied zwischen den Ansätzen!',
+            'Stakeholder Success: Agile UND Hybrid signifikant besser → Hybrid = „maturing of PM“!'
+          ],
+          highlight: 'Hierarchie: Approach (Prinzipien) > Methodology (Scrum) > Practice (Daily)',
+          caption: 'Echte Klausurfalle: „Agile ist bei Budget/Zeit immer überlegen“ ist FALSE!'
+        }
+      ],
+      summary: {
+        tldr: 'Traditional ist plan-driven (Scope fix), Agile value-driven (Time/Cost fix). Die Stacey Matrix ordnet Projekte nach Agreement × Certainty zu (Complex → Agile, Anarchy → erst Klarheit). Gemino et al. (2021) zeigen: Hybrid ist keine schlechte zweite Wahl, sondern beim Stakeholder Success fast gleichauf mit Agile.',
+        merke: 'Operations = exploit · Projects = explore · Traditional = Scope fix · Agile = Time/Cost fix · Gemino = 52,2 % Hybrid!',
+        trap: '„Agile ist immer erfolgreicher als Traditional“ = FALSE! „Anarchy → Agile“ = FALSE! „Complicated = nur Agile“ = FALSE!',
+        formula: 'JIF = Zitationen im Bezugsjahr ÷ Publikationen der letzten 2 Jahre',
+        example: 'Banking-App = Agile · Neubau Headquarter = Traditional · ERP-Einführung = Hybrid · Zirkus Alexander = Hybrid / Scope-Workshop.'
+      },
+      exercises: [
+        {
+          id: 'prm-1-q1',
+          type: 'mc',
+          question: 'What did Gemino, Horner Reich & Serrador (2021) find when comparing traditional, hybrid, and agile projects?',
+          options: [
+            'Agile outperformed traditional significantly on budget, time, and scope',
+            'Hybrid proved to be a poor second choice across all success metrics',
+            'No significant difference on budget/time or scope/quality, but agile and hybrid scored higher on stakeholder success',
+            'Traditional projects achieved the highest stakeholder satisfaction'
+          ],
+          answer: 2,
+          explanation: 'Gemino et al. (2021): Kein signifikanter Unterschied bei Budget/Zeit und Scope/Qualität, aber Agile & Hybrid klar besser bei Stakeholder Success!'
+        },
+        {
+          id: 'prm-1-q2',
+          type: 'tf',
+          question: 'True or False (Iron Triangle): „In agile project management, scope is fixed upfront while time and cost remain flexible.“',
+          answer: false,
+          explanation: 'False! Das ist Traditional (plan-driven). In Agile (value-driven) sind Time und Cost fix (Timeboxing/Team), während Scope flexibel priorisiert wird.'
+        },
+        {
+          id: 'prm-1-q3',
+          type: 'tf',
+          question: 'True or False (Stacey Matrix): „When a project sits in the Anarchy zone (far from agreement and far from certainty), Scrum is the recommended standard methodology.“',
+          answer: false,
+          explanation: 'False! In Anarchy hilft keine PM-Methode – erst muss Klarheit geschaffen werden. Agile gehört in die Complex-Zone.'
+        }
+      ]
+    },
+    {
+      id: 'prm-2',
+      title: 'Agility: Agile Tree, Mindset & Manifesto',
+      subtitle: 'Being agile vs. doing agile & Mock-Exam-Fallen',
+      duration: '7 Min',
+      xp: 60,
+      profPdf: { path: '02_Project Management - Methods and Tools/01_Vorlesung/Topic 01-03.pdf', page: 33, label: 'Prof. Jaritz Topic 03 (PDF)' },
+      originalVideo: { subjectKey: 'prm', startSec: 586, label: 'Kapitel-Video S. 5 (09:46)' },
+      scenes: [
+        {
+          badge: 'Topic 3',
+          title: 'VUCA & Der Agile Tree (Boris Gloger)',
+          bullets: [
+            'VUCA (Volatility, Uncertainty, Complexity, Ambiguity) → VUCA 2.0: Vision, Understanding, Clarity, Agility',
+            'Baum von unten nach oben: Boden Mindset → Wurzeln Values → Stamm Principles → Äste Frameworks → Blätter Practices',
+            'Unten: unsichtbar, HOHE Wirkung · Oben: sichtbar, GERINGE Wirkung!'
+          ],
+          highlight: 'Being agile > doing agile! Mehr Praktiken helfen NICHT bei schwachen Wurzeln!',
+          caption: 'Mock #1 Q4: Firma hat Sprints & Dailies, aber Angst vor Fehlern → „Äste da, Wurzeln schwach“ = TRUE!'
+        },
+        {
+          badge: 'Mindset & Führung',
+          title: 'Growth Mindset & Leadership-Kette',
+          bullets: [
+            'Carol Dweck: Growth Mindset (learn from failure, feedback, mastery) vs. Fixed Mindset',
+            'FAIL = Failure Always Invites Learning',
+            'Kette: Agile Mindset → Servant (Greenleaf) + Vulnerable Leadership (Brown) → Psychological Safety (Edmondson) → Agility'
+          ],
+          highlight: '4 Manifesto Values: Individuals > Processes · Working Software > Docs · Customer > Contract · Change > Plan',
+          caption: 'Achtung Falle: Die rechten Dinge im Manifesto sind NICHT wertlos – die linken zählen nur mehr!'
+        },
+        {
+          badge: 'Mock #1 Q1 Falle',
+          title: 'Principle 10: Simplicity & Incremental vs. Iterative',
+          bullets: [
+            'Simplicity = „maximizing the amount of work NOT done“ (Wert zuerst, kurze Feedback-Zyklen)',
+            'FALSCH: „möglichst wenige PBIs je Sprint“ oder „gesamtes Backlog früh fertig machen“',
+            'Incremental = fertige Teile Stück für Stück · Iterative = grobe Skizze, testen, verfeinern'
+          ],
+          highlight: 'Primary measure of progress (Principle 7) = Working Software!',
+          caption: 'Genau bei Principle 10 lagen in Mock #1 fast alle falsch – jetzt sitzt sie!'
+        }
+      ],
+      summary: {
+        tldr: 'Der Agile Tree zeigt: Mindset und Values wirken unsichtbar am stärksten. Growth Mindset und Servant/Vulnerable Leadership ermöglichen Psychological Safety. Simplicity heißt wertorientiert arbeiten – nicht einfach wenig tun.',
+        merke: 'Tree von unten: Mindset (Boden) → Values (Wurzeln) → Principles (Stamm) → Frameworks (Äste) → Practices (Blätter).',
+        trap: '„Fokus auf den Stamm mit mehr Regeln“ = FALSE (Stamm = Principles, nicht Regeln!). „Dokumentation ist wertlos“ = FALSE!',
+        formula: 'Agile Mindset → Servant + Vulnerable Leadership → Psychological Safety → Adaptation',
+        example: 'Mock #1 Q1 Simplicity: „PO ordnet nach Wert, kurze Zyklen + Feedback zeigen was gebraucht wird“ = TRUE!'
+      },
+      exercises: [
+        {
+          id: 'prm-2-q1',
+          type: 'mc',
+          question: 'Mock #1 Q4: Eine Firma führt Sprints, Dailies und Reviews ein, aber Manager entscheiden alles allein und Mitarbeiter haben Angst vor Fehlern. Welche Aussage ist TRUE?',
+          options: [
+            'Die Firma sollte noch mehr agile Praktiken einführen',
+            'Die Äste/Blätter sind umgesetzt, aber Wurzeln (Values) und Boden (Mindset) sind schwach',
+            'Der Stamm des Agile Tree braucht strengere Regeln',
+            'Mindset ist der sichtbarste Teil des Agile Tree'
+          ],
+          answer: 1,
+          explanation: 'Doing agile (Blätter/Äste) ohne Being agile (Wurzeln/Boden) scheitert! Mehr Praktiken oder Regeln lösen kein Mindset-Problem.'
+        },
+        {
+          id: 'prm-2-q2',
+          type: 'tf',
+          question: 'Mock #1 Q1 (Simplicity): „Applying Agile Principle 10 (Simplicity) means the team should put as few PBIs as possible into each sprint.“',
+          answer: false,
+          explanation: 'False! Simplicity heißt wertorientiert priorisieren und durch kurze Feedback-Zyklen unnötige Features vermeiden – NICHT künstlich möglichst wenig machen!'
+        },
+        {
+          id: 'prm-2-q3',
+          type: 'mc',
+          question: 'What is the primary measure of progress according to the Agile Manifesto (Principle 7)?',
+          options: [
+            'Completed documentation',
+            'Hours worked by the team',
+            'Working software',
+            'Number of meetings held'
+          ],
+          answer: 2,
+          explanation: 'Principle 7: „Working software is the primary measure of progress.“'
+        }
+      ]
+    },
+    {
+      id: 'prm-3',
+      title: 'Scrum, Velocity/Burndown, Kanban, Scrumban & Scaling',
+      subtitle: 'Inkl. neuem ELO-Deck Topic 04c (Scrum Velocity & Sprint-5-Fall!)',
+      duration: '10 Min',
+      xp: 85,
+      profPdf: { path: '02_Project Management - Methods and Tools/01_Vorlesung/Topic 04c - Scrum Velocity.pdf', page: 1, label: 'Prof. Jaritz Topic 04c Velocity (NEU ELO!)' },
+      originalVideo: { subjectKey: 'prm', startSec: 826, label: 'Kapitel-Video S. 7 (13:46)' },
+      diagramId: 'scrum',
+      scenes: [
+        {
+          badge: 'Topic 4: Scrum Guide 2020',
+          title: '3 Pillars · 5 Values · 3 Accountabilities',
+          bullets: [
+            'Pillars: Transparency, Inspection, Adaptation · Values: Commitment, Focus, Openness, Respect, Courage',
+            'PO (1 Person!): Wert maximieren, Backlog ordnen, darf als EINZIGER Sprint abbrechen',
+            'Developers: Sprint Backlog, Sizing, DoD-Qualität · Scrum Master: Servant Leader, coacht Team/PO/Orga, veranlasst Impediment-Abbau'
+          ],
+          highlight: 'Artifacts → Commitments: Product Backlog (Product Goal) · Sprint Backlog (Sprint Goal) · Increment (DoD)',
+          caption: 'Events (1-Monats-Sprint Max-Timebox): Planning 8h · Daily 15m · Review 4h · Retro 3h!'
+        },
+        {
+          badge: 'PSM-I Fallen ⚠️',
+          title: 'Hier fliegen die meisten raus!',
+          bullets: [
+            'Daily Scrum gehört den Developers (SM muss NICHT moderieren!)',
+            'Sprint Goal legt das GANZE Scrum Team im Planning fest (nicht PO allein)',
+            'AC (ein PBI, funktional, PO) ≠ DoD (alle PBIs, Qualität, Team)',
+            'Kein Sprint 0, kein Hardening Sprint, Release darf VOR dem Review passieren!'
+          ],
+          highlight: 'Nicht Done am Sprint-Ende? → Zurück ins Product Backlog! Velocity = Kapazität, NICHT Produktivität!',
+          caption: 'Lessons Learned (Projektende) ≠ Retrospective (jeder Sprint, wirkt sofort)!'
+        },
+        {
+          badge: 'Topic 5 & 6',
+          title: 'Kanban, Scrumban & Scaling',
+          bullets: [
+            'Kanban (Toyota 1947 / Anderson 2007): Pull, 3+ Spalten, WIP-Limit, KEINE Sprints, KEINE neuen Rollen, nicht für riesige Projekte',
+            'Scrumban (Ladas 2009): Iterationen ≤2 Wo., KEINE Rollen, Planning Buckets (1J / 6M / 3M) + On-Demand Trigger + Work Freeze/Triage',
+            'Scaling: SAFe (Enterprise, ART 50–125) · Scrum@Scale (SM Cycle „how“ + PO Cycle „what“) · Scrum of Scrums (Ambassadors)'
+          ],
+          highlight: 'WIP-Limit Scrumban = Teammitglieder × Aufgaben je Person',
+          caption: 'Mock #3 Falle: „Kanban uses iterations“ = FALSE! „Each Kanban card is a user story“ = FALSE!'
+        }
+      ],
+      summary: {
+        tldr: 'Scrum ist immutable (3 Pillars, 5 Values, 3 Rollen, 5 Events, 3 Artefakte + Commitments). Kanban arbeitet kontinuierlich per Pull und WIP-Limit ohne Rollen/Sprints. Scrumban kombiniert Iterationen mit 1J/6M/3M-Buckets und On-Demand-Trigger.',
+        merke: 'Nur der PO bricht Sprints ab · SM leitet NICHT das Daily · Timeboxes sind MAXIMALwerte · AC ≠ DoD · Planning Buckets = nur Scrumban!',
+        trap: 'Burndown Chart & Velocity sind Praktiken, KEINE Scrum-Artefakte! Und Stakeholder dürfen NIE direkt Aufgaben ins Sprint Backlog schieben (immer über den PO!).',
+        formula: 'Velocity = Σ Done Story Points / Sprint   |   WIP-Limit (Scrumban) = Personen × Aufgaben/Person',
+        example: 'Support-Team mit täglichen Tickets, Teilzeit-Mitarbeitern, ohne neue Rollen → Kanban! Großprojekt mit wechselnden Prioritäten ohne Scrum-Rollen → Scrumban!'
+      },
+      exercises: [
+        {
+          id: 'prm-3-q1',
+          type: 'mc',
+          question: 'Who has the sole authority to cancel a Sprint if the Sprint Goal becomes obsolete?',
+          options: [
+            'The Scrum Master',
+            'The Developers by majority vote',
+            'The Product Owner',
+            'Senior Management'
+          ],
+          answer: 2,
+          explanation: 'Laut Scrum Guide 2020 darf ausschließlich der Product Owner einen Sprint abbrechen.'
+        },
+        {
+          id: 'prm-3-q2',
+          type: 'tf',
+          question: 'Mock #3 True/False: „In Kanban, work is organized into fixed-length iterations, and every card on the board must be written as a User Story.“',
+          answer: false,
+          explanation: 'Beides False! Kanban hat KEINE festen Iterationen (kontinuierlicher Fluss) und eine Karte ist ein allgemeines Work Item, keine zwingende User Story.'
+        },
+        {
+          id: 'prm-3-q3',
+          type: 'mc',
+          question: 'Which practice uniquely identifies Scrumban compared to pure Scrum and pure Kanban?',
+          options: [
+            'A Product Owner managing the Product Backlog',
+            'Planning buckets (1 year, 6 months, 3 months) with on-demand planning triggered by a threshold',
+            'Daily 15-minute standups led by the Scrum Master',
+            'Fixed scope defined before project start'
+          ],
+          answer: 1,
+          explanation: 'Planning Buckets (1J/6M/3M) + On-Demand Planning über einen Planning Trigger (+ Work Freeze & Triage) sind typisch Scrumban!'
+        },
+        {
+          id: 'prm-3-q4',
+          type: 'tf',
+          question: 'True or False: „Acceptance Criteria and Definition of Done mean the same thing in Scrum.“',
+          answer: false,
+          explanation: 'False! Acceptance Criteria gelten funktional für ein einzelnes PBI (PO/Stakeholder); DoD ist der globale Qualitätsstandard für alle Items (Scrum Team).'
+        },
+        {
+          id: 'prm-3-q5',
+          type: 'calc',
+          question: 'NEU (Original Topic 04c Folie 3): In den letzten 4 Sprints hat das Scrum Team 20, 21, 18 und 19 Story Points abgeschlossen (geplant waren 25, 22, 24, 20). Wie hoch ist die durchschnittliche Velocity?',
+          unit: 'Story Points',
+          answer: 19.5,
+          tolerance: 0.1,
+          hint: '(20 + 21 + 18 + 19) ÷ 4 – Velocity zählt IMMER nur COMPLETED Story Points!',
+          steps: [
+            'Velocity = abgeschlossene (completed) SP, nicht geplante!',
+            'Summe = 20 + 21 + 18 + 19 = 78 SP',
+            'Durchschnittliche Velocity = 78 ÷ 4 = 19,5 SP → Empfehlung für Sprint 5: 20 SP (nicht 22 oder 25!)'
+          ]
+        },
+        {
+          id: 'prm-3-q6',
+          type: 'mc',
+          question: 'NEU (Original Topic 04c Folie 9): Worin unterscheidet sich Velocity vom Burndown Chart?',
+          options: [
+            'Velocity misst tägliche Restarbeit; Burndown misst historische Sprint-Kapazität',
+            'Velocity misst abgeschlossene SP auf Sprint-Ebene (historisch, für künftiges Planning); Burndown verfolgt verbleibende SP täglich im laufenden Sprint',
+            'Beide sind offizielle Scrum-Artefakte im Scrum Guide',
+            'Burndown Charts gelten nur für Kanban'
+          ],
+          answer: 1,
+          explanation: 'Original-Tabelle Folie 9: Velocity = completed work, Sprint-level, historical, future planning · Burndown = remaining work, Daily perspective, current Sprint progress.'
+        }
+      ]
+    },
+    {
+      id: 'prm-4',
+      title: 'Consulting, Change (Lewin/ADKAR) & OKR',
+      subtitle: 'SCQA, ADKAR-Barrier-Point & OKR-Regeln ohne Stolpersteine',
+      duration: '8 Min',
+      xp: 65,
+      profPdf: { path: '02_Project Management - Methods and Tools/01_Vorlesung/Topic 06-08.pdf', page: 60, label: 'Prof. Jaritz Topic 06–08 (PDF)' },
+      originalVideo: { subjectKey: 'prm', startSec: 1874, label: 'Kapitel-Video S. 14 (31:14)' },
+      scenes: [
+        {
+          badge: 'Topic 7: Consulting',
+          title: 'SCQA, Issue Tree, BCG & NPS',
+          bullets: [
+            'Strategic Problem Solving: Understanding → Key Question → Hypotheses → Issue Tree → Workplan',
+            'SCQA: Situation · Complication · Question · Answer',
+            'BCG Matrix: Star (invest) · Cash Cow (milk) · Question Mark (invest/divest) · Dog (liquidate)',
+            'NPS = % Promoters (9–10) − % Detractors (0–6) · Bereich −100 bis +100'
+          ],
+          highlight: 'Schätzaufgaben (Café Wien / E-Bikes): Top-down rechnen & alle Annahmen offenlegen!',
+          caption: 'Methoden-Herkunft: NPS = Bain · Portfolio = BCG · Balanced Scorecard = KPMG · Five Forces = Monitor.'
+        },
+        {
+          badge: 'Topic 8: Change Management',
+          title: 'Lewin (Orga) vs. ADKAR (Individuum)',
+          bullets: [
+            'Lewin (1947, Organisation): Unfreeze → Change → Refreeze (Force Field: Driving vs. Restraining)',
+            'ADKAR (Hiatt/Prosci, Individuum): Awareness · Desire · Knowledge · Ability · Reinforcement',
+            'Goldene ADKAR-Diagnose: Alle Werte ≤ 3 markieren → IMMER beim ERSTEN markierten (A→D→K→A→R) starten!'
+          ],
+          highlight: 'Mock #3 Falle: Ist Awareness ≤ 3, ist „Training anbieten“ FALSE – erst das WARUM kommunizieren!',
+          caption: 'Nicht beim niedrigsten Balken starten, sondern beim ERSTEN Barrier Point ≤ 3!'
+        },
+        {
+          badge: 'Topic 9: OKR',
+          title: 'Objectives (qualitativ!) & Key Results (Zahlen!)',
+          bullets: [
+            'Historie: Drucker MBO → Andy Grove (Intel) → John Doerr → Google (1999)',
+            'Objective = inspirierend, OHNE Zahl · Key Result = messbar, MIT Zahl (alle KR nötig für O)',
+            'Regeln: Max. 4 O × 4 KR · 3-Monats-Zyklus · Weekly Check-in (15m) · ~40 % top-down / 60 % bottom-up'
+          ],
+          highlight: 'Falle: „Increase revenue by 10 %“ ist ein schlechtes Objective (Zahl gehört ins KR!)',
+          caption: 'Hierarchie: Vision (3–10J) → MOALs (1J) → Company / Team / Employee OKRs (3M).'
+        }
+      ],
+      summary: {
+        tldr: 'Consulting strukturiert hypothesengetrieben mit SCQA und Issue Trees. Im Change Management beschreibt Lewin die Organisation (3 Phasen) und ADKAR das Individuum (5 Stufen, Start beim ersten Wert ≤ 3). OKRs trennen qualitative Objectives von messbaren Key Results.',
+        merke: 'ADKAR-Start = ERSTER Wert ≤ 3 in Reihenfolge A-D-K-A-R! OKR = max. 4×4, 3 Monate, 40 % top-down / 60 % bottom-up, Objective ohne Zahl.',
+        trap: '„Bei Desire-Lücke sofort Training starten“ = FALSE! „ADKAR ist ein Organisationsmodell“ = FALSE! „OKR jährlich & rein top-down“ = FALSE!',
+        formula: 'NPS = % Promoters (9–10) − % Detractors (0–6)',
+        example: 'Mock #3 ADKAR-Balken: A=2, D=2, K=4, A=4, R=2 → Barrier Point = Awareness! Maßnahme: CEO erklärt den Business-Grund (Why), NICHT Training!'
+      },
+      exercises: [
+        {
+          id: 'prm-4-q1',
+          type: 'mc',
+          question: 'Mock #3 ADKAR: Ein Team hat die Scores Awareness = 2, Desire = 2, Knowledge = 4, Ability = 4, Reinforcement = 1. Womit startest du?',
+          options: [
+            'Reinforcement, weil der Wert 1 am niedrigsten ist',
+            'Knowledge, durch zusätzliche Schulungen',
+            'Awareness, weil es der erste Barrier Point ≤ 3 in der Reihenfolge A-D-K-A-R ist',
+            'Ability, durch Coaching on the job'
+          ],
+          answer: 2,
+          explanation: 'ADKAR arbeitet sequentiell: Man startet IMMER beim ersten Element ≤ 3 (hier Awareness → Top-Führung erklärt das „Warum“).'
+        },
+        {
+          id: 'prm-4-q2',
+          type: 'tf',
+          question: 'True or False (OKR): „A well-written Objective must always include a concrete numerical target like +15 % revenue, and OKRs are set purely top-down once a year.“',
+          answer: false,
+          explanation: 'Dreifach False! Objectives sind qualitativ OHNE Zahl (Zahlen stehen in den Key Results), Zyklus ist 3 Monate, und ~60 % entstehen bottom-up!'
+        },
+        {
+          id: 'prm-4-q3',
+          type: 'calc',
+          question: 'Net Promoter Score (NPS): 65 % deiner Kunden bewerten dich mit 9–10 (Promoters), 20 % mit 7–8 (Passives) und 15 % mit 0–6 (Detractors). Wie hoch ist dein NPS?',
+          unit: 'NPS',
+          answer: 50,
+          tolerance: 0.5,
+          hint: 'NPS = % Promoters − % Detractors (Passives werden ignoriert).',
+          steps: [
+            'Promoters (9–10) = 65 %',
+            'Detractors (0–6) = 15 %',
+            'NPS = 65 − 15 = +50'
+          ]
+        }
+      ]
+    },
+    {
+      id: 'prm-5',
+      title: 'Planning, Monitoring & Earned Value (EVM)',
+      subtitle: 'WBS, MTA, Ampel, DoI & sichere Earned-Value-Punkte!',
+      duration: '10 Min',
+      xp: 80,
+      profPdf: { path: '02_Project Management - Methods and Tools/02_Methoden-Module vhb/English/05 Earned Value.pdf', page: 14, label: 'vhb-Modul 05 Earned Value (PDF)' },
+      originalVideo: { subjectKey: 'prm', startSec: 2469, label: 'Kapitel-Video S. 18 (41:09)' },
+      diagramId: 'earned-value',
+      scenes: [
+        {
+          badge: 'Topic 10: Planning & Control',
+          title: 'RfP, Charter, WBS, MTA & Ampel',
+          bullets: [
+            'Project Charter autorisiert das Projekt formal (vor dem Start!) · WBS zerlegt Arbeit in Work Packages (object / function / phase)',
+            'Milestone Trend Analysis (MTA): Linie STEIGT = Verzug · WAAGERECHT = im Plan · FÄLLT = früher!',
+            'Ampel: Gelb = kritisch, IM Projekt lösbar · Rot = kritisch, NICHT im Projekt lösbar (Board!)',
+            'Degree of Implementation: Erst DoI 5 = Wirkung realisiert (DoI 4 = nur umgesetzt!)'
+          ],
+          highlight: 'Ethik-Fall „Megan Bedding“: Bestechung → nicht bieten, ablehnen (Code of Ethics)!',
+          caption: 'Achtung MTA-Falle: Eine steigende Kurve ist SCHLECHT (Termin rutscht nach hinten)!'
+        },
+        {
+          badge: 'Topic 11: Earned Value',
+          title: 'Goldene Regel: EV steht IMMER vorne!',
+          bullets: [
+            'PV = % geplant × BAC · EV = % complete × BAC · AC = Ist-Kosten',
+            'CV = EV − AC (< 0 over budget) · SV = EV − PV (< 0 behind schedule)',
+            'CPI = EV / AC (< 1 over budget) · SPI = EV / PV (< 1 behind schedule)',
+            'Prognose: EAC = BAC / CPI · ETC = EAC − AC'
+          ],
+          highlight: 'Test-Beispiel: BAC 10.000, 82 % fertig (EV 8.200), 75 % geplant (PV 7.500), AC 8.500 → CV = −300 (over budget), SV = +700 (ahead!)',
+          caption: 'Im interaktiven Earned-Value-Rechner kannst du alle 4 Szenarien live testen!'
+        },
+        {
+          badge: 'Topic 12: PMO vs. PO',
+          title: 'Project Management Office vs. Project Office',
+          bullets: [
+            'PMO = dauerhaft, Unternehmens-/Divisionsebene, standardisiert Governance & Methoden',
+            'PO (Project Office) = temporär für EIN Projekt (nicht Product Owner!)',
+            '3 PMO-Typen: Supportive (on demand) · Controlling (mandatory + Reviews) · Directive (weist PMs direkt zu!)'
+          ],
+          highlight: 'Schritt 1 bei PMO-Einführung: Mandat vom Executive Sponsor!',
+          caption: '7 von 10 Organisationen haben ein PMO.'
+        }
+      ],
+      summary: {
+        tldr: 'Monitoring braucht Leistungsbezug: MTA zeigt Verzug als steigende Linie, Rot erfordert das Board, DoI 5 realisiert die Wirkung. Bei Earned Value steht EV immer vorne (CV = EV−AC, SV = EV−PV, CPI = EV/AC, SPI = EV/PV).',
+        merke: 'EV immer vorne! Negativ / < 1 = schlecht! MTA steigt = Verzug! DoI 5 = Wirkung realisiert! Directive PMO = weist PMs zu!',
+        trap: '„Positiver SV in € bedeutet, das Projekt kostet weniger“ = FALSE (SV ist eine ZEITaussage!). „CV = AC − EV“ = FALSE!',
+        formula: 'CV = EV − AC · SV = EV − PV · CPI = EV/AC · SPI = EV/PV · EAC = BAC/CPI',
+        example: '100 Interviews, BAC €10.000, Woche 3 (75 % Plan), 82 fertig, AC €8.500 → EV 8.200, PV 7.500 → CV −300 (teurer), SV +700 (schneller)!'
+      },
+      exercises: [
+        {
+          id: 'prm-5-q1',
+          type: 'calc',
+          question: 'Earned Value (Folienbeispiel): BAC = 10.000 €, nach Woche 3 sind 75 % geplant und 82 % fertig. Ist-Kosten AC = 8.500 €. Berechne die Schedule Variance SV (in €, reine Zahl).',
+          unit: '€',
+          answer: 700,
+          tolerance: 1,
+          hint: 'EV = 0,82 × 10.000; PV = 0,75 × 10.000; SV = EV − PV.',
+          steps: [
+            'EV = 82 % × 10.000 = 8.200 €',
+            'PV = 75 % × 10.000 = 7.500 €',
+            'SV = EV − PV = 8.200 − 7.500 = +700 € (ahead of schedule!)'
+          ]
+        },
+        {
+          id: 'prm-5-q2',
+          type: 'mc',
+          question: 'Ein Projekt hat CPI = 0,85 und SPI = 1,12. Wie ist der Zustand des Projekts?',
+          options: [
+            'Under budget and behind schedule',
+            'Over budget and ahead of schedule',
+            'Under budget and ahead of schedule',
+            'Over budget and behind schedule'
+          ],
+          answer: 1,
+          explanation: 'CPI < 1 = over budget; SPI > 1 = ahead of schedule!'
+        },
+        {
+          id: 'prm-5-q3',
+          type: 'tf',
+          question: 'True or False: „In a Milestone Trend Analysis (MTA), a rising milestone line indicates that the milestone will be completed earlier than originally planned.“',
+          answer: false,
+          explanation: 'False! Eine steigende Linie bedeutet, dass der prognostizierte Termin nach hinten wandert = VERZUG!'
+        },
+        {
+          id: 'prm-5-q4',
+          type: 'mc',
+          question: 'Which PMO type directly assigns project managers to projects?',
+          options: [
+            'Supportive PMO',
+            'Controlling PMO',
+            'Directive PMO',
+            'Temporary Project Office'
+          ],
+          answer: 2,
+          explanation: 'Supportive = on demand; Controlling = mandatory + Reviews; Directive = weist zusätzlich PMs zu.'
+        }
+      ]
+    },
+    {
+      id: 'prm-6',
+      title: 'Portfolio (NPV), Design Thinking (Chow) & Zertifikate',
+      subtitle: 'Inkl. neuem ELO-Deck von Prof. Rosan Chow (DVFR, Open-ended, Market Research vs. DT)',
+      duration: '9 Min',
+      xp: 75,
+      profPdf: { path: '02_Project Management - Methods and Tools/01_Vorlesung/Topic 14 - Design Thinking und Codesign/Slides Chow - Design Thinking Workshop.pdf', page: 1, label: 'Prof. Chow Design Thinking (NEU ELO!)' },
+      originalVideo: { subjectKey: 'prm', startSec: 3202, label: 'Kapitel-Video S. 22 (53:22)' },
+      scenes: [
+        {
+          badge: 'Topic 13: Portfolio',
+          title: 'Doing the RIGHT Projects (NPV & Matrix)',
+          bullets: [
+            'Portfolio = „doing the right projects“ · PM = „doing projects right“',
+            'Payback = Investment / annual savings · NPV = −I₀ + Σ F_t / (1+k)^t (Achtung: Jahr nach Invest = t1!)',
+            'Matheson Matrix: Pearl (high/high) · Oyster (low feas./high pot.) · Bread & Butter (high/low) · White Elephant (low/low → stoppen!)'
+          ],
+          highlight: 'Mock #3 NPV-Falle: Investitionsjahr = t0, erst das Folgejahr = t1!',
+          caption: 'NPV < 0 heißt nicht Verlust in jedem Jahr, sondern Mindestrendite k verfehlt → ablehnen!'
+        },
+        {
+          badge: 'Topic 14: Design Thinking',
+          title: '5 Modi, Abduktion & Co-Creation',
+          bullets: [
+            'Stanford d.school (iterativ!): Empathize → Define (POV ohne Lösung!) → Ideate (HMW, flare) → Prototype (billig/low-res) → Test',
+            'Roger Martin: Abductive reasoning („logic of what might be“) + Integrative Thinking + Constraints als Ansporn!',
+            'Osborn Brainstorming: Kritik vertagen, verrückte Ideen willkommen, kombinieren, Quantität',
+            'Co-Creation & Convivial Toolbox: 4 Stufen (doing → adapting → making → creating) · Bisociation'
+          ],
+          highlight: '„Prototype as if you know you’re right, test as if you know you’re wrong.“',
+          caption: 'Workshop Do 03.12. bei Rosan Chow direkt hier verknüpfen!'
+        },
+        {
+          badge: 'Topic 15: Standards',
+          title: 'De-facto vs. De-jure & Zertifikate',
+          bullets: [
+            'De-facto: PMBOK (PMI), ICB 4.0 (IPMA/GPM), PRINCE2',
+            'De-jure (Folie): DIN 69900/1, ISO 21500, ISO 10006, IEC 62198 (Praxis-Update: ISO 21500:2021 = Context/Concepts, ISO 21502:2020 = Project Guidance!)',
+            'Für Studis ohne Berufserfahrung: IPMA D, GPM Basis, PMI CAPM, PRINCE2 Foundation, PSM I (PMP: Folie „> 5 Jahre“, aktuelles PMI-Regelwerk: 36 Monate mit Bachelor / 60 Monate ohne Studium)'
+          ],
+          highlight: 'Falle: ISO 21500/21502 = de jure · PMBOK = de facto! In der Klausur immer nach Folie Topic 15 richten.',
+          caption: 'Damit hast du alle 15 PRM-Topics komplett abgedeckt!'
+        }
+      ],
+      summary: {
+        tldr: 'Portfolio Management wählt die richtigen Projekte (NPV > 0, Pearls/Oysters statt White Elephants). Design Thinking löst wicked problems iterativ in 5 Modi mit Abduktion, low-res Prototypen und Co-Creation. ISO/DIN sind de-jure, PMBOK/PRINCE2/ICB de-facto.',
+        merke: 'Empathize → Define (POV ohne Lösung!) → Ideate → Prototype → Test. NPV: Invest in t0, erster Cashflow in t1! ISO = de jure, PMBOK = de facto.',
+        trap: '„POV enthält schon die konkrete Lösung“ = FALSE! „Design Thinking ist linear“ = FALSE! „PMP ohne Erfahrung“ = FALSE!',
+        formula: 'Payback = Invest / jährl. Einsparung   |   NPV = −I₀ + Σ F_t / (1 + k)^t',
+        example: 'Mock #3 NPV: −10.000 (2026, t0) + 2.000/1,09 + 3.000/1,09² + 6.000/1,09³ = −1.007 € → Reject!'
+      },
+      exercises: [
+        {
+          id: 'prm-6-q1',
+          type: 'calc',
+          question: 'Mock #3 NPV: Investition 10.000 € in 2026 (t0). Einsparungen: 2.000 € (2027), 3.000 € (2028), 6.000 € (2029) bei k = 9 %. Berechne den NPV (auf ganze Euro gerundet, inkl. Minuszeichen).',
+          unit: '€',
+          answer: -1007,
+          tolerance: 5,
+          hint: 'NPV = −10.000 + 2.000/1,09 + 3.000/1,09^2 + 6.000/1,09^3.',
+          steps: [
+            't1 (2027): 2.000 / 1,09 = 1.834,86 €',
+            't2 (2028): 3.000 / 1,09² = 2.525,04 €',
+            't3 (2029): 6.000 / 1,09³ = 4.633,10 €',
+            'NPV = −10.000 + 8.993,00 = −1.007 € → Projekt ablehnen!'
+          ]
+        },
+        {
+          id: 'prm-6-q2',
+          type: 'mc',
+          question: 'Which type of reasoning is the key engine of Design Thinking according to Dunne & Martin (2006) because it generates new ideas („logic of what might be“)?',
+          options: [
+            'Deductive reasoning only',
+            'Inductive reasoning only',
+            'Abductive reasoning',
+            'Financial NPV reasoning'
+          ],
+          answer: 2,
+          explanation: 'Abductive reasoning („logic of what might be“) erzeugt neue Ideen; Deduktion leitet Folgen ab, Induktion verallgemeinert aus Tests.'
+        },
+        {
+          id: 'prm-6-q3',
+          type: 'tf',
+          question: 'True or False: „In the Stanford d.school Design Thinking process, a good Point of View (POV) statement should already specify the final technical solution, and prototypes should be built to perfection from day one.“',
+          answer: false,
+          explanation: 'Beides False! Ein POV beschreibt Nutzer + Bedürfnis + Insight OHNE Lösung vorzuschreiben; Prototypen starten billig und low-resolution!'
+        },
+        {
+          id: 'prm-6-q4',
+          type: 'mc',
+          question: 'Which of the following is a DE-JURE standard in project management?',
+          options: [
+            'PMBOK Guide (PMI)',
+            'PRINCE2',
+            'ISO 21500 / DIN 69901',
+            'ICB 4.0 (IPMA)'
+          ],
+          answer: 2,
+          explanation: 'DIN 69900/1 und ISO 21500 sind de-jure Standards; PMBOK, PRINCE2 und ICB 4.0 sind de-facto Standards.'
+        },
+        {
+          id: 'prm-6-q5',
+          type: 'mc',
+          question: 'NEU (Slides Prof. Chow S. 8 & 10): Welche 4 Linsen umfasst das IDEO DVFR Framework für User-Centered Innovation, und worin liegt der Unterschied zwischen Market Research und Design Thinking?',
+          options: [
+            'Desirability, Feasibility, Viability, Responsibility – Market Research fokussiert große Zahlenstichproben aus Business-Sicht, DT kleine fokussierte Stichproben & tiefe End-User-Insights',
+            'Data, Velocity, Finance, Risk – beide nutzen ausschließlich große Umfragen',
+            'Nur Desirability und Profit – Design Thinking testet statistische Hypothesen',
+            'Market Research ist immer qualitativ, Design Thinking immer quantitativ'
+          ],
+          answer: 0,
+          explanation: 'Original Prof. Chow S. 8 (IDEO DVFR: Desirability, Feasibility, Viability, Responsibility) & S. 10 (Market Research = Business POV, numerical, large samples vs. DT = End-user POV, language-based, small focused samples, hidden insights)!'
+        }
+      ]
+    }
+  ]
+};

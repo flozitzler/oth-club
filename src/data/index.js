@@ -1,0 +1,104 @@
+import { wpSubject } from './wp';
+import { iufSubject } from './iuf';
+import { prmSubject } from './prm';
+import { ccSubject } from './cc';
+import { upsSubject } from './ups';
+
+export const SUBJECTS = [wpSubject, iufSubject, prmSubject, ccSubject, upsSubject];
+
+export const SUBJECT_MAP = Object.fromEntries(SUBJECTS.map((s) => [s.id, s]));
+
+export function getAllLessons() {
+  return SUBJECTS.flatMap((s) =>
+    s.lessons.map((l, idx) => ({
+      ...l,
+      subjectId: s.id,
+      subjectShort: s.short,
+      subjectName: s.name,
+      subjectColor: s.color,
+      subjectGradient: s.gradient,
+      lessonNumber: idx + 1,
+    }))
+  );
+}
+
+export function getAllExercises() {
+  return getAllLessons().flatMap((l) =>
+    l.exercises.map((ex) => ({
+      ...ex,
+      lessonId: l.id,
+      lessonTitle: l.title,
+      subjectId: l.subjectId,
+      subjectShort: l.subjectShort,
+      subjectColor: l.subjectColor,
+    }))
+  );
+}
+
+// 6-Week Catch-Up Plan (30.11.2026 -> Mid-January 2027)
+export const CATCHUP_PLAN = [
+  {
+    week: 'Woche 1 (30.11.–06.12.)',
+    tag: 'Pflichten + Kickstart',
+    focus: 'Reflective Paper CC abgeben (So 06.12.) · UPS P6 (Mo) · PRM Design-Thinking-Workshop (Do) · Start mit WP Lektion 1–2',
+    lessons: ['wp-1', 'wp-2'],
+    podcast: 'wp',
+  },
+  {
+    week: 'Woche 2 (07.12.–13.12.)',
+    tag: 'Closed-Book-Kern I',
+    focus: 'IUF Leffers Lektion 1–4 komplett (Bayer DSO, Bleicher, Fiedler, DuPont/EVA/DCF) + IUF Podcast auf jeder Fahrt',
+    lessons: ['iuf-1', 'iuf-2', 'iuf-3', 'iuf-4'],
+    podcast: 'iuf',
+  },
+  {
+    week: 'Woche 3 (14.12.–20.12.)',
+    tag: 'Closed-Book-Kern II',
+    focus: 'IUF Leffers Kap 4.3–5.1 & Wörz (Lektion 5–8) + WP IS-LM & AS-AD (Lektion 3–5)',
+    lessons: ['iuf-5', 'iuf-6', 'iuf-7', 'iuf-8', 'wp-3', 'wp-4'],
+    podcast: 'iuf',
+  },
+  {
+    week: 'Woche 4 (21.12.–27.12.)',
+    tag: 'Weihnachts-Sprint (3h/Tag, Feiertage frei)',
+    focus: 'WP komplett abschließen (Lektion 5–6 + alle 9 Diagramme blind im Zeichen-Trainer) + UPS Lektion 1–3 rechnen',
+    lessons: ['wp-5', 'wp-6', 'ups-1', 'ups-2', 'ups-3'],
+    podcast: 'ups',
+  },
+  {
+    week: 'Woche 5 (28.12.–03.01.)',
+    tag: 'UPS Prüfungsreif + CC Englisch',
+    focus: 'UPS Lektion 4–6 (DB I–V, Cash-Flow & Belbin-Teamrollen → 1. Prüfung im Jan.!) + CC Lektion 1–5 auf Englisch durchziehen',
+    lessons: ['ups-4', 'ups-5', 'ups-6', 'cc-1', 'cc-2', 'cc-3', 'cc-4', 'cc-5'],
+    podcast: 'cc',
+  },
+  {
+    week: 'Woche 6 (04.01.–15.01.)',
+    tag: 'PRM Open-Book + Finale Drills',
+    focus: 'PRM Lektion 1–6 (Scrum auswendig + Earned Value/NPV + Open-Book-Suche) + Fehler-Trainer auf 0 bringen!',
+    lessons: ['prm-1', 'prm-2', 'prm-3', 'prm-4', 'prm-5', 'prm-6'],
+    podcast: 'prm',
+  },
+];
+
+// PRM Quick Open-Book Search Index (for fast Cmd+F practice!)
+export const PRM_SEARCH_INDEX = [
+  { term: 'Stacey Matrix', topic: 'Topic 2', rule: 'What = Agreement × How = Certainty → Simple: Trad, Complicated: Trad/Agile, Complex: Agile, Anarchy: keine Methode (erst Klarheit).' },
+  { term: 'Gemino et al. (2021)', topic: 'Topic 2', rule: '477 Projekte (52,2 % Hybrid). Kein Unterschied bei Budget/Zeit & Scope/Qualität; Agile & Hybrid signifikant besser bei Stakeholder Success.' },
+  { term: 'Agile Tree (Boris Gloger)', topic: 'Topic 3', rule: 'Boden Mindset → Wurzeln Values → Stamm Principles → Äste Frameworks → Blätter Practices. Unten unsichtbar, höchste Wirkung!' },
+  { term: 'Principle 10 Simplicity', topic: 'Topic 3', rule: 'Maximizing the amount of work NOT done = Wert zuerst durch kurze Zyklen & Feedback. NICHT „möglichst wenige PBIs“!' },
+  { term: 'Scrum Roles & Cancel Sprint', topic: 'Topic 4', rule: 'PO (1 Person, max. Value, bricht als EINZIGER Sprint ab) · Developers (Sprint Backlog, Sizing, DoD) · SM (Servant Leader, leitet NICHT Daily).' },
+  { term: 'Artifacts & Commitments', topic: 'Topic 4', rule: 'Product Backlog → Product Goal · Sprint Backlog → Sprint Goal · Increment → Definition of Done (DoD).' },
+  { term: 'Acceptance Criteria vs. DoD', topic: 'Topic 4', rule: 'AC = funktional für EIN PBI (PO/Stakeholder). DoD = globaler Qualitätsstandard für ALLE Items (Scrum Team).' },
+  { term: 'Kanban vs. Scrumban', topic: 'Topic 5', rule: 'Kanban: Pull, WIP-Limit, KEINE Sprints/Rollen, nicht für große Projekte. Scrumban: Iterationen ≤2W, KEINE Rollen, 1J/6M/3M Planning Buckets + Trigger + Work Freeze.' },
+  { term: 'SAFe vs. Scrum@Scale vs. SoS', topic: 'Topic 6', rule: 'SAFe: Enterprise, ART (50–125), RTE. S@S: SM Cycle (how, EAT) + PO Cycle (what, EMS). SoS: Ambassadors, leichte Koordination.' },
+  { term: 'SCQA & NPS', topic: 'Topic 7', rule: 'Situation, Complication, Question, Answer. NPS (Bain) = % Promoters (9–10) − % Detractors (0–6).' },
+  { term: 'Lewin vs. ADKAR', topic: 'Topic 8', rule: 'Lewin = Organisation (Unfreeze, Change, Refreeze). ADKAR = Individuum (Awareness, Desire, Knowledge, Ability, Reinforcement) → Start beim ERSTEN Wert ≤ 3!' },
+  { term: 'OKR Rules', topic: 'Topic 9', rule: 'Objective = qualitativ OHNE Zahl; Key Result = messbar MIT Zahl. Max 4×4, 3 Monate, 40 % top-down / 60 % bottom-up.' },
+  { term: 'MTA, Ampel & DoI', topic: 'Topic 10', rule: 'MTA steigend = Verzug! Ampel Gelb = im Projekt lösbar, Rot = Board nötig! DoI 5 = Wirkung realisiert (DoI 4 nur umgesetzt).' },
+  { term: 'Earned Value (EVM)', topic: 'Topic 11', rule: 'EV IMMER vorne! CV = EV−AC, SV = EV−PV, CPI = EV/AC, SPI = EV/PV, EAC = BAC/CPI. < 0 bzw. < 1 = schlecht!' },
+  { term: 'PMO vs. Project Office', topic: 'Topic 12', rule: 'PMO = dauerhaft, Governance-Standards (Directive weist PMs zu!). PO = temporär für EIN Projekt.' },
+  { term: 'NPV & Matheson Portfolio Matrix', topic: 'Topic 13', rule: 'Investitionsjahr = t0, Folgejahr = t1! Pearl (H/H), Oyster (L/H), Bread & Butter (H/L), White Elephant (L/L → stoppen).' },
+  { term: 'Design Thinking & Abduction', topic: 'Topic 14', rule: '5 Modi iterativ: Empathize, Define (POV ohne Lösung!), Ideate, Prototype (low-res), Test. Abduction (Martin) = logic of what might be.' },
+  { term: 'De-facto vs. De-jure Standards', topic: 'Topic 15', rule: 'De-facto: PMBOK, ICB 4.0, PRINCE2. De-jure: DIN 69900/1, ISO 21500. PMP braucht > 5 Jahre Erfahrung!' },
+];
