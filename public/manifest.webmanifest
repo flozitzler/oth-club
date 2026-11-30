@@ -1,0 +1,17 @@
+{
+  "name": "OTH Club · 7. Semester OTH Regensburg",
+  "short_name": "OTH Club",
+  "description": "Interaktive Lern-App für WP, IUF, PRM, CC & UPS im 7. Semester an der OTH Regensburg – mit Erklärclips, Podcasts, Swipe-Karten, Klausur-Sprint & WP Zeichen-Trainer.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

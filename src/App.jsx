@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   Home, Headphones, Zap, GraduationCap, Menu, X, Pencil, Layers, Flame,
-  Volume2, VolumeX, Share2, Check
+  Volume2, VolumeX, Share2, Check, Shield
 } from 'lucide-react';
 import { SUBJECTS, SUBJECT_MAP } from './data';
 import Dashboard from './components/Dashboard';
@@ -13,7 +13,9 @@ import GraphTrainer from './components/GraphTrainer';
 import SwipeCards from './components/SwipeCards';
 import ExamBlitz from './components/ExamBlitz';
 import PomodoroWidget from './components/PomodoroWidget';
+import AdminPanel from './components/AdminPanel';
 import { isSoundEnabled, setSoundEnabled, playLevelUp, triggerConfetti } from './utils/soundFx';
+import { syncUserRecord } from './utils/analyticsDb';
 
 const STORAGE_KEY = 'oth_club_progress_v2';
 const DAILY_GOAL = 100;
@@ -61,16 +63,35 @@ function loadState() {
 
 export default function App() {
   const [state, setState] = useState(loadState);
-  const [view, setView] = useState({ type: 'dashboard' }); // dashboard | subject | lesson | podcasts | trainer | wp-draw | swipe | blitz
+  const [view, setView] = useState(() =>
+    typeof window !== 'undefined' && window.location.hash === '#admin'
+      ? { type: 'admin' }
+      : { type: 'dashboard' }
+  ); // dashboard | subject | lesson | podcasts | trainer | wp-draw | swipe | blitz | admin
   const [mobileMenu, setMobileMenu] = useState(false);
   const [soundOn, setSoundOn] = useState(isSoundEnabled);
   const [sharedToast, setSharedToast] = useState(false);
+
+  const viewLabel = (v) => {
+    if (v.type === 'lesson') return `Lektion ${v.lessonId}`;
+    if (v.type === 'subject') return `Fach ${(v.subjectId || '').toUpperCase()}`;
+    return v.type;
+  };
 
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {}
-  }, [state]);
+    syncUserRecord(state, viewLabel(view));
+  }, [state, view]);
+
+  useEffect(() => {
+    const onHash = () => {
+      if (window.location.hash === '#admin') setView({ type: 'admin' });
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
 
   const addXp = (prev, amount) => {
     const prevDaily = prev.dailyXp || 0;
@@ -93,41 +114,70 @@ export default function App() {
       const wrongSet = new Set(prev.wrongIds);
       if (ok) wrongSet.delete(exId);
       else wrongSet.add(exId);
-      return {
+      const next = {
         ...prev,
         ...addXp(prev, ok ? 20 : 5),
         wrongIds: Array.from(wrongSet),
       };
+      syncUserRecord(next, viewLabel(view), {
+        type: 'exercise',
+        ok,
+        detail: `Aufgabe ${exId} ${ok ? 'richtig ✅' : 'falsch ❌'}`,
+        xpDelta: ok ? 20 : 5,
+      });
+      return next;
     });
   };
 
   const handleMarkLessonDone = (lessonId, lessonXp) => {
     setState((prev) => {
       const already = prev.completedLessons.includes(lessonId);
-      return {
+      const next = {
         ...prev,
         ...(already ? {} : addXp(prev, lessonXp)),
         completedLessons: already ? prev.completedLessons : [...prev.completedLessons, lessonId],
       };
+      if (!already) {
+        syncUserRecord(next, `Lektion ${lessonId}`, {
+          type: 'lesson',
+          detail: `Lektion ${lessonId} abgeschlossen 🎉`,
+          xpDelta: lessonXp,
+        });
+      }
+      return next;
     });
   };
 
   const handleListenXp = (podId) => {
     setState((prev) => {
       if (prev.listenedPodcasts.includes(podId)) return prev;
-      return {
+      const next = {
         ...prev,
         ...addXp(prev, 100),
         listenedPodcasts: [...prev.listenedPodcasts, podId],
       };
+      syncUserRecord(next, 'podcasts', {
+        type: 'podcast',
+        detail: `Podcast ${podId} durchgehört 🎧`,
+        xpDelta: 100,
+      });
+      return next;
     });
   };
 
   const handleAwardXp = (amount) => {
-    setState((prev) => ({
-      ...prev,
-      ...addXp(prev, amount),
-    }));
+    setState((prev) => {
+      const next = {
+        ...prev,
+        ...addXp(prev, amount),
+      };
+      syncUserRecord(next, viewLabel(view), {
+        type: 'activity',
+        detail: `Aktivität in ${viewLabel(view)}`,
+        xpDelta: amount,
+      });
+      return next;
+    });
   };
 
   const handleUpdateName = (name) => {
@@ -164,6 +214,7 @@ export default function App() {
   const openGraphTrainer = () => { setView({ type: 'wp-draw' }); setMobileMenu(false); };
   const openSwipe = () => { setView({ type: 'swipe' }); setMobileMenu(false); };
   const openBlitz = () => { setView({ type: 'blitz' }); setMobileMenu(false); };
+  const openAdmin = () => { setView({ type: 'admin' }); setMobileMenu(false); };
 
   const activeSubject = view.subjectId ? SUBJECT_MAP[view.subjectId] : null;
   const activeLessonIdx = activeSubject && view.lessonId
@@ -309,7 +360,7 @@ export default function App() {
         </div>
       </div>
 
-      <div className="space-y-2.5">
+      <div className="space-y-2">
         <PomodoroWidget onCompleteSprint={(xpBonus) => handleAwardXp(xpBonus)} />
         <button
           onClick={handleShareApp}
@@ -317,6 +368,17 @@ export default function App() {
         >
           {sharedToast ? <><Check className="w-3.5 h-3.5 text-emerald-400" /> Link kopiert!</> : <><Share2 className="w-3.5 h-3.5" /> Mit Kommilitonen teilen</>}
         </button>
+        <div className="flex items-center justify-between px-1 pt-0.5 text-[10px] text-slate-600">
+          <span>Lern-Stats lokal/Sync</span>
+          <button
+            onClick={openAdmin}
+            className={`inline-flex items-center gap-1 hover:text-slate-300 cursor-pointer transition ${
+              view.type === 'admin' ? 'text-indigo-400 font-bold' : ''
+            }`}
+          >
+            <Shield className="w-3 h-3" /> Admin
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -440,6 +502,8 @@ export default function App() {
               onRecordExercise={handleRecordExercise}
             />
           )}
+
+          {view.type === 'admin' && <AdminPanel />}
         </main>
       </div>
     </div>
