@@ -96,7 +96,7 @@ export default function AmbientBackdrop({ mode = 'off' }) {
         <div
           className="w-[520px] h-[520px] rounded-full opacity-20 blur-3xl"
           style={{
-            background: 'radial-gradient(circle, #00a884 0%, #0ea5e9 55%, transparent 75%)',
+            background: 'radial-gradient(circle, #0a84ff 0%, #64d2ff 55%, transparent 75%)',
             animation: 'breatheAura 12s ease-in-out infinite',
           }}
         />

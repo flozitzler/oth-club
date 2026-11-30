@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {
   Flame, Sparkles, Calendar, Play, Headphones, ArrowRight, CheckCircle2,
-  Zap, Clock, Pencil, Layers, Share2, Check, Edit3, FileCheck2, Waves, Radio, ChevronRight
+  Zap, Clock, Pencil, Layers, Share2, Check, Edit3, FileCheck2, Waves, Radio, Film
 } from 'lucide-react';
 import { SUBJECTS, CATCHUP_PLAN, getAllLessons } from '../data';
 import { FOCUS_SOUNDS } from '../utils/brownNoise';
@@ -63,210 +63,313 @@ export default function Dashboard({
   };
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
-      {/* Clean WhatsApp/Tinder Top Profile Strip */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-[#222e35]">
-        <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-full bg-[#00a884] text-[#0b141a] font-extrabold text-lg flex items-center justify-center shrink-0">
-            {displayName.slice(0, 2).toUpperCase()}
+    <div className="space-y-8 max-w-6xl mx-auto animate-slide-up">
+      {/* Classic Header Restored — Pure Apple SF Typography & Glass KPIs */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#0a84ff]">
+            <span>OTH Club · 7. Semester OTH Regensburg</span>
+            <span className="px-2.5 py-0.5 rounded-full bg-[#30d158]/15 text-[#30d158] border border-[#30d158]/25 text-[11px] font-medium">
+              Geprüft &amp; aktuell
+            </span>
           </div>
-          <div>
-            {editingName ? (
-              <form onSubmit={saveName} className="flex items-center gap-2">
-                <input
-                  autoFocus
-                  value={nameInput}
-                  onChange={(e) => setNameInput(e.target.value)}
-                  placeholder="Dein Name..."
-                  className="px-3 py-1 rounded-full bg-[#202c33] border border-[#00a884] text-[#e9edef] font-semibold text-sm focus:outline-none"
-                />
-                <button type="submit" className="px-3 py-1 rounded-full bg-[#00a884] text-[#0b141a] text-xs font-bold cursor-pointer">
-                  OK
-                </button>
-              </form>
-            ) : (
-              <div className="flex items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-bold text-[#e9edef] tracking-tight">
-                  Hey {displayName}
-                </h1>
-                <button
-                  onClick={() => { setNameInput(userName || ''); setEditingName(true); }}
-                  title="Namen ändern"
-                  className="p-1 rounded-full text-[#8696a0] hover:text-white cursor-pointer"
-                >
-                  <Edit3 className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            )}
-            <div className="text-xs text-[#8696a0]">
-              {daysLeft} Tage bis Prüfungsstart · {doneCount}/{totalLessons} Lektionen ({masteryPct} %)
+
+          {editingName ? (
+            <form onSubmit={saveName} className="flex items-center gap-2 pt-0.5">
+              <input
+                autoFocus
+                value={nameInput}
+                onChange={(e) => setNameInput(e.target.value)}
+                placeholder="Dein Vorname..."
+                className="px-3.5 py-1.5 rounded-xl bg-[#1c1c1e] border border-[#0a84ff] text-[#f5f5f7] font-semibold text-lg focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="px-4 py-1.5 rounded-full bg-[#0a84ff] text-white text-xs font-semibold cursor-pointer"
+              >
+                Speichern
+              </button>
+            </form>
+          ) : (
+            <div className="flex items-center gap-2.5">
+              <h1 className="text-3xl sm:text-[34px] font-semibold tracking-[-0.03em] text-[#f5f5f7] leading-tight">
+                Hey {displayName}. Rocken wir die Klausuren.
+              </h1>
+              <button
+                onClick={() => { setNameInput(userName || ''); setEditingName(true); }}
+                title="Namen anpassen"
+                className="p-2 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-[#8e8e93] hover:text-white cursor-pointer transition"
+              >
+                <Edit3 className="w-3.5 h-3.5" />
+              </button>
             </div>
-          </div>
+          )}
+
+          <p className="text-[14px] text-[#98989d] max-w-2xl">
+            Erklär-Reels im Papier-Diorama → Swipe-Karten → Klausur-Sprint → WP Zeichen-Trainer → Podcasts für unterwegs.
+          </p>
         </div>
 
-        {/* Minimal Status Pills */}
+        {/* Classic 3 KPI Tiles + Share Pill (Apple Glass) */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#111b21] border border-[#222e35] text-xs font-semibold">
-            <Flame className="w-3.5 h-3.5 text-[#ff4458]" />
-            <span>{streak}d</span>
+          <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl apple-glass">
+            <Calendar className="w-4 h-4 text-[#ff375f]" />
+            <div className="text-xs leading-tight">
+              <div className="font-semibold text-[#f5f5f7] tabular-nums">{daysLeft} Tage</div>
+              <div className="text-[10px] text-[#8e8e93]">bis Mitte Jan.</div>
+            </div>
           </div>
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#111b21] border border-[#222e35] text-xs font-semibold font-mono">
-            <Sparkles className="w-3.5 h-3.5 text-[#00a884]" />
-            <span>{xp} XP · Lvl {level}</span>
+          <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl apple-glass">
+            <Flame className="w-4 h-4 text-[#ff9f0a]" />
+            <div className="text-xs leading-tight">
+              <div className="font-semibold text-[#f5f5f7] tabular-nums">{streak} Tag{streak === 1 ? '' : 'e'}</div>
+              <div className="text-[10px] text-[#8e8e93] tabular-nums">{dailyXp}/{dailyGoal} XP heute</div>
+            </div>
+          </div>
+          <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-2xl apple-glass">
+            <Sparkles className="w-4 h-4 text-[#0a84ff]" />
+            <div className="text-xs leading-tight">
+              <div className="font-semibold text-[#f5f5f7] tabular-nums">{xp} XP · Lvl {level}</div>
+              <div className="text-[10px] text-[#8e8e93] tabular-nums">{masteryPct} % fertig</div>
+            </div>
           </div>
           {onShareApp && (
             <button
               onClick={onShareApp}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#202c33] hover:bg-[#2a3942] text-[#e9edef] text-xs font-semibold cursor-pointer transition"
+              className="flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#0a84ff] hover:bg-[#409cff] text-white text-xs font-semibold cursor-pointer transition shadow-[0_4px_16px_rgba(10,132,255,0.35)]"
             >
-              {sharedToast ? <><Check className="w-3.5 h-3.5 text-[#00a884]" /> Kopiert</> : <><Share2 className="w-3.5 h-3.5" /> Teilen</>}
+              {sharedToast ? <><Check className="w-3.5 h-3.5" /> Kopiert</> : <><Share2 className="w-3.5 h-3.5" /> Teilen</>}
             </button>
           )}
         </div>
       </div>
 
-      {/* Primary Single-Focus Action Card (Zero AI-Slop, High Contrast) */}
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
-        <div
-          onClick={() => onOpenLesson(nextLesson.subjectId, nextLesson.id)}
-          className="lg:col-span-3 p-6 rounded-3xl bg-[#111b21] border border-[#222e35] hover:border-[#00a884]/70 transition cursor-pointer flex flex-col justify-between gap-5"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#00a884]/15 text-[#00a884]">
-              Als Nächstes · {nextLesson.subjectShort}
-            </span>
-            <span className="text-xs font-mono text-[#8696a0] flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5" /> {nextLesson.duration} · +{nextLesson.xp} XP
-            </span>
-          </div>
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-[#e9edef] tracking-tight">{nextLesson.title}</h2>
-            <p className="text-sm text-[#8696a0] mt-1">{nextLesson.subtitle}</p>
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <span className="text-xs text-[#8696a0]">
-              SimpleClub-Clip → Spickzettel → {nextLesson.exercises.length} Übungen
-            </span>
-            <button className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#00a884] hover:bg-[#06cf9c] text-[#0b141a] font-extrabold text-sm cursor-pointer transition">
-              <Play className="w-4 h-4 fill-[#0b141a]" /> Starten
-            </button>
-          </div>
-        </div>
-
-        {/* Hard-Mode Challenge Card (Tinder Coral CTA) */}
-        <div className="lg:col-span-2 p-5 rounded-3xl bg-[#111b21] border border-[#222e35] flex flex-col justify-between gap-4">
+      {/* Classic ADHD Hard-Mode & Apple Control-Center Focus Bar */}
+      <div className="p-5 rounded-[26px] apple-glass space-y-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-[#ff4458]">
-              Challenge-Einstieg · ADHD Hard-Mode
+            <div className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#64d2ff]">
+              Fokus-Starter · Null Ablenkung, echte Prüfungshärte
             </div>
-            <h3 className="text-lg font-bold text-[#e9edef]">Direkt in echte Altklausuren</h3>
-            <p className="text-xs text-[#8696a0] leading-relaxed">
-              Aktiviert Brown Noise, Fokus-Marker &amp; Zen-Modus und startet eine realistische Probe-Klausur mit Note 1,0–5,0.
-            </p>
+            <div className="text-[15px] font-semibold text-[#f5f5f7] tracking-[-0.01em]">
+              Direkt in den Hard-Mode mit Soundscape, Fokus-Marker &amp; echten Altklausuren.
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               onClick={onActivateAdhdHardMode}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full bg-[#ff4458] hover:bg-[#ff5a6c] text-white font-bold text-xs cursor-pointer transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#f5f5f7] hover:bg-white text-black font-semibold text-xs cursor-pointer transition shadow-sm"
             >
-              <FileCheck2 className="w-4 h-4" /> Hard-Mode starten
+              <FileCheck2 className="w-4 h-4" /> Hard-Mode + Altklausur
             </button>
             <button
               onClick={onToggleStreamMode}
-              className={`px-3.5 py-2.5 rounded-full text-xs font-bold border cursor-pointer transition ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full border font-medium text-xs cursor-pointer transition ${
                 streamMode
-                  ? 'bg-[#ff4458]/20 border-[#ff4458] text-[#ff4458]'
-                  : 'bg-[#202c33] border-transparent text-[#e9edef] hover:bg-[#2a3942]'
+                  ? 'bg-[#ff375f]/20 border-[#ff375f]/60 text-[#ff375f]'
+                  : 'bg-white/[0.06] border-white/[0.1] text-[#e5e5ea] hover:bg-white/[0.12]'
               }`}
             >
-              <Radio className="w-3.5 h-3.5 inline mr-1" /> Twitch
+              <Radio className="w-3.5 h-3.5" /> {streamMode ? 'Twitch HUD AN' : 'Twitch HUD'}
             </button>
+          </div>
+        </div>
+
+        {/* Apple Segmented Soundscapes & Visual Vibes */}
+        <div className="pt-3.5 border-t border-white/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] font-medium text-[#8e8e93] mr-1 flex items-center gap-1">
+              <Waves className="w-3.5 h-3.5 text-[#0a84ff]" /> Sound:
+            </span>
+            {FOCUS_SOUNDS.map((s) => (
+              <button
+                key={s.id}
+                onClick={() => onSelectFocusSound(s.id)}
+                className={`px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer ${
+                  focusSound === s.id
+                    ? 'bg-[#0a84ff] text-white shadow-sm'
+                    : 'bg-white/[0.06] text-[#d1d1d6] hover:bg-white/[0.12] hover:text-white'
+                }`}
+              >
+                {s.emoji} {s.label}
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] font-medium text-[#8e8e93] mr-1">Vibe:</span>
+            {VISUAL_MODES.map((v) => (
+              <button
+                key={v.id}
+                onClick={() => onSelectVisualMode(v.id)}
+                className={`px-2.5 py-1 rounded-full text-xs font-medium transition cursor-pointer ${
+                  visualMode === v.id
+                    ? 'bg-[#5e5ce6] text-white shadow-sm'
+                    : 'bg-white/[0.06] text-[#d1d1d6] hover:bg-white/[0.12] hover:text-white'
+                }`}
+              >
+                {v.emoji} {v.label}
+              </button>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* Soundscapes & Visual Ambience Quick-Strip (Horizontal Chips like WhatsApp Filter Bar) */}
-      <div className="p-4 rounded-2xl bg-[#111b21] border border-[#222e35] flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] font-bold text-[#8696a0] mr-1 flex items-center gap-1">
-            <Waves className="w-3.5 h-3.5 text-[#00a884]" /> Sound:
-          </span>
-          {FOCUS_SOUNDS.map((s) => (
-            <button
-              key={s.id}
-              onClick={() => onSelectFocusSound(s.id)}
-              className={`px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
-                focusSound === s.id
-                  ? 'bg-[#00a884] text-[#0b141a]'
-                  : 'bg-[#202c33] text-[#aebac1] hover:text-white'
-              }`}
-            >
-              {s.emoji} {s.label}
-            </button>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[11px] font-bold text-[#8696a0] mr-1">Vibe:</span>
-          {VISUAL_MODES.map((v) => (
-            <button
-              key={v.id}
-              onClick={() => onSelectVisualMode(v.id)}
-              className={`px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
-                visualMode === v.id
-                  ? 'bg-[#ff4458] text-white'
-                  : 'bg-[#202c33] text-[#aebac1] hover:text-white'
-              }`}
-            >
-              {v.emoji} {v.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Tactile Mode Pills (Tinder-like Action Row) */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+      {/* Classic 5 Learning Modes Strip — Apple Bento App-Icon Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
         {[
-          { title: '5 Altklausuren', sub: 'Note 1,0–5,0', icon: FileCheck2, color: '#00a884', onClick: onOpenExams },
-          { title: 'Swipe-Karten', sub: 'Tinder-Modus', icon: Layers, color: '#ff4458', onClick: onOpenSwipe },
-          { title: 'Klausur-Sprint', sub: '3 Herzen · Combo', icon: Flame, color: '#f59e0b', onClick: onOpenBlitz },
-          { title: 'WP Zeichnen', sub: '9 Graphen + Overlay', icon: Pencil, color: '#38bdf8', onClick: onOpenGraphTrainer },
-          { title: '6 Podcasts', sub: '60 Min · Fahrt', icon: Headphones, color: '#a855f7', onClick: () => onOpenPodcast('ups-db-special') },
-        ].map((m) => {
-          const Icon = m.icon;
+          {
+            title: '5 Altklausuren',
+            sub: 'Original Prof-Stil mit Timer & Note 1,0–5,0',
+            badge: 'NOTE 1,0–5,0',
+            icon: FileCheck2,
+            accent: '#30d158',
+            onClick: onOpenExams,
+          },
+          {
+            title: 'Swipe-Karteikarten',
+            sub: '85+ Merksätze, Fallen & Spaced Repetition',
+            badge: '85+ KARTEN',
+            icon: Layers,
+            accent: '#5e5ce6',
+            onClick: onOpenSwipe,
+          },
+          {
+            title: 'Klausur-Sprint',
+            sub: '22-Sek.-Blitzquiz mit Highscore & Combo',
+            badge: '3 ❤️ · COMBO',
+            icon: Flame,
+            accent: '#ff375f',
+            onClick: onOpenBlitz,
+          },
+          {
+            title: 'WP Zeichen-Trainer',
+            sub: 'Blind zeichnen + korrigiertes Overlay',
+            badge: '9 GRAPHEN',
+            icon: Pencil,
+            accent: '#ff9f0a',
+            onClick: onOpenGraphTrainer,
+          },
+          {
+            title: 'Podcasts (Fahrt)',
+            sub: '~60 Min Dialog-Audio inkl. DB-Spezial',
+            badge: '6 PODCASTS',
+            icon: Headphones,
+            accent: '#64d2ff',
+            onClick: () => onOpenPodcast('ups-db-special'),
+          },
+        ].map((card) => {
+          const Icon = card.icon;
           return (
             <button
-              key={m.title}
-              onClick={m.onClick}
-              className="p-3.5 rounded-2xl bg-[#111b21] hover:bg-[#1a262e] border border-[#222e35] text-left transition cursor-pointer flex items-center gap-3"
+              key={card.title}
+              onClick={card.onClick}
+              className="p-4 rounded-[22px] apple-glass apple-glass-hover text-left cursor-pointer flex flex-col justify-between gap-3.5 group"
             >
-              <div
-                className="w-10 h-10 rounded-full flex items-center justify-center shrink-0"
-                style={{ backgroundColor: `${m.color}22`, color: m.color }}
-              >
-                <Icon className="w-5 h-5" />
+              <div className="flex items-center justify-between w-full">
+                <div
+                  className="w-10 h-10 rounded-[12px] flex items-center justify-center shadow-inner"
+                  style={{ backgroundColor: `${card.accent}22`, color: card.accent }}
+                >
+                  <Icon className="w-5 h-5" />
+                </div>
+                <span
+                  className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full"
+                  style={{ backgroundColor: `${card.accent}1f`, color: card.accent }}
+                >
+                  {card.badge}
+                </span>
               </div>
-              <div className="min-w-0">
-                <div className="font-bold text-xs sm:text-sm text-[#e9edef] truncate">{m.title}</div>
-                <div className="text-[11px] text-[#8696a0] truncate">{m.sub}</div>
+              <div>
+                <div className="font-semibold text-[15px] tracking-[-0.01em] text-[#f5f5f7] group-hover:text-white">
+                  {card.title}
+                </div>
+                <div className="text-xs text-[#98989d] mt-1 leading-relaxed">{card.sub}</div>
               </div>
             </button>
           );
         })}
       </div>
 
-      {/* WhatsApp-Style Clean Subject List (Instant Scanning, Zero Clutter) */}
-      <div className="rounded-3xl bg-[#111b21] border border-[#222e35] overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-[#222e35] flex items-center justify-between">
-          <h2 className="text-sm font-bold text-[#e9edef]">Deine 5 Prüfungsfächer (inkl. neuer HD-Kapitelvideos)</h2>
-          <button
-            onClick={onOpenTrainer}
-            className="text-xs font-semibold text-[#00a884] hover:underline cursor-pointer flex items-center gap-1"
-          >
-            <Zap className="w-3.5 h-3.5" /> {wrongIds.length > 0 ? `${wrongIds.length} Fehler üben` : 'PRM-Suche'}
-          </button>
+      {/* Classic Hero Row: Next 10-Min Block + Error Trainer / PRM Search */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div
+          onClick={() => onOpenLesson(nextLesson.subjectId, nextLesson.id)}
+          className="lg:col-span-2 p-6 sm:p-7 rounded-[28px] bg-gradient-to-br from-[#0a84ff] via-[#0071e3] to-[#4f46e5] border border-white/20 shadow-[0_18px_45px_rgba(10,132,255,0.28),inset_0_1px_0_rgba(255,255,255,0.3)] cursor-pointer group relative overflow-hidden flex flex-col justify-between gap-5 transition hover:brightness-[1.04]"
+        >
+          <div className="pointer-events-none absolute -right-14 -top-14 w-64 h-64 rounded-full bg-white/15 blur-3xl group-hover:scale-110 transition duration-500" />
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.06em] px-3 py-1 rounded-full bg-white/20 backdrop-blur text-white">
+              Dein nächster 10-Minuten-Block · {nextLesson.subjectShort}
+            </span>
+            <span className="text-xs font-medium text-white/85 flex items-center gap-1 tabular-nums">
+              <Clock className="w-3.5 h-3.5" /> {nextLesson.duration} · +{nextLesson.xp} XP
+            </span>
+          </div>
+
+          <div className="relative z-10 space-y-1.5">
+            <h2 className="text-2xl sm:text-[26px] font-semibold tracking-[-0.025em] text-white leading-snug">
+              {nextLesson.title}
+            </h2>
+            <p className="text-sm text-white/80 max-w-xl">{nextLesson.subtitle}</p>
+          </div>
+
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-1">
+            <span className="text-xs text-white/80">
+              Erklärclip &amp; 9:16 Reel → Spickzettel → {nextLesson.exercises.length} Übungen
+            </span>
+            <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#0066cc] font-semibold text-sm shadow-md group-hover:scale-[1.02] transition">
+              <Play className="w-4 h-4 fill-[#0066cc]" /> Lektion starten
+            </span>
+          </div>
         </div>
 
-        <div className="divide-y divide-[#222e35]">
+        {/* Classic Side Card: Fehler-Trainer & Open-Book PRM-Suche */}
+        <div
+          onClick={onOpenTrainer}
+          className="p-6 rounded-[28px] apple-glass apple-glass-hover cursor-pointer flex flex-col justify-between gap-5"
+        >
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between">
+              <div className="w-10 h-10 rounded-[12px] bg-[#ff9f0a]/15 text-[#ff9f0a] flex items-center justify-center">
+                <Zap className="w-5 h-5" />
+              </div>
+              <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/[0.08] text-[#d1d1d6] tabular-nums">
+                {wrongIds.length > 0 ? `${wrongIds.length} offen` : 'Alles sauber'}
+              </span>
+            </div>
+            <h3 className="text-lg font-semibold tracking-[-0.02em] text-[#f5f5f7]">
+              Fehler-Trainer &amp; PRM-Suche
+            </h3>
+            <p className="text-xs text-[#98989d] leading-relaxed">
+              {wrongIds.length > 0
+                ? `Trainiere gezielt deine ${wrongIds.length} falsch beantworteten Klausurfragen bis sie sitzen.`
+                : 'Blitzschnelle Open-Book-Stichwortsuche für die PRM-Klausur (DIN, PMI, IPMA, Netzplan) und gezieltes Fehlertraining.'}
+            </p>
+          </div>
+          <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0a84ff]">
+            <span>{wrongIds.length > 0 ? 'Fehler jetzt ausmerzen' : 'PRM-Suche & Trainer öffnen'}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </div>
+        </div>
+      </div>
+
+      {/* Classic 5 Subject Cards Grid Restored (Apple Bento Cards!) */}
+      <div className="space-y-3.5">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#f5f5f7]">
+              Deine 5 Prüfungsfächer
+            </h2>
+            <p className="text-xs text-[#98989d] mt-0.5">
+              Jedes Fach mit neuem 9:16 Papier-Diorama Erklär-Reel, Lektions-Clips, Spickzetteln &amp; Übungen.
+            </p>
+          </div>
+          <span className="text-xs text-[#8e8e93] tabular-nums">
+            {doneCount} / {totalLessons} Lektionen abgeschlossen
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-3.5">
           {SUBJECTS.map((s) => {
             const done = s.lessons.filter((l) => completedLessons.includes(l.id)).length;
             const pct = Math.round((done / s.lessons.length) * 100);
@@ -274,36 +377,60 @@ export default function Dashboard({
               <div
                 key={s.id}
                 onClick={() => onOpenSubject(s.id)}
-                className="px-5 py-3.5 hover:bg-[#1a262e] transition cursor-pointer flex items-center justify-between gap-4"
+                className="p-4 rounded-[24px] apple-glass apple-glass-hover cursor-pointer flex flex-col justify-between gap-4 group relative overflow-hidden"
               >
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <div
-                    className="w-11 h-11 rounded-full flex items-center justify-center font-extrabold text-sm text-[#0b141a] shrink-0"
-                    style={{ backgroundColor: s.color }}
-                  >
-                    {s.short}
+                <div
+                  className="pointer-events-none absolute -top-10 -right-10 w-28 h-28 rounded-full blur-2xl opacity-15 group-hover:opacity-25 transition"
+                  style={{ backgroundColor: s.color }}
+                />
+
+                <div className="relative z-10 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full text-black"
+                      style={{ backgroundColor: s.color }}
+                    >
+                      {s.short}
+                    </span>
+                    <div className="flex items-center gap-1">
+                      <span
+                        title="9:16 Papier-Diorama Reel verfügbar"
+                        className="p-1.5 rounded-full bg-white/[0.07] text-[#d1d1d6]"
+                      >
+                        <Film className="w-3.5 h-3.5" />
+                      </span>
+                      <button
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onOpenPodcast(s.id);
+                        }}
+                        title={`${s.short} Podcast anhören`}
+                        className="p-1.5 rounded-full bg-white/[0.07] hover:bg-white/[0.16] text-[#d1d1d6] hover:text-white cursor-pointer transition"
+                      >
+                        <Headphones className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <div className="font-bold text-sm text-[#e9edef] truncate">{s.name}</div>
-                    <div className="text-xs text-[#8696a0] truncate">{s.prof} · {s.badge}</div>
+
+                  <div>
+                    <h3 className="font-semibold text-[15px] tracking-[-0.015em] text-[#f5f5f7] leading-snug group-hover:text-white">
+                      {s.name}
+                    </h3>
+                    <div className="text-[11px] text-[#8e8e93] mt-1">{s.badge}</div>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 shrink-0">
-                  <div className="hidden sm:flex flex-col items-end gap-1 w-28">
-                    <span className="text-[11px] font-mono text-[#aebac1]">{done}/{s.lessons.length} · {pct}%</span>
-                    <div className="w-full h-1.5 rounded-full bg-[#202c33] overflow-hidden">
-                      <div className="h-full" style={{ width: `${Math.max(pct, 6)}%`, backgroundColor: s.color }} />
-                    </div>
+                <div className="relative z-10 space-y-1.5">
+                  <div className="flex justify-between text-[11px] tabular-nums">
+                    <span className="text-[#8e8e93]">{done}/{s.lessons.length} Lektionen</span>
+                    <span className="text-[#f5f5f7] font-semibold">{pct} %</span>
                   </div>
-                  <button
-                    onClick={(e) => { e.stopPropagation(); onOpenPodcast(s.id); }}
-                    title={`${s.short} Podcast`}
-                    className="p-2 rounded-full bg-[#202c33] hover:bg-[#2a3942] text-[#aebac1] hover:text-white cursor-pointer"
-                  >
-                    <Headphones className="w-4 h-4" />
-                  </button>
-                  <ChevronRight className="w-4 h-4 text-[#667781]" />
+                  <div className="h-1.5 rounded-full bg-white/[0.08] overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-all duration-500"
+                      style={{ width: `${Math.max(pct, 5)}%`, backgroundColor: s.color }}
+                    />
+                  </div>
                 </div>
               </div>
             );
@@ -311,31 +438,40 @@ export default function Dashboard({
         </div>
       </div>
 
-      {/* Clean 6-Week Catch-Up Plan */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold text-[#e9edef]">6-Wochen-Aufholplan bis Mitte Januar</h2>
-          <span className="text-xs text-[#8696a0]">{dailyXp}/{dailyGoal} XP heute</span>
+      {/* Classic 6-Week Catch-Up Plan Restored — Apple Glass Grid */}
+      <div className="space-y-3.5">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#f5f5f7]">
+              6-Wochen-Aufholplan bis Mitte Januar
+            </h2>
+            <p className="text-xs text-[#98989d] mt-0.5">
+              Abgestimmt auf Paper CC (06.12.), erste UPS-Prüfung im Januar und alle 5 Klausuren im WiSe 26/27.
+            </p>
+          </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
           {CATCHUP_PLAN.map((w, idx) => {
             const wDone = w.lessons.filter((id) => completedLessons.includes(id)).length;
             const allW = wDone === w.lessons.length;
             return (
               <div
                 key={idx}
-                className={`p-4 rounded-2xl border space-y-2.5 ${
-                  allW ? 'bg-[#00a884]/10 border-[#00a884]/40' : 'bg-[#111b21] border-[#222e35]'
+                className={`p-4 rounded-[22px] border space-y-3 transition ${
+                  allW
+                    ? 'bg-[#30d158]/10 border-[#30d158]/30'
+                    : 'apple-glass'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-[#e9edef]">{w.week}</span>
-                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#202c33] text-[#aebac1]">
+                  <span className="text-xs font-semibold text-[#f5f5f7]">{w.week}</span>
+                  <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white/[0.08] text-[#64d2ff]">
                     {w.tag}
                   </span>
                 </div>
-                <p className="text-xs text-[#8696a0] leading-relaxed">{w.focus}</p>
-                <div className="flex flex-wrap gap-1.5 pt-1">
+                <p className="text-xs text-[#98989d] leading-relaxed">{w.focus}</p>
+                <div className="flex flex-wrap gap-1.5 pt-0.5">
                   {w.lessons.map((lid) => {
                     const lObj = allLessons.find((x) => x.id === lid);
                     if (!lObj) return null;
@@ -344,10 +480,10 @@ export default function Dashboard({
                       <button
                         key={lid}
                         onClick={() => onOpenLesson(lObj.subjectId, lObj.id)}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer transition ${
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium cursor-pointer border transition ${
                           isD
-                            ? 'bg-[#00a884]/20 text-[#00a884]'
-                            : 'bg-[#202c33] text-[#e9edef] hover:bg-[#2a3942]'
+                            ? 'bg-[#30d158]/15 border-[#30d158]/35 text-[#30d158]'
+                            : 'bg-white/[0.06] border-white/[0.08] text-[#f5f5f7] hover:bg-white/[0.14]'
                         }`}
                       >
                         {isD && <CheckCircle2 className="w-3 h-3" />}
@@ -355,6 +491,12 @@ export default function Dashboard({
                       </button>
                     );
                   })}
+                  <button
+                    onClick={() => onOpenPodcast(w.podcast)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#0a84ff]/15 border border-[#0a84ff]/30 text-[#64d2ff] hover:bg-[#0a84ff]/25 cursor-pointer transition"
+                  >
+                    <Headphones className="w-3 h-3" /> Podcast
+                  </button>
                 </div>
               </div>
             );

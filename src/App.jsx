@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Home, Headphones, Zap, GraduationCap, Menu, X, Pencil, Layers, Flame,
   Volume2, VolumeX, Share2, Check, Shield, FileCheck2, Waves, Eye,
-  Maximize2, Minimize2, Radio, Sparkles
+  Maximize2, Minimize2, Radio
 } from 'lucide-react';
 import { SUBJECTS, SUBJECT_MAP } from './data';
 import Dashboard from './components/Dashboard';
@@ -81,7 +81,7 @@ export default function App() {
     try { return localStorage.getItem('oth_club_bionic') === '1'; } catch { return false; }
   });
   const [tunnelMode, setTunnelMode] = useState(false);
-  const [focusSound, setFocusSound] = useState(null); // null | 'brown' | 'pink' | 'rain' | 'cabin' | 'gamma'
+  const [focusSound, setFocusSound] = useState(null);
   const [soundVol, setSoundVol] = useState(0.24);
   const [visualMode, setVisualMode] = useState(() => {
     try { return localStorage.getItem('oth_club_visual') || 'off'; } catch { return 'off'; }
@@ -251,7 +251,7 @@ export default function App() {
 
   const handleShareApp = async () => {
     const url = window.location.href.split('#')[0];
-    const text = `OTH Club – Interaktive Lern-App fürs 7. Semester OTH Regensburg (WP, IUF, PRM, CC, UPS): 5 neue Kapitelvideos, 5 Altklausuren, 6 Podcasts, Swipe-Karten & WP Zeichen-Trainer 👉 ${url}`;
+    const text = `OTH Club – Interaktive Lern-App fürs 7. Semester OTH Regensburg (WP, IUF, PRM, CC, UPS): 5 Erklär-Reels, 5 Altklausuren, 6 Podcasts, Swipe-Karten & WP Zeichen-Trainer 👉 ${url}`;
     if (navigator.share) {
       try {
         await navigator.share({ title: 'OTH Club · 7. Semester OTH Regensburg', text, url });
@@ -290,42 +290,49 @@ export default function App() {
   };
 
   const NavItems = () => (
-    <div className="flex flex-col h-full justify-between gap-4">
-      <div className="space-y-4">
-        {/* Clean WhatsApp-style App Header */}
+    <div className="flex flex-col h-full justify-between gap-5">
+      <div className="space-y-5">
+        {/* macOS App Brand Header */}
         <div className="flex items-center justify-between px-1">
-          <div onClick={openDashboard} className="flex items-center gap-2.5 cursor-pointer">
-            <div className="w-9 h-9 rounded-full bg-[#00a884] flex items-center justify-center">
-              <GraduationCap className="w-5 h-5 text-[#0b141a]" />
+          <div onClick={openDashboard} className="flex items-center gap-2.5 cursor-pointer group">
+            <div className="w-9 h-9 rounded-[11px] bg-gradient-to-b from-[#0a84ff] to-[#0066cc] flex items-center justify-center shadow-[0_4px_14px_rgba(10,132,255,0.35),inset_0_1px_0_rgba(255,255,255,0.3)] group-hover:brightness-110 transition">
+              <GraduationCap className="w-5 h-5 text-white" />
             </div>
             <div>
-              <div className="font-bold text-base tracking-tight text-[#e9edef] leading-none">OTH Club</div>
-              <div className="text-[11px] text-[#8696a0] mt-0.5">7. Semester · Regensburg</div>
+              <div className="font-semibold text-[15px] tracking-[-0.02em] text-[#f5f5f7] leading-none">
+                OTH Club
+              </div>
+              <div className="text-[11px] text-[#8e8e93] mt-0.5">7. Semester · OTH Regensburg</div>
             </div>
           </div>
           <button
             onClick={toggleSound}
-            title={soundOn ? 'Feedback-Töne aus' : 'Feedback-Töne an'}
-            className="p-2 rounded-full bg-[#202c33] text-[#aebac1] hover:text-white cursor-pointer"
+            title={soundOn ? 'Sound-Effekte aus' : 'Sound-Effekte an'}
+            className="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] flex items-center justify-center text-[#98989d] hover:text-white cursor-pointer transition"
           >
-            {soundOn ? <Volume2 className="w-4 h-4 text-[#00a884]" /> : <VolumeX className="w-4 h-4 text-[#8696a0]" />}
+            {soundOn ? <Volume2 className="w-3.5 h-3.5 text-[#0a84ff]" /> : <VolumeX className="w-3.5 h-3.5 text-[#636366]" />}
           </button>
         </div>
 
-        {/* Daily Goal Pill */}
-        <div className="p-3 rounded-2xl bg-[#111b21] border border-[#222e35] space-y-1.5">
+        {/* Apple Fitness-Style Daily Ring / Goal Card */}
+        <div className="p-3 rounded-2xl bg-[#1c1c1e]/90 border border-white/[0.08] space-y-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-[#e9edef] flex items-center gap-1.5">
-              <Flame className="w-3.5 h-3.5 text-[#ff4458]" /> Tagesziel
+            <span className="font-medium text-[#f5f5f7] flex items-center gap-1.5">
+              <Flame className="w-3.5 h-3.5 text-[#ff9f0a]" /> Tagesziel
             </span>
-            <span className="font-mono text-[#00a884] font-bold">{state.dailyXp || 0} / {DAILY_GOAL} XP</span>
+            <span className="tabular-nums text-[#0a84ff] font-semibold">
+              {state.dailyXp || 0} / {DAILY_GOAL} XP
+            </span>
           </div>
-          <div className="h-1.5 rounded-full bg-[#202c33] overflow-hidden">
-            <div className="h-full bg-[#00a884] transition-all duration-500" style={{ width: `${dailyPct}%` }} />
+          <div className="h-1.5 rounded-full bg-white/[0.08] overflow-hidden">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-[#0a84ff] to-[#64d2ff] transition-all duration-500"
+              style={{ width: `${dailyPct}%` }}
+            />
           </div>
         </div>
 
-        {/* Clean Primary Navigation */}
+        {/* macOS Sidebar Navigation */}
         <nav className="space-y-0.5 text-[13px]">
           {[
             { id: 'dashboard', label: 'Start & Lernplan', icon: Home, onClick: openDashboard },
@@ -342,20 +349,22 @@ export default function App() {
               <button
                 key={item.id}
                 onClick={item.onClick}
-                className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium transition cursor-pointer ${
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-[11px] font-medium transition cursor-pointer ${
                   active
-                    ? 'bg-[#202c33] text-[#00a884] font-semibold'
-                    : 'text-[#aebac1] hover:bg-[#111b21] hover:text-[#e9edef]'
+                    ? 'bg-[#0a84ff] text-white shadow-[0_2px_10px_rgba(10,132,255,0.35)]'
+                    : 'text-[#d1d1d6] hover:bg-white/[0.06] hover:text-white'
                 }`}
               >
-                <span className="flex items-center gap-3">
-                  <Icon className="w-4 h-4" />
+                <span className="flex items-center gap-2.5">
+                  <Icon className={`w-4 h-4 ${active ? 'text-white' : 'text-[#8e8e93]'}`} />
                   <span>{item.label}</span>
                 </span>
                 {item.badge && (
-                  <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
-                    active ? 'bg-[#00a884] text-[#0b141a]' : 'bg-[#202c33] text-[#8696a0]'
-                  }`}>
+                  <span
+                    className={`text-[10px] px-2 py-0.5 rounded-full font-semibold tabular-nums ${
+                      active ? 'bg-white/20 text-white' : 'bg-white/[0.07] text-[#98989d]'
+                    }`}
+                  >
                     {item.badge}
                   </span>
                 )}
@@ -364,14 +373,14 @@ export default function App() {
           })}
         </nav>
 
-        {/* Immersive Focus Studio (5 Sounds + 5 Visuals + Tunnel + Marker + Stream) */}
-        <div className="p-3 rounded-2xl bg-[#111b21] border border-[#222e35] space-y-2.5">
-          <div className="flex items-center justify-between text-[11px] font-semibold text-[#8696a0] uppercase tracking-wider">
-            <span>Fokus &amp; Atmosphäre</span>
+        {/* macOS Control Center — Fokus & Atmosphäre */}
+        <div className="p-3 rounded-2xl bg-[#1c1c1e]/90 border border-white/[0.08] space-y-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+          <div className="flex items-center justify-between text-[11px] font-semibold text-[#8e8e93] tracking-wide">
+            <span>Kontrollzentrum</span>
             <button
               onClick={handleFidgetPop}
               title="Fidget Pop für unruhige Finger"
-              className="px-2 py-0.5 rounded-full bg-[#202c33] hover:bg-[#2a3942] text-[#e9edef] normal-case font-mono text-[10px] cursor-pointer active:scale-90 transition"
+              className="px-2 py-0.5 rounded-full bg-white/[0.07] hover:bg-white/[0.14] text-[#f5f5f7] font-mono text-[10px] cursor-pointer active:scale-90 transition"
             >
               Pop {fidgetCount > 0 ? `×${fidgetCount}` : '●'}
             </button>
@@ -386,10 +395,10 @@ export default function App() {
                   key={s.id}
                   onClick={() => selectFocusSound(s.id)}
                   title={s.desc}
-                  className={`px-2 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer ${
+                  className={`px-2 py-1 rounded-full text-[11px] font-medium transition cursor-pointer ${
                     active
-                      ? 'bg-[#00a884] text-[#0b141a]'
-                      : 'bg-[#202c33] text-[#aebac1] hover:text-white'
+                      ? 'bg-[#0a84ff] text-white shadow-sm'
+                      : 'bg-white/[0.06] text-[#d1d1d6] hover:bg-white/[0.12] hover:text-white'
                   }`}
                 >
                   {s.emoji} {s.label}
@@ -399,7 +408,7 @@ export default function App() {
           </div>
 
           {focusSound && (
-            <div className="flex items-center gap-2 text-[10px] text-[#00a884]">
+            <div className="flex items-center gap-2 text-[10px] text-[#64d2ff]">
               <Waves className="w-3.5 h-3.5 shrink-0" />
               <input
                 type="range"
@@ -408,24 +417,24 @@ export default function App() {
                 step="0.02"
                 value={soundVol}
                 onChange={(e) => handleSoundVol(parseFloat(e.target.value))}
-                className="flex-1 h-1 accent-[#00a884] cursor-pointer"
+                className="flex-1 h-1 accent-[#0a84ff] cursor-pointer"
               />
-              <span className="font-mono">{Math.round(soundVol * 180)}%</span>
+              <span className="tabular-nums font-medium">{Math.round(soundVol * 180)}%</span>
             </div>
           )}
 
           {/* 5 Immersive Visual Modes */}
-          <div className="flex flex-wrap gap-1 pt-1 border-t border-[#222e35]">
+          <div className="flex flex-wrap gap-1 pt-2 border-t border-white/[0.07]">
             {VISUAL_MODES.map((v) => {
               const active = visualMode === v.id;
               return (
                 <button
                   key={v.id}
                   onClick={() => setVisualMode(v.id)}
-                  className={`px-2 py-1 rounded-full text-[10px] font-semibold transition cursor-pointer ${
+                  className={`px-2 py-1 rounded-full text-[10px] font-medium transition cursor-pointer ${
                     active
-                      ? 'bg-[#ff4458] text-white'
-                      : 'bg-[#0b141a] text-[#8696a0] hover:text-white'
+                      ? 'bg-[#5e5ce6] text-white shadow-sm'
+                      : 'bg-white/[0.05] text-[#98989d] hover:bg-white/[0.11] hover:text-white'
                   }`}
                 >
                   {v.emoji} {v.label}
@@ -434,28 +443,34 @@ export default function App() {
             })}
           </div>
 
-          {/* Marker / Tunnel / Twitch HUD */}
-          <div className="grid grid-cols-3 gap-1 pt-1 border-t border-[#222e35] text-[10px]">
+          {/* Marker / Zen / Twitch HUD */}
+          <div className="grid grid-cols-3 gap-1.5 pt-2 border-t border-white/[0.07] text-[10px]">
             <button
               onClick={() => setBionicMode((b) => !b)}
-              className={`py-1.5 rounded-lg font-semibold cursor-pointer ${
-                bionicMode ? 'bg-[#00a884]/20 text-[#00a884]' : 'bg-[#0b141a] text-[#8696a0] hover:text-white'
+              className={`py-1.5 rounded-[10px] font-medium cursor-pointer transition ${
+                bionicMode
+                  ? 'bg-[#0a84ff]/20 text-[#64d2ff] border border-[#0a84ff]/40'
+                  : 'bg-white/[0.05] text-[#98989d] border border-transparent hover:text-white'
               }`}
             >
               <Eye className="w-3 h-3 mx-auto mb-0.5" /> Marker
             </button>
             <button
               onClick={() => setTunnelMode((t) => !t)}
-              className={`py-1.5 rounded-lg font-semibold cursor-pointer ${
-                tunnelMode ? 'bg-[#00a884]/20 text-[#00a884]' : 'bg-[#0b141a] text-[#8696a0] hover:text-white'
+              className={`py-1.5 rounded-[10px] font-medium cursor-pointer transition ${
+                tunnelMode
+                  ? 'bg-[#30d158]/20 text-[#30d158] border border-[#30d158]/40'
+                  : 'bg-white/[0.05] text-[#98989d] border border-transparent hover:text-white'
               }`}
             >
               <Maximize2 className="w-3 h-3 mx-auto mb-0.5" /> Zen
             </button>
             <button
               onClick={() => setStreamMode((s) => !s)}
-              className={`py-1.5 rounded-lg font-semibold cursor-pointer ${
-                streamMode ? 'bg-[#ff4458]/20 text-[#ff4458]' : 'bg-[#0b141a] text-[#8696a0] hover:text-white'
+              className={`py-1.5 rounded-[10px] font-medium cursor-pointer transition ${
+                streamMode
+                  ? 'bg-[#ff375f]/20 text-[#ff375f] border border-[#ff375f]/40'
+                  : 'bg-white/[0.05] text-[#98989d] border border-transparent hover:text-white'
               }`}
             >
               <Radio className="w-3 h-3 mx-auto mb-0.5" /> Stream
@@ -463,10 +478,10 @@ export default function App() {
           </div>
         </div>
 
-        {/* WhatsApp-Style Compact Subject List */}
+        {/* Classic 5 Subjects List with Colored Status Dots */}
         <div className="space-y-0.5">
-          <div className="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#8696a0]">
-            Fächer
+          <div className="px-3 pb-1 text-[11px] font-semibold text-[#8e8e93]">
+            Alle 5 Prüfungsfächer
           </div>
           {SUBJECTS.map((s) => {
             const done = s.lessons.filter((l) => state.completedLessons.includes(l.id)).length;
@@ -475,41 +490,43 @@ export default function App() {
               <button
                 key={s.id}
                 onClick={() => openSubject(s.id)}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition cursor-pointer ${
-                  active ? 'bg-[#202c33] text-white font-semibold' : 'text-[#aebac1] hover:bg-[#111b21]'
+                className={`w-full flex items-center justify-between px-3 py-1.5 rounded-[10px] text-xs font-medium transition cursor-pointer ${
+                  active
+                    ? 'bg-white/[0.12] text-white'
+                    : 'text-[#d1d1d6] hover:text-white hover:bg-white/[0.05]'
                 }`}
               >
                 <span className="flex items-center gap-2.5 truncate">
                   <span
-                    className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-extrabold text-[#0b141a] shrink-0"
+                    className="w-2.5 h-2.5 rounded-full shrink-0 shadow-sm"
                     style={{ backgroundColor: s.color }}
-                  >
-                    {s.short.slice(0, 2)}
-                  </span>
+                  />
                   <span className="truncate">{s.name}</span>
                 </span>
-                <span className="font-mono text-[10px] text-[#8696a0] shrink-0">{done}/{s.lessons.length}</span>
+                <span className="tabular-nums text-[11px] text-[#8e8e93] shrink-0">
+                  {done}/{s.lessons.length}
+                </span>
               </button>
             );
           })}
         </div>
       </div>
 
-      <div className="space-y-2">
+      <div className="space-y-2.5">
         <PomodoroWidget onCompleteSprint={(xpBonus) => handleAwardXp(xpBonus)} />
         <button
           onClick={handleShareApp}
-          className="w-full py-2.5 px-3 rounded-full bg-[#00a884] hover:bg-[#06cf9c] text-[#0b141a] text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition"
+          className="w-full py-2.5 px-3 rounded-full bg-[#0a84ff] hover:bg-[#409cff] text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition shadow-[0_4px_14px_rgba(10,132,255,0.3)]"
         >
-          {sharedToast ? <><Check className="w-3.5 h-3.5" /> Link kopiert!</> : <><Share2 className="w-3.5 h-3.5" /> Mit Kommilitonen teilen</>}
+          {sharedToast ? <><Check className="w-3.5 h-3.5" /> Link kopiert</> : <><Share2 className="w-3.5 h-3.5" /> Mit Kommilitonen teilen</>}
         </button>
         {!streamMode && (
-          <div className="flex items-center justify-between px-1 pt-0.5 text-[10px] text-[#667781]">
+          <div className="flex items-center justify-between px-1 pt-0.5 text-[11px] text-[#636366]">
             <span>OTH Club · WiSe 26/27</span>
             <button
               onClick={openAdmin}
-              className={`inline-flex items-center gap-1 hover:text-[#e9edef] cursor-pointer ${
-                view.type === 'admin' ? 'text-[#00a884] font-bold' : ''
+              className={`inline-flex items-center gap-1 hover:text-[#f5f5f7] cursor-pointer transition ${
+                view.type === 'admin' ? 'text-[#0a84ff] font-semibold' : ''
               }`}
             >
               <Shield className="w-3 h-3" /> Admin
@@ -521,13 +538,13 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-[#0b141a] text-[#e9edef] flex relative">
+    <div className="min-h-screen bg-transparent text-[#f5f5f7] flex relative">
       {/* Live Immersive Ambient Backdrop */}
       <AmbientBackdrop mode={visualMode} />
 
-      {/* Desktop Sidebar (WhatsApp Left Pane — hidden in Zen/Tunnel Mode) */}
+      {/* macOS Translucent Sidebar (hidden in Zen Mode) */}
       {!tunnelMode && (
-        <aside className="hidden lg:block w-72 shrink-0 border-r border-[#222e35] p-3.5 sticky top-0 h-screen overflow-y-auto bg-[#0b141a]/95 relative z-10">
+        <aside className="hidden lg:block w-[276px] shrink-0 border-r border-white/[0.08] p-4 sticky top-0 h-screen overflow-y-auto apple-sidebar relative z-10">
           <NavItems />
         </aside>
       )}
@@ -536,80 +553,86 @@ export default function App() {
       <div className="flex-1 flex flex-col min-w-0 relative z-10 pb-20 lg:pb-0">
         {/* Twitch / Study-With-Me Live Streamer HUD */}
         {streamMode && (
-          <div className="px-4 py-2.5 bg-[#111b21]/95 border-b border-[#ff4458]/40 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30 backdrop-blur">
+          <div className="px-5 py-2.5 bg-[#1c1c1e]/85 border-b border-[#ff375f]/35 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30 backdrop-blur-2xl">
             <div className="flex items-center gap-2.5 min-w-0 flex-1">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#ff4458] text-white text-[10px] font-extrabold tracking-wider animate-pulse shrink-0">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#ff375f] text-white text-[10px] font-semibold tracking-wider animate-pulse shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-white" /> LIVE STUDY
               </span>
               <input
                 value={streamMission}
                 onChange={(e) => setStreamMission(e.target.value)}
-                className="bg-transparent text-xs sm:text-sm font-bold text-[#e9edef] focus:outline-none border-b border-transparent focus:border-[#00a884] min-w-0 flex-1 max-w-md"
+                className="bg-transparent text-xs sm:text-sm font-semibold text-[#f5f5f7] focus:outline-none border-b border-transparent focus:border-[#0a84ff] min-w-0 flex-1 max-w-md"
               />
             </div>
-            <div className="flex items-center gap-2 text-xs font-mono shrink-0">
-              <span className="px-2.5 py-1 rounded-full bg-[#202c33] text-[#e9edef] font-bold">{fmtStreamClock(streamSeconds)}</span>
-              <span className="px-2.5 py-1 rounded-full bg-[#202c33] text-[#00a884] font-bold">+{sessionXp} XP</span>
+            <div className="flex items-center gap-2 text-xs tabular-nums shrink-0">
+              <span className="px-2.5 py-1 rounded-full bg-white/[0.08] text-[#f5f5f7] font-medium">
+                {fmtStreamClock(streamSeconds)}
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-[#30d158]/15 text-[#30d158] font-semibold">
+                +{sessionXp} XP
+              </span>
               <button
                 onClick={() => setStreamMode(false)}
-                className="px-3 py-1 rounded-full bg-[#202c33] hover:bg-[#2a3942] text-[#aebac1] font-sans text-[11px] font-semibold cursor-pointer"
+                className="px-3 py-1 rounded-full bg-white/[0.08] hover:bg-white/[0.15] text-[#d1d1d6] text-[11px] font-medium cursor-pointer transition"
               >
-                Aus
+                Beenden
               </button>
             </div>
           </div>
         )}
 
-        {/* Zen / Tunnel Mode Exit Bar */}
+        {/* Zen / Tunnel Mode Bar */}
         {tunnelMode && (
-          <div className="px-4 py-2 bg-[#111b21]/95 border-b border-[#222e35] flex flex-wrap items-center justify-between gap-2 text-xs backdrop-blur">
-            <span className="font-semibold text-[#00a884]">Zen-Modus aktiv · Null Ablenkung</span>
+          <div className="px-5 py-2.5 bg-[#1c1c1e]/85 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs backdrop-blur-2xl">
+            <span className="font-medium text-[#30d158]">Zen-Modus aktiv · Fokus ohne Ablenkung</span>
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => selectFocusSound(focusSound || 'brown')}
-                className={`px-3 py-1 rounded-full font-semibold cursor-pointer ${
-                  focusSound ? 'bg-[#00a884] text-[#0b141a]' : 'bg-[#202c33] text-[#aebac1]'
+                className={`px-3 py-1 rounded-full font-medium cursor-pointer transition ${
+                  focusSound ? 'bg-[#0a84ff] text-white' : 'bg-white/[0.08] text-[#d1d1d6]'
                 }`}
               >
                 {focusSound ? `Sound: ${focusSound}` : 'Brown Noise'}
               </button>
               <button
                 onClick={() => setBionicMode((b) => !b)}
-                className={`px-3 py-1 rounded-full font-semibold cursor-pointer ${
-                  bionicMode ? 'bg-[#00a884]/20 text-[#00a884]' : 'bg-[#202c33] text-[#aebac1]'
+                className={`px-3 py-1 rounded-full font-medium cursor-pointer transition ${
+                  bionicMode ? 'bg-[#0a84ff]/20 text-[#64d2ff]' : 'bg-white/[0.08] text-[#d1d1d6]'
                 }`}
               >
                 Marker {bionicMode ? 'AN' : 'AUS'}
               </button>
               <button
                 onClick={() => setTunnelMode(false)}
-                className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#202c33] hover:bg-[#2a3942] text-white font-semibold cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/[0.1] hover:bg-white/[0.18] text-white font-medium cursor-pointer transition"
               >
-                <Minimize2 className="w-3.5 h-3.5" /> Menü
+                <Minimize2 className="w-3.5 h-3.5" /> Seitenleiste
               </button>
             </div>
           </div>
         )}
 
-        {/* Clean Mobile Header */}
-        <header className="lg:hidden flex items-center justify-between px-4 py-3 border-b border-[#222e35] sticky top-0 z-20 bg-[#111b21]/95 backdrop-blur">
+        {/* iOS Translucent Mobile Header */}
+        <header className="lg:hidden flex items-center justify-between px-4 py-3 border-b border-white/[0.08] sticky top-0 z-20 apple-sidebar">
           <div onClick={openDashboard} className="flex items-center gap-2 cursor-pointer">
-            <div className="w-8 h-8 rounded-full bg-[#00a884] flex items-center justify-center">
-              <GraduationCap className="w-4 h-4 text-[#0b141a]" />
+            <div className="w-8 h-8 rounded-[10px] bg-gradient-to-b from-[#0a84ff] to-[#0066cc] flex items-center justify-center shadow-sm">
+              <GraduationCap className="w-4 h-4 text-white" />
             </div>
-            <span className="font-bold text-sm text-[#e9edef]">OTH Club</span>
+            <span className="font-semibold text-[15px] tracking-[-0.02em] text-[#f5f5f7]">OTH Club</span>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <button
               onClick={() => selectFocusSound(focusSound || 'brown')}
-              className={`p-2 rounded-full ${focusSound ? 'bg-[#00a884] text-[#0b141a]' : 'bg-[#202c33] text-[#aebac1]'}`}
+              className={`p-2 rounded-full transition ${
+                focusSound ? 'bg-[#0a84ff] text-white' : 'bg-white/[0.08] text-[#d1d1d6]'
+              }`}
               title="Focus Sound"
             >
               <Waves className="w-4 h-4" />
             </button>
             <button
               onClick={() => setMobileMenu(!mobileMenu)}
-              className="p-2 rounded-full bg-[#202c33] text-[#e9edef]"
+              className="p-2 rounded-full bg-white/[0.08] text-[#f5f5f7]"
             >
               {mobileMenu ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -617,9 +640,9 @@ export default function App() {
         </header>
 
         {mobileMenu && (
-          <div className="lg:hidden fixed inset-0 z-40 bg-[#0b141a] p-4 overflow-y-auto">
+          <div className="lg:hidden fixed inset-0 z-40 bg-black/95 backdrop-blur-2xl p-4 overflow-y-auto">
             <div className="flex justify-end mb-2">
-              <button onClick={() => setMobileMenu(false)} className="p-2 rounded-full bg-[#202c33] text-white">
+              <button onClick={() => setMobileMenu(false)} className="p-2 rounded-full bg-white/[0.1] text-white">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -628,7 +651,7 @@ export default function App() {
         )}
 
         {/* Main Content */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
+        <main className="flex-1 p-5 sm:p-7 lg:p-9 overflow-y-auto">
           {view.type === 'dashboard' && (
             <Dashboard
               userName={state.userName}
@@ -712,8 +735,8 @@ export default function App() {
           {view.type === 'admin' && <AdminPanel />}
         </main>
 
-        {/* Native WhatsApp / Tinder Bottom Tab Bar on Mobile */}
-        <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#111b21]/95 backdrop-blur border-t border-[#222e35] grid grid-cols-5 py-2 px-1 text-[10px]">
+        {/* iOS Translucent Bottom Tab Bar on Mobile */}
+        <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 apple-sidebar border-t border-white/[0.08] grid grid-cols-5 py-2 px-1 text-[10px]">
           {[
             { id: 'dashboard', label: 'Start', icon: Home, onClick: openDashboard },
             { id: 'swipe', label: 'Swipe', icon: Layers, onClick: openSwipe },
@@ -727,8 +750,8 @@ export default function App() {
               <button
                 key={t.id}
                 onClick={t.onClick}
-                className={`flex flex-col items-center gap-0.5 py-1 rounded-xl cursor-pointer ${
-                  active ? 'text-[#00a884] font-bold' : 'text-[#8696a0]'
+                className={`flex flex-col items-center gap-0.5 py-1 rounded-xl cursor-pointer transition ${
+                  active ? 'text-[#0a84ff] font-semibold' : 'text-[#8e8e93]'
                 }`}
               >
                 <Icon className="w-5 h-5" />

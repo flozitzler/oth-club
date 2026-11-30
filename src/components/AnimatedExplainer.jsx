@@ -209,30 +209,30 @@ export default function AnimatedExplainer({
 
   return (
     <div className="space-y-3">
-      {/* Mode Switcher */}
+      {/* Apple Segmented Control Mode Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex flex-wrap p-1 rounded-xl bg-slate-900 border border-slate-800 text-xs gap-1">
+        <div className="inline-flex flex-wrap p-1 rounded-full bg-[#1c1c1e]/90 border border-white/[0.08] text-xs gap-1">
           <button
             onClick={() => setMode('simpleclub')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer ${
-              mode === 'simpleclub' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-white'
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-medium transition cursor-pointer ${
+              mode === 'simpleclub' ? 'bg-[#0a84ff] text-white shadow-sm' : 'text-[#98989d] hover:text-white'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5" /> SimpleClub-Motion
+            <Sparkles className="w-3.5 h-3.5" /> Motion-Clip
           </button>
           <button
             onClick={() => { setMode('step'); setManualScene(0); setStepRevealIdx(1); }}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer ${
-              mode === 'step' ? 'bg-violet-600 text-white shadow' : 'text-slate-400 hover:text-white'
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-medium transition cursor-pointer ${
+              mode === 'step' ? 'bg-[#5e5ce6] text-white shadow-sm' : 'text-[#98989d] hover:text-white'
             }`}
           >
-            <Zap className="w-3.5 h-3.5" /> ADHD-Klick-Schritte
+            <Zap className="w-3.5 h-3.5" /> Klick-Schritte
           </button>
           {IS_LOCAL && lesson.profPdf && (
             <button
               onClick={() => setMode('pdf')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer ${
-                mode === 'pdf' ? 'bg-[#00a884] text-[#0b141a] shadow' : 'text-[#8696a0] hover:text-white'
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-medium transition cursor-pointer ${
+                mode === 'pdf' ? 'bg-[#30d158] text-black shadow-sm' : 'text-[#98989d] hover:text-white'
               }`}
             >
               <FileText className="w-3.5 h-3.5" /> {lesson.profPdf.label}
@@ -240,8 +240,8 @@ export default function AnimatedExplainer({
           )}
           <button
             onClick={() => setMode('chapter-mp4')}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer ${
-              mode === 'chapter-mp4' ? 'bg-[#ff4458] text-white shadow' : 'text-[#8696a0] hover:text-white'
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-medium transition cursor-pointer ${
+              mode === 'chapter-mp4' ? 'bg-[#ff375f] text-white shadow-sm' : 'text-[#98989d] hover:text-white'
             }`}
           >
             <Film className="w-3.5 h-3.5" /> {subject.short} Reel (9:16)
@@ -252,10 +252,10 @@ export default function AnimatedExplainer({
         {(mode === 'simpleclub' || mode === 'step') && (
           <button
             onClick={() => setEli12((e) => !e)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
               eli12
-                ? 'bg-amber-500/20 border-amber-400 text-amber-200'
-                : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+                ? 'bg-[#ff9f0a]/20 border-[#ff9f0a]/50 text-[#ffd60a]'
+                : 'bg-[#1c1c1e]/90 border-white/[0.08] text-[#98989d] hover:text-white'
             }`}
           >
             <Brain className="w-3.5 h-3.5" /> {eli12 ? '💡 Einfach-Modus AN' : '💡 Einfach erklärt (ELI12)'}
@@ -264,7 +264,7 @@ export default function AnimatedExplainer({
       </div>
 
       {mode === 'simpleclub' || mode === 'step' ? (
-        <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 shadow-xl">
+        <div className="rounded-[26px] overflow-hidden apple-glass">
           <audio
             ref={audioRef}
             src={`${import.meta.env.BASE_URL}explainers/${lesson.id}.mp3`}
@@ -280,8 +280,8 @@ export default function AnimatedExplainer({
             }}
           />
 
-          {/* Kinetic SimpleClub Motion Stage */}
-          <div className="relative min-h-[320px] p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 overflow-hidden">
+          {/* Kinetic Motion Stage */}
+          <div className="relative min-h-[320px] p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-[#1c1c1e] via-[#141416] to-[#0a0a0c] overflow-hidden">
             <div
               className="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full blur-3xl opacity-20 transition-all duration-700"
               style={{ backgroundColor: subject.color }}
@@ -463,7 +463,7 @@ export default function AnimatedExplainer({
           </div>
 
           {/* Video Controls Bar */}
-          <div className="px-4 py-3 bg-slate-950 border-t border-slate-800 space-y-2.5">
+          <div className="px-4 py-3 bg-[#141416]/95 border-t border-white/[0.08] space-y-2.5">
             <div className="flex gap-1.5">
               {scenes.map((sc, i) => {
                 const segStart = (i / scenes.length) * duration;
@@ -565,21 +565,25 @@ export default function AnimatedExplainer({
           />
         </div>
       ) : (
-        <div className="rounded-2xl overflow-hidden border border-[#222e35] bg-[#0b141a]">
-          <div className="py-5 px-4 flex justify-center items-center bg-gradient-to-b from-[#111b21] to-[#0b141a]">
-            <div className="w-full max-w-[330px] aspect-[9/16] rounded-[26px] overflow-hidden border-2 border-[#2a3942] bg-[#f0eee6] shadow-2xl">
-              <video
-                ref={videoRef}
-                controls
-                playsInline
-                className="w-full h-full object-cover"
-                src={`${import.meta.env.BASE_URL}videos/${subject.id}-chapter.mp4`}
-              />
+        <div className="rounded-[26px] overflow-hidden apple-glass">
+          <div className="py-6 px-4 flex justify-center items-center bg-gradient-to-b from-white/[0.03] to-black/60">
+            <div className="w-full max-w-[330px] aspect-[9/16] rounded-[34px] p-1.5 bg-gradient-to-b from-white/20 via-white/10 to-white/5 shadow-[0_24px_60px_rgba(0,0,0,0.7)]">
+              <div className="w-full h-full rounded-[28px] overflow-hidden bg-[#f0eee6]">
+                <video
+                  ref={videoRef}
+                  controls
+                  playsInline
+                  className="w-full h-full object-cover"
+                  src={`${import.meta.env.BASE_URL}videos/${subject.id}-chapter.mp4`}
+                />
+              </div>
             </div>
           </div>
-          <div className="px-4 py-2.5 bg-[#111b21] border-t border-[#222e35] flex flex-wrap items-center justify-between gap-2 text-xs text-[#aebac1]">
-            <span>🎬 {subject.short} Erklär-Reel (9:16 Papier-Diorama · Flo-Stil)</span>
-            <span className="text-[11px] text-[#00a884] font-semibold">1080×1920 HD · Voice + SFX</span>
+          <div className="px-5 py-3 bg-[#1c1c1e]/90 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs text-[#98989d]">
+            <span className="text-[#f5f5f7] font-medium">
+              🎬 {subject.short} Erklär-Reel (9:16 Papier-Diorama · Flo-Stil)
+            </span>
+            <span className="text-[11px] text-[#64d2ff] font-medium">1080×1920 HD · Voice + SFX</span>
           </div>
         </div>
       )}
