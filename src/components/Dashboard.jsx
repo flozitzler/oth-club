@@ -143,7 +143,7 @@ export default function Dashboard({
             🧠 ADHD Challenge-Starter · Null Ablenkung, echte Prüfungshärte
           </div>
           <div className="text-sm sm:text-base font-extrabold text-white">
-            Kein Bock auf stumpfes Lesen? Starte direkt im Hard-Mode mit Brown Noise, Bionic Reading &amp; echten Altklausuren!
+            Kein Bock auf stumpfes Lesen? Starte direkt im Hard-Mode mit Brown Noise, Fokus-Marker &amp; echten Altklausuren!
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">

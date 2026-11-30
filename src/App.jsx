@@ -330,7 +330,7 @@ export default function App() {
                   : 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white'
               }`}
             >
-              <Eye className="w-3.5 h-3.5" /> Bionic
+              <Eye className="w-3.5 h-3.5" /> Fokus-Marker
             </button>
             <button
               onClick={() => setTunnelMode((t) => !t)}
@@ -579,7 +579,7 @@ export default function App() {
                   bionicMode ? 'bg-violet-500/20 text-violet-200' : 'bg-slate-800 text-slate-400'
                 }`}
               >
-                👁️ Bionic {bionicMode ? 'AN' : 'AUS'}
+                👁️ Marker {bionicMode ? 'AN' : 'AUS'}
               </button>
               <button
                 onClick={() => setTunnelMode(false)}
