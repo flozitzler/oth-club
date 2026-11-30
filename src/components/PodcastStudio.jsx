@@ -3,7 +3,7 @@ import { Headphones, Play, Pause, RotateCcw, RotateCw, Download, FileText, Chevr
 
 export default function PodcastStudio({ initialPodcastId = null, onListenXp }) {
   const [podcasts, setPodcasts] = useState([]);
-  const [activeId, setActiveId] = useState(initialPodcastId || 'ups-db-special');
+  const [activeId, setActiveId] = useState(initialPodcastId || 'ups-cashflow-special');
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -93,31 +93,32 @@ export default function PodcastStudio({ initialPodcastId = null, onListenXp }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
         {podcasts.map((p, idx) => {
           const isSel = active?.id === p.id;
-          const isSpecial = p.id === 'ups-db-special';
+          const isSpecial = p.id === 'ups-cashflow-special';
+          const isArchiveSpecial = p.id === 'ups-db-special';
           return (
             <button
               key={p.id}
               onClick={() => selectPodcast(p.id)}
-              className={`p-3.5 rounded-2xl border text-left transition cursor-pointer flex flex-col justify-between gap-2 ${
+              className={`p-3.5 rounded-[20px] border text-left transition cursor-pointer flex flex-col justify-between gap-2 ${
                 isSel
-                  ? 'bg-slate-800/90 border-white/30 shadow-lg scale-[1.01]'
+                  ? 'bg-[#2c2c2e]/90 border-[#0a84ff]/60 shadow-lg scale-[1.01]'
                   : isSpecial
-                  ? 'bg-rose-500/10 border-rose-500/40 hover:border-rose-400'
-                  : 'bg-slate-900/70 border-slate-800 hover:border-slate-600'
+                  ? 'bg-[#0a84ff]/12 border-[#0a84ff]/45 hover:border-[#64d2ff]'
+                  : 'apple-glass hover:border-white/20'
               }`}
             >
               <div className="flex items-center justify-between">
                 <span
-                  className="text-[11px] font-extrabold px-2 py-0.5 rounded-full text-slate-950"
+                  className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full text-black"
                   style={{ backgroundColor: p.color }}
                 >
-                  {isSpecial ? '🔥 DB-SPEZIAL' : `Folge ${idx}`}
+                  {isSpecial ? '🔥 CASH-FLOW-SPEZIAL' : isArchiveSpecial ? 'Vertiefung DB' : `Folge ${idx}`}
                 </span>
-                <span className="text-xs font-mono text-slate-400">{fmt(p.durationSec)}</span>
+                <span className="text-xs tabular-nums text-[#8e8e93]">{fmt(p.durationSec)}</span>
               </div>
               <div>
-                <div className="font-bold text-sm text-white leading-snug line-clamp-2">{p.title.split(':')[0]}</div>
-                <div className="text-[11px] text-slate-400 mt-0.5 line-clamp-2">{p.title.split(':')[1] || p.subtitle}</div>
+                <div className="font-semibold text-sm text-[#f5f5f7] leading-snug line-clamp-2">{p.title.split(':')[0]}</div>
+                <div className="text-[11px] text-[#98989d] mt-0.5 line-clamp-2">{p.title.split(':')[1] || p.subtitle}</div>
               </div>
             </button>
           );
@@ -126,7 +127,7 @@ export default function PodcastStudio({ initialPodcastId = null, onListenXp }) {
 
       {/* Main Active Player */}
       {active && (
-        <div className="rounded-3xl bg-slate-900 border border-slate-800 overflow-hidden shadow-2xl">
+        <div className="rounded-[28px] apple-glass overflow-hidden">
           <audio
             ref={audioRef}
             key={active.url}
@@ -163,7 +164,7 @@ export default function PodcastStudio({ initialPodcastId = null, onListenXp }) {
               <a
                 href={assetUrl(active.url)}
                 download={active.filename}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white shrink-0 self-start"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.1] hover:bg-white/[0.18] border border-white/[0.1] text-xs font-semibold text-white shrink-0 self-start transition"
               >
                 <Download className="w-4 h-4" /> MP3 herunterladen
               </a>

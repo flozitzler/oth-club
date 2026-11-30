@@ -14,8 +14,8 @@ export const upsSubject = {
     { label: 'LU 2 – Gesamtkosten- und Umsatzkostenverfahren (GKV/UKV)', path: '05_Unternehmensplanspiel/03_Lernunterlagen Rechnungswesen (Prüfung)/2 - GKV und UKV.pdf' },
     { label: 'LU 3 – Kostenrechnung (KAR, KSR, KTR)', path: '05_Unternehmensplanspiel/03_Lernunterlagen Rechnungswesen (Prüfung)/3 - Kostenrechnung.pdf' },
     { label: 'LU 4 – Bestandsveränderung Fertigprodukte', path: '05_Unternehmensplanspiel/03_Lernunterlagen Rechnungswesen (Prüfung)/4 - Bestandsveränderung.pdf' },
-    { label: 'LU 5 – Deckungsbeitragsrechnung (QUIZ MORGEN!)', path: '05_Unternehmensplanspiel/03_Lernunterlagen Rechnungswesen (Prüfung)/5 - Deckungsbeitragsrechnung.pdf' },
-    { label: 'LU 6 – Cash-Flow & Liquidität', path: '05_Unternehmensplanspiel/03_Lernunterlagen Rechnungswesen (Prüfung)/6 - Cash-Flow.pdf' },
+    { label: 'LU 5 – Deckungsbeitragsrechnung (Klausurstoff)', path: '05_Unternehmensplanspiel/03_Lernunterlagen Rechnungswesen (Prüfung)/5 - Deckungsbeitragsrechnung.pdf' },
+    { label: 'LU 6 – Cash-Flow & Liquidität (QUIZ NÄCHSTE WOCHE!)', path: '05_Unternehmensplanspiel/03_Lernunterlagen Rechnungswesen (Prüfung)/6 - Cash-Flow.pdf' },
     { label: 'Teilnehmerhandbuch TOPSIM General Management', path: '05_Unternehmensplanspiel/02_Einführung und Handbuch/1 - Teilnehmerhandbuch TOPSIM General Management.pdf' },
   ],
   lessons: [
@@ -399,42 +399,55 @@ export const upsSubject = {
     },
     {
       id: 'ups-5',
-      title: 'Cash-Flow-Wasserfall & Liquiditätshebel',
-      subtitle: 'Indirekte Methode, Free CF ≠ Kasse & warum Gewinn nicht gleich Cash ist',
-      duration: '8 Min',
-      xp: 75,
-      profPdf: { path: '05_Unternehmensplanspiel/03_Lernunterlagen Rechnungswesen (Prüfung)/6 - Cash-Flow.pdf', page: 1, label: 'Prof-LU 6 Cash-Flow (PDF)' },
+      title: 'Cash-Flow-Spezial & Liquiditätshebel (Quiz nächste Woche!)',
+      subtitle: 'Alle 11 Prof-Folien (LU 6): § 297 HGB, Direkt vs. Indirekt, A/B/C, Free CF & 5 Planspiel-Hebel',
+      duration: '10 Min',
+      xp: 95,
+      profPdf: { path: '05_Unternehmensplanspiel/03_Lernunterlagen Rechnungswesen (Prüfung)/6 - Cash-Flow.pdf', page: 1, label: 'Prof-LU 6 Cash-Flow (11 Folien PDF!)' },
       originalVideo: { subjectKey: 'ups', startSec: 1322, label: 'Kapitel-Video S. 6 (22:02)' },
       scenes: [
         {
-          badge: 'Indirekter Cash-Flow',
-          title: 'Von A (Operativ) über B (Invest) zu C (Finanzierung)',
+          badge: 'Einordnung & Methoden (Folien 1–3)',
+          title: 'Externes Rechnungswesen: Direkt vs. Indirekt',
           bullets: [
-            'Operativer CF (A) = Periodenüberschuss + Abschreibungen + Pensionsrückstellungen − Δ Vorräte/Forderungen (bei Zunahme!)',
-            'Investitions-CF (B) = Anlagenkäufe (−) / Desinvestitionen (+)',
-            'FREE CASH-FLOW = A + B (VOR Dividenden & Krediten!)',
-            'Δ Kasse = A + B + C (Finanzierung = Kredite ± & Dividende −)'
+            'Cash-Flow-Rechnung (= Kapitalflussrechnung, KFR) gehört ins EXTERNE Rechnungswesen (Pflicht für Konzerne nach § 297 Abs. 1 HGB)!',
+            'Zeigt Innenfinanzierungskraft (Ertrags- & Finanzkraft aus eigener Kraft) für Investoren, Kreditgeber & Aktionäre',
+            'Indirekte Methode (TOPSIM): Jahresüberschuss − nicht zahlungswirksame Erträge + nicht zahlungswirksame Aufwendungen = CF i.e.S.',
+            'Direkte Methode: + zahlungswirksame Erträge − zahlungswirksame Aufwendungen = CF i.e.S. (immer identisches Ergebnis!)'
           ],
-          highlight: '20 % der Umsätze zahlen COPYFIX-Kunden erst in der Folgeperiode → Forderungen binden Cash!',
-          caption: 'Mindestkasse im Spiel = 100.000 € (0,10 MEUR)!'
+          highlight: 'Achtung Kontrast: Deckungsbeitrag = INTERNES RW · Cash-Flow / KFR = EXTERNES RW (§ 297 Abs. 1 HGB)!',
+          caption: 'Merksatz: Der Cash-Flow entfernt alle unbaren Posten (wie AfA, Zuschreibungen, Rückstellungen) aus dem Gewinn.'
         },
         {
-          badge: 'Die 3 klassischen CF-Fallen ⚠️',
-          title: 'Hier nie wieder ein Vorzeichen verdrehen!',
+          badge: 'A → B → C & Vorzeichen-Fallen (Folien 4–7)',
+          title: 'Operativer CF, Free CF & Δ Kasse ohne Vorzeichenfehler',
           bullets: [
-            'Falle 1: Abschreibungen werden ADDIERT (+), nicht abgezogen (sie waren Aufwand ohne Auszahlung!)',
-            'Falle 2: ZUNAHME von Forderungen oder Vorräten = MINUS (−) im CF (Geld ist gebunden!); ABNAHME = PLUS (+)!',
-            'Falle 3: Free CF ist NICHT Δ Kasse (Finanzierung C mit Krediten & Dividende fehlt!)'
+            'Operativer CF (A) = PÜ + AfA (+) − Zuschreibungen (−) + Δ Rückst. (+) − Bestandserhöhung FE (−) − Zunahme Forderungen (−)',
+            'Investitions-CF (B) = Einzahlungen Anlagenabgang (+) − Auszahlungen Investitionen (−)',
+            'FREE CASH-FLOW = A + B (VOR Dividenden & Kredittilgungen! Zeigt Mittel für Dividenden, Wertpapiere & Schuldentilgung)',
+            'Δ Kasse = A + B + C (Finanzierung: Kapitalerhöhung +, Kredit +, Dividende −, Zinsen −, Tilgung −) · Überziehungskredit wird in P1–P3 automatisch getilgt!'
           ],
-          highlight: 'Liquiditätshebel: Überziehung umschichten, Kosten senken, Umsatz erhöhen, Desinvestition (20 % Restbuchwert)',
-          caption: 'Rechne jetzt M7 und Probeprüfung Aufgabe 5 – dann sitzt der Cash-Flow zu 100 %!'
+          highlight: 'Vorzeichen-Regel: AfA & Rückstellungs-Aufbau = PLUS (+) · Zuschreibungen, steigende Vorräte & steigende Forderungen = MINUS (−)!',
+          caption: '20 % der Umsätze zahlen COPYFIX-Kunden erst in der Folgeperiode → Forderungen binden Cash! Mindestkasse = 0,10 MEUR.'
+        },
+        {
+          badge: '5 Liquiditätshebel & Praxis-Nutzen (Folien 9–10)',
+          title: 'Liquidität retten & Insolvenzgefahr erkennen',
+          bullets: [
+            '1. Desinvestition: Anlagenverkauf zu 20 % vom Restbuchwert · 2. Umsatz steigern (Vorsicht: Kapazität / Fixkosten!)',
+            '3. Kosten senken: Staffelpreise nutzen, Personal exakt planen (Vorsicht: Sozialplan & Lagerkosten bei Über-Einkauf!)',
+            '4. Zinsen senken: Teuren Überziehungskredit in lang-/kurzfristigen Kredit umschichten · 5. Darlehen für Investitionen aufnehmen',
+            '3 Praxis-Nutzen (Folie 10): Wettbewerbsfähigkeit (Invest ohne Bank), Barmittel (Tilgung/Zins/Dividende) & Insolvenzgefahr (mehrjährig negativer CF)'
+          ],
+          highlight: 'Quiz-Klassiker: Desinvestition bringt im Planspiel exakt 20 % des Restbuchwerts als sofortige Einzahlung!',
+          caption: 'Hör dir parallel den neuen „CASH-FLOW-SPEZIAL“-Podcast für unterwegs an – inklusive 6 Live-Quizfragen!'
         }
       ],
       summary: {
-        tldr: 'Indirekter Cash-Flow korrigiert den Gewinn um nicht-zahlungswirksame Aufwendungen (+ AfA, + Pensionsrückstellungen) und Working Capital (− Zunahme Vorräte/Forderungen). Free CF = A + B (vor Dividende/Kredit); Δ Kasse = A + B + C.',
-        merke: 'AfA & Rückstellungen = PLUS! Steigende Vorräte/Forderungen = MINUS! Free CF = A + B · Δ Kasse = A + B + C.',
-        trap: 'Dividenden gehören NICHT in den Free Cash-Flow (erst in C)! Und steigende Forderungen mindern den Cash-Flow!',
-        formula: 'A = PÜ + AfA + ΔRückst − ΔVorr − ΔFord   |   Free CF = A + B   |   ΔKasse = A + B + C',
+        tldr: 'Die Cash-Flow-Rechnung (KFR, externes RW, § 297 Abs. 1 HGB) zeigt die Innenfinanzierungskraft. Indirekt: PÜ + unbare Aufwendungen (AfA, Rückstellungen) − unbare Erträge (Zuschreibungen) ± Working Capital (Zunahme Vorräte/Forderungen = Minus!). Free CF = A + B (vor Dividende/Kredit); Δ Kasse = A + B + C.',
+        merke: 'AfA (+) · Zuschreibung (−) · Vorräte/Forderungen steigen (−), sinken (+) · Free CF = A + B · Δ Kasse = A + B + C · Desinvestition = 20 % RBW.',
+        trap: 'Free CF ist NICHT Δ Kasse (C mit Dividenden & Krediten fehlt)! Zuschreibungen sind unbare Erträge → MINUS! Und steigende Forderungen/Vorräte ziehen Cash AB!',
+        formula: 'A = PÜ + AfA − Zuschr. ± ΔRückst − ΔVorr − ΔFord   |   Free CF = A + B   |   ΔKasse = A + B + C',
         example: 'M7: PÜ 10 + AfA 6 + Rückst 2 − Ford 4 − Vorr 3 = Operativer CF 11 → Free CF = 11 − 15 = −4 → Δ Kasse = −4 + 4 = 0!'
       },
       exercises: [
@@ -473,6 +486,59 @@ export const upsSubject = {
           question: 'Aussage: „Der Free Cash-Flow entspricht immer genau der Veränderung des Kassenbestands einer Periode.“',
           answer: false,
           explanation: 'Falsch! Der Free Cash-Flow (A + B) wird VOR Finanzierungsmaßnahmen (C: Dividenden, Kreditaufnahme, Tilgung) berechnet. Erst A + B + C ergibt Δ Kasse!'
+        },
+        {
+          id: 'ups-5-q4',
+          type: 'mc',
+          question: 'Prof-LU 6 (Folie 1 & 2): Wo wird die Cash-Flow-Rechnung (Kapitalflussrechnung) im betrieblichen Rechnungswesen eingeordnet und für wen ist sie nach § 297 Abs. 1 HGB Pflicht?',
+          options: [
+            'Internes Rechnungswesen; freiwillig nur für die Kostenstellenleitung',
+            'Externes Rechnungswesen (Teil des Jahresabschlusses); Pflichtbestandteil für Konzerne nach § 297 Abs. 1 HGB',
+            'Internes Rechnungswesen; Pflicht nur bei negativer Bilanzsumme',
+            'Steuerrechtliche Nebenrechnung ohne Bedeutung für Investoren oder Kreditgeber'
+          ],
+          answer: 1,
+          explanation: 'Genau! Anders als die Deckungsbeitragsrechnung (internes RW) gehört die Cash-Flow-Rechnung ins EXTERNE Rechnungswesen und ist für Konzerne nach § 297 Abs. 1 HGB Pflicht!'
+        },
+        {
+          id: 'ups-5-q5',
+          type: 'calc',
+          question: 'Prof-LU 6 Vorzeichen-Drill (Folie 4): Jahresüberschuss = 100, Abschreibungen = 30, Zuschreibungen = 10, Rückstellungen steigen um 15, Fertigerzeugnisse (Vorräte) steigen um 20, Forderungen SINKEN um 12. Berechne den operativen Cash-Flow (in MEUR).',
+          unit: 'MEUR',
+          answer: 127,
+          tolerance: 0.1,
+          hint: 'AfA (+), Zuschreibungen (−!), Rückstellungen (+), Bestandserhöhung FE (−), Forderungsabnahme (+!).',
+          steps: [
+            'Jahresüberschuss: +100',
+            '+ Abschreibungen (+30) − Zuschreibungen (−10) + Rückstellungsaufbau (+15) = 135',
+            '− Bestandserhöhung Vorräte (−20) + Abnahme Forderungen (+12) = 127 MEUR!'
+          ]
+        },
+        {
+          id: 'ups-5-q6',
+          type: 'mc',
+          question: 'Prof-LU 6 (Folie 9 – Liquidität im Planspiel): Zu welchem Prozentsatz des Restbuchwerts führt eine Desinvestition (Verkauf von Anlagevermögen) im TOPSIM-Planspiel zu einer Einzahlung, und was passiert mit einem Überziehungskredit bei positivem Δ Kasse in P1–P3?',
+          options: [
+            '100 % des Restbuchwerts; Überziehungskredit muss manuell gekündigt werden',
+            '50 % des Restbuchwerts; Überziehungskredit läuft automatisch 5 Jahre weiter',
+            '20 % des Restbuchwerts; ein bestehender Überziehungskredit wird in P1–P3 automatisch durch das System zurückgeführt',
+            '0 % Einzahlung; Anlagen können im Planspiel gar nicht verkauft werden'
+          ],
+          answer: 2,
+          explanation: 'Exakt laut Folie 7 & 9: Desinvestition erlöst 20 % vom Restbuchwert, und ein bestehender Überziehungskredit wird in den Perioden 1 bis 3 automatisch vom System getilgt!'
+        },
+        {
+          id: 'ups-5-q7',
+          type: 'mc',
+          question: 'Prof-LU 6 (Folie 3 & 6): Welche Aussage zu direkter vs. indirekter Methode und zum Free Cash-Flow stimmt?',
+          options: [
+            'Die direkte Methode liefert immer einen höheren Cash-Flow als die indirekte Methode',
+            'Beide Methoden liefern denselben Cash-Flow i.e.S.; der Free Cash-Flow (A + B) zeigt vor Dividenden und Tilgungen, wie viel Geld für Ausschüttungen, Wertpapiere oder Schuldentilgung verfügbar ist',
+            'Dividenden werden bereits vor dem Free Cash-Flow abgezogen',
+            'Abschreibungen werden bei der indirekten Methode abgezogen, weil sie Geld kosten'
+          ],
+          answer: 1,
+          explanation: 'Beide Methoden kommen zum selben Cash-Flow (TOPSIM nutzt die indirekte Methode), und der Free Cash-Flow liegt VOR Dividenden und Kredittilgungen (Folie 3 & 6)!'
         }
       ]
     },

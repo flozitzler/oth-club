@@ -340,7 +340,7 @@ export default function App() {
             { id: 'swipe', label: 'Swipe-Karten', icon: Layers, badge: '85+', onClick: openSwipe },
             { id: 'blitz', label: 'Klausur-Sprint', icon: Flame, badge: '3 ❤️', onClick: openBlitz },
             { id: 'wp-draw', label: 'WP Zeichen-Trainer', icon: Pencil, badge: '9', onClick: openGraphTrainer },
-            { id: 'podcasts', label: 'Podcasts (Fahrt)', icon: Headphones, badge: '6', onClick: () => openPodcast('ups-db-special') },
+            { id: 'podcasts', label: 'Podcasts (Fahrt)', icon: Headphones, badge: '7', onClick: () => openPodcast('ups-cashflow-special') },
             { id: 'trainer', label: 'Fehler & PRM-Suche', icon: Zap, badge: state.wrongIds.length > 0 ? String(state.wrongIds.length) : null, onClick: openTrainer },
           ].map((item) => {
             const Icon = item.icon;
@@ -742,7 +742,7 @@ export default function App() {
             { id: 'swipe', label: 'Swipe', icon: Layers, onClick: openSwipe },
             { id: 'exams', label: 'Klausur', icon: FileCheck2, onClick: openExams },
             { id: 'blitz', label: 'Sprint', icon: Flame, onClick: openBlitz },
-            { id: 'podcasts', label: 'Audio', icon: Headphones, onClick: () => openPodcast('ups-db-special') },
+            { id: 'podcasts', label: 'Audio', icon: Headphones, onClick: () => openPodcast('ups-cashflow-special') },
           ].map((t) => {
             const Icon = t.icon;
             const active = view.type === t.id;

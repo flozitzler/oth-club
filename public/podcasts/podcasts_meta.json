@@ -1,13 +1,324 @@
 [
   {
+    "id": "ups-cashflow-special",
+    "subjectId": "ups",
+    "filename": "07_SPECIAL_CashFlow_Quiz_Podcast.mp3",
+    "url": "/podcasts/07_SPECIAL_CashFlow_Quiz_Podcast.mp3",
+    "title": "QUIZ-SPEZIAL: Cash-Flow & Liquidität (UPS · nächste Woche)",
+    "subtitle": "Alle 11 Prof-Folien (LU 6): § 297 HGB, Direkt vs. Indirekt, Vorzeichenfallen, Free CF & 5 Planspiel-Hebel",
+    "description": "Dein maßgeschneiderter Turbo-Podcast für das Cash-Flow-Quiz nächste Woche im Unternehmensplanspiel: Alle 11 Folien der OTH-Lernunterlage 6 (Höschl, Jaritz, Philipps), Einordnung externes RW (§ 297 Abs. 1 HGB), direkte vs. indirekte Methode, alle Vorzeichen-Fallen (AfA +, Zuschreibungen −, Vorräte/Forderungen), Free Cash-Flow vs. Δ Kasse, die 5 Liquiditätshebel im TOPSIM-Planspiel und 6 Live-Quizfragen!",
+    "color": "#0a84ff",
+    "durationSec": 629.8,
+    "chapters": [
+      {
+        "title": "1. Einordnung & Sinn: Warum Gewinn nicht gleich Cash ist",
+        "startSec": 2.6
+      },
+      {
+        "title": "2. Direkte vs. Indirekte Methode (Folie 3–4)",
+        "startSec": 94.0
+      },
+      {
+        "title": "3. Working-Capital-Fallen, A/B/C, Free Cash-Flow & Δ Kasse",
+        "startSec": 213.7
+      },
+      {
+        "title": "4. Die 5 Liquiditätshebel im Planspiel & Praxis-Nutzen (Folie 9–10)",
+        "startSec": 374.9
+      },
+      {
+        "title": "5. Live-Quiz-Warmup: 6 Fragen für nächste Woche",
+        "startSec": 488.2
+      }
+    ],
+    "transcript": [
+      {
+        "chapter": "1. Einordnung & Sinn: Warum Gewinn nicht gleich Cash ist",
+        "speaker": "Max",
+        "text": "Hey Flo! Deckungsbeitrag-Quiz ist abgehakt – jetzt legen wir den kompletten Fokus auf nächste Woche: dein Cash-Flow-Quiz im Unternehmensplanspiel!",
+        "startSec": 2.6
+      },
+      {
+        "chapter": "1. Einordnung & Sinn: Warum Gewinn nicht gleich Cash ist",
+        "speaker": "Lena",
+        "text": "Wir gehen alle elf Folien der Lernunterlage sechs von Höschl, Jaritz und Philipps durch – plus die echten Vorzeichenfallen und sechs Live-Quizfragen am Ende, damit du nächste Woche blind abräumst.",
+        "startSec": 12.3
+      },
+      {
+        "chapter": "1. Einordnung & Sinn: Warum Gewinn nicht gleich Cash ist",
+        "speaker": "Max",
+        "text": "Starten wir direkt mit der ersten klassischen Quiz-Frage von Folie eins: Wo gehört die Cash-Flow-Rechnung – auch Kapitalflussrechnung oder kurz KFR genannt – im betrieblichen Rechnungswesen hin?",
+        "startSec": 25.1
+      },
+      {
+        "chapter": "1. Einordnung & Sinn: Warum Gewinn nicht gleich Cash ist",
+        "speaker": "Lena",
+        "text": "Achtung Kontrast zur letzten Woche! Die Deckungsbeitragsrechnung war internes Rechnungswesen. Die Cash-Flow-Rechnung dagegen gehört ins EXTERNE Rechnungswesen als Teil des Jahresabschlusses!",
+        "startSec": 36.1
+      },
+      {
+        "chapter": "1. Einordnung & Sinn: Warum Gewinn nicht gleich Cash ist",
+        "speaker": "Max",
+        "text": "Und direkt der Paragraf dazu von Folie zwei: Für Konzerne ist die Kapitalflussrechnung Pflichtbestandteil des Jahresabschlusses nach Paragraf zweihundertsiebenundneunzig Absatz eins HGB!",
+        "startSec": 50.0
+      },
+      {
+        "chapter": "1. Einordnung & Sinn: Warum Gewinn nicht gleich Cash ist",
+        "speaker": "Lena",
+        "text": "Was genau misst der Cash-Flow eigentlich? Ganz einfach: den Überschuss der regelmäßigen betrieblichen Einnahmen über die regelmäßigen laufenden betrieblichen Ausgaben – also echten Mittelzufluss und Mittelabfluss.",
+        "startSec": 61.6
+      },
+      {
+        "chapter": "1. Einordnung & Sinn: Warum Gewinn nicht gleich Cash ist",
+        "speaker": "Max",
+        "text": "Und warum schauen Investoren, Kreditgeber und Aktionäre so extrem genau darauf? Drei Stichwörter von Folie zwei: Ertrags- und Finanzkraft, Innenfinanzierungskraft – also wie viel Geld die Firma aus eigener Kraft erwirtschaftet – und das finanzielle Potenzial der wirtschaftlichen Tätigkeit!",
+        "startSec": 75.6
+      },
+      {
+        "chapter": "2. Direkte vs. Indirekte Methode (Folie 3–4)",
+        "speaker": "Lena",
+        "text": "Jetzt zu Folie drei: Warum reicht der normale Jahresüberschuss aus der GuV nicht aus? Weil im Gewinn viele Posten stecken, bei denen gar kein einziger Euro über das Bankkonto geflossen ist!",
+        "startSec": 94.0
+      },
+      {
+        "chapter": "2. Direkte vs. Indirekte Methode (Folie 3–4)",
+        "speaker": "Max",
+        "text": "Genau! Um den echten Cash-Flow zu berechnen, gibt es zwei Wege – die direkte und die indirekte Methode. Wichtig für Multiple-Choice-Fragen: Beide Methoden liefern exakt denselben Cash-Flow im engeren Sinne!",
+        "startSec": 107.5
+      },
+      {
+        "chapter": "2. Direkte vs. Indirekte Methode (Folie 3–4)",
+        "speaker": "Lena",
+        "text": "Wie funktioniert die direkte Methode? Du nimmst direkt nur die zahlungswirksamen Erträge minus die zahlungswirksamen Aufwendungen. Klingt logisch, braucht aber alle einzelnen Kontobewegungen.",
+        "startSec": 121.3
+      },
+      {
+        "chapter": "2. Direkte vs. Indirekte Methode (Folie 3–4)",
+        "speaker": "Max",
+        "text": "Deshalb nutzt das TOPSIM-Planspiel – und fast jeder Jahresabschluss in der Praxis – die INDIREKTE Methode! Da startest du oben beim Jahresüberschuss beziehungsweise Periodenüberschuss und rechnest alle unbaren Posten wieder raus.",
+        "startSec": 135.7
+      },
+      {
+        "chapter": "2. Direkte vs. Indirekte Methode (Folie 3–4)",
+        "speaker": "Lena",
+        "text": "Merk dir die goldene Formel von Folie drei im Schlaf: Jahresüberschuss minus nicht zahlungswirksame Erträge plus nicht zahlungswirksame Aufwendungen ergibt den Cash-Flow im engeren Sinne!",
+        "startSec": 149.3
+      },
+      {
+        "chapter": "2. Direkte vs. Indirekte Methode (Folie 3–4)",
+        "speaker": "Max",
+        "text": "Hier schnappt sofort Quiz-Falle Nummer eins zu: Abschreibungen! Viele denken reflexartig: Abschreibung sind Kosten, also minus. FALSCH! Abschreibungen haben den Gewinn vorher schon gemindert, aber es ist kein Cent aus der Kasse geflossen – also werden Abschreibungen mit PLUS wieder dazugerechnet!",
+        "startSec": 161.4
+      },
+      {
+        "chapter": "2. Direkte vs. Indirekte Methode (Folie 3–4)",
+        "speaker": "Lena",
+        "text": "Und das genaue Gegenstück auf Folie vier – extrem beliebt als Fangfrage: Zuschreibungen! Zuschreibungen sind ein nicht zahlungswirksamer Ertrag. Sie haben den Gewinn künstlich erhöht, ohne dass Geld kam – also werden Zuschreibungen mit MINUS abgezogen!",
+        "startSec": 180.3
+      },
+      {
+        "chapter": "2. Direkte vs. Indirekte Methode (Folie 3–4)",
+        "speaker": "Max",
+        "text": "Und was ist mit langfristigen Rückstellungen, zum Beispiel Pensionsrückstellungen? Bildest du eine neue Rückstellung, war das Aufwand ohne Auszahlung – also PLUS! Löst du eine Rückstellung auf oder zahlst sie aus, geht es mit MINUS raus!",
+        "startSec": 197.9
+      },
+      {
+        "chapter": "3. Working-Capital-Fallen, A/B/C, Free Cash-Flow & Δ Kasse",
+        "speaker": "Lena",
+        "text": "Jetzt kommt die Vorzeichen-Falle, über die die meisten stolpern: das Working Capital – also Fertigerzeugnisse im Lager und Forderungen aus Lieferungen und Leistungen!",
+        "startSec": 213.7
+      },
+      {
+        "chapter": "3. Working-Capital-Fallen, A/B/C, Free Cash-Flow & Δ Kasse",
+        "speaker": "Max",
+        "text": "Denk einfach immer wie ein echtes Bankkonto, nicht wie ein Buchhalter! Fall eins: Deine Vorräte an Fertigerzeugnissen STEIGEN – du hast also Geräte produziert, Material und Löhne bezahlt, aber die Geräte stehen noch im Lager statt verkauft zu werden. Was passiert mit deinem Cash?",
+        "startSec": 224.6
+      },
+      {
+        "chapter": "3. Working-Capital-Fallen, A/B/C, Free Cash-Flow & Δ Kasse",
+        "speaker": "Lena",
+        "text": "Cash fließt ab und ist im Lager gebunden! Darum gilt auf Folie vier: Bestandserhöhung Fertigerzeugnisse gleich MINUS! Bestandsminderung – also Lager abverkaufen und zu Geld machen – gleich PLUS!",
+        "startSec": 242.4
+      },
+      {
+        "chapter": "3. Working-Capital-Fallen, A/B/C, Free Cash-Flow & Δ Kasse",
+        "speaker": "Max",
+        "text": "Genauso bei den Forderungen! Im COPYFIX-Planspiel zahlen Kunden zwanzig Prozent der Umsätze erst in der Folgeperiode. Wenn deine Forderungen STEIGEN, warten wir noch auf das Geld – also MINUS im Cash-Flow! Wenn Forderungen SINKEN, haben Kunden endlich überwiesen – also PLUS!",
+        "startSec": 256.9
+      },
+      {
+        "chapter": "3. Working-Capital-Fallen, A/B/C, Free Cash-Flow & Δ Kasse",
+        "speaker": "Lena",
+        "text": "Fassen wir die drei großen Blöcke A, B und C im TOPSIM-Planspiel sauber zusammen: Block A ist der operative Cash-Flow aus laufender Geschäftstätigkeit. Der zeigt, wie viel Geld das Kerngeschäft selbst einspielt.",
+        "startSec": 275.0
+      },
+      {
+        "chapter": "3. Working-Capital-Fallen, A/B/C, Free Cash-Flow & Δ Kasse",
+        "speaker": "Max",
+        "text": "Block B ist der Cash-Flow aus Investitionstätigkeit: Einzahlungen aus Anlagenabgängen sind PLUS, Auszahlungen für neue Maschinen und Sachanlagen sind MINUS. Er zeigt, ob das Unternehmen seine Investitionen aus eigener Kraft stemmen kann.",
+        "startSec": 290.0
+      },
+      {
+        "chapter": "3. Working-Capital-Fallen, A/B/C, Free Cash-Flow & Δ Kasse",
+        "speaker": "Lena",
+        "text": "Und jetzt stopp vor Block C – denn genau hier sitzt der FREE CASH-FLOW von Folie fünf und sechs! Free Cash-Flow ist gleich operativer Cash-Flow A plus Investitions-Cash-Flow B – also Investitionen bereits abgezogen, aber VOR Dividenden und VOR Kredittilgungen!",
+        "startSec": 305.0
+      },
+      {
+        "chapter": "3. Working-Capital-Fallen, A/B/C, Free Cash-Flow & Δ Kasse",
+        "speaker": "Max",
+        "text": "Warum ist der Free Cash-Flow laut Folie sechs so wichtig? Für das Unternehmen zeigt er, wie viel Geld für Dividenden oder Wertpapiere des Umlaufvermögens übrig bleibt. Und für Kreditgeber zeigt er, in welcher Höhe das Unternehmen Schulden tilgen kann!",
+        "startSec": 321.8
+      },
+      {
+        "chapter": "3. Working-Capital-Fallen, A/B/C, Free Cash-Flow & Δ Kasse",
+        "speaker": "Lena",
+        "text": "Danach kommt Block C – der Cash-Flow aus Finanzierungstätigkeit: Kapitalerhöhungen und neue Kredite sind PLUS; Dividenden, Zinsauszahlungen und Kredittilgungen sind MINUS. Er zeigt, wie gut Kredite bedient und getilgt werden können.",
+        "startSec": 337.9
+      },
+      {
+        "chapter": "3. Working-Capital-Fallen, A/B/C, Free Cash-Flow & Δ Kasse",
+        "speaker": "Max",
+        "text": "Und erst die Summe A plus B plus C ergibt die Veränderung der liquiden Mittel – also Delta Kasse! Achtung Planspiel-Spezialregel von Folie sieben: Ist Delta Kasse positiv und du hast noch einen teuren Überziehungskredit, dann tilgt das System den Überziehungskredit in den Perioden eins bis drei automatisch, bis er auf null ist!",
+        "startSec": 354.9
+      },
+      {
+        "chapter": "4. Die 5 Liquiditätshebel im Planspiel & Praxis-Nutzen (Folie 9–10)",
+        "speaker": "Lena",
+        "text": "Auf Folie neun stehen fünf konkrete Hebel, wie du im TOPSIM-Planspiel deine Liquidität verbesserst – die werden im Quiz garantiert abgefragt!",
+        "startSec": 374.9
+      },
+      {
+        "chapter": "4. Die 5 Liquiditätshebel im Planspiel & Praxis-Nutzen (Folie 9–10)",
+        "speaker": "Max",
+        "text": "Hebel eins: Desinvestition! Du verkaufst überflüssiges Anlagevermögen – und jetzt die exakte Prozentzahl auswendig lernen: Im Planspiel bekommst du bei einer Desinvestition genau ZWANZIG Prozent vom Restbuchwert als Einzahlung!",
+        "startSec": 384.3
+      },
+      {
+        "chapter": "4. Die 5 Liquiditätshebel im Planspiel & Praxis-Nutzen (Folie 9–10)",
+        "speaker": "Lena",
+        "text": "Hebel zwei: Umsatzsteigerung durch mehr Absatz – mehr Umsatz bringt sofort mehr Einzahlungen in der laufenden Periode. Aber Achtung Warnung auf Folie neun: Immer die Fertigungskapazitäten im Blick behalten, sonst entstehen unnötige Fixkosten, die den Effekt wieder auffressen!",
+        "startSec": 398.9
+      },
+      {
+        "chapter": "4. Die 5 Liquiditätshebel im Planspiel & Praxis-Nutzen (Folie 9–10)",
+        "speaker": "Max",
+        "text": "Hebel drei: Kosten gezielt senken – also Staffelpreise beim Material nutzen und Fertigungspersonal exakt berechnen statt zu viel zu beschäftigen. Aber auch hier zwei Warnungen von Folie neun: Personalabbau kostet Sozialplan-Geld, und zu große Materialbestellungen treiben die Lagerhaltungskosten hoch!",
+        "startSec": 417.6
+      },
+      {
+        "chapter": "4. Die 5 Liquiditätshebel im Planspiel & Praxis-Nutzen (Folie 9–10)",
+        "speaker": "Lena",
+        "text": "Hebel vier: Zinsen senken! Wie? Teuren automatischen Überziehungskredit rechtzeitig auf günstigere lang- oder kurzfristige Kredite umschichten!",
+        "startSec": 435.8
+      },
+      {
+        "chapter": "4. Die 5 Liquiditätshebel im Planspiel & Praxis-Nutzen (Folie 9–10)",
+        "speaker": "Max",
+        "text": "Und Hebel fünf: Gezielt Darlehen aufnehmen – wenn der operative Cash-Flow für geplante Investitionen nicht reicht, lieber geplant einen Kredit aufnehmen, statt in die Mindestkasse von hunderttausend Euro und den Überziehungskredit zu rutschen!",
+        "startSec": 448.1
+      },
+      {
+        "chapter": "4. Die 5 Liquiditätshebel im Planspiel & Praxis-Nutzen (Folie 9–10)",
+        "speaker": "Lena",
+        "text": "Zum Abschluss noch Folie zehn – die drei großen Nutzen des Cash-Flows in der Praxis: Erstens Wettbewerbsfähigkeit – kann die Firma Investitionen aus eigener Kraft ohne Bank stemmen? Zweitens Barmittel – wie viel Cash ist da für Tilgung, Zinsen und Dividenden? Und drittens Insolvenzgefahr – ein über mehrere Jahre negativer Cash-Flow ist ein klares Warnsignal für drohende Zahlungsunfähigkeit!",
+        "startSec": 461.7
+      },
+      {
+        "chapter": "5. Live-Quiz-Warmup: 6 Fragen für nächste Woche",
+        "speaker": "Max",
+        "text": "Jetzt der Schnelltest für nächste Woche – sechs typische Cash-Flow-Quizfragen mit kurzer Denkpause!",
+        "startSec": 488.2
+      },
+      {
+        "chapter": "5. Live-Quiz-Warmup: 6 Fragen für nächste Woche",
+        "speaker": "Lena",
+        "text": "Frage eins: Gehört die Cash-Flow-Rechnung ins interne oder externe Rechnungswesen – und welcher HGB-Paragraf macht sie für Konzerne zur Pflicht? Drei, zwei, eins...",
+        "startSec": 494.2
+      },
+      {
+        "chapter": "5. Live-Quiz-Warmup: 6 Fragen für nächste Woche",
+        "speaker": "Max",
+        "text": "Ins EXTERNE Rechnungswesen! Und Pflicht für Konzerne ist sie nach Paragraf zweihundertsiebenundneunzig Absatz eins HGB.",
+        "startSec": 507.0
+      },
+      {
+        "chapter": "5. Live-Quiz-Warmup: 6 Fragen für nächste Woche",
+        "speaker": "Lena",
+        "text": "Frage zwei: Bei der indirekten Methode – werden Abschreibungen addiert oder abgezogen, und wie sieht es bei Zuschreibungen aus? Drei, zwei, eins...",
+        "startSec": 515.4
+      },
+      {
+        "chapter": "5. Live-Quiz-Warmup: 6 Fragen für nächste Woche",
+        "speaker": "Max",
+        "text": "Abschreibungen sind unbarer Aufwand, also PLUS! Zuschreibungen sind unbarer Ertrag, also MINUS!",
+        "startSec": 526.8
+      },
+      {
+        "chapter": "5. Live-Quiz-Warmup: 6 Fragen für nächste Woche",
+        "speaker": "Lena",
+        "text": "Frage drei: Deine Forderungen steigen um fünf Millionen, während deine Vorräte um zwei Millionen SINKEN. Wie wirkt beides auf den operativen Cash-Flow? Drei, zwei, eins...",
+        "startSec": 534.5
+      },
+      {
+        "chapter": "5. Live-Quiz-Warmup: 6 Fragen für nächste Woche",
+        "speaker": "Max",
+        "text": "Forderungen steigen gleich MINUS fünf Millionen, weil Geld bei Kunden hängt; Vorräte sinken gleich PLUS zwei Millionen, weil Lager verkauft wurde – netto also minus drei Millionen!",
+        "startSec": 548.8
+      },
+      {
+        "chapter": "5. Live-Quiz-Warmup: 6 Fragen für nächste Woche",
+        "speaker": "Lena",
+        "text": "Frage vier: Gehört die Dividendenzahlung schon in den Free Cash-Flow oder erst in den Finanzierungs-Cash-Flow C? Drei, zwei, eins...",
+        "startSec": 559.8
+      },
+      {
+        "chapter": "5. Live-Quiz-Warmup: 6 Fragen für nächste Woche",
+        "speaker": "Max",
+        "text": "Erst in Block C! Der Free Cash-Flow ist A plus B – immer VOR Dividenden und VOR Kredittilgungen!",
+        "startSec": 570.3
+      },
+      {
+        "chapter": "5. Live-Quiz-Warmup: 6 Fragen für nächste Woche",
+        "speaker": "Lena",
+        "text": "Frage fünf: Wie viel Prozent vom Restbuchwert bringt eine Desinvestition von Anlagen im TOPSIM-Planspiel an Einzahlung? Drei, zwei, eins...",
+        "startSec": 577.4
+      },
+      {
+        "chapter": "5. Live-Quiz-Warmup: 6 Fragen für nächste Woche",
+        "speaker": "Max",
+        "text": "Exakt zwanzig Prozent vom Restbuchwert!",
+        "startSec": 589.0
+      },
+      {
+        "chapter": "5. Live-Quiz-Warmup: 6 Fragen für nächste Woche",
+        "speaker": "Lena",
+        "text": "Und Frage sechs: Dein Delta Kasse ist positiv, du hast aber noch einen Überziehungskredit in Periode zwei. Was macht das TOPSIM-System? Drei, zwei, eins...",
+        "startSec": 592.5
+      },
+      {
+        "chapter": "5. Live-Quiz-Warmup: 6 Fragen für nächste Woche",
+        "speaker": "Max",
+        "text": "In den Perioden eins bis drei führt das System den Überziehungskredit automatisch zurück, bis er vollständig getilgt ist!",
+        "startSec": 605.7
+      },
+      {
+        "chapter": "5. Live-Quiz-Warmup: 6 Fragen für nächste Woche",
+        "speaker": "Lena",
+        "text": "Stark, Flo! Damit sitzen alle elf Folien zu Cash-Flow und Liquidität bombenfest. Mach jetzt noch die sieben Quiz-Drills in Lektion fünf der App – dann rockst du das Quiz nächste Woche locker!",
+        "startSec": 613.2
+      }
+    ]
+  },
+  {
     "id": "ups-db-special",
     "subjectId": "ups",
     "filename": "06_SPECIAL_Deckungsbeitrag_Quiz_Podcast.mp3",
     "url": "/podcasts/06_SPECIAL_Deckungsbeitrag_Quiz_Podcast.mp3",
-    "title": "QUIZ-SPEZIAL: Deckungsbeitragsrechnung (UPS & VHB)",
-    "subtitle": "Morgen Quiz-ready! Einstufig vs. Mehrstufig, DB I–V, Break-Even, PUG, Make-or-Buy & Engpass",
+    "title": "Klausur-Vertiefung: Deckungsbeitragsrechnung (UPS & VHB)",
+    "subtitle": "Prüfungsstoff Januar: Einstufig vs. Mehrstufig, DB I–V, Break-Even, PUG, Make-or-Buy & Engpass",
     "description": "Dein maßgeschneiderter Turbo-Podcast fürs morgige Deckungsbeitrag-Quiz im Unternehmensplanspiel: Alle 12 Folien aus der OTH-Lernunterlage plus alle klassischen VHB-Konzepte (einstufig/mehrstufig, kurz- vs. langfristige Preisuntergrenze, Break-Even, Make-or-Buy, relativer DB bei Engpass) und 5 Live-Quizfragen zum Mitraten!",
-    "color": "#f43f5e",
+    "color": "#06b6d4",
     "durationSec": 784.9,
     "chapters": [
       {

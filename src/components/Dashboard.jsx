@@ -251,11 +251,11 @@ export default function Dashboard({
           },
           {
             title: 'Podcasts (Fahrt)',
-            sub: '~60 Min Dialog-Audio inkl. DB-Spezial',
-            badge: '6 PODCASTS',
+            sub: '~70 Min Audio inkl. Cash-Flow-Spezial',
+            badge: '7 PODCASTS',
             icon: Headphones,
             accent: '#64d2ff',
-            onClick: () => onOpenPodcast('ups-db-special'),
+            onClick: () => onOpenPodcast('ups-cashflow-special'),
           },
         ].map((card) => {
           const Icon = card.icon;
