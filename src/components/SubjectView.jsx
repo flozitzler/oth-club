@@ -57,7 +57,7 @@ export default function SubjectView({
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#ff4458] hover:bg-[#ff5a6c] text-xs font-extrabold text-white cursor-pointer shadow"
             >
               <Film className="w-4 h-4" />
-              {showChapterVideo ? 'Kapitelvideo ausblenden' : `Neues ${subject.short}-Kapitelvideo (HD)`}
+              {showChapterVideo ? 'Erklär-Reel ausblenden' : `${subject.short} Erklär-Reel (9:16)`}
             </button>
             {subject.id === 'wp' && onOpenGraphTrainer && (
               <button
@@ -79,13 +79,21 @@ export default function SubjectView({
         </div>
 
         {showChapterVideo && (
-          <div className="relative z-10 mt-5 rounded-2xl overflow-hidden border border-[#222e35] bg-black">
-            <video
-              controls
-              playsInline
-              className="w-full max-h-[460px]"
-              src={`${import.meta.env.BASE_URL}videos/${subject.id}-chapter.mp4`}
-            />
+          <div className="relative z-10 mt-5 rounded-2xl overflow-hidden border border-[#222e35] bg-[#0b141a]">
+            <div className="py-5 px-4 flex justify-center items-center bg-gradient-to-b from-[#111b21] to-[#0b141a]">
+              <div className="w-full max-w-[330px] aspect-[9/16] rounded-[26px] overflow-hidden border-2 border-[#2a3942] bg-[#f0eee6] shadow-2xl">
+                <video
+                  controls
+                  playsInline
+                  className="w-full h-full object-cover"
+                  src={`${import.meta.env.BASE_URL}videos/${subject.id}-chapter.mp4`}
+                />
+              </div>
+            </div>
+            <div className="px-4 py-2.5 bg-[#111b21] border-t border-[#222e35] flex flex-wrap items-center justify-between gap-2 text-xs text-[#aebac1]">
+              <span>🎬 {subject.short} Papier-Diorama Reel · im YouTube/Insta-Stil</span>
+              <span className="text-[11px] text-[#00a884] font-semibold">9:16 Full HD · Voice + Karaoke + SFX</span>
+            </div>
           </div>
         )}
 
@@ -187,7 +195,7 @@ export default function SubjectView({
                     </div>
                     <p className="text-xs text-slate-400 mt-0.5">{lesson.subtitle}</p>
                     <div className="flex flex-wrap items-center gap-2.5 mt-2 text-[11px] text-slate-400">
-                      <span>🎬 Erklärclip + Original-Kapitel</span>
+                      <span>🎬 Erklärclip + 9:16 Papier-Reel</span>
                       <span>·</span>
                       <span>✅ {lesson.exercises.length} Übungen</span>
                       {lesson.diagramId && (

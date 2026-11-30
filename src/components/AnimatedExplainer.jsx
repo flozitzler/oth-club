@@ -244,7 +244,7 @@ export default function AnimatedExplainer({
               mode === 'chapter-mp4' ? 'bg-[#ff4458] text-white shadow' : 'text-[#8696a0] hover:text-white'
             }`}
           >
-            <Film className="w-3.5 h-3.5" /> Neues {subject.short} Kapitelvideo (HD)
+            <Film className="w-3.5 h-3.5" /> {subject.short} Reel (9:16)
           </button>
         </div>
 
@@ -565,16 +565,21 @@ export default function AnimatedExplainer({
           />
         </div>
       ) : (
-        <div className="rounded-2xl overflow-hidden border border-[#222e35] bg-black">
-          <video
-            ref={videoRef}
-            controls
-            playsInline
-            className="w-full max-h-[460px]"
-            src={`${import.meta.env.BASE_URL}videos/${subject.id}-chapter.mp4`}
-          />
-          <div className="px-4 py-2.5 bg-[#111b21] border-t border-[#222e35] flex items-center justify-between text-xs text-[#aebac1]">
-            <span>🎬 Animiertes SimpleClub-Kapitelvideo ({subject.short} · 1080p HD, komplett neu erstellt)</span>
+        <div className="rounded-2xl overflow-hidden border border-[#222e35] bg-[#0b141a]">
+          <div className="py-5 px-4 flex justify-center items-center bg-gradient-to-b from-[#111b21] to-[#0b141a]">
+            <div className="w-full max-w-[330px] aspect-[9/16] rounded-[26px] overflow-hidden border-2 border-[#2a3942] bg-[#f0eee6] shadow-2xl">
+              <video
+                ref={videoRef}
+                controls
+                playsInline
+                className="w-full h-full object-cover"
+                src={`${import.meta.env.BASE_URL}videos/${subject.id}-chapter.mp4`}
+              />
+            </div>
+          </div>
+          <div className="px-4 py-2.5 bg-[#111b21] border-t border-[#222e35] flex flex-wrap items-center justify-between gap-2 text-xs text-[#aebac1]">
+            <span>🎬 {subject.short} Erklär-Reel (9:16 Papier-Diorama · Flo-Stil)</span>
+            <span className="text-[11px] text-[#00a884] font-semibold">1080×1920 HD · Voice + SFX</span>
           </div>
         </div>
       )}
