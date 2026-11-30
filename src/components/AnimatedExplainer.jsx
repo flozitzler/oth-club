@@ -1,18 +1,35 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Play, Pause, RotateCcw, FastForward, Film, Sparkles, ChevronLeft, ChevronRight, Volume2, FileText, ExternalLink } from 'lucide-react';
+import {
+  Play, Pause, RotateCcw, FastForward, Film, Sparkles, ChevronLeft,
+  ChevronRight, Volume2, FileText, ExternalLink, Brain, CheckCircle2, Zap
+} from 'lucide-react';
+import BionicText from './BionicText';
+import { playCorrect, playWrong } from '../utils/soundFx';
 
 const IS_LOCAL =
   typeof window !== 'undefined' &&
   (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
 
-export default function AnimatedExplainer({ lesson, subject, onFinishExplainer }) {
-  const [mode, setMode] = useState('simpleclub'); // 'simpleclub' | 'pdf' | 'original'
+export default function AnimatedExplainer({
+  lesson,
+  subject,
+  bionicMode = false,
+  onAwardXp,
+  onFinishExplainer,
+}) {
+  const [mode, setMode] = useState('simpleclub'); // 'simpleclub' | 'step' | 'pdf' | 'original'
   const [playing, setPlaying] = useState(false);
   const [audioFailed, setAudioFailed] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(35);
   const [speed, setSpeed] = useState(1);
   const [manualScene, setManualScene] = useState(null);
+  const [eli12, setEli12] = useState(false);
+  const [stepRevealIdx, setStepRevealIdx] = useState(1); // For ADHD tap-through step mode
+  const [midCheckShown, setMidCheckShown] = useState(false);
+  const [midCheckOpen, setMidCheckOpen] = useState(false);
+  const [midCheckPicked, setMidCheckPicked] = useState(null);
+
   const audioRef = useRef(null);
   const videoRef = useRef(null);
 
@@ -22,31 +39,61 @@ export default function AnimatedExplainer({ lesson, subject, onFinishExplainer }
       ? manualScene
       : Math.min(scenes.length - 1, Math.floor((currentTime / Math.max(1, duration)) * scenes.length));
 
+  // Progress inside the current scene (0..1) -> progressive bullet kinetic reveal!
+  const sceneLen = Math.max(1, duration / Math.max(1, scenes.length));
+  const sceneProgress =
+    manualScene !== null
+      ? 1
+      : Math.max(0, Math.min(1, (currentTime - computedSceneIdx * sceneLen) / sceneLen));
+
+  const quickCheckQ = (lesson.exercises || []).find((ex) => ex.type === 'mc' || ex.type === 'tf');
+
   useEffect(() => {
     setPlaying(false);
     setAudioFailed(false);
     setCurrentTime(0);
     setManualScene(null);
     setMode('simpleclub');
+    setStepRevealIdx(1);
+    setMidCheckShown(false);
+    setMidCheckOpen(false);
+    setMidCheckPicked(null);
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
     }
   }, [lesson.id]);
 
-  // Fallback timer for lessons without audio track (e.g. brand-new lessons)
+  // Mid-video interactive SimpleClub check-in pause (~55% through video)
+  useEffect(() => {
+    if (
+      mode === 'simpleclub' &&
+      playing &&
+      quickCheckQ &&
+      !midCheckShown &&
+      duration > 10 &&
+      currentTime >= duration * 0.55
+    ) {
+      setMidCheckShown(true);
+      setMidCheckOpen(true);
+      setPlaying(false);
+      if (audioRef.current) audioRef.current.pause();
+    }
+  }, [currentTime, duration, playing, mode, quickCheckQ, midCheckShown]);
+
+  // Fallback timer for lessons without audio track
   useEffect(() => {
     if (!playing || !audioFailed) return;
     const id = setInterval(() => {
       setCurrentTime((t) => {
-        if (t + 0.5 >= duration) {
+        if (t + 0.4 >= duration) {
           setPlaying(false);
           if (onFinishExplainer) onFinishExplainer();
           return duration;
         }
-        return t + 0.5 * speed;
+        return t + 0.4 * speed;
       });
-    }, 500);
+    }, 400);
     return () => clearInterval(id);
   }, [playing, audioFailed, duration, speed]);
 
@@ -63,7 +110,7 @@ export default function AnimatedExplainer({ lesson, subject, onFinishExplainer }
       if (vid.readyState >= 1) seek();
       else vid.addEventListener('loadedmetadata', seek, { once: true });
     }
-    if (mode === 'original' && audioRef.current) {
+    if (mode !== 'simpleclub' && audioRef.current) {
       audioRef.current.pause();
       setPlaying(false);
     }
@@ -71,6 +118,7 @@ export default function AnimatedExplainer({ lesson, subject, onFinishExplainer }
 
   const togglePlay = () => {
     setManualScene(null);
+    setMidCheckOpen(false);
     if (audioFailed) {
       if (currentTime >= duration) setCurrentTime(0);
       setPlaying((p) => !p);
@@ -93,7 +141,8 @@ export default function AnimatedExplainer({ lesson, subject, onFinishExplainer }
   const jumpScene = (idx) => {
     const clamped = Math.max(0, Math.min(scenes.length - 1, idx));
     setManualScene(null);
-    if (audioRef.current && duration > 0) {
+    setStepRevealIdx(1);
+    if (audioRef.current && duration > 0 && !audioFailed) {
       const targetTime = (clamped / scenes.length) * duration + 0.05;
       audioRef.current.currentTime = targetTime;
       setCurrentTime(targetTime);
@@ -109,10 +158,58 @@ export default function AnimatedExplainer({ lesson, subject, onFinishExplainer }
   };
 
   const scene = scenes[computedSceneIdx] || scenes[0];
+  const bullets = scene?.bullets || [];
+
+  // In SimpleClub kinetic mode, bullets pop in progressively as the clip plays!
+  const visibleBulletCount =
+    mode === 'step'
+      ? stepRevealIdx
+      : !playing && currentTime === 0
+      ? bullets.length
+      : Math.max(1, Math.min(bullets.length, Math.ceil(sceneProgress * bullets.length + 0.15)));
+
+  const renderKineticBullet = (b) => {
+    // Highlight causal chains (A → B → C) visually like SimpleClub motion graphics!
+    if (b.includes('→')) {
+      const parts = b.split('→').map((p) => p.trim());
+      return (
+        <div className="flex flex-wrap items-center gap-1.5">
+          {parts.map((part, idx) => (
+            <React.Fragment key={idx}>
+              <span className="px-2 py-0.5 rounded-lg bg-slate-800/90 border border-slate-700/80 text-slate-100 text-xs sm:text-sm">
+                <BionicText text={part} enabled={bionicMode} />
+              </span>
+              {idx < parts.length - 1 && (
+                <span className="font-extrabold text-sm" style={{ color: subject.color }}>→</span>
+              )}
+            </React.Fragment>
+          ))}
+        </div>
+      );
+    }
+    return <BionicText text={b} enabled={bionicMode} />;
+  };
+
+  const handleMidCheckAnswer = (val) => {
+    if (midCheckPicked !== null) return;
+    setMidCheckPicked(val);
+    const ok = val === quickCheckQ.answer;
+    if (ok) {
+      playCorrect(2);
+      if (onAwardXp) onAwardXp(15);
+    } else {
+      playWrong();
+    }
+  };
+
+  const resumeAfterCheck = () => {
+    setMidCheckOpen(false);
+    togglePlay();
+  };
 
   return (
     <div className="space-y-3">
-      {/* Mode Switcher: SimpleClub Animated vs Official Prof PDF vs Original Video Chapter */}
+      {/* Mode Switcher */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="inline-flex flex-wrap p-1 rounded-xl bg-slate-900 border border-slate-800 text-xs gap-1">
           <button
@@ -121,15 +218,19 @@ export default function AnimatedExplainer({ lesson, subject, onFinishExplainer }
               mode === 'simpleclub' ? 'bg-indigo-600 text-white shadow' : 'text-slate-400 hover:text-white'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5" /> SimpleClub-Kurzclip
+            <Sparkles className="w-3.5 h-3.5" /> SimpleClub-Motion
+          </button>
+          <button
+            onClick={() => { setMode('step'); setManualScene(0); setStepRevealIdx(1); }}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer ${
+              mode === 'step' ? 'bg-violet-600 text-white shadow' : 'text-slate-400 hover:text-white'
+            }`}
+          >
+            <Zap className="w-3.5 h-3.5" /> ADHD-Klick-Schritte
           </button>
           {IS_LOCAL && lesson.profPdf && (
             <button
-              onClick={() => {
-                if (audioRef.current) audioRef.current.pause();
-                setPlaying(false);
-                setMode('pdf');
-              }}
+              onClick={() => setMode('pdf')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer ${
                 mode === 'pdf' ? 'bg-emerald-600 text-white shadow' : 'text-slate-400 hover:text-white'
               }`}
@@ -148,10 +249,23 @@ export default function AnimatedExplainer({ lesson, subject, onFinishExplainer }
             </button>
           )}
         </div>
-        <span className="text-xs text-slate-400">7. Semester OTH Regensburg (ELO-basiert)</span>
+
+        {/* ELI12 / Alltagshaken Toggle */}
+        {(mode === 'simpleclub' || mode === 'step') && (
+          <button
+            onClick={() => setEli12((e) => !e)}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
+              eli12
+                ? 'bg-amber-500/20 border-amber-400 text-amber-200'
+                : 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
+            }`}
+          >
+            <Brain className="w-3.5 h-3.5" /> {eli12 ? '💡 Einfach-Modus AN' : '💡 Einfach erklärt (ELI12)'}
+          </button>
+        )}
       </div>
 
-      {mode === 'simpleclub' ? (
+      {mode === 'simpleclub' || mode === 'step' ? (
         <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 shadow-xl">
           <audio
             ref={audioRef}
@@ -168,9 +282,8 @@ export default function AnimatedExplainer({ lesson, subject, onFinishExplainer }
             }}
           />
 
-          {/* Animated Motion Stage */}
-          <div className="relative min-h-[290px] p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 overflow-hidden">
-            {/* Ambient accent glow */}
+          {/* Kinetic SimpleClub Motion Stage */}
+          <div className="relative min-h-[320px] p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 overflow-hidden">
             <div
               className="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full blur-3xl opacity-20 transition-all duration-700"
               style={{ backgroundColor: subject.color }}
@@ -180,41 +293,159 @@ export default function AnimatedExplainer({ lesson, subject, onFinishExplainer }
               style={{ backgroundColor: subject.color }}
             />
 
+            {/* Mid-Video Active-Recall Pause Overlay */}
+            {midCheckOpen && quickCheckQ && (
+              <div className="absolute inset-0 z-30 bg-slate-950/95 backdrop-blur-sm p-6 flex flex-col justify-center items-center text-center space-y-4 animate-slide-up">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                  ⚡ SimpleClub Zwischen-Check (+15 XP)
+                </span>
+                <h4 className="text-base sm:text-lg font-extrabold text-white max-w-xl">
+                  <BionicText text={quickCheckQ.question} enabled={bionicMode} />
+                </h4>
+                {quickCheckQ.type === 'mc' ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full max-w-xl text-left">
+                    {quickCheckQ.options.map((opt, i) => {
+                      let cls = 'bg-slate-900 border-slate-700 hover:border-indigo-400 text-slate-200';
+                      if (midCheckPicked !== null) {
+                        if (i === quickCheckQ.answer) cls = 'bg-emerald-500/25 border-emerald-400 text-emerald-200 font-bold';
+                        else if (i === midCheckPicked) cls = 'bg-rose-500/25 border-rose-400 text-rose-200';
+                      }
+                      return (
+                        <button
+                          key={i}
+                          onClick={() => handleMidCheckAnswer(i)}
+                          className={`p-3 rounded-xl border text-xs transition cursor-pointer ${cls}`}
+                        >
+                          {opt}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="flex gap-3">
+                    {[
+                      { label: '✅ Richtig', val: true },
+                      { label: '❌ Falsch', val: false },
+                    ].map((b) => (
+                      <button
+                        key={String(b.val)}
+                        onClick={() => handleMidCheckAnswer(b.val)}
+                        className={`px-6 py-3 rounded-xl border font-bold text-sm cursor-pointer ${
+                          midCheckPicked === null
+                            ? 'bg-slate-900 border-slate-700 text-white hover:border-indigo-400'
+                            : b.val === quickCheckQ.answer
+                            ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200'
+                            : 'bg-slate-900 border-slate-800 text-slate-500'
+                        }`}
+                      >
+                        {b.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {midCheckPicked !== null ? (
+                  <div className="space-y-2 max-w-xl">
+                    <p className="text-xs text-slate-300">{quickCheckQ.explanation}</p>
+                    <button
+                      onClick={resumeAfterCheck}
+                      className="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs cursor-pointer"
+                    >
+                      Weiter im Clip →
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    onClick={resumeAfterCheck}
+                    className="text-xs text-slate-500 hover:text-slate-300 cursor-pointer"
+                  >
+                    Überspringen &amp; weitersehen
+                  </button>
+                )}
+              </div>
+            )}
+
             {/* Top Scene Bar */}
             <div className="relative z-10 flex items-center justify-between gap-2">
               <span
-                className="text-xs font-bold px-2.5 py-1 rounded-full text-slate-950"
+                className="text-xs font-extrabold px-2.5 py-1 rounded-full text-slate-950"
                 style={{ backgroundColor: subject.color }}
               >
                 {scene?.badge || `Szene ${computedSceneIdx + 1}`}
               </span>
-              <div className="flex items-center gap-1.5 text-xs text-slate-400">
+              <div className="flex items-center gap-2 text-xs text-slate-400">
                 <Volume2 className={`w-3.5 h-3.5 ${playing ? 'text-emerald-400 animate-pulse' : ''}`} />
                 <span>Szene {computedSceneIdx + 1} / {scenes.length}</span>
               </div>
             </div>
 
-            {/* Animated Content Body */}
-            <div key={computedSceneIdx} className="relative z-10 my-5 space-y-3.5 animate-slide-up">
+            {/* ELI12 Everyday Hook Banner */}
+            {eli12 && lesson.summary && (
+              <div className="relative z-10 mt-3 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/40 text-xs sm:text-sm text-amber-100 space-y-1 animate-slide-up">
+                <div className="font-extrabold text-amber-300 text-[11px] uppercase tracking-wider">
+                  💡 Einfach auf den Punkt (ELI12-Kern + Beispiel)
+                </div>
+                <div><BionicText text={lesson.summary.tldr} enabled={bionicMode} /></div>
+                {lesson.summary.example && (
+                  <div className="text-amber-200/90 text-xs pt-1">
+                    <strong>Konkretes Bild:</strong> <BionicText text={lesson.summary.example} enabled={bionicMode} />
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Kinetic Content Body */}
+            <div key={`${computedSceneIdx}-${mode}`} className="relative z-10 my-5 space-y-3.5 animate-slide-up">
               <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
                 {scene?.title}
               </h3>
-              <ul className="space-y-2">
-                {scene?.bullets?.map((b, i) => (
+
+              <ul className="space-y-2.5">
+                {bullets.slice(0, visibleBulletCount).map((b, i) => (
                   <li
                     key={i}
-                    className="flex items-start gap-2.5 text-sm sm:text-[15px] text-slate-200 leading-snug"
-                    style={{ animationDelay: `${i * 90}ms` }}
+                    className="flex items-start gap-2.5 text-sm sm:text-[15px] text-slate-200 leading-snug animate-slide-up"
                   >
                     <span
-                      className="w-2 h-2 rounded-full mt-1.5 shrink-0"
+                      className="w-5 h-5 rounded-lg flex items-center justify-center text-[10px] font-extrabold text-slate-950 mt-0.5 shrink-0"
                       style={{ backgroundColor: subject.color }}
-                    />
-                    <span>{b}</span>
+                    >
+                      {i + 1}
+                    </span>
+                    <div className="flex-1">{renderKineticBullet(b)}</div>
                   </li>
                 ))}
               </ul>
-              {scene?.highlight && (
+
+              {/* Tap-to-Reveal button in ADHD Step Mode */}
+              {mode === 'step' && (
+                <div className="pt-2">
+                  {stepRevealIdx < bullets.length ? (
+                    <button
+                      onClick={() => setStepRevealIdx((n) => n + 1)}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-extrabold text-xs cursor-pointer shadow"
+                    >
+                      Nächsten Punkt aufdecken ({stepRevealIdx}/{bullets.length}) →
+                    </button>
+                  ) : computedSceneIdx + 1 < scenes.length ? (
+                    <button
+                      onClick={() => {
+                        setManualScene(computedSceneIdx + 1);
+                        setStepRevealIdx(1);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs cursor-pointer shadow"
+                    >
+                      <CheckCircle2 className="w-4 h-4" /> Nächste Szene ({computedSceneIdx + 2}/{scenes.length}) →
+                    </button>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300">
+                      <CheckCircle2 className="w-4 h-4" /> Alle Szenen Schritt für Schritt durch! Jetzt direkt zu den Übungen 👇
+                    </span>
+                  )}
+                </div>
+              )}
+
+              {scene?.highlight && (visibleBulletCount >= bullets.length || mode === 'simpleclub') && (
                 <div
                   className="mt-3 px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold text-white"
                   style={{
@@ -222,20 +453,19 @@ export default function AnimatedExplainer({ lesson, subject, onFinishExplainer }
                     borderColor: `${subject.color}55`,
                   }}
                 >
-                  💡 {scene.highlight}
+                  💡 <BionicText text={scene.highlight} enabled={bionicMode} />
                 </div>
               )}
             </div>
 
-            {/* Subtitle Caption Bar */}
-            <div className="relative z-10 px-3.5 py-2 rounded-xl bg-slate-950/80 border border-slate-800/80 text-xs text-slate-300">
-              {scene?.caption}
+            {/* Subtitle Caption Bar (TikTok / SimpleClub Bold Caption Style) */}
+            <div className="relative z-10 px-4 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800/90 text-xs sm:text-sm font-medium text-slate-200 text-center">
+              <BionicText text={scene?.caption} enabled={bionicMode} />
             </div>
           </div>
 
           {/* Video Controls Bar */}
           <div className="px-4 py-3 bg-slate-950 border-t border-slate-800 space-y-2.5">
-            {/* Segmented Scene Progress Bar */}
             <div className="flex gap-1.5">
               {scenes.map((sc, i) => {
                 const segStart = (i / scenes.length) * duration;
@@ -251,7 +481,7 @@ export default function AnimatedExplainer({ lesson, subject, onFinishExplainer }
                     <div
                       className="h-full transition-all duration-150"
                       style={{
-                        width: `${i < computedSceneIdx ? 100 : i === computedSceneIdx ? Math.max(pct, 15) : 0}%`,
+                        width: `${i < computedSceneIdx ? 100 : i === computedSceneIdx ? Math.max(pct, 18) : 0}%`,
                         backgroundColor: subject.color,
                       }}
                     />
@@ -286,6 +516,9 @@ export default function AnimatedExplainer({ lesson, subject, onFinishExplainer }
                 </button>
                 <button
                   onClick={() => {
+                    setMidCheckShown(false);
+                    setMidCheckOpen(false);
+                    setMidCheckPicked(null);
                     if (audioRef.current) {
                       audioRef.current.currentTime = 0;
                       setCurrentTime(0);

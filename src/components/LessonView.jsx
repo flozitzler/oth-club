@@ -3,12 +3,15 @@ import { ArrowLeft, PlayCircle, BookOpen, CheckSquare, AlertTriangle, Lightbulb,
 import AnimatedExplainer from './AnimatedExplainer';
 import InteractiveDiagrams from './InteractiveDiagrams';
 import QuizEngine from './QuizEngine';
+import BionicText from './BionicText';
 
 export default function LessonView({
   subject,
   lesson,
   nextLesson,
   completedLessons,
+  bionicMode = false,
+  onAwardXp,
   onBack,
   onOpenLesson,
   onRecordExercise,
@@ -84,6 +87,8 @@ export default function LessonView({
           <AnimatedExplainer
             lesson={lesson}
             subject={subject}
+            bionicMode={bionicMode}
+            onAwardXp={onAwardXp}
             onFinishExplainer={() => {}}
           />
           <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-slate-900/80 border border-slate-800">

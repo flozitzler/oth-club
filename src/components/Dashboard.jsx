@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {
   Flame, Sparkles, Calendar, Play, Headphones, ArrowRight, CheckCircle2,
-  Zap, Clock, Pencil, Layers, Share2, Check, Edit3
+  Zap, Clock, Pencil, Layers, Share2, Check, Edit3, FileCheck2, Waves, Radio
 } from 'lucide-react';
 import { SUBJECTS, CATCHUP_PLAN, getAllLessons } from '../data';
 
@@ -14,6 +14,11 @@ export default function Dashboard({
   streak,
   completedLessons,
   wrongIds,
+  brownNoiseOn,
+  streamMode,
+  onToggleBrownNoise,
+  onToggleStreamMode,
+  onActivateAdhdHardMode,
   onOpenSubject,
   onOpenLesson,
   onOpenPodcast,
@@ -21,6 +26,7 @@ export default function Dashboard({
   onOpenGraphTrainer,
   onOpenSwipe,
   onOpenBlitz,
+  onOpenExams,
   onShareApp,
   sharedToast,
 }) {
@@ -130,8 +136,63 @@ export default function Dashboard({
         </div>
       </div>
 
+      {/* ADHD Hard-Mode & Twitch Study-Stream Quick Launch Banner */}
+      <div className="p-4 sm:p-5 rounded-3xl bg-gradient-to-r from-purple-600/20 via-indigo-600/20 to-emerald-600/20 border border-indigo-400/35 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">
+            🧠 ADHD Challenge-Starter · Null Ablenkung, echte Prüfungshärte
+          </div>
+          <div className="text-sm sm:text-base font-extrabold text-white">
+            Kein Bock auf stumpfes Lesen? Starte direkt im Hard-Mode mit Brown Noise, Bionic Reading &amp; echten Altklausuren!
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            onClick={onActivateAdhdHardMode}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs cursor-pointer shadow"
+          >
+            <FileCheck2 className="w-4 h-4" /> Hard-Mode + Altklausur starten
+          </button>
+          <button
+            onClick={onToggleBrownNoise}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border font-bold text-xs cursor-pointer ${
+              brownNoiseOn
+                ? 'bg-amber-500/25 border-amber-400 text-amber-200'
+                : 'bg-slate-900 border-slate-700 text-slate-200 hover:border-amber-400'
+            }`}
+          >
+            <Waves className="w-4 h-4" /> {brownNoiseOn ? 'Brown Noise AN' : 'Brown Noise'}
+          </button>
+          <button
+            onClick={onToggleStreamMode}
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border font-bold text-xs cursor-pointer ${
+              streamMode
+                ? 'bg-purple-500/30 border-purple-400 text-purple-100'
+                : 'bg-slate-900 border-slate-700 text-slate-200 hover:border-purple-400'
+            }`}
+          >
+            <Radio className="w-4 h-4" /> {streamMode ? 'Twitch HUD AN' : 'Twitch Stream-HUD'}
+          </button>
+        </div>
+      </div>
+
       {/* Viral Learning Modes Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div
+          onClick={onOpenExams}
+          className="p-4 rounded-2xl bg-gradient-to-br from-emerald-600/25 to-slate-900 border border-emerald-500/45 hover:border-emerald-400 transition cursor-pointer flex flex-col justify-between gap-2.5 group"
+        >
+          <div className="flex items-center justify-between">
+            <div className="w-9 h-9 rounded-xl bg-emerald-500/25 flex items-center justify-center">
+              <FileCheck2 className="w-4 h-4 text-emerald-300" />
+            </div>
+            <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950">NOTE 1,0–5,0</span>
+          </div>
+          <div>
+            <div className="font-extrabold text-sm text-white group-hover:text-emerald-200">5 Altklausuren</div>
+            <div className="text-xs text-slate-400 mt-0.5">Original Prof-Stil mit Timer &amp; Erwartungshorizont</div>
+          </div>
+        </div>
         <div
           onClick={onOpenSwipe}
           className="p-4 rounded-2xl bg-gradient-to-br from-violet-600/25 to-slate-900 border border-violet-500/40 hover:border-violet-400 transition cursor-pointer flex flex-col justify-between gap-2.5 group"
