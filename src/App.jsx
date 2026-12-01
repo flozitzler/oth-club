@@ -848,6 +848,7 @@ export default function App() {
               bionicMode={bionicMode}
               onAwardXp={handleAwardXp}
               onOpenGraphTrainer={openGraphTrainer}
+              account={account}
             />
           )}
 
