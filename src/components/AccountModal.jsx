@@ -27,10 +27,11 @@ export default function AccountModal({
   onStateChange,
   onResetProgress,
   onOpenAdmin,
+  onLogoutAccount,
 }) {
   const [tab, setTab] = useState(account ? 'sync' : 'auth'); // 'auth' | 'sync' | 'reset'
-  const [authMode, setAuthMode] = useState('login'); // 'login' | 'register'
-  const [username, setUsername] = useState(account?.username || appState.userName || '');
+  const [authMode, setAuthMode] = useState('register'); // default: new visitors create their own account
+  const [username, setUsername] = useState(account?.username || '');
   const [password, setPassword] = useState('');
   const [statusMsg, setStatusMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
@@ -71,9 +72,13 @@ export default function AccountModal({
   const handleLogout = () => {
     setActiveAccount(null);
     try { sessionStorage.removeItem('oth_club_admin_unlocked_v1'); } catch {}
-    onAccountChange(null);
-    setStatusMsg('Abgemeldet. Dein Fortschritt bleibt auf diesem Gerät sicher gespeichert.');
+    if (onLogoutAccount) onLogoutAccount();
+    else onAccountChange(null);
+    setUsername('');
+    setPassword('');
+    setStatusMsg('Abgemeldet. Dein Account bleibt geschützt – andere können sich jetzt einen eigenen Account erstellen.');
     setTab('auth');
+    setAuthMode('register');
   };
 
   const handleCopyMagicLink = () => {
@@ -270,11 +275,11 @@ export default function AccountModal({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-medium text-[#d1d1d6]">Benutzername (z. B. Flo)</label>
+                  <label className="text-xs font-medium text-[#d1d1d6]">Dein Benutzername</label>
                   <input
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    placeholder="Dein Benutzername"
+                    placeholder="Eigener Benutzername"
                     className="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/[0.12] text-sm text-white focus:outline-none focus:border-[#0a84ff]"
                   />
                 </div>
@@ -289,7 +294,7 @@ export default function AccountModal({
                   />
                 </div>
                 <p className="text-[11px] text-[#8e8e93] leading-relaxed">
-                  Dein bisheriger Fortschritt auf diesem Gerät (z. B. WP Lektion 1–2) wird beim Anmelden automatisch in deinen Account übernommen!
+                  Jeder Nutzer erstellt seinen eigenen Account – dein Lernstand bleibt privat und lässt sich über alle Geräte synchronisieren.
                 </p>
                 <button
                   type="submit"

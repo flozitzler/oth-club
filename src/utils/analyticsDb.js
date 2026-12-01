@@ -5,8 +5,8 @@ const CLIENT_ID_KEY = 'oth_club_client_id_v1';
 const DB_KEY = 'oth_club_internal_db_v1';
 const CLOUD_CFG_KEY = 'oth_club_cloud_cfg_v1';
 
-// SHA-256 of admin password (plaintext never stored in source)
-const ADMIN_USER_LOWER = 'florian';
+// SHA-256 hashes of admin credentials (plaintext never stored in source)
+const ADMIN_USER_SHA256 = 'b9987dcb78ee4d401fd66748ece2202d18daf9c9bb0c5974308082bd2619a8be';
 const ADMIN_PASS_SHA256 = '1d42b6b2a82dfe40e45009c374ab5d32ea7788cc78d34b770c3ccf1c26048cf0';
 
 export async function sha256Hex(text) {
@@ -17,11 +17,19 @@ export async function sha256Hex(text) {
     .join('');
 }
 
+export async function isAdminUsername(username) {
+  if (!username) return false;
+  const userDigest = await sha256Hex(username.trim().toLowerCase());
+  return userDigest === ADMIN_USER_SHA256;
+}
+
 export async function verifyAdminCredentials(username, password) {
   if (!username || !password) return false;
-  if (username.trim().toLowerCase() !== ADMIN_USER_LOWER) return false;
-  const digest = await sha256Hex(password);
-  return digest === ADMIN_PASS_SHA256;
+  const [userDigest, passDigest] = await Promise.all([
+    sha256Hex(username.trim().toLowerCase()),
+    sha256Hex(password),
+  ]);
+  return userDigest === ADMIN_USER_SHA256 && passDigest === ADMIN_PASS_SHA256;
 }
 
 export function getClientId() {

@@ -76,15 +76,15 @@ function loadState() {
 
 export default function App() {
   const [state, setState] = useState(loadState);
+  const [account, setAccount] = useState(getActiveAccount);
   const [view, setView] = useState(() =>
-    typeof window !== 'undefined' && window.location.hash === '#admin'
+    typeof window !== 'undefined' && window.location.hash === '#admin' && getActiveAccount()?.isAdmin
       ? { type: 'admin' }
       : { type: 'dashboard' }
   );
   const [mobileMenu, setMobileMenu] = useState(false);
   const [soundOn, setSoundOn] = useState(isSoundEnabled);
   const [sharedToast, setSharedToast] = useState(false);
-  const [account, setAccount] = useState(getActiveAccount);
   const [accountModalOpen, setAccountModalOpen] = useState(false);
   const [syncBanner, setSyncBanner] = useState('');
 
@@ -154,11 +154,13 @@ export default function App() {
 
   useEffect(() => {
     const onHash = () => {
-      if (window.location.hash === '#admin') setView({ type: 'admin' });
+      if (window.location.hash === '#admin' && account?.isAdmin) {
+        setView({ type: 'admin' });
+      }
     };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
-  }, []);
+  }, [account]);
 
   const selectFocusSound = (modeId) => {
     if (focusSound === modeId) {
@@ -308,7 +310,27 @@ export default function App() {
   const openBlitz = () => { setView({ type: 'blitz' }); setMobileMenu(false); };
   const openExams = () => { setView({ type: 'exams' }); setMobileMenu(false); };
   const openGlossary = () => { setView({ type: 'glossary' }); setMobileMenu(false); };
-  const openAdmin = () => { setView({ type: 'admin' }); setMobileMenu(false); };
+  const openAdmin = () => {
+    if (!account?.isAdmin) return;
+    setView({ type: 'admin' });
+    setMobileMenu(false);
+  };
+
+  const handleLogoutAccount = () => {
+    setAccount(null);
+    if (view.type === 'admin') setView({ type: 'dashboard' });
+    // Clear active session view so another user on the same device never sees your private progress
+    setState({
+      userName: '',
+      xp: 0,
+      dailyXp: 0,
+      lastActiveDate: todayKey(),
+      streak: 1,
+      completedLessons: [],
+      wrongIds: [],
+      listenedPodcasts: [],
+    });
+  };
 
   const handleResetProgress = (scope) => {
     if (scope === 'all') {
@@ -596,14 +618,16 @@ export default function App() {
         {!streamMode && (
           <div className="flex items-center justify-between px-1 pt-0.5 text-[11px] text-[#636366]">
             <span>OTH Club · WiSe 26/27</span>
-            <button
-              onClick={openAdmin}
-              className={`inline-flex items-center gap-1 hover:text-[#f5f5f7] cursor-pointer transition ${
-                view.type === 'admin' ? 'text-[#0a84ff] font-semibold' : ''
-              }`}
-            >
-              <Shield className="w-3 h-3" /> Admin
-            </button>
+            {account?.isAdmin && (
+              <button
+                onClick={openAdmin}
+                className={`inline-flex items-center gap-1 hover:text-[#f5f5f7] cursor-pointer transition ${
+                  view.type === 'admin' ? 'text-[#0a84ff] font-semibold' : ''
+                }`}
+              >
+                <Shield className="w-3 h-3" /> Admin
+              </button>
+            )}
           </div>
         )}
       </div>
@@ -827,7 +851,7 @@ export default function App() {
             />
           )}
 
-          {view.type === 'admin' && <AdminPanel account={account} />}
+          {view.type === 'admin' && account?.isAdmin && <AdminPanel account={account} />}
         </main>
 
         <AccountModal
@@ -838,7 +862,8 @@ export default function App() {
           onAccountChange={setAccount}
           onStateChange={setState}
           onResetProgress={handleResetProgress}
-          onOpenAdmin={openAdmin}
+          onOpenAdmin={account?.isAdmin ? openAdmin : undefined}
+          onLogoutAccount={handleLogoutAccount}
         />
 
         {/* iOS Translucent Bottom Tab Bar on Mobile */}

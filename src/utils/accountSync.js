@@ -1,14 +1,13 @@
 // Cross-Platform User Accounts, Safe Progress Merge, Cloud Sync (Firestore REST)
 // & Zero-Config Magic Sync-Link / Sync-Code (Handy <-> Laptop <-> PC <-> Tablet)
 
-import { getCloudConfig, saveCloudConfig, sha256Hex, verifyAdminCredentials } from './analyticsDb';
+import { getCloudConfig, saveCloudConfig, sha256Hex, verifyAdminCredentials, isAdminUsername } from './analyticsDb';
 
 const ACCOUNTS_KEY = 'oth_club_accounts_v1';
 const ACTIVE_ACCOUNT_KEY = 'oth_club_active_account_v1';
 
-// Gesicherter Basis-Stand für Florians Admin- & Lern-Konto (wird beim Login verlustfrei zusammengeführt)
-const FLORIAN_BASELINE_STATE = {
-  userName: 'Florian',
+// Privater Basis-Stand (wird ausschließlich nach verifiziertem Admin-Login geladen)
+const ADMIN_BASELINE_STATE = {
   xp: 120,
   dailyXp: 60,
   streak: 2,
@@ -147,10 +146,10 @@ export async function loginOrRegisterAccount(username, password, currentState, m
     return { ok: false, error: 'Bitte wähle ein Passwort mit mindestens 4 Zeichen.' };
   }
 
-  const isAdminName = cleanUser.toLowerCase() === 'florian';
+  const isReservedAdmin = await isAdminUsername(cleanUser);
   const isAdmin = await verifyAdminCredentials(cleanUser, password);
-  if (isAdminName && !isAdmin) {
-    return { ok: false, error: 'Falsches Passwort für dein Admin- & Lernkonto „Florian“.' };
+  if (isReservedAdmin && !isAdmin) {
+    return { ok: false, error: 'Dieser Benutzername ist bereits vergeben oder das Passwort ist falsch.' };
   }
 
   const accountId = await deriveAccountId(cleanUser, password);
@@ -160,13 +159,20 @@ export async function loginOrRegisterAccount(username, password, currentState, m
   const cloudRes = await pullAccountFromCloud(accountId);
   const localAcc = accounts[accountId];
 
-  if (mode === 'register' && (localAcc || isAdmin)) {
-    return { ok: false, error: 'Dieser Account existiert bereits – nutze einfach „Einloggen“!' };
+  // Prevent registering an existing username on this device
+  const usernameTakenLocally = Object.values(accounts).some(
+    (a) => a?.username?.toLowerCase() === cleanUser.toLowerCase() && a.accountId !== accountId
+  );
+  if (mode === 'register' && (localAcc || isAdmin || usernameTakenLocally)) {
+    return { ok: false, error: 'Dieser Benutzername existiert bereits – bitte wähle einen anderen Namen oder logge dich ein.' };
+  }
+  if (mode === 'login' && !localAcc && !isAdmin && !cloudRes.ok) {
+    return { ok: false, error: 'Account nicht gefunden oder Passwort falsch. Erstelle bitte zuerst einen eigenen Account.' };
   }
 
   const accountMeta = {
     accountId,
-    username: isAdmin ? 'Florian' : cleanUser,
+    username: cleanUser,
     isAdmin,
     createdAt: localAcc?.createdAt || new Date().toISOString(),
   };
@@ -177,13 +183,24 @@ export async function loginOrRegisterAccount(username, password, currentState, m
     } catch {}
   }
 
-  let mergedState = {
-    ...currentState,
-    userName: isAdmin ? 'Florian' : cleanUser,
+  // Brand-new non-admin accounts start fresh (never inherit another user's local progress)
+  const freshBase = {
+    userName: cleanUser,
+    xp: 0,
+    dailyXp: 0,
+    lastActiveDate: new Date().toISOString().slice(0, 10),
+    streak: 1,
+    completedLessons: [],
+    wrongIds: [],
+    listenedPodcasts: [],
   };
 
+  let mergedState = mode === 'register' && !isAdmin
+    ? freshBase
+    : { ...currentState, userName: cleanUser };
+
   if (isAdmin) {
-    mergedState = mergeProgressStates(mergedState, FLORIAN_BASELINE_STATE);
+    mergedState = mergeProgressStates(mergedState, { ...ADMIN_BASELINE_STATE, userName: cleanUser });
   }
   if (localAcc?.state) {
     mergedState = mergeProgressStates(mergedState, localAcc.state);

@@ -31,7 +31,7 @@ export default function AdminPanel({ account = null }) {
       try { sessionStorage.setItem(SESSION_KEY, '1'); } catch {}
     }
   }, [account]);
-  const [username, setUsername] = useState('Florian');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState('');
   const [checking, setChecking] = useState(false);
@@ -234,7 +234,7 @@ export default function AdminPanel({ account = null }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-400">
-            <Shield className="w-4 h-4" /> Admin-Konsole · Angemeldet als Florian
+            <Shield className="w-4 h-4" /> Admin-Konsole · Angemeldet als {account?.username || 'Admin'}
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">
             Interne Datenbank &amp; Kommilitonen-Stats
