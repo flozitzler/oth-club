@@ -144,17 +144,17 @@ def build_lesson_episode(subj: dict, lesson: dict) -> dict:
         formula_line = clean_speech(f"Der Kern dieses Kapitels: {summ.get('tldr', lesson['subtitle'])}", 190)
 
     lines = [
-        {"id": "h1", "text": clean_speech(f"{subj['short']} Kapitel {lesson['num']}: {lesson['title']}.", 110), "gap": 0.22},
-        {"id": "h2", "text": clean_speech(lesson.get("subtitle", ""), 130), "gap": 0.30},
-        {"id": "h3", "text": clean_speech("Lass uns alle Begriffe und Formeln sauber Schritt für Schritt durchgehen.", 120), "gap": 0.32},
-        {"id": "d1", "text": clean_speech(s0_b or summ.get("tldr", ""), 165), "gap": 0.26},
-        {"id": "d2", "text": formula_line, "gap": 0.32},
-        {"id": "d3", "text": clean_speech(s1_b or summ.get("merke", ""), 165), "gap": 0.34},
-        {"id": "t1", "text": "Achtung, genau hier lauert die typische Klausurfalle:", "gap": 0.20},
-        {"id": "t2", "text": clean_speech(summ.get("trap", summ.get("merke", "")), 170), "gap": 0.36},
-        {"id": "p1", "text": clean_speech(summ.get("merke", lesson["title"]), 145), "gap": 0.42},
-        {"id": "tip", "text": clean_speech(f"Konkretes Beispiel: {summ.get('example', summ.get('tldr', ''))}", 170), "gap": 0.32},
-        {"id": "out", "text": "Schau dir unten alle Abkürzungen und Formeln im Detail an und teste dich direkt im Quiz.", "gap": 0.75},
+        {"id": "h1", "text": clean_speech(f"{subj['short']} Kapitel {lesson['num']}: {lesson['title']}.", 90), "gap": 0.16},
+        {"id": "h2", "text": clean_speech(lesson.get("subtitle", ""), 95), "gap": 0.20},
+        {"id": "h3", "text": "Kurz, klar und prüfungsreif erklärt.", "gap": 0.22},
+        {"id": "d1", "text": clean_speech(s0_b or summ.get("tldr", ""), 120), "gap": 0.18},
+        {"id": "d2", "text": clean_speech(formula_line, 130), "gap": 0.20},
+        {"id": "d3", "text": clean_speech(s1_b or summ.get("merke", ""), 115), "gap": 0.22},
+        {"id": "t1", "text": "Achtung Klausurfalle:", "gap": 0.14},
+        {"id": "t2", "text": clean_speech(summ.get("trap", summ.get("merke", "")), 125), "gap": 0.24},
+        {"id": "p1", "text": clean_speech(summ.get("merke", lesson["title"]), 110), "gap": 0.26},
+        {"id": "tip", "text": clean_speech(f"Beispiel: {summ.get('example', summ.get('tldr', ''))}", 120), "gap": 0.22},
+        {"id": "out", "text": "Jetzt alle Abkürzungen checken und direkt im Quiz testen.", "gap": 0.55},
     ]
     for ln in lines:
         ln["emph"] = pick_emph(ln["text"])
@@ -588,9 +588,12 @@ async def upgrade_explainer_voices():
 def render_one_reel(ep_id: str) -> str:
     proj = VID_ROOT / ep_id
     out_mp4 = OUT_LESSONS / f"{ep_id}-reel.mp4"
+    if out_mp4.exists() and out_mp4.stat().st_size > 500_000:
+        mb = out_mp4.stat().st_size / (1024 * 1024)
+        return f"{out_mp4.name} ({mb:.2f} MB) [cached]"
     print(f"[RENDER START] {ep_id} -> {out_mp4.name}", flush=True)
     subprocess.run(
-        ["npx", "--yes", "hyperframes@0.9.107", "render", "-o", str(out_mp4), "--fps", "24", "--crf", "27", "--workers", "4"],
+        ["npx", "--yes", "hyperframes@0.9.107", "render", "-o", str(out_mp4), "--fps", "20", "--crf", "27", "--workers", "4"],
         cwd=str(proj),
         check=True,
     )

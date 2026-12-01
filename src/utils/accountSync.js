@@ -1,10 +1,22 @@
 // Cross-Platform User Accounts, Safe Progress Merge, Cloud Sync (Firestore REST)
 // & Zero-Config Magic Sync-Link / Sync-Code (Handy <-> Laptop <-> PC <-> Tablet)
 
-import { getCloudConfig, saveCloudConfig, sha256Hex } from './analyticsDb';
+import { getCloudConfig, saveCloudConfig, sha256Hex, verifyAdminCredentials } from './analyticsDb';
 
 const ACCOUNTS_KEY = 'oth_club_accounts_v1';
 const ACTIVE_ACCOUNT_KEY = 'oth_club_active_account_v1';
+
+// Gesicherter Basis-Stand für Florians Admin- & Lern-Konto (wird beim Login verlustfrei zusammengeführt)
+const FLORIAN_BASELINE_STATE = {
+  userName: 'Florian',
+  xp: 120,
+  dailyXp: 60,
+  streak: 2,
+  lastActiveDate: '2026-12-01',
+  completedLessons: ['wp-1'],
+  wrongIds: [],
+  listenedPodcasts: [],
+};
 
 function loadAccountsMap() {
   try {
@@ -135,6 +147,12 @@ export async function loginOrRegisterAccount(username, password, currentState, m
     return { ok: false, error: 'Bitte wähle ein Passwort mit mindestens 4 Zeichen.' };
   }
 
+  const isAdminName = cleanUser.toLowerCase() === 'florian';
+  const isAdmin = await verifyAdminCredentials(cleanUser, password);
+  if (isAdminName && !isAdmin) {
+    return { ok: false, error: 'Falsches Passwort für dein Admin- & Lernkonto „Florian“.' };
+  }
+
   const accountId = await deriveAccountId(cleanUser, password);
   const accounts = loadAccountsMap();
 
@@ -142,21 +160,31 @@ export async function loginOrRegisterAccount(username, password, currentState, m
   const cloudRes = await pullAccountFromCloud(accountId);
   const localAcc = accounts[accountId];
 
-  if (mode === 'register' && localAcc) {
-    return { ok: false, error: 'Dieser Account existiert hier schon – nutze einfach „Einloggen“!' };
+  if (mode === 'register' && (localAcc || isAdmin)) {
+    return { ok: false, error: 'Dieser Account existiert bereits – nutze einfach „Einloggen“!' };
   }
 
   const accountMeta = {
     accountId,
-    username: cleanUser,
+    username: isAdmin ? 'Florian' : cleanUser,
+    isAdmin,
     createdAt: localAcc?.createdAt || new Date().toISOString(),
   };
 
+  if (isAdmin) {
+    try {
+      sessionStorage.setItem('oth_club_admin_unlocked_v1', '1');
+    } catch {}
+  }
+
   let mergedState = {
     ...currentState,
-    userName: cleanUser,
+    userName: isAdmin ? 'Florian' : cleanUser,
   };
 
+  if (isAdmin) {
+    mergedState = mergeProgressStates(mergedState, FLORIAN_BASELINE_STATE);
+  }
   if (localAcc?.state) {
     mergedState = mergeProgressStates(mergedState, localAcc.state);
   }

@@ -827,7 +827,7 @@ export default function App() {
             />
           )}
 
-          {view.type === 'admin' && <AdminPanel />}
+          {view.type === 'admin' && <AdminPanel account={account} />}
         </main>
 
         <AccountModal
@@ -838,6 +838,7 @@ export default function App() {
           onAccountChange={setAccount}
           onStateChange={setState}
           onResetProgress={handleResetProgress}
+          onOpenAdmin={openAdmin}
         />
 
         {/* iOS Translucent Bottom Tab Bar on Mobile */}

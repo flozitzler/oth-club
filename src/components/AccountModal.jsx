@@ -26,6 +26,7 @@ export default function AccountModal({
   onAccountChange,
   onStateChange,
   onResetProgress,
+  onOpenAdmin,
 }) {
   const [tab, setTab] = useState(account ? 'sync' : 'auth'); // 'auth' | 'sync' | 'reset'
   const [authMode, setAuthMode] = useState('login'); // 'login' | 'register'
@@ -69,6 +70,7 @@ export default function AccountModal({
 
   const handleLogout = () => {
     setActiveAccount(null);
+    try { sessionStorage.removeItem('oth_club_admin_unlocked_v1'); } catch {}
     onAccountChange(null);
     setStatusMsg('Abgemeldet. Dein Fortschritt bleibt auf diesem Gerät sicher gespeichert.');
     setTab('auth');
@@ -209,15 +211,30 @@ export default function AccountModal({
                 <div className="p-4 rounded-2xl bg-white/[0.05] border border-white/[0.08] space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs text-[#98989d]">Angemeldet als</span>
-                    <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#30d158]/15 text-[#30d158] font-semibold">
-                      Aktiv
-                    </span>
+                    <div className="flex items-center gap-1.5">
+                      {account.isAdmin && (
+                        <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#ff9f0a]/20 text-[#ffd60a] font-semibold">
+                          Admin
+                        </span>
+                      )}
+                      <span className="text-xs px-2.5 py-0.5 rounded-full bg-[#30d158]/15 text-[#30d158] font-semibold">
+                        Aktiv
+                      </span>
+                    </div>
                   </div>
                   <div className="text-lg font-semibold text-[#f5f5f7]">{account.username}</div>
                   <div className="text-xs text-[#98989d] tabular-nums">
                     {appState.completedLessons.length} Lektionen erledigt · {appState.xp} XP · {appState.streak} Tage Streak
                   </div>
                 </div>
+                {account.isAdmin && onOpenAdmin && (
+                  <button
+                    onClick={() => { onClose(); onOpenAdmin(); }}
+                    className="w-full py-2.5 rounded-full bg-[#ff9f0a]/20 hover:bg-[#ff9f0a]/30 border border-[#ff9f0a]/40 text-xs font-semibold text-[#ffd60a] flex items-center justify-center gap-2 cursor-pointer transition"
+                  >
+                    <ShieldCheck className="w-4 h-4" /> Admin-Dashboard direkt öffnen
+                  </button>
+                )}
                 <button
                   onClick={handleLogout}
                   className="w-full py-2.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] text-xs font-semibold text-[#f5f5f7] flex items-center justify-center gap-2 cursor-pointer transition"

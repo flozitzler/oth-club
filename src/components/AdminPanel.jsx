@@ -15,14 +15,22 @@ import {
 
 const SESSION_KEY = 'oth_club_admin_unlocked_v1';
 
-export default function AdminPanel() {
+export default function AdminPanel({ account = null }) {
   const [unlocked, setUnlocked] = useState(() => {
+    if (account?.isAdmin) return true;
     try {
       return sessionStorage.getItem(SESSION_KEY) === '1';
     } catch {
       return false;
     }
   });
+
+  useEffect(() => {
+    if (account?.isAdmin) {
+      setUnlocked(true);
+      try { sessionStorage.setItem(SESSION_KEY, '1'); } catch {}
+    }
+  }, [account]);
   const [username, setUsername] = useState('Florian');
   const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState('');
