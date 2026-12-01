@@ -29,6 +29,7 @@ export default function AnimatedExplainer({
   const [midCheckShown, setMidCheckShown] = useState(false);
   const [midCheckOpen, setMidCheckOpen] = useState(false);
   const [midCheckPicked, setMidCheckPicked] = useState(null);
+  const [useSubjectFallbackReel, setUseSubjectFallbackReel] = useState(false);
 
   const audioRef = useRef(null);
   const videoRef = useRef(null);
@@ -58,6 +59,7 @@ export default function AnimatedExplainer({
     setMidCheckShown(false);
     setMidCheckOpen(false);
     setMidCheckPicked(null);
+    setUseSubjectFallbackReel(false);
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
@@ -177,7 +179,7 @@ export default function AnimatedExplainer({
           {parts.map((part, idx) => (
             <React.Fragment key={idx}>
               <span className="px-2 py-0.5 rounded-lg bg-slate-800/90 border border-slate-700/80 text-slate-100 text-xs sm:text-sm">
-                <BionicText text={part} enabled={bionicMode} />
+                <BionicText text={part} enabled={bionicMode} subjectShort={subject.short} />
               </span>
               {idx < parts.length - 1 && (
                 <span className="font-extrabold text-sm" style={{ color: subject.color }}>→</span>
@@ -187,7 +189,7 @@ export default function AnimatedExplainer({
         </div>
       );
     }
-    return <BionicText text={b} enabled={bionicMode} />;
+    return <BionicText text={b} enabled={bionicMode} subjectShort={subject.short} />;
   };
 
   const handleMidCheckAnswer = (val) => {
@@ -571,19 +573,27 @@ export default function AnimatedExplainer({
               <div className="w-full h-full rounded-[28px] overflow-hidden bg-[#f0eee6]">
                 <video
                   ref={videoRef}
+                  key={`${lesson.id}-${useSubjectFallbackReel ? 'subj' : 'lesson'}`}
                   controls
                   playsInline
                   className="w-full h-full object-cover"
-                  src={`${import.meta.env.BASE_URL}videos/${subject.id}-chapter.mp4`}
+                  src={
+                    useSubjectFallbackReel
+                      ? `${import.meta.env.BASE_URL}videos/${subject.id}-chapter.mp4`
+                      : `${import.meta.env.BASE_URL}videos/lessons/${lesson.id}-reel.mp4`
+                  }
+                  onError={() => {
+                    if (!useSubjectFallbackReel) setUseSubjectFallbackReel(true);
+                  }}
                 />
               </div>
             </div>
           </div>
           <div className="px-5 py-3 bg-[#1c1c1e]/90 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs text-[#98989d]">
             <span className="text-[#f5f5f7] font-medium">
-              🎬 {subject.short} Erklär-Reel (9:16 Papier-Diorama · Flo-Stil)
+              🎬 {useSubjectFallbackReel ? `${subject.short} Kapitel-Reel` : `${lesson.title} · Kapitel-Reel`} (9:16 Papier-Diorama)
             </span>
-            <span className="text-[11px] text-[#64d2ff] font-medium">1080×1920 HD · Voice + SFX</span>
+            <span className="text-[11px] text-[#64d2ff] font-medium">1080×1920 HD · Natürliche Stimme + SFX</span>
           </div>
         </div>
       )}

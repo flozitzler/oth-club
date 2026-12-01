@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Home, Headphones, Zap, GraduationCap, Menu, X, Pencil, Layers, Flame,
   Volume2, VolumeX, Share2, Check, Shield, FileCheck2, Waves, Eye,
-  Maximize2, Minimize2, Radio
+  Maximize2, Minimize2, Radio, BookOpen, User
 } from 'lucide-react';
 import { SUBJECTS, SUBJECT_MAP } from './data';
 import Dashboard from './components/Dashboard';
@@ -17,9 +17,18 @@ import ExamSimulator from './components/ExamSimulator';
 import PomodoroWidget from './components/PomodoroWidget';
 import AdminPanel from './components/AdminPanel';
 import AmbientBackdrop, { VISUAL_MODES } from './components/AmbientBackdrop';
+import FormulaGlossaryHub from './components/FormulaGlossaryHub';
+import AccountModal from './components/AccountModal';
 import { isSoundEnabled, setSoundEnabled, playLevelUp, triggerConfetti, playFlip } from './utils/soundFx';
 import { FOCUS_SOUNDS, startFocusSound, stopBrownNoise, setBrownNoiseVolume } from './utils/brownNoise';
 import { syncUserRecord } from './utils/analyticsDb';
+import {
+  getActiveAccount,
+  saveAccountLocalSnapshot,
+  decodeSyncBundle,
+  applyDecodedSync,
+  setActiveAccount,
+} from './utils/accountSync';
 
 const STORAGE_KEY = 'oth_club_progress_v2';
 const DAILY_GOAL = 100;
@@ -75,6 +84,9 @@ export default function App() {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [soundOn, setSoundOn] = useState(isSoundEnabled);
   const [sharedToast, setSharedToast] = useState(false);
+  const [account, setAccount] = useState(getActiveAccount);
+  const [accountModalOpen, setAccountModalOpen] = useState(false);
+  const [syncBanner, setSyncBanner] = useState('');
 
   // ADHD Focus, Soundscapes, Visual Ambience & Twitch Stream HUD
   const [bionicMode, setBionicMode] = useState(() => {
@@ -101,7 +113,30 @@ export default function App() {
   useEffect(() => {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
     syncUserRecord(state, viewLabel(view));
-  }, [state, view]);
+    if (account) saveAccountLocalSnapshot(account, state);
+  }, [state, view, account]);
+
+  // Auto-import Magic Sync Link (?sync=OTH2-...) when opened on Handy / Laptop / Tablet
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const syncCode = params.get('sync');
+      if (syncCode) {
+        const decoded = decodeSyncBundle(syncCode);
+        if (decoded) {
+          setState((prev) => applyDecodedSync(decoded, prev));
+          if (decoded.accountId) {
+            const restored = { accountId: decoded.accountId, username: decoded.username };
+            setActiveAccount(restored);
+            setAccount(restored);
+          }
+          setSyncBanner(`Fortschritt von „${decoded.username}“ erfolgreich auf dieses Gerät synchronisiert!`);
+          setTimeout(() => setSyncBanner(''), 6000);
+          window.history.replaceState({}, '', window.location.pathname + window.location.hash);
+        }
+      }
+    } catch {}
+  }, []);
 
   useEffect(() => {
     try { localStorage.setItem('oth_club_bionic', bionicMode ? '1' : '0'); } catch {}
@@ -272,7 +307,37 @@ export default function App() {
   const openSwipe = () => { setView({ type: 'swipe' }); setMobileMenu(false); };
   const openBlitz = () => { setView({ type: 'blitz' }); setMobileMenu(false); };
   const openExams = () => { setView({ type: 'exams' }); setMobileMenu(false); };
+  const openGlossary = () => { setView({ type: 'glossary' }); setMobileMenu(false); };
   const openAdmin = () => { setView({ type: 'admin' }); setMobileMenu(false); };
+
+  const handleResetProgress = (scope) => {
+    if (scope === 'all') {
+      const fresh = {
+        userName: state.userName || account?.username || '',
+        xp: 0,
+        dailyXp: 0,
+        lastActiveDate: todayKey(),
+        streak: 1,
+        completedLessons: [],
+        wrongIds: [],
+        listenedPodcasts: [],
+      };
+      setState(fresh);
+      try {
+        localStorage.removeItem('oth_club_mastered_cards_v1');
+        localStorage.removeItem('oth_club_blitz_highscores_v1');
+      } catch {}
+      return;
+    }
+    const subj = SUBJECT_MAP[scope];
+    if (!subj) return;
+    const idsToDrop = new Set(subj.lessons.map((l) => l.id));
+    setState((prev) => ({
+      ...prev,
+      completedLessons: (prev.completedLessons || []).filter((id) => !idsToDrop.has(id)),
+      wrongIds: (prev.wrongIds || []).filter((exId) => !exId.startsWith(`${scope}-`)),
+    }));
+  };
 
   const activeSubject = view.subjectId ? SUBJECT_MAP[view.subjectId] : null;
   const activeLessonIdx = activeSubject && view.lessonId
@@ -336,6 +401,7 @@ export default function App() {
         <nav className="space-y-0.5 text-[13px]">
           {[
             { id: 'dashboard', label: 'Start & Lernplan', icon: Home, onClick: openDashboard },
+            { id: 'glossary', label: 'Formeln & Abkürzungen', icon: BookOpen, badge: 'Lexikon', onClick: openGlossary },
             { id: 'exams', label: 'Altklausuren', icon: FileCheck2, badge: '5', onClick: openExams },
             { id: 'swipe', label: 'Swipe-Karten', icon: Layers, badge: '85+', onClick: openSwipe },
             { id: 'blitz', label: 'Klausur-Sprint', icon: Flame, badge: '3 ❤️', onClick: openBlitz },
@@ -515,6 +581,13 @@ export default function App() {
       <div className="space-y-2.5">
         <PomodoroWidget onCompleteSprint={(xpBonus) => handleAwardXp(xpBonus)} />
         <button
+          onClick={() => setAccountModalOpen(true)}
+          className="w-full py-2.5 px-3 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/[0.1] text-[#f5f5f7] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition"
+        >
+          <User className="w-3.5 h-3.5 text-[#64d2ff]" />
+          {account ? `${account.username} · Sync & Reset` : 'Account & Geräte-Sync'}
+        </button>
+        <button
           onClick={handleShareApp}
           className="w-full py-2.5 px-3 rounded-full bg-[#0a84ff] hover:bg-[#409cff] text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition shadow-[0_4px_14px_rgba(10,132,255,0.3)]"
         >
@@ -612,6 +685,16 @@ export default function App() {
           </div>
         )}
 
+        {/* Sync Success Toast Banner */}
+        {syncBanner && (
+          <div className="px-5 py-2.5 bg-[#30d158]/20 border-b border-[#30d158]/40 text-xs font-semibold text-[#30d158] flex items-center justify-between">
+            <span>✅ {syncBanner}</span>
+            <button onClick={() => setSyncBanner('')} className="text-white/70 hover:text-white cursor-pointer">
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+
         {/* iOS Translucent Mobile Header */}
         <header className="lg:hidden flex items-center justify-between px-4 py-3 border-b border-white/[0.08] sticky top-0 z-20 apple-sidebar">
           <div onClick={openDashboard} className="flex items-center gap-2 cursor-pointer">
@@ -621,6 +704,13 @@ export default function App() {
             <span className="font-semibold text-[15px] tracking-[-0.02em] text-[#f5f5f7]">OTH Club</span>
           </div>
           <div className="flex items-center gap-2">
+            <button
+              onClick={() => setAccountModalOpen(true)}
+              className="px-2.5 py-1.5 rounded-full bg-white/[0.08] text-[#64d2ff] text-xs font-semibold flex items-center gap-1"
+              title="Account & Sync"
+            >
+              <User className="w-3.5 h-3.5" /> {account ? account.username.slice(0, 8) : 'Sync'}
+            </button>
             <button
               onClick={() => selectFocusSound(focusSound || 'brown')}
               className={`p-2 rounded-full transition ${
@@ -677,10 +767,15 @@ export default function App() {
               onOpenSwipe={openSwipe}
               onOpenBlitz={openBlitz}
               onOpenExams={openExams}
+              onOpenGlossary={openGlossary}
+              account={account}
+              onOpenAccount={() => setAccountModalOpen(true)}
               onShareApp={handleShareApp}
               sharedToast={sharedToast}
             />
           )}
+
+          {view.type === 'glossary' && <FormulaGlossaryHub />}
 
           {view.type === 'subject' && activeSubject && (
             <SubjectView
@@ -734,6 +829,16 @@ export default function App() {
 
           {view.type === 'admin' && <AdminPanel />}
         </main>
+
+        <AccountModal
+          open={accountModalOpen}
+          onClose={() => setAccountModalOpen(false)}
+          account={account}
+          appState={state}
+          onAccountChange={setAccount}
+          onStateChange={setState}
+          onResetProgress={handleResetProgress}
+        />
 
         {/* iOS Translucent Bottom Tab Bar on Mobile */}
         <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 apple-sidebar border-t border-white/[0.08] grid grid-cols-5 py-2 px-1 text-[10px]">

@@ -1,9 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowLeft, PlayCircle, BookOpen, CheckSquare, AlertTriangle, Lightbulb, Calculator, Sparkles, ArrowRight, CheckCircle2 } from 'lucide-react';
+import {
+  ArrowLeft, PlayCircle, BookOpen, CheckSquare, AlertTriangle, Lightbulb,
+  Calculator, Sparkles, ArrowRight, CheckCircle2, Layers
+} from 'lucide-react';
 import AnimatedExplainer from './AnimatedExplainer';
 import InteractiveDiagrams from './InteractiveDiagrams';
 import QuizEngine from './QuizEngine';
 import BionicText from './BionicText';
+import GlossaryText, { LessonGlossaryStrip } from './GlossaryText';
+import FormulaVisualizer from './FormulaVisualizer';
 
 export default function LessonView({
   subject,
@@ -27,40 +32,48 @@ export default function LessonView({
   const isDone = completedLessons.includes(lesson.id);
 
   return (
-    <div className="space-y-5 max-w-4xl mx-auto">
+    <div className="space-y-5 max-w-4xl mx-auto animate-slide-up">
       {/* Top Breadcrumb */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-white cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0a84ff] hover:text-[#409cff] cursor-pointer transition"
         >
           <ArrowLeft className="w-4 h-4" /> Zurück zu {subject.name}
         </button>
         <div className="flex items-center gap-2 text-xs">
           {isDone && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold border border-emerald-500/30">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#30d158]/15 text-[#30d158] font-semibold border border-[#30d158]/30">
               <CheckCircle2 className="w-3.5 h-3.5" /> Abgeschlossen
             </span>
           )}
-          <span className="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 font-mono">{lesson.duration}</span>
-          <span className="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 font-bold">+{lesson.xp} XP</span>
+          <span className="px-2.5 py-1 rounded-full bg-white/[0.08] text-[#d1d1d6] tabular-nums">
+            {lesson.duration}
+          </span>
+          <span className="px-2.5 py-1 rounded-full bg-[#ff9f0a]/15 text-[#ffd60a] font-semibold tabular-nums">
+            +{lesson.xp} XP
+          </span>
         </div>
       </div>
 
       {/* Lesson Title */}
       <div>
-        <div className="text-xs font-bold uppercase tracking-wider" style={{ color: subject.color }}>
+        <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: subject.color }}>
           {subject.short} · {subject.prof}
         </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-white mt-0.5">{lesson.title}</h1>
-        <p className="text-sm text-slate-400 mt-1">{lesson.subtitle}</p>
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[#f5f5f7] mt-0.5">
+          {lesson.title}
+        </h1>
+        <p className="text-sm text-[#98989d] mt-1">
+          <GlossaryText text={lesson.subtitle} subjectShort={subject.short} />
+        </p>
       </div>
 
-      {/* SimpleClub 3-Step Loop Switcher */}
-      <div className="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-slate-900 border border-slate-800">
+      {/* Apple Segmented 3-Step Loop Switcher */}
+      <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-full apple-glass">
         {[
-          { id: 'video', label: '1. Erklärvideo', icon: PlayCircle },
-          { id: 'summary', label: '2. Spickzettel & Lab', icon: BookOpen },
+          { id: 'video', label: '1. Erklärvideo & Reel', icon: PlayCircle },
+          { id: 'summary', label: '2. Formeln, Spickzettel & Lab', icon: BookOpen },
           { id: 'quiz', label: `3. Übungen (${lesson.exercises.length})`, icon: CheckSquare },
         ].map((tab) => {
           const Icon = tab.icon;
@@ -69,8 +82,8 @@ export default function LessonView({
             <button
               key={tab.id}
               onClick={() => setStep(tab.id)}
-              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer ${
-                active ? 'text-slate-950 shadow' : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${
+                active ? 'text-black shadow-sm' : 'text-[#98989d] hover:text-white hover:bg-white/[0.06]'
               }`}
               style={active ? { backgroundColor: subject.color } : undefined}
             >
@@ -81,7 +94,10 @@ export default function LessonView({
         })}
       </div>
 
-      {/* STEP 1: EXPLAINER VIDEO */}
+      {/* Always-Accessible Abbreviations Legend for this Lesson */}
+      <LessonGlossaryStrip lesson={lesson} subjectShort={subject.short} />
+
+      {/* STEP 1: EXPLAINER VIDEO & CHAPTER REEL */}
       {step === 'video' && (
         <div className="space-y-4">
           <AnimatedExplainer
@@ -91,20 +107,63 @@ export default function LessonView({
             onAwardXp={onAwardXp}
             onFinishExplainer={() => {}}
           />
-          <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-slate-900/80 border border-slate-800">
-            <div className="text-xs sm:text-sm text-slate-300">
-              <strong className="text-white">SimpleClub-Regel:</strong> Thema verstanden? Dann jetzt direkt das Wissen mit Übungen festigen!
+
+          {/* Full Lecture Scene Overview (so every single slide detail is readable & study-ready!) */}
+          {lesson.scenes && lesson.scenes.length > 0 && (
+            <div className="p-5 rounded-[24px] apple-glass space-y-3.5">
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#64d2ff]">
+                <Layers className="w-4 h-4" /> Alle Vorlesungspunkte dieser Lektion im Überblick ({lesson.scenes.length} Bausteine)
+              </div>
+              <div className="space-y-3">
+                {lesson.scenes.map((sc, sIdx) => (
+                  <div
+                    key={sIdx}
+                    className="p-4 rounded-2xl bg-white/[0.04] border border-white/[0.07] space-y-2"
+                  >
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full text-black"
+                        style={{ backgroundColor: subject.color }}
+                      >
+                        {sc.badge}
+                      </span>
+                      <h4 className="text-sm font-semibold text-[#f5f5f7]">{sc.title}</h4>
+                    </div>
+                    <ul className="space-y-1.5 pl-1">
+                      {(sc.bullets || []).map((b, bIdx) => (
+                        <li key={bIdx} className="text-xs text-[#d1d1d6] leading-relaxed flex gap-2">
+                          <span className="text-[#0a84ff] font-bold">•</span>
+                          <span>
+                            <BionicText text={b} enabled={bionicMode} subjectShort={subject.short} />
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                    {sc.highlight && (
+                      <div className="text-xs text-[#ffd60a] bg-[#ff9f0a]/10 border border-[#ff9f0a]/25 rounded-xl px-3 py-2">
+                        💡 <BionicText text={sc.highlight} enabled={bionicMode} subjectShort={subject.short} />
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-[22px] apple-glass">
+            <div className="text-xs sm:text-sm text-[#d1d1d6]">
+              <strong className="text-[#f5f5f7]">Nächster Schritt:</strong> Formeln visuell zerlegen oder direkt in die Übungen!
             </div>
             <div className="flex gap-2">
               <button
                 onClick={() => setStep('summary')}
-                className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 cursor-pointer"
+                className="px-4 py-2 rounded-full bg-white/[0.09] hover:bg-white/[0.16] text-xs font-semibold text-[#f5f5f7] cursor-pointer transition"
               >
-                Spickzettel ansehen
+                Formeln &amp; Spickzettel
               </button>
               <button
                 onClick={() => setStep('quiz')}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-slate-950 cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-black cursor-pointer transition"
                 style={{ backgroundColor: subject.color }}
               >
                 Direkt zu den Übungen <ArrowRight className="w-4 h-4" />
@@ -114,48 +173,59 @@ export default function LessonView({
         </div>
       )}
 
-      {/* STEP 2: SUMMARY + INTERACTIVE LAB */}
+      {/* STEP 2: VISUAL FORMULAS + SUMMARY + INTERACTIVE LAB */}
       {step === 'summary' && (
         <div className="space-y-4 animate-slide-up">
+          {/* Rich Visual Formula Breakdown (Variables + Purpose + Example + Trap) */}
+          <FormulaVisualizer lessonId={lesson.id} />
+
           {lesson.diagramId && <InteractiveDiagrams diagramId={lesson.diagramId} />}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-1.5">
-              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-sky-400">
-                <Sparkles className="w-4 h-4" /> Kurz & Knapp
+            <div className="p-4 rounded-[22px] apple-glass space-y-1.5">
+              <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#64d2ff]">
+                <Sparkles className="w-4 h-4" /> Kurz &amp; Knapp
               </div>
-              <p className="text-sm text-slate-200 leading-relaxed">{lesson.summary.tldr}</p>
+              <p className="text-sm text-[#e5e5ea] leading-relaxed">
+                <BionicText text={lesson.summary.tldr} enabled={bionicMode} subjectShort={subject.short} />
+              </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-1.5">
-              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-emerald-300">
+            <div className="p-4 rounded-[22px] bg-[#30d158]/10 border border-[#30d158]/25 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#30d158]">
                 <Lightbulb className="w-4 h-4" /> Merke für die Klausur
               </div>
-              <p className="text-sm text-emerald-100 leading-relaxed">{lesson.summary.merke}</p>
+              <p className="text-sm text-[#e5e5ea] leading-relaxed">
+                <BionicText text={lesson.summary.merke} enabled={bionicMode} subjectShort={subject.short} />
+              </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 space-y-1.5">
-              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-rose-300">
+            <div className="p-4 rounded-[22px] bg-[#ff375f]/10 border border-[#ff375f]/25 space-y-1.5">
+              <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#ff375f]">
                 <AlertTriangle className="w-4 h-4" /> Klausurfalle ⚠️
               </div>
-              <p className="text-sm text-rose-100 leading-relaxed">{lesson.summary.trap}</p>
+              <p className="text-sm text-[#e5e5ea] leading-relaxed">
+                <BionicText text={lesson.summary.trap} enabled={bionicMode} subjectShort={subject.short} />
+              </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 space-y-2">
-              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-indigo-300">
-                <Calculator className="w-4 h-4" /> Formel / Schema & Beispiel
+            <div className="p-4 rounded-[22px] bg-[#5e5ce6]/12 border border-[#5e5ce6]/30 space-y-2">
+              <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#a5a3ff]">
+                <Calculator className="w-4 h-4" /> Formel / Schema &amp; Beispiel
               </div>
-              <div className="px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-800 font-mono text-xs text-indigo-200">
-                {lesson.summary.formula}
+              <div className="px-3 py-2 rounded-xl bg-black/50 border border-white/[0.08] font-mono text-xs text-[#e5e5ea]">
+                <GlossaryText text={lesson.summary.formula} subjectShort={subject.short} />
               </div>
-              <p className="text-xs text-slate-300 leading-relaxed">{lesson.summary.example}</p>
+              <p className="text-xs text-[#d1d1d6] leading-relaxed">
+                <BionicText text={lesson.summary.example} enabled={bionicMode} subjectShort={subject.short} />
+              </p>
             </div>
           </div>
 
           <div className="flex justify-end">
             <button
               onClick={() => setStep('quiz')}
-              className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-sm font-bold text-slate-950 cursor-pointer"
+              className="flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold text-black cursor-pointer transition"
               style={{ backgroundColor: subject.color }}
             >
               Jetzt Übungen zu diesem Thema starten <ArrowRight className="w-4 h-4" />

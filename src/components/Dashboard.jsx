@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {
   Flame, Sparkles, Calendar, Play, Headphones, ArrowRight, CheckCircle2,
-  Zap, Clock, Pencil, Layers, Share2, Check, Edit3, FileCheck2, Waves, Radio, Film
+  Zap, Clock, Pencil, Layers, Share2, Check, Edit3, FileCheck2, Waves, Radio, Film, User, BookOpen
 } from 'lucide-react';
 import { SUBJECTS, CATCHUP_PLAN, getAllLessons } from '../data';
 import { FOCUS_SOUNDS } from '../utils/brownNoise';
@@ -31,6 +31,9 @@ export default function Dashboard({
   onOpenSwipe,
   onOpenBlitz,
   onOpenExams,
+  onOpenGlossary,
+  account,
+  onOpenAccount,
   onShareApp,
   sharedToast,
 }) {
@@ -133,6 +136,15 @@ export default function Dashboard({
               <div className="text-[10px] text-[#8e8e93] tabular-nums">{masteryPct} % fertig</div>
             </div>
           </div>
+          {onOpenAccount && (
+            <button
+              onClick={onOpenAccount}
+              className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/[0.12] text-[#f5f5f7] text-xs font-semibold cursor-pointer transition"
+            >
+              <User className="w-3.5 h-3.5 text-[#64d2ff]" />
+              {account ? `${account.username} · Sync` : 'Account & Sync'}
+            </button>
+          )}
           {onShareApp && (
             <button
               onClick={onShareApp}
@@ -162,6 +174,14 @@ export default function Dashboard({
             >
               <FileCheck2 className="w-4 h-4" /> Hard-Mode + Altklausur
             </button>
+            {onOpenGlossary && (
+              <button
+                onClick={onOpenGlossary}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-[#0a84ff]/15 hover:bg-[#0a84ff]/25 border border-[#0a84ff]/35 text-[#64d2ff] font-semibold text-xs cursor-pointer transition"
+              >
+                <BookOpen className="w-3.5 h-3.5" /> Formeln &amp; Abkürzungen
+              </button>
+            )}
             <button
               onClick={onToggleStreamMode}
               className={`inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full border font-medium text-xs cursor-pointer transition ${
