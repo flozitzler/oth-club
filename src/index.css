@@ -104,3 +104,31 @@
   0%, 100% { transform: scale(0.82); opacity: 0.14; }
   45% { transform: scale(1.22); opacity: 0.26; }
 }
+
+/* Official DIN-A4 Print / PDF styling for OTH Altklausuren */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  aside, header, nav, .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .oth-exam-page {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    page-break-after: always;
+    break-after: page;
+    margin: 0 !important;
+    padding: 18mm 18mm !important;
+  }
+  .oth-exam-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
