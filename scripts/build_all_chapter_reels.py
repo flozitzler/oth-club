@@ -187,7 +187,7 @@ def build_lesson_episode(subj: dict, lesson: dict) -> dict:
         diag_title = short_display(s0.get("title") or lesson["title"], 36)
         diag_html = f'<div style="display:flex; flex-direction:column; gap:12px; margin-top:14px;">{rows}</div>'
 
-    punch_word = short_display(lesson["title"].split(":")[0].split("&")[0].strip(), 22)
+    punch_word = short_display(lesson["title"].split(":")[0].split("&")[0].split(",")[0].strip(), 18).rstrip(",.:;-")
     return {
         "id": lesson["id"],
         "series": f"OTH CLUB · {subj['short']} KAPITEL #{lesson['num']}",
@@ -362,8 +362,8 @@ def build_html(ep: dict, timeline: dict) -> str:
   --sans: "Inter", sans-serif;
 }}
 * {{ margin:0; padding:0; box-sizing:border-box; }}
-html, body {{ width:720px; height:1280px; overflow:hidden; background:var(--paper); }}
-#root {{ position:relative; width:1080px; height:1920px; transform:scale(0.666667); transform-origin:top left; overflow:hidden; background:var(--paper); font-family:var(--sans); color:var(--ink); }}
+html, body {{ width:1080px; height:1920px; overflow:hidden; background:var(--paper); }}
+#root {{ position:relative; width:1080px; height:1920px; overflow:hidden; background:var(--paper); font-family:var(--sans); color:var(--ink); }}
 .abs {{ position:absolute; }}
 .paper {{ background:var(--card); border-radius:26px; box-shadow:var(--shadow); }}
 .serif {{ font-family:var(--serif); }}
@@ -399,7 +399,7 @@ html, body {{ width:720px; height:1280px; overflow:hidden; background:var(--pape
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="{total}" data-width="720" data-height="1280">
+<div id="root" data-composition-id="main" data-start="0" data-duration="{total}" data-width="1080" data-height="1920">
   <div id="sky"></div>
   <div id="sun" class="abs"></div>
   <svg id="cloud1" class="abs" style="left:110px; top:370px; opacity:0.85;" width="220" height="90" viewBox="0 0 220 90">
@@ -463,7 +463,7 @@ html, body {{ width:720px; height:1280px; overflow:hidden; background:var(--pape
   <!-- BEAT 4: FULL-BLEED PUNCH SCREEN -->
   <div id="punch-screen">
     <div style="font-size:28px; font-weight:800; letter-spacing:0.18em; color:rgba(255,253,248,0.82);">{ep["punch_label"]}</div>
-    <div id="punch-word" class="serif" style="font-style:italic; font-size:108px; font-weight:700; color:#FFFDF8; margin-top:24px; line-height:1.08;">{ep["punch_word"]}</div>
+    <div id="punch-word" class="serif" style="font-style:italic; font-size:84px; font-weight:700; color:#FFFDF8; margin-top:24px; line-height:1.1; max-width:920px; word-break:break-word;">{ep["punch_word"]}</div>
   </div>
 
   <!-- BEAT 5: FLOS KLAUSUR-TIPP CARD -->
@@ -490,12 +490,6 @@ html, body {{ width:720px; height:1280px; overflow:hidden; background:var(--pape
 
   <audio id="vo" class="clip" src="assets/voice.wav" data-start="0" data-volume="1" data-track-index="20"></audio>
   <audio id="bgm" class="clip" src="assets/bgm.wav" data-start="0" data-duration="{min(total, 42.8)}" data-volume="0.13" data-fade-in="0.6" data-fade-out="1.2" data-track-index="21"></audio>
-  <audio id="sfx1" class="clip" src="assets/sfx/pop.wav" data-start="{t_h1}" data-volume="0.52" data-track-index="22"></audio>
-  <audio id="sfx2" class="clip" src="assets/sfx/stamp.wav" data-start="{t_h3}" data-volume="0.6" data-track-index="23"></audio>
-  <audio id="sfx3" class="clip" src="assets/sfx/whoosh.wav" data-start="{t_d1}" data-volume="0.52" data-track-index="24"></audio>
-  <audio id="sfx4" class="clip" src="assets/sfx/paper.wav" data-start="{t_t1}" data-volume="0.58" data-track-index="25"></audio>
-  <audio id="sfx5" class="clip" src="assets/sfx/ding.wav" data-start="{t_p1}" data-volume="0.58" data-track-index="26"></audio>
-  <audio id="sfx6" class="clip" src="assets/sfx/sparkle.wav" data-start="{t_tip}" data-volume="0.52" data-track-index="27"></audio>
 </div>
 
 <script>
@@ -596,7 +590,7 @@ def render_one_reel(ep_id: str) -> str:
     out_mp4 = OUT_LESSONS / f"{ep_id}-reel.mp4"
     print(f"[RENDER START] {ep_id} -> {out_mp4.name}", flush=True)
     subprocess.run(
-        ["npx", "--yes", "hyperframes@0.9.107", "render", "-o", str(out_mp4), "--fps", "24", "--crf", "27"],
+        ["npx", "--yes", "hyperframes@0.9.107", "render", "-o", str(out_mp4), "--fps", "24", "--crf", "27", "--workers", "4"],
         cwd=str(proj),
         check=True,
     )
@@ -634,7 +628,7 @@ async def main():
             proj = VID_ROOT / ep["id"]
             proj.mkdir(parents=True, exist_ok=True)
             (proj / "hyperframes.json").write_text(
-                json.dumps({"entry": "index.html", "width": 720, "height": 1280, "fps": 24}, indent=2)
+                json.dumps({"entry": "index.html", "width": 1080, "height": 1920, "fps": 24}, indent=2)
             )
             tl = await synth_episode_audio(ep, proj, sem)
             (proj / "index.html").write_text(build_html(ep, tl), encoding="utf-8")
@@ -643,7 +637,7 @@ async def main():
         for ep in target_eps:
             proj = VID_ROOT / ep["id"]
             (proj / "hyperframes.json").write_text(
-                json.dumps({"entry": "index.html", "width": 720, "height": 1280, "fps": 24}, indent=2)
+                json.dumps({"entry": "index.html", "width": 1080, "height": 1920, "fps": 24}, indent=2)
             )
             tl_js = (proj / "assets/timeline.js").read_text(encoding="utf-8")
             tl = json.loads(tl_js.split("window.TIMELINE = ", 1)[1].rstrip(";\n "))
