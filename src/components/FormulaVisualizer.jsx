@@ -1,6 +1,7 @@
 import React from 'react';
 import { Calculator, Compass, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import { getFormulasForLesson } from '../data/glossary';
+import FormulaLab from './FormulaLab';
 
 const ROLE_STYLES = {
   result: 'bg-[#30d158]/20 border-[#30d158]/45 text-[#30d158]',
@@ -53,6 +54,9 @@ export function FormulaCard({ formula }) {
           Kurzform: {formula.equation}
         </div>
       </div>
+
+      {/* Interactive Visual Formula Lab (live sliders, bars & curves) */}
+      <FormulaLab formulaId={formula.id} />
 
       {/* Every Single Variable Explained */}
       <div className="space-y-2">

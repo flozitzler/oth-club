@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Home, Headphones, Zap, GraduationCap, Menu, X, Pencil, Layers, Flame,
   Volume2, VolumeX, Share2, Check, Shield, FileCheck2, Waves, Eye,
-  Maximize2, Minimize2, Radio, BookOpen, User
+  Maximize2, Minimize2, Radio, BookOpen, User, Brain, Sparkles
 } from 'lucide-react';
 import { SUBJECTS, SUBJECT_MAP } from './data';
 import Dashboard from './components/Dashboard';
@@ -16,8 +16,9 @@ import ExamBlitz from './components/ExamBlitz';
 import ExamSimulator from './components/ExamSimulator';
 import PomodoroWidget from './components/PomodoroWidget';
 import AdminPanel from './components/AdminPanel';
-import AmbientBackdrop, { VISUAL_MODES } from './components/AmbientBackdrop';
+import AmbientBackdrop, { VISUAL_MODES, ACCENT_THEMES } from './components/AmbientBackdrop';
 import FormulaGlossaryHub from './components/FormulaGlossaryHub';
+import StudyMethodsHub from './components/StudyMethodsHub';
 import AccountModal from './components/AccountModal';
 import { isSoundEnabled, setSoundEnabled, playLevelUp, triggerConfetti, playFlip } from './utils/soundFx';
 import { FOCUS_SOUNDS, startFocusSound, stopBrownNoise, setBrownNoiseVolume } from './utils/brownNoise';
@@ -98,6 +99,34 @@ export default function App() {
   const [visualMode, setVisualMode] = useState(() => {
     try { return localStorage.getItem('oth_club_visual') || 'off'; } catch { return 'off'; }
   });
+  const [vibeIntensity, setVibeIntensity] = useState(() => {
+    try {
+      const v = parseFloat(localStorage.getItem('oth_club_vibe_intensity'));
+      return Number.isNaN(v) ? 0.85 : v;
+    } catch { return 0.85; }
+  });
+  const [accentId, setAccentId] = useState(() => {
+    try { return localStorage.getItem('oth_club_accent') || 'blue'; } catch { return 'blue'; }
+  });
+  const [largeFont, setLargeFont] = useState(() => {
+    try { return localStorage.getItem('oth_club_large_font') === '1'; } catch { return false; }
+  });
+  const activeAccent = ACCENT_THEMES.find((a) => a.id === accentId) || ACCENT_THEMES[0];
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('oth_club_vibe_intensity', String(vibeIntensity));
+      localStorage.setItem('oth_club_accent', accentId);
+      localStorage.setItem('oth_club_large_font', largeFont ? '1' : '0');
+    } catch {}
+  }, [vibeIntensity, accentId, largeFont]);
+
+  const applyVibeCombo = (visual, sound, accent) => {
+    setVisualMode(visual);
+    if (accent) setAccentId(accent);
+    startFocusSound(sound, soundVol);
+    setFocusSound(sound);
+  };
   const [fidgetCount, setFidgetCount] = useState(0);
   const [streamMode, setStreamMode] = useState(false);
   const [streamMission, setStreamMission] = useState('Klausur-Grind · 7. Semester OTH Regensburg');
@@ -310,6 +339,7 @@ export default function App() {
   const openBlitz = () => { setView({ type: 'blitz' }); setMobileMenu(false); };
   const openExams = () => { setView({ type: 'exams' }); setMobileMenu(false); };
   const openGlossary = () => { setView({ type: 'glossary' }); setMobileMenu(false); };
+  const openMethods = () => { setView({ type: 'methods' }); setMobileMenu(false); };
   const openAdmin = () => {
     if (!account?.isAdmin) return;
     setView({ type: 'admin' });
@@ -423,7 +453,8 @@ export default function App() {
         <nav className="space-y-0.5 text-[13px]">
           {[
             { id: 'dashboard', label: 'Start & Lernplan', icon: Home, onClick: openDashboard },
-            { id: 'glossary', label: 'Formeln & Abkürzungen', icon: BookOpen, badge: 'Lexikon', onClick: openGlossary },
+            { id: 'methods', label: 'Lernmethoden', icon: Brain, badge: '5', onClick: openMethods },
+            { id: 'glossary', label: 'Formeln & Abkürzungen', icon: BookOpen, badge: 'Lab', onClick: openGlossary },
             { id: 'exams', label: 'Altklausuren', icon: FileCheck2, badge: '5', onClick: openExams },
             { id: 'swipe', label: 'Swipe-Karten', icon: Layers, badge: '85+', onClick: openSwipe },
             { id: 'blitz', label: 'Klausur-Sprint', icon: Flame, badge: '3 ❤️', onClick: openBlitz },
@@ -437,9 +468,10 @@ export default function App() {
               <button
                 key={item.id}
                 onClick={item.onClick}
+                style={active ? { backgroundColor: activeAccent.hex, boxShadow: `0 2px 12px ${activeAccent.glow}` } : undefined}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-[11px] font-medium transition cursor-pointer ${
                   active
-                    ? 'bg-[#0a84ff] text-white shadow-[0_2px_10px_rgba(10,132,255,0.35)]'
+                    ? 'text-white'
                     : 'text-[#d1d1d6] hover:bg-white/[0.06] hover:text-white'
                 }`}
               >
@@ -474,25 +506,51 @@ export default function App() {
             </button>
           </div>
 
-          {/* 5 Focus Soundscapes */}
+          {/* 1-Klick Vibe-Combos */}
           <div className="flex flex-wrap gap-1">
-            {FOCUS_SOUNDS.map((s) => {
-              const active = focusSound === s.id;
-              return (
-                <button
-                  key={s.id}
-                  onClick={() => selectFocusSound(s.id)}
-                  title={s.desc}
-                  className={`px-2 py-1 rounded-full text-[11px] font-medium transition cursor-pointer ${
-                    active
-                      ? 'bg-[#0a84ff] text-white shadow-sm'
-                      : 'bg-white/[0.06] text-[#d1d1d6] hover:bg-white/[0.12] hover:text-white'
-                  }`}
-                >
-                  {s.emoji} {s.label}
-                </button>
-              );
-            })}
+            <button
+              onClick={() => applyVibeCombo('embers', 'fireplace', 'amber')}
+              className="px-2 py-1 rounded-full bg-[#ff9f0a]/15 hover:bg-[#ff9f0a]/25 border border-[#ff9f0a]/30 text-[10px] font-semibold text-[#ffd60a] cursor-pointer transition"
+            >
+              🔥 Kamin-Abend
+            </button>
+            <button
+              onClick={() => applyVibeCombo('synth', 'lofi', 'pink')}
+              className="px-2 py-1 rounded-full bg-[#ff375f]/15 hover:bg-[#ff375f]/25 border border-[#ff375f]/30 text-[10px] font-semibold text-[#ff6482] cursor-pointer transition"
+            >
+              🎧 Lo-Fi Nacht
+            </button>
+            <button
+              onClick={() => applyVibeCombo('rain', 'piano', 'cyan')}
+              className="px-2 py-1 rounded-full bg-[#64d2ff]/15 hover:bg-[#64d2ff]/25 border border-[#64d2ff]/30 text-[10px] font-semibold text-[#64d2ff] cursor-pointer transition"
+            >
+              🌧️ Regen+Piano
+            </button>
+          </div>
+
+          {/* 10 Focus Sounds & Lo-Fi / Entspannungsmusik */}
+          <div className="space-y-1 pt-1.5 border-t border-white/[0.07]">
+            <div className="text-[10px] font-semibold text-[#8e8e93]">Sounds &amp; Lernmusik (10)</div>
+            <div className="flex flex-wrap gap-1">
+              {FOCUS_SOUNDS.map((s) => {
+                const active = focusSound === s.id;
+                return (
+                  <button
+                    key={s.id}
+                    onClick={() => selectFocusSound(s.id)}
+                    title={s.desc}
+                    style={active ? { backgroundColor: activeAccent.hex } : undefined}
+                    className={`px-2 py-1 rounded-full text-[10.5px] font-medium transition cursor-pointer ${
+                      active
+                        ? 'text-white shadow-sm'
+                        : 'bg-white/[0.06] text-[#d1d1d6] hover:bg-white/[0.12] hover:text-white'
+                    }`}
+                  >
+                    {s.emoji} {s.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {focusSound && (
@@ -507,28 +565,75 @@ export default function App() {
                 onChange={(e) => handleSoundVol(parseFloat(e.target.value))}
                 className="flex-1 h-1 accent-[#0a84ff] cursor-pointer"
               />
-              <span className="tabular-nums font-medium">{Math.round(soundVol * 180)}%</span>
+              <span className="tabular-nums font-medium">{Math.round(soundVol * 100)}%</span>
             </div>
           )}
 
-          {/* 5 Immersive Visual Modes */}
-          <div className="flex flex-wrap gap-1 pt-2 border-t border-white/[0.07]">
-            {VISUAL_MODES.map((v) => {
-              const active = visualMode === v.id;
-              return (
+          {/* 9 Immersive Visual Vibes + Intensität */}
+          <div className="space-y-1.5 pt-2 border-t border-white/[0.07]">
+            <div className="text-[10px] font-semibold text-[#8e8e93]">Atmosphäre &amp; Vibes (9)</div>
+            <div className="flex flex-wrap gap-1">
+              {VISUAL_MODES.map((v) => {
+                const active = visualMode === v.id;
+                return (
+                  <button
+                    key={v.id}
+                    onClick={() => setVisualMode(v.id)}
+                    title={v.desc}
+                    className={`px-2 py-1 rounded-full text-[10px] font-medium transition cursor-pointer ${
+                      active
+                        ? 'bg-[#5e5ce6] text-white shadow-sm'
+                        : 'bg-white/[0.05] text-[#98989d] hover:bg-white/[0.11] hover:text-white'
+                    }`}
+                  >
+                    {v.emoji} {v.label}
+                  </button>
+                );
+              })}
+            </div>
+            {visualMode !== 'off' && (
+              <div className="flex items-center gap-2 text-[10px] text-[#98989d] pt-0.5">
+                <Sparkles className="w-3 h-3 text-[#ffd60a] shrink-0" />
+                <input
+                  type="range"
+                  min="0.3"
+                  max="1.0"
+                  step="0.05"
+                  value={vibeIntensity}
+                  onChange={(e) => setVibeIntensity(parseFloat(e.target.value))}
+                  className="flex-1 h-1 accent-[#ff9f0a] cursor-pointer"
+                />
+                <span className="tabular-nums">{Math.round(vibeIntensity * 100)}%</span>
+              </div>
+            )}
+          </div>
+
+          {/* Akzentfarbe & Schriftgröße (Customization) */}
+          <div className="flex items-center justify-between gap-2 pt-2 border-t border-white/[0.07]">
+            <div className="flex items-center gap-1.5">
+              {ACCENT_THEMES.map((a) => (
                 <button
-                  key={v.id}
-                  onClick={() => setVisualMode(v.id)}
-                  className={`px-2 py-1 rounded-full text-[10px] font-medium transition cursor-pointer ${
-                    active
-                      ? 'bg-[#5e5ce6] text-white shadow-sm'
-                      : 'bg-white/[0.05] text-[#98989d] hover:bg-white/[0.11] hover:text-white'
+                  key={a.id}
+                  type="button"
+                  title={a.label}
+                  onClick={() => setAccentId(a.id)}
+                  className={`w-4 h-4 rounded-full cursor-pointer transition ${
+                    accentId === a.id ? 'ring-2 ring-white scale-110' : 'opacity-70 hover:opacity-100'
                   }`}
-                >
-                  {v.emoji} {v.label}
-                </button>
-              );
-            })}
+                  style={{ backgroundColor: a.hex }}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setLargeFont((f) => !f)}
+              title="Schriftgröße umschalten"
+              className={`px-2 py-0.5 rounded-full text-[10px] font-semibold cursor-pointer transition ${
+                largeFont ? 'bg-white/20 text-white' : 'bg-white/[0.06] text-[#98989d] hover:text-white'
+              }`}
+            >
+              {largeFont ? 'A+ Groß' : 'Aa Normal'}
+            </button>
           </div>
 
           {/* Marker / Zen / Twitch HUD */}
@@ -601,7 +706,10 @@ export default function App() {
       </div>
 
       <div className="space-y-2.5">
-        <PomodoroWidget onCompleteSprint={(xpBonus) => handleAwardXp(xpBonus)} />
+        <PomodoroWidget
+          onCompleteSprint={(xpBonus) => handleAwardXp(xpBonus)}
+          onOpenMethods={openMethods}
+        />
         <button
           onClick={() => setAccountModalOpen(true)}
           className="w-full py-2.5 px-3 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/[0.1] text-[#f5f5f7] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition"
@@ -635,9 +743,9 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-transparent text-[#f5f5f7] flex relative">
+    <div className={`min-h-screen bg-transparent text-[#f5f5f7] flex relative ${largeFont ? 'text-[16px]' : ''}`}>
       {/* Live Immersive Ambient Backdrop */}
-      <AmbientBackdrop mode={visualMode} />
+      <AmbientBackdrop mode={visualMode} intensity={vibeIntensity} />
 
       {/* macOS Translucent Sidebar (hidden in Zen Mode) */}
       {!tunnelMode && (
@@ -841,6 +949,19 @@ export default function App() {
 
           {view.type === 'blitz' && (
             <ExamBlitz onAwardXp={handleAwardXp} onRecordExercise={handleRecordExercise} />
+          )}
+
+          {view.type === 'methods' && (
+            <StudyMethodsHub
+              completedLessons={state.completedLessons}
+              wrongIds={state.wrongIds}
+              focusSound={focusSound}
+              onSelectFocusSound={selectFocusSound}
+              onAwardXp={handleAwardXp}
+              onOpenLesson={openLesson}
+              onOpenTrainer={openTrainer}
+              onOpenSwipe={openSwipe}
+            />
           )}
 
           {view.type === 'exams' && (
