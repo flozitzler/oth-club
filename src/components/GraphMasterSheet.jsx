@@ -1,0 +1,598 @@
+import React, { useState } from 'react';
+import { Printer, Layers, AlertTriangle, Calculator, ArrowRight, Filter, BookOpen } from 'lucide-react';
+
+/**
+ * Prüfungs-Master-Blatt: Alle klausurrelevanten Graphen & Modelle nebeneinander
+ * mit exakter SVG-Skizze, Wirkungskette, Sonderfällen & zugehörigen Formeln.
+ */
+const GRAPH_CARDS = [
+  // ===================== WP (Wirtschaftspolitik — Prof. Ruddies) =====================
+  {
+    id: 'wp-pigou',
+    subject: 'WP',
+    badge: 'WP · Kap. 1 & 5',
+    title: 'Negative Externalität & Pigou-Steuer',
+    accent: 'emerald',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        <line x1="34" y1="150" x2="262" y2="150" stroke="#94a3b8" strokeWidth="1.8" />
+        <line x1="34" y1="150" x2="34" y2="14" stroke="#94a3b8" strokeWidth="1.8" />
+        <text x="242" y="167" fill="#94a3b8" fontSize="10" fontWeight="700">Menge x</text>
+        <text x="10" y="24" fill="#94a3b8" fontSize="10" fontWeight="700">p</text>
+        {/* Wohlfahrtsverlust-Dreieck exakt zwischen E* (125,77), M (154,95) und MSC(xM) (154,60) */}
+        <polygon points="125,77 154,95 154,60" fill="rgba(251,113,133,0.34)" stroke="#fb7185" strokeWidth="1.2" />
+        {/* Nachfrage D = MSB */}
+        <line x1="50" y1="30" x2="236" y2="146" stroke="#38bdf8" strokeWidth="2.4" />
+        <text x="218" y="135" fill="#7dd3fc" fontSize="9.5" fontWeight="700">D=MSB</text>
+        {/* MPC (privat) */}
+        <line x1="50" y1="138" x2="220" y2="68" stroke="#fbbf24" strokeWidth="2.4" />
+        <text x="222" y="72" fill="#fde68a" fontSize="9.5" fontWeight="700">MPC</text>
+        {/* MSC (sozial = MPC + Pigou) */}
+        <line x1="50" y1="103" x2="220" y2="33" stroke="#34d399" strokeWidth="2.6" />
+        <text x="222" y="37" fill="#6ee7b7" fontSize="9.5" fontWeight="700">MSC</text>
+        {/* Pigou Pfeil */}
+        <line x1="154" y1="93" x2="154" y2="62" stroke="#fb7185" strokeWidth="2" strokeDasharray="3 2" />
+        <text x="159" y="80" fill="#fda4af" fontSize="9" fontWeight="800">t = MEC</text>
+        {/* Punkte M und E* */}
+        <circle cx="154" cy="95" r="4.5" fill="#fbbf24" stroke="#0f172a" strokeWidth="1.5" />
+        <text x="160" y="104" fill="#fde68a" fontSize="10" fontWeight="800">M</text>
+        <circle cx="125" cy="77" r="4.5" fill="#34d399" stroke="#0f172a" strokeWidth="1.5" />
+        <text x="114" y="69" fill="#6ee7b7" fontSize="10" fontWeight="800">E*</text>
+        {/* Projektionen */}
+        <line x1="125" y1="77" x2="125" y2="150" stroke="#34d399" strokeWidth="1" strokeDasharray="3 3" />
+        <line x1="154" y1="95" x2="154" y2="150" stroke="#fbbf24" strokeWidth="1" strokeDasharray="3 3" />
+        <text x="119" y="164" fill="#6ee7b7" fontSize="9.5" fontWeight="700">x*</text>
+        <text x="148" y="164" fill="#fde68a" fontSize="9.5" fontWeight="700">xM</text>
+      </svg>
+    ),
+    chain: [
+      'Unregulierter Markt produziert bei MPC = D (Punkt M: zu viel Menge xM, zu niedriger Preis)',
+      'Externe Kosten MEC verursachen Wohlfahrtsverlust-Dreieck (WLV)',
+      'Pigou-Steuer t = MEC(x*) hebt Angebotskurve auf MSC an',
+      'Neues Gleichgewicht E*: x sinkt auf x*, Preis steigt auf p*, Externalität internalisiert',
+    ],
+    specialCases: [
+      'Coase-Theorem: Ohne Transaktionskosten & klare Eigentumsrechte lösen Private das Problem selbst (unabhängig von Erstverteilung!).',
+      'Zertifikatehandel (EU-ETS): Menge x* fix → Preis bildet sich am Markt (ökologisch treffsicherer als Steuer bei unbekannten Kosten!).',
+      'Pigou-Subvention: Bei positiven Externalitäten (Impfung, Bildung) liegt MSB > MPB → Unterproduktion.',
+    ],
+    formulas: [
+      'MSC = MPC + MEC',
+      'Pigou-Steuer: t* = MEC(x*)',
+      'WLV-Dreieck = ½ · (xM − x*) · MEC',
+    ],
+  },
+  {
+    id: 'wp-phillips',
+    subject: 'WP',
+    badge: 'WP · Kap. 2',
+    title: 'Modifizierte Phillips-Kurve (A → B → C)',
+    accent: 'rose',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        <defs>
+          <marker id="ms-g" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0 1 L8 4 L0 7 z" fill="#34d399" />
+          </marker>
+          <marker id="ms-a" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0 1 L8 4 L0 7 z" fill="#fbbf24" />
+          </marker>
+        </defs>
+        <line x1="34" y1="150" x2="262" y2="150" stroke="#94a3b8" strokeWidth="1.8" />
+        <line x1="34" y1="150" x2="34" y2="14" stroke="#94a3b8" strokeWidth="1.8" />
+        <text x="234" y="167" fill="#94a3b8" fontSize="10" fontWeight="700">AL u</text>
+        <text x="12" y="24" fill="#94a3b8" fontSize="11" fontWeight="700">π</text>
+        {/* Langfristige PK senkrecht bei u*=152 */}
+        <line x1="152" y1="20" x2="152" y2="150" stroke="#fbbf24" strokeWidth="2" strokeDasharray="5 4" />
+        <text x="147" y="164" fill="#fbbf24" fontSize="10" fontWeight="800">u*</text>
+        <text x="157" y="30" fill="#fde68a" fontSize="8.5" fontWeight="700">Langfr. PK</text>
+        {/* PK1 & PK2 */}
+        <path d="M 60 56 Q 108 124 240 136" fill="none" stroke="#38bdf8" strokeWidth="2.5" />
+        <text x="242" y="140" fill="#7dd3fc" fontSize="9.5" fontWeight="800">PK₁</text>
+        <path d="M 60 16 Q 108 84 240 96" fill="none" stroke="#fb7185" strokeWidth="2.5" />
+        <text x="242" y="100" fill="#fda4af" fontSize="9.5" fontWeight="800">PK₂</text>
+        {/* Pfeil A -> B und B -> C */}
+        <path d="M 146 115 Q 112 100 94 82" fill="none" stroke="#34d399" strokeWidth="2.2" markerEnd="url(#ms-g)" />
+        <line x1="94" y1="77" x2="145" y2="77" stroke="#fbbf24" strokeWidth="2.2" markerEnd="url(#ms-a)" />
+        {/* Punkte A(152,117), B(88,77), C(152,77) */}
+        <circle cx="152" cy="117" r="4.5" fill="#38bdf8" stroke="#0f172a" strokeWidth="1.4" />
+        <text x="159" y="122" fill="#e0f2fe" fontSize="10" fontWeight="800">A</text>
+        <circle cx="88" cy="77" r="4.5" fill="#34d399" stroke="#0f172a" strokeWidth="1.4" />
+        <text x="74" y="75" fill="#6ee7b7" fontSize="10" fontWeight="800">B</text>
+        <circle cx="152" cy="77" r="4.5" fill="#fb7185" stroke="#0f172a" strokeWidth="1.4" />
+        <text x="159" y="73" fill="#fda4af" fontSize="10" fontWeight="800">C</text>
+      </svg>
+    ),
+    chain: [
+      'A (Start): Natürliche Arbeitslosigkeit u*, Inflation π₀ = πᵉ',
+      'A → B (AUF PK₁, kurzfristig): Überraschungsinflation π₁ > πᵉ → Reallohn w/p ↓ → Firmen stellen ein (u ↓)',
+      'B → C (SHIFT PK₁ → PK₂, langfristig): Arbeitnehmer merken Kaufkraftverlust → Löhne ↑ → w/p ↑',
+      'C (Ende): Arbeitslosigkeit zurück bei u*, aber Inflation dauerhaft höher (π₁)!',
+    ],
+    specialCases: [
+      'Rationale Erwartungen (Lucas): Politik wird sofort durchschaut → Löhne steigen sofort → Direktsprung A → C (kein kurzfristiger Jobgewinn!).',
+      'Stagflation: Angebotsschock (Öl/Energie) verschiebt PK nach rechts oben → Inflation ↑ UND Arbeitslosigkeit ↑ gleichzeitig.',
+      'Realwert-Falle: Immer durch (1 + π)ᵗ teilen, niemals einfach % abziehen!',
+    ],
+    formulas: [
+      'π = πᵉ − α · (u − u*)',
+      'Realwert = Nominalwert ÷ (1 + π)ᵗ',
+      'Abh. AL-Quote = AL ÷ (Eᵃ + AL) [höchste!]',
+    ],
+  },
+  {
+    id: 'wp-islm',
+    subject: 'WP',
+    badge: 'WP · Kap. 3 & 4',
+    title: 'IS-LM-Modell (Fiskal- vs. Geldpolitik)',
+    accent: 'blue',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        <line x1="34" y1="150" x2="262" y2="150" stroke="#94a3b8" strokeWidth="1.8" />
+        <line x1="34" y1="150" x2="34" y2="14" stroke="#94a3b8" strokeWidth="1.8" />
+        <text x="234" y="167" fill="#94a3b8" fontSize="10" fontWeight="700">BIP Y</text>
+        <text x="12" y="24" fill="#94a3b8" fontSize="10" fontWeight="700">Zins i</text>
+        {/* LM Kurve */}
+        <path d="M 48 134 L 96 134 Q 160 128 232 34" fill="none" stroke="#fbbf24" strokeWidth="2.5" />
+        <text x="235" y="38" fill="#fde68a" fontSize="9.5" fontWeight="800">LM</text>
+        {/* IS0 und IS1 (expansive Fiskalpolitik) */}
+        <line x1="68" y1="30" x2="196" y2="142" stroke="#38bdf8" strokeWidth="2.4" />
+        <text x="188" y="148" fill="#7dd3fc" fontSize="9" fontWeight="800">IS₀</text>
+        <line x1="108" y1="24" x2="236" y2="136" stroke="#34d399" strokeWidth="2.5" />
+        <text x="228" y="144" fill="#6ee7b7" fontSize="9" fontWeight="800">IS₁</text>
+        {/* E0 und E1 */}
+        <circle cx="151" cy="103" r="4.5" fill="#38bdf8" stroke="#0f172a" strokeWidth="1.4" />
+        <text x="135" y="100" fill="#e0f2fe" fontSize="9.5" fontWeight="800">E₀</text>
+        <circle cx="176" cy="83" r="4.5" fill="#34d399" stroke="#0f172a" strokeWidth="1.4" />
+        <text x="183" y="83" fill="#6ee7b7" fontSize="9.5" fontWeight="800">E₁</text>
+        <text x="48" y="126" fill="#fda4af" fontSize="8" fontWeight="700">Liquiditätsfalle</text>
+      </svg>
+    ),
+    chain: [
+      'Expansive Fiskalpolitik (G ↑ / T ↓): IS verschiebt sich nach rechts (IS₀ → IS₁)',
+      'Einkommen Y ↑ → Geldnachfrage Lᵀ ↑ → Zins i ↑',
+      'Höherer Zins verdrängt private Investitionen (Crowding-Out)',
+      'Expansive Geldpolitik (M ↑): LM nach rechts → Zins i ↓ → Investitionen I ↑ → Y ↑',
+    ],
+    specialCases: [
+      'Liquiditätsfalle (flacher LM-Teil, i ≈ 0): Geldpolitik WIRKUNGSLOS („Pushing on a String“), Fiskalpolitik MAXIMAL wirksam (kein Crowding-Out!).',
+      'Klassischer Bereich (senkrechter LM-Teil): Fiskalpolitik führt zu 100 % Crowding-Out, nur Geldpolitik wirkt.',
+      'Investitionsfalle (senkrechte IS): I reagiert nicht auf Zins → Geldpolitik wirkungslos, nur Fiskalpolitik hilft!',
+    ],
+    formulas: [
+      'IS (Gütermarkt): Y = C(Y−T) + I(i) + G',
+      'LM (Geldmarkt): M/P = L(Y, i)',
+      'Staatsausgaben-Mult.: ΔY = [1 / (1−c)] · ΔG',
+    ],
+  },
+  {
+    id: 'wp-asad',
+    subject: 'WP',
+    badge: 'WP · Kap. 3 & 4',
+    title: 'AS-AD-Modell (Nachfrage- vs. Angebotsschock)',
+    accent: 'violet',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        <line x1="34" y1="150" x2="262" y2="150" stroke="#94a3b8" strokeWidth="1.8" />
+        <line x1="34" y1="150" x2="34" y2="14" stroke="#94a3b8" strokeWidth="1.8" />
+        <text x="234" y="167" fill="#94a3b8" fontSize="10" fontWeight="700">BIP Y</text>
+        <text x="12" y="24" fill="#94a3b8" fontSize="10" fontWeight="700">Preis P</text>
+        {/* Y* Potential */}
+        <line x1="150" y1="20" x2="150" y2="150" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 4" />
+        <text x="145" y="164" fill="#cbd5e1" fontSize="9.5" fontWeight="800">Y*</text>
+        {/* AD0 */}
+        <line x1="68" y1="30" x2="226" y2="140" stroke="#38bdf8" strokeWidth="2.5" />
+        <text x="228" y="144" fill="#7dd3fc" fontSize="9.5" fontWeight="800">AD</text>
+        {/* SRAS0 und SRAS1 (Angebotsschock -> Stagflation!) */}
+        <line x1="58" y1="138" x2="228" y2="54" stroke="#34d399" strokeWidth="2.5" />
+        <text x="230" y="58" fill="#6ee7b7" fontSize="9" fontWeight="800">AS₀</text>
+        <line x1="58" y1="104" x2="228" y2="20" stroke="#fb7185" strokeWidth="2.5" />
+        <text x="230" y="24" fill="#fda4af" fontSize="9" fontWeight="800">AS₁</text>
+        {/* E0(150,87) -> E1(120,73) */}
+        <circle cx="150" cy="87" r="4.5" fill="#34d399" stroke="#0f172a" strokeWidth="1.4" />
+        <text x="157" y="96" fill="#6ee7b7" fontSize="9.5" fontWeight="800">E₀</text>
+        <circle cx="122" cy="70" r="4.5" fill="#fb7185" stroke="#0f172a" strokeWidth="1.4" />
+        <text x="104" y="66" fill="#fda4af" fontSize="9.5" fontWeight="800">E₁ (Stagfl.)</text>
+      </svg>
+    ),
+    chain: [
+      'Negativer Angebotsschock (Energie/Löhne ↑): AS verschiebt sich nach links oben (AS₀ → AS₁)',
+      'Preisniveau P steigt UND reales BIP Y sinkt gleichzeitig (= STAGFLATION!)',
+      'Dilemma der Geldpolitik: AD ↑ rettet Jobs, treibt aber P noch höher; AD ↓ bremst P, vertieft aber Rezession',
+      'Nur Angebotspolitik (Produktivität ↑, Bürokratie ↓) verschiebt AS wieder nach rechts unten!',
+    ],
+    specialCases: [
+      'Keynesianischer Bereich (flache AS): AD ↑ erhöht Y stark ohne Inflation.',
+      'Klassischer Bereich (senkrechte AS bei Y*): AD ↑ erzeugt reine Inflation ohne reales Wachstum!',
+      'EZB-Mandat (Art. 127 AEUV): Preisstabilität hat strikten Vorrang vor Beschäftigung.',
+    ],
+    formulas: [
+      'Quantitätsgleichung: M · V = P · Y',
+      'EZB-Ziel: π* = 2 % HVPI (symmetrisch)',
+      'Geldschöpfung: ΔM = ΔZ · (1 / r)',
+    ],
+  },
+  {
+    id: 'wp-laffer-lorenz',
+    subject: 'WP',
+    badge: 'WP · Kap. 4 & 6',
+    title: 'Laffer-Kurve & Lorenz-Kurve (Gini)',
+    accent: 'amber',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        {/* Links: Laffer */}
+        <line x1="20" y1="145" x2="132" y2="145" stroke="#94a3b8" strokeWidth="1.5" />
+        <line x1="20" y1="145" x2="20" y2="25" stroke="#94a3b8" strokeWidth="1.5" />
+        <path d="M 20 145 Q 76 10 128 145" fill="none" stroke="#fbbf24" strokeWidth="2.5" />
+        <line x1="74" y1="78" x2="74" y2="145" stroke="#fbbf24" strokeWidth="1.2" strokeDasharray="3 3" />
+        <circle cx="74" cy="78" r="4" fill="#fbbf24" />
+        <text x="64" y="160" fill="#fde68a" fontSize="9" fontWeight="800">t*</text>
+        <text x="26" y="22" fill="#fde68a" fontSize="9.5" fontWeight="800">Laffer (T)</text>
+        <text x="80" y="74" fill="#fda4af" fontSize="8" fontWeight="700">Prohibitiv!</text>
+        {/* Rechts: Lorenz */}
+        <rect x="160" y="30" width="102" height="115" fill="none" stroke="#475569" strokeWidth="1.2" />
+        <line x1="160" y1="145" x2="262" y2="30" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 3" />
+        <path d="M 160 145 Q 232 135 262 30" fill="rgba(56,189,248,0.22)" stroke="#34d399" strokeWidth="2.5" />
+        <text x="164" y="22" fill="#6ee7b7" fontSize="9.5" fontWeight="800">Lorenz (Gini)</text>
+        <text x="202" y="106" fill="#7dd3fc" fontSize="9" fontWeight="800">Fläche A</text>
+      </svg>
+    ),
+    chain: [
+      'Laffer: Steuersatz 0 % → T = 0; Steuersatz 100 % → kein Leistungsanreiz → T = 0',
+      'Rechts von t* (Prohibitivbereich): Steuersenkung erhöht sogar Steuereinnahmen (Anreize ↑, Schwarzarbeit ↓)',
+      'Lorenz: 45°-Diagonale = perfekte Gleichverteilung (Gini = 0)',
+      'Je stärker der Bauch nach rechts unten durchhängt, desto ungleicher (Gini → 1)',
+    ],
+    specialCases: [
+      'Schuldenbremse (Art. 109/115 GG): Bund max. 0,35 % BIP strukturelle Neuverschuldung; Konjunkturkomponente & Notlagenklausel.',
+      'Maastricht-Kriterien: Max. 3 % Neuverschuldung & max. 60 % Gesamtschuldenstand am BIP.',
+      'Kalte Progression: Höhere Grenzsteuer trotz nur inflationsbedingtem Nominallohnplus.',
+    ],
+    formulas: [
+      'Gini = Fläche A ÷ (Fläche A + B) ∈ [0; 1]',
+      'Steueraufkommen: T = t · Bemessungsgrundlage(t)',
+      'EU-Kriterien: Defizit ≤ 3 % · Schulden ≤ 60 % BIP',
+    ],
+  },
+  // ===================== IUF (Internationale Unternehmensführung) =====================
+  {
+    id: 'iuf-bcg-dupont',
+    subject: 'IUF',
+    badge: 'IUF · Kap. 3 & 6',
+    title: 'BCG-Portfolio-Matrix & DuPont / EVA',
+    accent: 'cyan',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        {/* 2x2 BCG Matrix */}
+        <rect x="44" y="20" width="102" height="62" fill="rgba(52,211,153,0.16)" stroke="#34d399" strokeWidth="1.5" />
+        <rect x="146" y="20" width="102" height="62" fill="rgba(251,191,36,0.16)" stroke="#fbbf24" strokeWidth="1.5" />
+        <rect x="44" y="82" width="102" height="62" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" strokeWidth="1.5" />
+        <rect x="146" y="82" width="102" height="62" fill="rgba(251,113,133,0.16)" stroke="#fb7185" strokeWidth="1.5" />
+        <text x="64" y="48" fill="#6ee7b7" fontSize="11" fontWeight="800">★ STARS</text>
+        <text x="58" y="65" fill="#cbd5e1" fontSize="8.5">Investieren</text>
+        <text x="155" y="48" fill="#fde68a" fontSize="11" fontWeight="800">? QUESTION M.</text>
+        <text x="160" y="65" fill="#cbd5e1" fontSize="8.5">Selektieren</text>
+        <text x="55" y="110" fill="#7dd3fc" fontSize="11" fontWeight="800">💰 CASH COWS</text>
+        <text x="58" y="127" fill="#cbd5e1" fontSize="8.5">Abschöpfen</text>
+        <text x="158" y="110" fill="#fda4af" fontSize="11" fontWeight="800">🐕 POOR DOGS</text>
+        <text x="160" y="127" fill="#cbd5e1" fontSize="8.5">Desinvestieren</text>
+        <text x="8" y="88" fill="#94a3b8" fontSize="9" fontWeight="700" transform="rotate(-90 14 88)">Wachstum ↑</text>
+        <text x="72" y="162" fill="#94a3b8" fontSize="9" fontWeight="700">← Rel. Marktanteil (hoch | niedrig)</text>
+      </svg>
+    ),
+    chain: [
+      'Cash Cows finanzieren mit ihrem Überschuss aussichtsreiche Question Marks',
+      'Erfolgreiche Question Marks werden zu Stars (hohes Wachstum + hoher rel. Marktanteil)',
+      'Wenn Markt reift, werden Stars zu neuen Cash Cows; Verlierer landen bei Poor Dogs',
+      'Finanzsteuerung über EVA: Wert wird nur geschaffen, wenn ROIC > WACC!',
+    ],
+    specialCases: [
+      'BCG-Achsen-Falle: X-Achse (rel. Marktanteil) läuft klassisch von HOCH (links) nach NIEDRIG (rechts)!',
+      'Rel. Marktanteil = eigener Umsatz ÷ Umsatz größter Konkurrent (Trennlinie = 1,0).',
+      'EVA vs. Gewinn: Buchgewinn kann positiv sein, aber EVA negativ, wenn Kapitalkosten (WACC) nicht gedeckt sind!',
+    ],
+    formulas: [
+      'ROI (DuPont) = Umsatzrendite × Kapitalumschlag',
+      'EVA = NOPAT − (NOA × WACC)',
+      'EVA = (ROIC − WACC) × NOA',
+    ],
+  },
+  // ===================== PRM (Projektmanagement) =====================
+  {
+    id: 'prm-evm',
+    subject: 'PRM',
+    badge: 'PRM · Kap. 4 & 5',
+    title: 'Earned Value Management (EVM) & Kritischer Pfad',
+    accent: 'indigo',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        <line x1="34" y1="150" x2="262" y2="150" stroke="#94a3b8" strokeWidth="1.8" />
+        <line x1="34" y1="150" x2="34" y2="14" stroke="#94a3b8" strokeWidth="1.8" />
+        <text x="234" y="167" fill="#94a3b8" fontSize="10" fontWeight="700">Zeit t</text>
+        <text x="10" y="24" fill="#94a3b8" fontSize="10" fontWeight="700">€</text>
+        {/* Stichtag */}
+        <line x1="168" y1="20" x2="168" y2="150" stroke="#94a3b8" strokeWidth="1.4" strokeDasharray="4 4" />
+        <text x="150" y="164" fill="#cbd5e1" fontSize="8.5" fontWeight="700">Stichtag</text>
+        {/* AC (höchste = über Budget!) */}
+        <path d="M 34 150 Q 100 110 168 48" fill="none" stroke="#fb7185" strokeWidth="2.6" />
+        <text x="174" y="50" fill="#fda4af" fontSize="9.5" fontWeight="800">AC (Ist-Kosten)</text>
+        {/* PV (Plan) */}
+        <path d="M 34 150 Q 115 115 236 32" fill="none" stroke="#38bdf8" strokeWidth="2.4" strokeDasharray="5 3" />
+        <text x="238" y="36" fill="#7dd3fc" fontSize="9.5" fontWeight="800">PV</text>
+        {/* EV (Fertigstellungswert, unter PV = Verzug!) */}
+        <path d="M 34 150 Q 108 128 168 96" fill="none" stroke="#34d399" strokeWidth="2.8" />
+        <text x="174" y="100" fill="#6ee7b7" fontSize="9.5" fontWeight="800">EV (Leistung)</text>
+        {/* CV & SV */}
+        <line x1="168" y1="48" x2="168" y2="96" stroke="#fbbf24" strokeWidth="2.2" />
+        <text x="115" y="74" fill="#fde68a" fontSize="8.5" fontWeight="800">CV &lt; 0</text>
+      </svg>
+    ),
+    chain: [
+      'Vergleiche immer EV (geschaffter Wert) gegen AC (ausgegebenes Geld) → Kostenstatus',
+      'Vergleiche EV gegen PV (geplanter Wert bis heute) → Zeitstatus',
+      'CPI < 1 oder CV < 0 ⇒ ÜBER Budget! SPI < 1 oder SV < 0 ⇒ IM VERZUG!',
+      'Netzplan: Kritischer Pfad hat Gesamtpuffer GP = 0 — jede Verzögerung verschiebt das Enddatum!',
+    ],
+    specialCases: [
+      'Merksatz für Open-Book-Klausur: EV steht IMMER vorne (CV = EV − AC, SV = EV − PV, CPI = EV ÷ AC, SPI = EV ÷ PV)!',
+      'EAC-Prognose: Bei unveränderter Effizienz ist das neue Endbudget EAC = BAC ÷ CPI.',
+      'Magisches Dreieck (Zeit · Kosten · Leistung/Qualität): Ein Eck ändern beeinflusst die anderen.',
+    ],
+    formulas: [
+      'CV = EV − AC · CPI = EV ÷ AC',
+      'SV = EV − PV · SPI = EV ÷ PV',
+      'EAC = BAC ÷ CPI · GP = SAZ − FAZ',
+    ],
+  },
+  // ===================== CC (Change & Consulting) =====================
+  {
+    id: 'cc-change-curve',
+    subject: 'CC',
+    badge: 'CC · Kap. 1–4',
+    title: 'Change-Kurve (7 Phasen) & Kotter / ADKAR',
+    accent: 'pink',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        <line x1="24" y1="150" x2="262" y2="150" stroke="#94a3b8" strokeWidth="1.8" />
+        <line x1="24" y1="150" x2="24" y2="16" stroke="#94a3b8" strokeWidth="1.8" />
+        <text x="234" y="167" fill="#94a3b8" fontSize="9.5" fontWeight="700">Zeit</text>
+        <text x="6" y="24" fill="#94a3b8" fontSize="8.5" fontWeight="700">Leistung</text>
+        <path d="M 32 72 Q 56 84 74 62 Q 108 148 148 134 Q 186 116 218 52 Q 238 36 258 34" fill="none" stroke="#f472b6" strokeWidth="3" />
+        <circle cx="44" cy="76" r="3.5" fill="#fbbf24" />
+        <text x="28" y="64" fill="#fde68a" fontSize="8">1 Schock</text>
+        <circle cx="74" cy="62" r="3.5" fill="#38bdf8" />
+        <text x="62" y="52" fill="#7dd3fc" fontSize="8">2 Abwehr</text>
+        <circle cx="136" cy="136" r="4.5" fill="#fb7185" />
+        <text x="108" y="148" fill="#fda4af" fontSize="8.5" fontWeight="800">4 Tal der Tränen</text>
+        <circle cx="204" cy="68" r="3.5" fill="#34d399" />
+        <text x="174" y="62" fill="#6ee7b7" fontSize="8">5–6 Akzeptanz</text>
+        <circle cx="252" cy="35" r="4" fill="#34d399" />
+        <text x="206" y="26" fill="#6ee7b7" fontSize="8.5" fontWeight="800">7 Integration</text>
+      </svg>
+    ),
+    chain: [
+      'Lewin 3 Schritte: Unfreeze (Auftauen) → Move (Verändern) → Refreeze (Verankern)',
+      'Change-Kurve: Schock → Verneinung → Einsicht → Tal der Tränen (Emotionale Akzeptanz!) → Ausprobieren → Erkenntnis → Integration',
+      'ADKAR (Individuum): Awareness → Desire → Knowledge → Ability → Reinforcement',
+      'Kotter 8 Stufen: Dringlichkeit erzeugen → Führungskoalition → Vision → Quick Wins → Kultur verankern',
+    ],
+    specialCases: [
+      'Klausur-Falle Phase 3 vs. 4: Rationale Einsicht reicht NICHT — erst im Tal der Tränen folgt emotionale Akzeptanz!',
+      'Widerstand ist kein Feind, sondern ein Signal für fehlende Information, Angst vor Verlust oder fehlende Beteiligung.',
+      'ADKAR-Engpass: Der niedrigste Wert (Barrier Point) blockiert den gesamten Wandel — Training hilft nichts ohne Desire!',
+    ],
+    formulas: [
+      'Lewin: Unfreeze → Move → Refreeze',
+      'ADKAR = A · D · K · A · R (Min = Engpass!)',
+      'NPS = % Promoters (9–10) − % Detractors (0–6)',
+    ],
+  },
+  // ===================== UPS (Unternehmensplanspiel) =====================
+  {
+    id: 'ups-bep',
+    subject: 'UPS',
+    badge: 'UPS · Kap. 2–5',
+    title: 'Break-Even-Point (Gewinnschwelle) & Cash-Flow',
+    accent: 'amber',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        <line x1="34" y1="150" x2="262" y2="150" stroke="#94a3b8" strokeWidth="1.8" />
+        <line x1="34" y1="150" x2="34" y2="14" stroke="#94a3b8" strokeWidth="1.8" />
+        <text x="234" y="167" fill="#94a3b8" fontSize="10" fontWeight="700">Menge x</text>
+        <text x="10" y="24" fill="#94a3b8" fontSize="10" fontWeight="700">€</text>
+        {/* Fixkosten Kf */}
+        <line x1="34" y1="106" x2="250" y2="106" stroke="#94a3b8" strokeWidth="1.6" strokeDasharray="4 4" />
+        <text x="236" y="102" fill="#cbd5e1" fontSize="9" fontWeight="700">Kf</text>
+        {/* Gesamtkosten K(x) = Kf + kv*x */}
+        <line x1="34" y1="106" x2="250" y2="54" stroke="#fb7185" strokeWidth="2.5" />
+        <text x="230" y="48" fill="#fda4af" fontSize="9.5" fontWeight="800">K(x)</text>
+        {/* Umsatz U(x) = p*x */}
+        <line x1="34" y1="150" x2="236" y2="24" stroke="#34d399" strokeWidth="2.6" />
+        <text x="218" y="22" fill="#6ee7b7" fontSize="9.5" fontWeight="800">U(x)</text>
+        {/* Schnittpunkt BEP exakt: U: y=150 - 0.6238*(x-34), K: y=106 - 0.2407*(x-34) -> dx=44/0.3831=114.9 -> x=149, y=78 */}
+        <circle cx="149" cy="78" r="5" fill="#fbbf24" stroke="#0f172a" strokeWidth="1.5" />
+        <line x1="149" y1="78" x2="149" y2="150" stroke="#fbbf24" strokeWidth="1.3" strokeDasharray="3 3" />
+        <text x="137" y="164" fill="#fde68a" fontSize="9.5" fontWeight="800">xBEP</text>
+        <text x="172" y="64" fill="#6ee7b7" fontSize="9" fontWeight="800">Gewinnzone</text>
+        <text x="64" y="126" fill="#fda4af" fontSize="9" fontWeight="800">Verlustzone</text>
+      </svg>
+    ),
+    chain: [
+      'Jedes verkaufte Stück bringt Deckungsbeitrag db = Preis p − variable Stückkosten kv',
+      'Erst wenn Summe der Deckungsbeiträge alle Fixkosten Kf deckt, ist xBEP erreicht (Gewinn = 0)',
+      'Ab x > xBEP zählt jeder weitere db direkt als operativer Gewinn!',
+      'Cash-Flow-Falle: Hoher Gewinn schützt NICHT vor Insolvenz, wenn Lager voll oder Forderungen unbezahlt sind!',
+    ],
+    specialCases: [
+      'Preisuntergrenzen: Kurzfristig PUG = kv (Hauptsache db ≥ 0); langfristig PUG = volle Stückkosten k.',
+      'Indirekter Cash-Flow: Abschreibungen (AfA) + Rückstellungen ΔRSt werden ZUM Jahresüberschuss ADDIERT (nicht zahlungswirksam!).',
+      'Bestandserhöhung (Lager wächst) bindet Cash → Cash-Flow sinkt trotz schönem Buchgewinn!',
+    ],
+    formulas: [
+      'db = p − kv · xBEP = Kf ÷ (p − kv)',
+      'CF (indirekt) = JÜ + AfA + ΔRSt − ΔUV + ΔVerb',
+      'Umsatz-BEP = Kf ÷ (db / p)',
+    ],
+  },
+];
+
+const ACCENT_STYLES = {
+  emerald: 'border-emerald-500/35 bg-emerald-500/[0.06] text-emerald-300',
+  rose: 'border-rose-500/35 bg-rose-500/[0.06] text-rose-300',
+  blue: 'border-sky-500/35 bg-sky-500/[0.06] text-sky-300',
+  violet: 'border-violet-500/35 bg-violet-500/[0.06] text-violet-300',
+  amber: 'border-amber-500/35 bg-amber-500/[0.06] text-amber-300',
+  cyan: 'border-cyan-500/35 bg-cyan-500/[0.06] text-cyan-300',
+  indigo: 'border-indigo-500/35 bg-indigo-500/[0.06] text-indigo-300',
+  pink: 'border-pink-500/35 bg-pink-500/[0.06] text-pink-300',
+};
+
+export default function GraphMasterSheet({ onOpenGraphTrainer }) {
+  const [filter, setFilter] = useState('ALL');
+  const subjects = ['ALL', 'WP', 'IUF', 'PRM', 'CC', 'UPS'];
+  const visible = filter === 'ALL' ? GRAPH_CARDS : GRAPH_CARDS.filter((c) => c.subject === filter);
+
+  return (
+    <div className="max-w-7xl mx-auto space-y-6 pb-20">
+      {/* Header */}
+      <div className="rounded-3xl bg-gradient-to-br from-[#0f172a] via-[#131c31] to-[#111827] border border-sky-400/25 p-5 sm:p-6 shadow-2xl">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-wider mb-2">
+              <Layers className="w-3.5 h-3.5" /> Prüfungs-Master-Blatt · Alle Graphen nebeneinander
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Graphen, Wirkungsketten, Sonderfälle &amp; Formeln
+            </h1>
+            <p className="text-sm text-slate-300 mt-1 max-w-3xl">
+              Alle klausurrelevanten Kurven &amp; Modelle für <strong>WP, IUF, PRM, CC &amp; UPS</strong> auf einen Blick — perfekt zum Vergleichen vor der Prüfung oder als druckbares DIN-A4-Blatt.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {onOpenGraphTrainer && (
+              <button
+                type="button"
+                onClick={onOpenGraphTrainer}
+                className="px-3.5 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-xs font-bold text-white transition cursor-pointer inline-flex items-center gap-1.5"
+              >
+                <BookOpen className="w-3.5 h-3.5 text-sky-300" /> Zum Zeichen-Trainer
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold transition cursor-pointer inline-flex items-center gap-1.5 shadow-lg shadow-sky-500/25"
+            >
+              <Printer className="w-4 h-4" /> Als DIN-A4 drucken / PDF
+            </button>
+          </div>
+        </div>
+
+        {/* Filter Bar */}
+        <div className="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-white/10">
+          <span className="text-xs font-semibold text-slate-400 inline-flex items-center gap-1 mr-1">
+            <Filter className="w-3.5 h-3.5" /> Fach:
+          </span>
+          {subjects.map((sub) => {
+            const active = filter === sub;
+            const count = sub === 'ALL' ? GRAPH_CARDS.length : GRAPH_CARDS.filter((c) => c.subject === sub).length;
+            return (
+              <button
+                key={sub}
+                type="button"
+                onClick={() => setFilter(sub)}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                  active
+                    ? 'bg-sky-500 text-slate-950 shadow-sm'
+                    : 'bg-white/[0.06] text-slate-300 hover:bg-white/[0.12] hover:text-white'
+                }`}
+              >
+                {sub === 'ALL' ? `Alle (${count})` : `${sub} (${count})`}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Side-by-Side Grid of all Graphs */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        {visible.map((card) => (
+          <article
+            key={card.id}
+            className="rounded-3xl bg-[#0d1424]/95 border border-white/10 p-5 flex flex-col gap-4 shadow-xl break-inside-avoid"
+          >
+            {/* Card Header */}
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border mb-1.5 ${ACCENT_STYLES[card.accent]}`}>
+                  {card.badge}
+                </span>
+                <h2 className="text-lg font-extrabold text-white leading-snug">{card.title}</h2>
+              </div>
+            </div>
+
+            {/* Whiteboard Graph SVG */}
+            <div
+              className="rounded-2xl border border-slate-700/70 p-3 bg-[#090f1d]"
+              style={{
+                backgroundImage: 'radial-gradient(rgba(148,163,184,0.16) 1px, transparent 1px)',
+                backgroundSize: '18px 18px',
+              }}
+            >
+              {card.svg()}
+            </div>
+
+            {/* Wirkungskette */}
+            <div className="rounded-2xl bg-sky-500/[0.07] border border-sky-400/25 p-3.5 space-y-2">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
+                <ArrowRight className="w-3.5 h-3.5" /> Wirkungskette (Schritt für Schritt)
+              </div>
+              <ol className="space-y-1.5">
+                {card.chain.map((step, idx) => (
+                  <li key={idx} className="flex items-start gap-2 text-xs text-slate-200 leading-relaxed">
+                    <span className="shrink-0 w-5 h-5 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200 font-extrabold text-[10px] flex items-center justify-center mt-0.5">
+                      {idx + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            {/* Sonderfälle / Klausur-Fallen */}
+            <div className="rounded-2xl bg-amber-500/[0.08] border border-amber-400/30 p-3.5 space-y-1.5">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                <AlertTriangle className="w-3.5 h-3.5" /> Sonderfälle &amp; Klausur-Fallen
+              </div>
+              <ul className="space-y-1.5">
+                {card.specialCases.map((sc, idx) => (
+                  <li key={idx} className="text-xs text-amber-50/90 leading-relaxed flex items-start gap-2">
+                    <span className="text-amber-400 font-black mt-0.5">▸</span>
+                    <span>{sc}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Formeln */}
+            <div className="rounded-2xl bg-emerald-500/[0.08] border border-emerald-400/25 p-3.5 mt-auto">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5 mb-2">
+                <Calculator className="w-3.5 h-3.5" /> Zugehörige Formeln
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {card.formulas.map((f, idx) => (
+                  <span
+                    key={idx}
+                    className="px-2.5 py-1 rounded-xl bg-slate-950/80 border border-emerald-400/30 text-[11.5px] font-mono font-bold text-emerald-200"
+                  >
+                    {f}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}

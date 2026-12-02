@@ -35,9 +35,6 @@ export default function AnimatedExplainer({
   const [useSubjectFallbackReel, setUseSubjectFallbackReel] = useState(false);
   const [showDeepDiveInVideo, setShowDeepDiveInVideo] = useState(false);
 
-  const deepBlocks = DEEP_DIVE[lesson.id] || [];
-  const activeDeepBlock = deepBlocks[Math.min(deepBlocks.length - 1, computedSceneIdx)] || deepBlocks[0];
-
   const audioRef = useRef(null);
   const videoRef = useRef(null);
 
@@ -46,6 +43,9 @@ export default function AnimatedExplainer({
     manualScene !== null
       ? manualScene
       : Math.min(scenes.length - 1, Math.floor((currentTime / Math.max(1, duration)) * scenes.length));
+
+  const deepBlocks = DEEP_DIVE[lesson.id] || [];
+  const activeDeepBlock = deepBlocks[Math.min(Math.max(0, deepBlocks.length - 1), computedSceneIdx)] || deepBlocks[0];
 
   // Progress inside the current scene (0..1) -> progressive bullet kinetic reveal!
   const sceneLen = Math.max(1, duration / Math.max(1, scenes.length));
@@ -303,22 +303,22 @@ export default function AnimatedExplainer({
             }}
           />
 
-          {/* SimpleClub 2D Whiteboard Motion Stage (Zero Robot Puppet!) */}
+          {/* SimpleClub 2D Whiteboard Motion Stage — 1:1 matching the Reel look (Zero Robot Puppet!) */}
           <div
-            className="relative min-h-[340px] p-6 sm:p-8 flex flex-col justify-between overflow-hidden"
+            className="relative min-h-[380px] p-5 sm:p-7 flex flex-col justify-between overflow-hidden"
             style={{
-              backgroundColor: '#121318',
+              backgroundColor: '#0b1120',
               backgroundImage:
-                'radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px)',
-              backgroundSize: '20px 20px',
+                'radial-gradient(circle at 18% 12%, rgba(56,189,248,0.16), transparent 46%), radial-gradient(circle at 84% 82%, rgba(251,191,36,0.14), transparent 46%), radial-gradient(rgba(148,163,184,0.22) 1.5px, transparent 1.5px)',
+              backgroundSize: '100% 100%, 100% 100%, 22px 22px',
             }}
           >
             <div
-              className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full blur-3xl opacity-20 transition-all duration-700"
+              className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full blur-3xl opacity-15 transition-all duration-700"
               style={{ backgroundColor: subject.color }}
             />
             <div
-              className="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 rounded-full blur-3xl opacity-15"
+              className="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 rounded-full blur-3xl opacity-10"
               style={{ backgroundColor: subject.color }}
             />
 
@@ -394,31 +394,35 @@ export default function AnimatedExplainer({
               </div>
             )}
 
-            {/* Top Scene Bar (SimpleClub Whiteboard Header + Live Voice Bars) */}
-            <div className="relative z-10 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span
-                  className="text-xs font-extrabold px-3 py-1 rounded-full text-slate-950 shadow-sm"
-                  style={{ backgroundColor: subject.color }}
-                >
-                  {scene?.badge || `Szene ${computedSceneIdx + 1}`}
-                </span>
-                <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/[0.06] text-[#d1d1d6] border border-white/[0.08]">
-                  2D Whiteboard-Stil
-                </span>
+            {/* Top HUD matching the SimpleClub Whiteboard Reel */}
+            <div className="relative z-10 space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-sky-400/40 text-[11px] font-extrabold tracking-wider text-sky-100 uppercase">
+                  <span className="w-2 h-2 rounded-full bg-sky-400" />
+                  <span>OTH CLUB · {subject.short} · {scene?.badge || `Szene ${computedSceneIdx + 1}`}</span>
+                </div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-amber-400/40 text-[11px] font-extrabold text-amber-100">
+                  {playing ? (
+                    <div className="flex items-end gap-0.5 h-3" aria-label="2-Host Audio läuft">
+                      <span className="w-1 bg-amber-400 rounded-full animate-pulse h-1.5" />
+                      <span className="w-1 bg-sky-400 rounded-full animate-bounce h-3" />
+                      <span className="w-1 bg-amber-400 rounded-full animate-pulse h-2" />
+                      <span className="w-1 bg-sky-400 rounded-full animate-bounce h-2.5" />
+                    </div>
+                  ) : (
+                    <Volume2 className="w-3.5 h-3.5 text-amber-300" />
+                  )}
+                  <span>🎙️ Max &amp; Lea · {computedSceneIdx + 1}/{scenes.length}</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2.5 text-xs text-slate-300">
-                {playing ? (
-                  <div className="flex items-end gap-0.5 h-3.5" aria-label="Audio läuft">
-                    <span className="w-1 bg-emerald-400 rounded-full animate-pulse h-2" />
-                    <span className="w-1 bg-emerald-400 rounded-full animate-bounce h-3.5" />
-                    <span className="w-1 bg-emerald-400 rounded-full animate-pulse h-2.5" />
-                    <span className="w-1 bg-emerald-400 rounded-full animate-bounce h-3" />
-                  </div>
-                ) : (
-                  <Volume2 className="w-3.5 h-3.5 text-slate-400" />
-                )}
-                <span className="font-mono text-[11px]">Szene {computedSceneIdx + 1} / {scenes.length}</span>
+              <div className="h-1.5 w-full rounded-full bg-slate-800/90 overflow-hidden">
+                <div
+                  className="h-full rounded-full transition-all duration-300"
+                  style={{
+                    width: `${Math.max(4, Math.min(100, (currentTime / Math.max(1, duration)) * 100))}%`,
+                    background: 'linear-gradient(90deg, #38bdf8, #818cf8, #fbbf24)',
+                  }}
+                />
               </div>
             </div>
 
@@ -488,28 +492,50 @@ export default function AnimatedExplainer({
                 </div>
               )}
 
+              {/* Visual Wirkungskette (SimpleClub Step Chain) directly inside the Whiteboard Stage */}
+              {activeDeepBlock?.flow && activeDeepBlock.flow.length > 0 && (
+                <div className="p-3 rounded-2xl bg-slate-900/85 border border-sky-400/30 space-y-1.5">
+                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-sky-300">
+                    ⚡ Wirkungskette / Schrittfolge
+                  </div>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {activeDeepBlock.flow.map((step, idx) => (
+                      <React.Fragment key={idx}>
+                        <span className="px-2.5 py-1 rounded-xl bg-sky-500/15 border border-sky-400/35 text-xs font-bold text-sky-100">
+                          <span className="text-sky-400 mr-1">{idx + 1}.</span>
+                          {step}
+                        </span>
+                        {idx < activeDeepBlock.flow.length - 1 && (
+                          <span className="text-sky-400 font-black text-xs">→</span>
+                        )}
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {/* Vivid SimpleClub Analogy Sticker directly inside the 2D Whiteboard Stage! */}
               {activeDeepBlock?.analogy && (
-                <div className="px-3.5 py-2.5 rounded-xl bg-[#ff9f0a]/12 border border-[#ff9f0a]/35 text-xs sm:text-[13px] text-[#fef3c7] leading-snug">
-                  <strong className="text-[#ffd60a]">🖼️ Bildlich:</strong> {activeDeepBlock.analogy}
+                <div className="px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500/15 to-amber-400/5 border border-amber-400/45 text-xs sm:text-[13px] text-amber-50 leading-snug">
+                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 mb-0.5">
+                    🖼️ Bildlich vorgestellt
+                  </div>
+                  {activeDeepBlock.analogy}
                 </div>
               )}
 
               {scene?.highlight && (visibleBulletCount >= bullets.length || mode === 'simpleclub') && (
-                <div
-                  className="mt-3 px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold text-white"
-                  style={{
-                    backgroundColor: `${subject.color}18`,
-                    borderColor: `${subject.color}55`,
-                  }}
-                >
-                  💡 <BionicText text={scene.highlight} enabled={bionicMode} />
+                <div className="mt-3 px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500/15 to-sky-500/10 border border-emerald-400/45 text-xs sm:text-sm font-bold text-white">
+                  <span className="text-emerald-300 uppercase text-[10px] tracking-wider font-extrabold block mb-0.5">
+                    ★ Klausur-Merksatz
+                  </span>
+                  <BionicText text={scene.highlight} enabled={bionicMode} />
                 </div>
               )}
             </div>
 
-            {/* Subtitle Caption Bar (SimpleClub Bold Key Takeaway) */}
-            <div className="relative z-10 px-4 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800/90 text-xs sm:text-sm font-medium text-slate-200 text-center">
+            {/* Subtitle Caption Bar (SimpleClub High-Contrast Dock) */}
+            <div className="relative z-10 px-4 py-3 rounded-2xl bg-slate-950/92 border border-sky-400/40 text-xs sm:text-sm font-bold text-slate-100 text-center shadow-lg">
               <BionicText text={scene?.caption} enabled={bionicMode} />
             </div>
           </div>

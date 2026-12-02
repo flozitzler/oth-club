@@ -11,6 +11,7 @@ import LessonView from './components/LessonView';
 import PodcastStudio from './components/PodcastStudio';
 import ErrorTrainer from './components/ErrorTrainer';
 import GraphTrainer from './components/GraphTrainer';
+import GraphMasterSheet from './components/GraphMasterSheet';
 import SwipeCards from './components/SwipeCards';
 import ExamBlitz from './components/ExamBlitz';
 import ExamSimulator from './components/ExamSimulator';
@@ -335,6 +336,7 @@ export default function App() {
   const openPodcast = (podcastId = 'wp') => { setView({ type: 'podcasts', podcastId }); setMobileMenu(false); };
   const openTrainer = () => { setView({ type: 'trainer' }); setMobileMenu(false); };
   const openGraphTrainer = () => { setView({ type: 'wp-draw' }); setMobileMenu(false); };
+  const openGraphMaster = () => { setView({ type: 'graph-master' }); setMobileMenu(false); };
   const openSwipe = () => { setView({ type: 'swipe' }); setMobileMenu(false); };
   const openBlitz = () => { setView({ type: 'blitz' }); setMobileMenu(false); };
   const openExams = () => { setView({ type: 'exams' }); setMobileMenu(false); };
@@ -459,6 +461,7 @@ export default function App() {
             { id: 'swipe', label: 'Swipe-Karten', icon: Layers, badge: '85+', onClick: openSwipe },
             { id: 'blitz', label: 'Klausur-Sprint', icon: Flame, badge: '3 ❤️', onClick: openBlitz },
             { id: 'wp-draw', label: 'WP Zeichen-Trainer', icon: Pencil, badge: '9', onClick: openGraphTrainer },
+            { id: 'graph-master', label: 'Graphen-Master-Blatt', icon: Sparkles, badge: 'Alle', onClick: openGraphMaster },
             { id: 'podcasts', label: 'Podcasts (Fahrt)', icon: Headphones, badge: '7', onClick: () => openPodcast('ups-cashflow-special') },
             { id: 'trainer', label: 'Fehler & PRM-Suche', icon: Zap, badge: state.wrongIds.length > 0 ? String(state.wrongIds.length) : null, onClick: openTrainer },
           ].map((item) => {
@@ -944,6 +947,8 @@ export default function App() {
           )}
 
           {view.type === 'wp-draw' && <GraphTrainer onAwardXp={handleAwardXp} />}
+
+          {view.type === 'graph-master' && <GraphMasterSheet onOpenGraphTrainer={openGraphTrainer} />}
 
           {view.type === 'swipe' && <SwipeCards onAwardXp={handleAwardXp} />}
 
