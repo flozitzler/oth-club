@@ -29,6 +29,22 @@
 1. Öffne **[https://flozitzler.github.io/oth-club/](https://flozitzler.github.io/oth-club/)** in Chrome, Edge oder Safari.
 2. Klicke auf **„Als App installieren“** (Desktop-Adressleiste) bzw. **Teilen → „Zum Home-Bildschirm“** (iPhone/Android).
 
+## 🖥️ Mac-App (Electron)
+
+Der Ordner [`desktop/`](desktop/) enthält eine kleine Electron-Hülle, die die Live-Seite in einem eigenen App-Fenster öffnet.
+
+```bash
+cd desktop
+npm install
+npm run dist     # erzeugt dist/OTH-Club-arm64-mac.zip (Apple Silicon) und dist/OTH-Club-x64-mac.zip (Intel)
+```
+
+Die App ist nicht von Apple signiert. Nach dem Entpacken einmal im Terminal ausführen:
+
+```bash
+xattr -cr "OTH Club.app" && codesign --force --deep -s - "OTH Club.app"
+```
+
 ---
 
 ## 🛠️ Lokale Entwicklung

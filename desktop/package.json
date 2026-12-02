@@ -1,0 +1,30 @@
+{
+  "name": "oth-club",
+  "productName": "OTH Club",
+  "version": "1.0.0",
+  "description": "OTH Club – Lern-App (Desktop)",
+  "main": "main.js",
+  "author": "flozitzler",
+  "scripts": {
+    "dist": "electron-builder --mac zip --arm64 --x64 --publish never"
+  },
+  "build": {
+    "appId": "io.github.flozitzler.othclub",
+    "productName": "OTH Club",
+    "files": [
+      "main.js",
+      "offline.html"
+    ],
+    "mac": {
+      "category": "public.app-category.education",
+      "icon": "build/icon.png",
+      "target": "zip",
+      "identity": null
+    },
+    "artifactName": "OTH-Club-${arch}-mac.${ext}"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  }
+}
