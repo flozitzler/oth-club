@@ -4,6 +4,7 @@ import {
   ChevronRight, Volume2, FileText, ExternalLink, Brain, CheckCircle2, Zap
 } from 'lucide-react';
 import BionicText from './BionicText';
+import InteractiveDiagrams from './InteractiveDiagrams';
 import { playCorrect, playWrong } from '../utils/soundFx';
 
 const IS_LOCAL =
@@ -282,14 +283,22 @@ export default function AnimatedExplainer({
             }}
           />
 
-          {/* Kinetic Motion Stage */}
-          <div className="relative min-h-[320px] p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-[#1c1c1e] via-[#141416] to-[#0a0a0c] overflow-hidden">
+          {/* SimpleClub 2D Whiteboard Motion Stage (Zero Robot Puppet!) */}
+          <div
+            className="relative min-h-[340px] p-6 sm:p-8 flex flex-col justify-between overflow-hidden"
+            style={{
+              backgroundColor: '#121318',
+              backgroundImage:
+                'radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px)',
+              backgroundSize: '20px 20px',
+            }}
+          >
             <div
-              className="pointer-events-none absolute -top-20 -right-20 w-72 h-72 rounded-full blur-3xl opacity-20 transition-all duration-700"
+              className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full blur-3xl opacity-20 transition-all duration-700"
               style={{ backgroundColor: subject.color }}
             />
             <div
-              className="pointer-events-none absolute -bottom-24 -left-16 w-64 h-64 rounded-full blur-3xl opacity-15"
+              className="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 rounded-full blur-3xl opacity-15"
               style={{ backgroundColor: subject.color }}
             />
 
@@ -365,17 +374,31 @@ export default function AnimatedExplainer({
               </div>
             )}
 
-            {/* Top Scene Bar */}
+            {/* Top Scene Bar (SimpleClub Whiteboard Header + Live Voice Bars) */}
             <div className="relative z-10 flex items-center justify-between gap-2">
-              <span
-                className="text-xs font-extrabold px-2.5 py-1 rounded-full text-slate-950"
-                style={{ backgroundColor: subject.color }}
-              >
-                {scene?.badge || `Szene ${computedSceneIdx + 1}`}
-              </span>
-              <div className="flex items-center gap-2 text-xs text-slate-400">
-                <Volume2 className={`w-3.5 h-3.5 ${playing ? 'text-emerald-400 animate-pulse' : ''}`} />
-                <span>Szene {computedSceneIdx + 1} / {scenes.length}</span>
+              <div className="flex items-center gap-2">
+                <span
+                  className="text-xs font-extrabold px-3 py-1 rounded-full text-slate-950 shadow-sm"
+                  style={{ backgroundColor: subject.color }}
+                >
+                  {scene?.badge || `Szene ${computedSceneIdx + 1}`}
+                </span>
+                <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/[0.06] text-[#d1d1d6] border border-white/[0.08]">
+                  2D Whiteboard-Stil
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5 text-xs text-slate-300">
+                {playing ? (
+                  <div className="flex items-end gap-0.5 h-3.5" aria-label="Audio läuft">
+                    <span className="w-1 bg-emerald-400 rounded-full animate-pulse h-2" />
+                    <span className="w-1 bg-emerald-400 rounded-full animate-bounce h-3.5" />
+                    <span className="w-1 bg-emerald-400 rounded-full animate-pulse h-2.5" />
+                    <span className="w-1 bg-emerald-400 rounded-full animate-bounce h-3" />
+                  </div>
+                ) : (
+                  <Volume2 className="w-3.5 h-3.5 text-slate-400" />
+                )}
+                <span className="font-mono text-[11px]">Szene {computedSceneIdx + 1} / {scenes.length}</span>
               </div>
             </div>
 
@@ -458,11 +481,18 @@ export default function AnimatedExplainer({
               )}
             </div>
 
-            {/* Subtitle Caption Bar (TikTok / SimpleClub Bold Caption Style) */}
+            {/* Subtitle Caption Bar (SimpleClub Bold Key Takeaway) */}
             <div className="relative z-10 px-4 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800/90 text-xs sm:text-sm font-medium text-slate-200 text-center">
               <BionicText text={scene?.caption} enabled={bionicMode} />
             </div>
           </div>
+
+          {/* Live Interactive Curve / Model right below the SimpleClub Stage if lesson has a diagram! */}
+          {lesson.diagramId && (
+            <div className="p-4 bg-[#0d0e12] border-t border-white/[0.08]">
+              <InteractiveDiagrams diagramId={lesson.diagramId} />
+            </div>
+          )}
 
           {/* Video Controls Bar */}
           <div className="px-4 py-3 bg-[#141416]/95 border-t border-white/[0.08] space-y-2.5">
