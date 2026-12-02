@@ -94,7 +94,7 @@ export default function App() {
   });
   const [tunnelMode, setTunnelMode] = useState(false);
   const [focusSound, setFocusSound] = useState(null);
-  const [soundVol, setSoundVol] = useState(0.24);
+  const [soundVol, setSoundVol] = useState(0.5);
   const [visualMode, setVisualMode] = useState(() => {
     try { return localStorage.getItem('oth_club_visual') || 'off'; } catch { return 'off'; }
   });
@@ -500,8 +500,8 @@ export default function App() {
               <Waves className="w-3.5 h-3.5 shrink-0" />
               <input
                 type="range"
-                min="0.04"
-                max="0.55"
+                min="0.08"
+                max="1.0"
                 step="0.02"
                 value={soundVol}
                 onChange={(e) => handleSoundVol(parseFloat(e.target.value))}
