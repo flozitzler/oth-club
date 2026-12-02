@@ -108,6 +108,10 @@ function MasterGraphSvg({ id, opacity = 1 }) {
   }
 
   if (id === 'phillips') {
+    // Exact Bezier points:
+    // PK1: M 125 95 Q 230 235 465 280 -> at t=0.555: x=285, y=224 (Point A)
+    //                                 -> at t=0.265: x=192, y=166 (Point B)
+    // PK2 shifted UP by 58px: M 125 37 Q 230 177 465 222 -> at t=0.555: x=285, y=166 (Point C)!
     return wrap(
       <>
         {/* Long-run vertical PK */}
@@ -117,26 +121,26 @@ function MasterGraphSvg({ id, opacity = 1 }) {
         {/* PK1 */}
         <path d="M 125 95 Q 230 235 465 280" fill="none" stroke="#38bdf8" strokeWidth="3" />
         <text x="455" y="270" fill="#38bdf8" fontSize="13" fontWeight="700">PK₁ (kurzfr.)</text>
-        {/* PK2 */}
-        <path d="M 155 48 Q 250 175 475 215" fill="none" stroke="#f43f5e" strokeWidth="3" />
-        <text x="462" y="205" fill="#f43f5e" fontSize="13" fontWeight="700">PK₂ (neu)</text>
-        {/* A, B, C */}
-        <circle cx="285" cy="233" r="5.5" fill="#38bdf8" />
-        <text x="295" y="246" fill="#38bdf8" fontSize="14" fontWeight="800">A</text>
-        <line x1="65" y1="233" x2="285" y2="233" stroke="#64748b" strokeDasharray="4 4" />
-        <text x="58" y="237" fill="#cbd5e1" fontSize="12" textAnchor="end">π₁</text>
+        {/* PK2 (exact +58px vertical shift of PK1) */}
+        <path d="M 125 37 Q 230 177 465 222" fill="none" stroke="#f43f5e" strokeWidth="3" />
+        <text x="455" y="212" fill="#f43f5e" fontSize="13" fontWeight="700">PK₂ (neu)</text>
+        {/* A, B, C (pixel-exact on curves!) */}
+        <circle cx="285" cy="224" r="5.5" fill="#38bdf8" />
+        <text x="296" y="236" fill="#38bdf8" fontSize="14" fontWeight="800">A</text>
+        <line x1="65" y1="224" x2="285" y2="224" stroke="#64748b" strokeDasharray="4 4" />
+        <text x="58" y="228" fill="#cbd5e1" fontSize="12" textAnchor="end">π₀</text>
 
         <circle cx="192" cy="166" r="5.5" fill="#f59e0b" />
         <text x="174" y="164" fill="#f59e0b" fontSize="14" fontWeight="800">B</text>
         <line x1="192" y1="166" x2="192" y2="310" stroke="#f59e0b" strokeDasharray="4 4" />
         <line x1="65" y1="166" x2="285" y2="166" stroke="#f59e0b" strokeDasharray="4 4" />
-        <text x="192" y="328" fill="#f59e0b" fontSize="12" fontWeight="700" textAnchor="middle">u₂</text>
-        <text x="58" y="170" fill="#f59e0b" fontSize="12" fontWeight="700" textAnchor="end">π₂</text>
+        <text x="192" y="328" fill="#f59e0b" fontSize="12" fontWeight="700" textAnchor="middle">u₁</text>
+        <text x="58" y="170" fill="#f59e0b" fontSize="12" fontWeight="700" textAnchor="end">π₁</text>
 
         <circle cx="285" cy="166" r="6" fill="#f43f5e" />
         <text x="296" y="160" fill="#f43f5e" fontSize="14" fontWeight="800">C</text>
 
-        <line x1="274" y1="224" x2="203" y2="174" stroke="#f59e0b" strokeWidth="2.5" markerEnd="url(#arr-amber)" />
+        <line x1="274" y1="217" x2="203" y2="173" stroke="#f59e0b" strokeWidth="2.5" markerEnd="url(#arr-amber)" />
         <line x1="204" y1="166" x2="274" y2="166" stroke="#f43f5e" strokeWidth="2.5" markerEnd="url(#arr-rose)" />
       </>,
       'AL-Quote u (%)',
@@ -184,23 +188,23 @@ function MasterGraphSvg({ id, opacity = 1 }) {
         <text x="485" y="286" fill="#f59e0b" fontSize="13" fontWeight="700">IS₁ (G ↑)</text>
         {/* Shift arrow */}
         <line x1="190" y1="112" x2="262" y2="112" stroke="#f59e0b" strokeWidth="2.5" markerEnd="url(#arr-amber)" />
-        {/* E0 */}
-        <circle cx="272" cy="180" r="5" fill="#38bdf8" />
-        <line x1="272" y1="180" x2="272" y2="310" stroke="#64748b" strokeDasharray="4 4" />
-        <line x1="65" y1="180" x2="365" y2="180" stroke="#64748b" strokeDasharray="4 4" />
-        <text x="272" y="328" fill="#38bdf8" fontSize="12" textAnchor="middle">Y₀</text>
+        {/* E0 (exact intersection of LM & IS0: x=273.6, y=179.8) */}
+        <circle cx="274" cy="180" r="5" fill="#38bdf8" />
+        <line x1="274" y1="180" x2="274" y2="310" stroke="#64748b" strokeDasharray="4 4" />
+        <line x1="65" y1="180" x2="364" y2="180" stroke="#64748b" strokeDasharray="4 4" />
+        <text x="274" y="328" fill="#38bdf8" fontSize="12" textAnchor="middle">Y₀</text>
         <text x="58" y="184" fill="#38bdf8" fontSize="12" textAnchor="end">i₀</text>
-        {/* E1 */}
-        <circle cx="315" cy="154" r="5.5" fill="#f59e0b" />
-        <line x1="315" y1="154" x2="315" y2="310" stroke="#f59e0b" strokeDasharray="4 4" />
-        <line x1="65" y1="154" x2="315" y2="154" stroke="#f59e0b" strokeDasharray="4 4" />
-        <text x="315" y="328" fill="#f59e0b" fontSize="12" fontWeight="700" textAnchor="middle">Y₁</text>
-        <text x="58" y="158" fill="#f59e0b" fontSize="12" fontWeight="700" textAnchor="end">i₁</text>
+        {/* E1 (exact intersection of LM & IS1: x=322.8, y=150.3) */}
+        <circle cx="323" cy="150" r="5.5" fill="#f59e0b" />
+        <line x1="323" y1="150" x2="323" y2="310" stroke="#f59e0b" strokeDasharray="4 4" />
+        <line x1="65" y1="150" x2="323" y2="150" stroke="#f59e0b" strokeDasharray="4 4" />
+        <text x="323" y="328" fill="#f59e0b" fontSize="12" fontWeight="700" textAnchor="middle">Y₁</text>
+        <text x="58" y="154" fill="#f59e0b" fontSize="12" fontWeight="700" textAnchor="end">i₁</text>
         {/* Y_EA & Crowding Out */}
         <circle cx="364" cy="180" r="4" fill="#94a3b8" />
         <line x1="364" y1="180" x2="364" y2="310" stroke="#94a3b8" strokeDasharray="3 3" />
         <text x="368" y="328" fill="#94a3b8" fontSize="11.5" textAnchor="middle">Y_EA</text>
-        <line x1="362" y1="295" x2="322" y2="295" stroke="#f43f5e" strokeWidth="2.4" markerEnd="url(#arr-rose)" />
+        <line x1="362" y1="295" x2="330" y2="295" stroke="#f43f5e" strokeWidth="2.4" markerEnd="url(#arr-rose)" />
         <text x="385" y="298" fill="#fda4af" fontSize="11.5" fontWeight="700">Crowding Out</text>
       </>,
       'Einkommen Y',

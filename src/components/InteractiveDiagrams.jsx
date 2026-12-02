@@ -3,9 +3,19 @@ import { Sliders, RotateCcw, Sparkles } from 'lucide-react';
 
 function PigouLab() {
   const [tax, setTax] = useState(0); // 0 to 100% of EGK
+  // Mathematically exact line equations:
+  // Demand D: (65, 45) -> (265, 180) => y = 45 + 0.675 * (x - 65)
+  // Private GK: (65, 180) -> (255, 85) => y = 180 - 0.5 * (x - 65)
+  // Social SGK = GK shifted up by 52px: (65, 128) -> (255, 33) => y = 128 - 0.5 * (x - 65)
+  // Market equilibrium M (tax=0): 45 + 0.675*d = 180 - 0.5*d => d = 135/1.175 = 114.89 => (179.9, 122.6)
+  // Social optimum E* (tax=100):  45 + 0.675*d = 128 - 0.5*d => d =  83/1.175 =  70.64 => (135.6,  92.7)
   const shift = (tax / 100) * 52;
-  const eqX = 195 - (tax / 100) * 37;
-  const eqY = 148 - (tax / 100) * 26;
+  const dEq = (135 - shift) / 1.175;
+  const eqX = 65 + dEq;
+  const eqY = 45 + 0.675 * dEq;
+  const sgkAtEqY = 128 - 0.5 * dEq;
+  const optX = 65 + 83 / 1.175; // 135.64
+  const optY = 45 + 0.675 * (83 / 1.175); // 92.68
 
   return (
     <div className="space-y-3">
@@ -13,7 +23,7 @@ function PigouLab() {
         <div className="text-sm font-semibold text-amber-300">Interaktiv: Pigou-Steuer internalisiert externe Kosten</div>
         <div className="flex items-center gap-2 text-xs">
           <span className="text-slate-400">Steuer t:</span>
-          <input type="range" min="0" max="100" value={tax} onChange={(e) => setTax(+e.target.value)} className="w-32 accent-amber-500" />
+          <input type="range" min="0" max="100" value={tax} onChange={(e) => setTax(+e.target.value)} className="w-32 accent-amber-500 cursor-pointer" />
           <span className="font-mono text-amber-300 w-20">{tax === 100 ? 't = EGK ✓' : `${tax} % EGK`}</span>
         </div>
       </div>
@@ -22,36 +32,37 @@ function PigouLab() {
           {/* Axes */}
           <line x1="40" y1="190" x2="295" y2="190" stroke="#64748b" strokeWidth="1.5" />
           <line x1="40" y1="190" x2="40" y2="20" stroke="#64748b" strokeWidth="1.5" />
-          <text x="292" y="206" fill="#94a3b8" fontSize="11">x (Menge)</text>
+          <text x="292" y="206" fill="#94a3b8" fontSize="11" textAnchor="end">x (Menge)</text>
           <text x="14" y="26" fill="#94a3b8" fontSize="11">p</text>
           {/* Demand */}
           <line x1="65" y1="45" x2="265" y2="180" stroke="#38bdf8" strokeWidth="2.5" />
-          <text x="255" y="170" fill="#38bdf8" fontSize="11" fontWeight="bold">D</text>
+          <text x="255" y="170" fill="#38bdf8" fontSize="11" fontWeight="bold">D (GN)</text>
           {/* Private GK */}
           <line x1="65" y1="180" x2="255" y2="85" stroke="#64748b" strokeWidth="2" strokeDasharray="4 3" />
-          <text x="245" y="102" fill="#94a3b8" fontSize="10">GK (privat)</text>
+          <text x="242" y="101" fill="#94a3b8" fontSize="10">GK (privat)</text>
           {/* Social SGK */}
-          <line x1="65" y1="128" x2="255" y2="33" stroke="#f43f5e" strokeWidth="2" />
-          <text x="235" y="30" fill="#f43f5e" fontSize="10" fontWeight="bold">SGK = GK+EGK</text>
-          {/* Current Shifted Supply */}
+          <line x1="65" y1="128" x2="255" y2="33" stroke="#f43f5e" strokeWidth="2.2" />
+          <text x="200" y="30" fill="#f43f5e" fontSize="10" fontWeight="bold">SGK = GK+EGK</text>
+          {/* Current Shifted Supply (GK + t) */}
           <line x1="65" y1={180 - shift} x2="255" y2={85 - shift} stroke="#f59e0b" strokeWidth="2.8" />
-          {/* Welfare loss triangle shrinks as tax -> 100 */}
+          {/* Exact Welfare Loss Triangle (anchored on E*, current eq, and SGK at eqX!) */}
           {tax < 98 && (
             <polygon
-              points={`158,122 ${eqX},${eqY} ${eqX},${eqY - (1 - tax / 100) * 52}`}
+              points={`${optX.toFixed(1)},${optY.toFixed(1)} ${eqX.toFixed(1)},${eqY.toFixed(1)} ${eqX.toFixed(1)},${sgkAtEqY.toFixed(1)}`}
               fill="#f43f5e"
-              fillOpacity="0.32"
+              fillOpacity="0.34"
             />
           )}
-          {/* Optimum E* */}
-          <circle cx="158" cy="122" r="4.5" fill="#10b981" />
-          <text x="146" y="114" fill="#10b981" fontSize="10" fontWeight="bold">E*</text>
-          {/* Current equilibrium */}
+          {/* Exact Optimum E* (on D ∩ SGK) */}
+          <circle cx={optX} cy={optY} r="4.5" fill="#10b981" />
+          <text x={optX - 16} y={optY - 7} fill="#10b981" fontSize="10.5" fontWeight="bold">E*</text>
+          <line x1={optX} y1={optY} x2={optX} y2="190" stroke="#10b981" strokeDasharray="3 3" strokeWidth="1" opacity="0.65" />
+          {/* Current equilibrium (on D ∩ (GK+t)) */}
           <circle cx={eqX} cy={eqY} r="5.5" fill="#f59e0b" />
-          <line x1={eqX} y1={eqY} x2={eqX} y2="190" stroke="#f59e0b" strokeDasharray="3 3" strokeWidth="1" />
-          <line x1="40" y1={eqY} x2={eqX} y2={eqY} stroke="#f59e0b" strokeDasharray="3 3" strokeWidth="1" />
-          <text x={eqX - 8} y="204" fill="#f59e0b" fontSize="10">{tax === 100 ? 'x*' : 'x_M'}</text>
-          <text x="16" y={eqY + 4} fill="#f59e0b" fontSize="10">{tax === 100 ? 'p*' : 'p_M'}</text>
+          <line x1={eqX} y1={eqY} x2={eqX} y2="190" stroke="#f59e0b" strokeDasharray="3 3" strokeWidth="1.2" />
+          <line x1="40" y1={eqY} x2={eqX} y2={eqY} stroke="#f59e0b" strokeDasharray="3 3" strokeWidth="1.2" />
+          <text x={eqX} y="204" fill="#f59e0b" fontSize="10" fontWeight="bold" textAnchor="middle">{tax === 100 ? 'x*' : 'x_M'}</text>
+          <text x="35" y={eqY + 4} fill="#f59e0b" fontSize="10" fontWeight="bold" textAnchor="end">{tax === 100 ? 'p*' : 'p_M'}</text>
         </svg>
         <div className="space-y-2 text-xs text-slate-300">
           <div className="p-3 rounded-lg bg-slate-900/80 border border-slate-800">
@@ -83,6 +94,10 @@ function PhillipsLab() {
     C: { label: 'B → C (Langfristig)', text: 'Arbeitnehmer merken den Irrtum, fordern Lohnausgleich → Reallohn zurück → PK verschiebt sich nach OBEN auf PK₂! AL zurück bei u*, aber höhere Inflation π₁!' },
     R: { label: 'Rationale Erwartungen', text: 'Wiederholte Programme werden sofort durchschaut → Löhne steigen sofort → Direktsprung A → C ohne jeden Beschäftigungsgewinn!' },
   };
+  // Exact quadratic Bezier points on PK1: M 85 60 Q 150 142 270 166
+  // At t=0.52: x = 0.2304*85 + 0.4992*150 + 0.2704*270 = 167.5, y = 0.2304*60 + 0.4992*142 + 0.2704*166 = 129.6 -> A=(168, 130)
+  // At t=0.22: x = 0.6084*85 + 0.3432*150 + 0.0484*270 = 116.3, y = 0.6084*60 + 0.3432*142 + 0.0484*166 = 93.3  -> B=(116, 93)
+  // PK2 shifted UP by 37px: M 85 23 Q 150 105 270 129 => at x=168, y = 130 - 37 = 93 -> C=(168, 93)! Exact!
 
   return (
     <div className="space-y-3">
@@ -104,41 +119,63 @@ function PhillipsLab() {
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
         <svg viewBox="0 0 320 220" className="w-full rounded-xl bg-slate-900/90 border border-slate-800 p-2">
+          <defs>
+            <marker id="pk-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b" />
+            </marker>
+            <marker id="pk-arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="#f43f5e" />
+            </marker>
+          </defs>
           <line x1="45" y1="185" x2="295" y2="185" stroke="#64748b" strokeWidth="1.5" />
-          <line x1="45" y1="185" x2="45" y2="20" stroke="#64748b" strokeWidth="1.5" />
-          <text x="250" y="203" fill="#94a3b8" fontSize="11">AL-Quote (u)</text>
-          <text x="16" y="28" fill="#94a3b8" fontSize="11">π</text>
-          {/* Long-run vertical PK */}
-          <line x1="170" y1="25" x2="170" y2="185" stroke="#10b981" strokeWidth="2.2" strokeDasharray="5 4" />
-          <text x="176" y="34" fill="#10b981" fontSize="10" fontWeight="bold">PK langfristig</text>
-          <text x="164" y="202" fill="#10b981" fontSize="10">u*</text>
+          <line x1="45" y1="185" x2="45" y2="18" stroke="#64748b" strokeWidth="1.5" />
+          <text x="292" y="203" fill="#94a3b8" fontSize="11" textAnchor="end">AL-Quote (u)</text>
+          <text x="16" y="26" fill="#94a3b8" fontSize="11">π</text>
+          {/* Long-run vertical PK at u* = 168 */}
+          <line x1="168" y1="22" x2="168" y2="185" stroke="#10b981" strokeWidth="2.2" strokeDasharray="5 4" />
+          <text x="174" y="32" fill="#10b981" fontSize="10" fontWeight="bold">PK langfristig</text>
+          <text x="168" y="202" fill="#10b981" fontSize="10" fontWeight="bold" textAnchor="middle">u*</text>
           {/* PK1 */}
-          <path d="M 80 70 Q 145 145 265 170" fill="none" stroke="#38bdf8" strokeWidth="2.5" />
-          <text x="260" y="164" fill="#38bdf8" fontSize="10">PK₁</text>
-          {/* PK2 shifted */}
+          <path d="M 85 60 Q 150 142 270 166" fill="none" stroke="#38bdf8" strokeWidth="2.5" />
+          <text x="266" y="160" fill="#38bdf8" fontSize="10" fontWeight="bold">PK₁</text>
+          {/* PK2 shifted UP by 37px */}
           {(step === 'C' || step === 'R') && (
             <>
-              <path d="M 80 28 Q 145 103 265 128" fill="none" stroke="#f43f5e" strokeWidth="2.5" />
-              <text x="260" y="122" fill="#f43f5e" fontSize="10" fontWeight="bold">PK₂</text>
+              <path d="M 85 23 Q 150 105 270 129" fill="none" stroke="#f43f5e" strokeWidth="2.5" />
+              <text x="266" y="123" fill="#f43f5e" fontSize="10" fontWeight="bold">PK₂</text>
             </>
           )}
-          {/* Points */}
-          <circle cx="170" cy="142" r={step === 'A' ? 6 : 4.5} fill="#38bdf8" />
-          <text x="178" y="148" fill="#e2e8f0" fontSize="11" fontWeight="bold">A</text>
+          {/* Dashed guides */}
+          <line x1="45" y1="130" x2="168" y2="130" stroke="#64748b" strokeDasharray="3 3" strokeWidth="1" />
+          <text x="40" y="134" fill="#94a3b8" fontSize="10" textAnchor="end">π₀</text>
+          {step !== 'A' && (
+            <>
+              <line x1="45" y1="93" x2="168" y2="93" stroke="#f59e0b" strokeDasharray="3 3" strokeWidth="1" />
+              <text x="40" y="97" fill="#f59e0b" fontSize="10" fontWeight="bold" textAnchor="end">π₁</text>
+            </>
+          )}
+          {/* Point A (exact on PK1 & u*) */}
+          <circle cx="168" cy="130" r={step === 'A' ? 6 : 4.5} fill="#38bdf8" />
+          <text x="176" y="136" fill="#e2e8f0" fontSize="11" fontWeight="bold">A</text>
+          {/* Point B (exact on PK1) */}
           {(step === 'B' || step === 'C') && (
             <>
-              <circle cx="115" cy="100" r={step === 'B' ? 6 : 4.5} fill="#f59e0b" />
-              <text x="100" y="96" fill="#f59e0b" fontSize="11" fontWeight="bold">B</text>
+              <circle cx="116" cy="93" r={step === 'B' ? 6 : 4.5} fill="#f59e0b" />
+              <text x="103" y="89" fill="#f59e0b" fontSize="11" fontWeight="bold">B</text>
+              <line x1="116" y1="93" x2="116" y2="185" stroke="#f59e0b" strokeDasharray="3 3" strokeWidth="1" />
+              <text x="116" y="202" fill="#f59e0b" fontSize="10" textAnchor="middle">u₁</text>
+              <line x1="160" y1="125" x2="124" y2="99" stroke="#f59e0b" strokeWidth="2" markerEnd="url(#pk-arr-amber)" />
             </>
           )}
+          {/* Point C (exact on PK2 & u*) */}
           {(step === 'C' || step === 'R') && (
             <>
-              <circle cx="170" cy="100" r="6" fill="#f43f5e" />
-              <text x="178" y="98" fill="#f43f5e" fontSize="11" fontWeight="bold">C</text>
+              <circle cx="168" cy="93" r="6" fill="#f43f5e" />
+              <text x="176" y="90" fill="#f43f5e" fontSize="11" fontWeight="bold">C</text>
             </>
           )}
-          {step === 'C' && <line x1="121" y1="100" x2="162" y2="100" stroke="#f43f5e" strokeWidth="2" markerEnd="url(#arr)" />}
-          {step === 'R' && <line x1="170" y1="136" x2="170" y2="108" stroke="#f43f5e" strokeWidth="2.5" />}
+          {step === 'C' && <line x1="123" y1="93" x2="159" y2="93" stroke="#f43f5e" strokeWidth="2.2" markerEnd="url(#pk-arr-rose)" />}
+          {step === 'R' && <line x1="168" y1="123" x2="168" y2="102" stroke="#f43f5e" strokeWidth="2.4" markerEnd="url(#pk-arr-rose)" />}
         </svg>
         <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2 text-xs">
           <div className="font-bold text-sm text-white">{info[step].label}</div>
@@ -156,13 +193,36 @@ function IslmLab() {
   const [mode, setMode] = useState('normal'); // normal | liq | inv
   const [policy, setPolicy] = useState('none'); // none | fiscal | money
 
-  const isShift = policy === 'fiscal' ? 38 : 0;
-  const lmShift = policy === 'money' ? 38 : 0;
+  const isShift = policy === 'fiscal' ? 40 : 0;
+  const lmShift = policy === 'money' ? 40 : 0;
+
+  // Exact equilibria for all 3 modes:
+  // Normal: IS0 (75,45)->(225,175) y = 45 + (130/150)*(x-75); LM0 (75,175)->(225,45) y = 175 - (130/150)*(x-75)
+  //   E0 = (150, 110). IS+40 -> E1 = (170, 92.7). LM+40 -> E1 = (170, 127.3).
+  // Liq: LM flat at y=150 for x in [55..210]; IS0 intersects y=150 at x = 75 + (105*150/130) = 196.1 -> wait shift IS0 left so both fit cleanly:
+  //   In liq mode use IS0: (65,45)->(195,175) (slope 1): y=150 at x=170; IS1 (+40) at x=210 (still flat LM -> i constant, Y rises full!).
+  // Inv: IS0 vertical at x=150; LM0 (75,175)->(225,45) at x=150 -> y=110.
+  //   IS1 (+40) at x=190 -> y = 175 - (130/150)*(115) = 75.3. LM1 (+40) at x=150 -> y = 175 - (130/150)*(35) = 144.7 (Y unchanged!).
+  let e0 = { x: 150, y: 110 };
+  let e1 = null;
+  if (mode === 'normal') {
+    e0 = { x: 150, y: 110 };
+    if (policy === 'fiscal') e1 = { x: 170, y: 92.7 };
+    if (policy === 'money') e1 = { x: 170, y: 127.3 };
+  } else if (mode === 'liq') {
+    e0 = { x: 155, y: 150 };
+    if (policy === 'fiscal') e1 = { x: 195, y: 150 };
+    if (policy === 'money') e1 = { x: 155, y: 150 };
+  } else if (mode === 'inv') {
+    e0 = { x: 150, y: 110 };
+    if (policy === 'fiscal') e1 = { x: 190, y: 75.3 };
+    if (policy === 'money') e1 = { x: 150, y: 144.7 };
+  }
 
   let summary = 'Wähle Fiskalpolitik (G↑) oder Geldpolitik (M↑) und vergleiche Normalfall, Liquiditätsfalle und Investitionsfalle!';
-  if (mode === 'normal' && policy === 'fiscal') summary = 'G ↑ → IS rechts → Y ↑, L ↑ → i ↑ → I ↓ (teilweises Crowding Out!).';
+  if (mode === 'normal' && policy === 'fiscal') summary = 'G ↑ → IS rechts → Y ↑, L ↑ → i ↑ → I ↓ (teilweises Crowding Out: Y steigt weniger als ohne Zinsanstieg!).';
   if (mode === 'normal' && policy === 'money') summary = 'M ↑ → LM rechts → Geldangebotsüberschuss → i ↓ → I ↑ → Y ↑.';
-  if (mode === 'liq' && policy === 'money') summary = 'LIQUIDITÄTSFALLE (LM waagerecht): Neues Geld versickert in der Spekulationskasse → i bleibt gleich → Geldpolitik WIRKUNGSLOS!';
+  if (mode === 'liq' && policy === 'money') summary = 'LIQUIDITÄTSFALLE (LM waagerecht): Neues Geld versickert in der Spekulationskasse → i bleibt gleich, Y bleibt gleich → Geldpolitik WIRKUNGSLOS!';
   if (mode === 'liq' && policy === 'fiscal') summary = 'LIQUIDITÄTSFALLE: IS rechts → Y steigt VOLL, i bleibt konstant → KEIN Crowding Out!';
   if (mode === 'inv' && policy === 'money') summary = 'INVESTITIONSFALLE (IS senkrecht): LM rechts senkt zwar i, aber I reagiert nicht → Y bleibt gleich → Geldpolitik WIRKUNGSLOS!';
   if (mode === 'inv' && policy === 'fiscal') summary = 'INVESTITIONSFALLE: IS rechts → Y steigt VOLL, i steigt, verdrängt aber nichts (I zinsunelastisch)!';
@@ -209,41 +269,89 @@ function IslmLab() {
         <svg viewBox="0 0 320 220" className="w-full rounded-xl bg-slate-900/90 border border-slate-800 p-2">
           <line x1="40" y1="190" x2="295" y2="190" stroke="#64748b" strokeWidth="1.5" />
           <line x1="40" y1="190" x2="40" y2="20" stroke="#64748b" strokeWidth="1.5" />
-          <text x="282" y="205" fill="#94a3b8" fontSize="11">Y</text>
+          <text x="288" y="205" fill="#94a3b8" fontSize="11" textAnchor="end">Y (BIP)</text>
           <text x="18" y="26" fill="#94a3b8" fontSize="11">i</text>
 
           {/* Base IS */}
           {mode === 'inv' ? (
-            <line x1="150" y1="35" x2="150" y2="180" stroke="#38bdf8" strokeWidth="2.2" opacity={isShift ? 0.45 : 1} />
+            <>
+              <line x1="150" y1="35" x2="150" y2="185" stroke="#38bdf8" strokeWidth="2.4" opacity={isShift ? 0.45 : 1} />
+              <text x="142" y="42" fill="#38bdf8" fontSize="10" textAnchor="end">IS₀</text>
+            </>
+          ) : mode === 'liq' ? (
+            <>
+              <line x1="55" y1="50" x2="180" y2="175" stroke="#38bdf8" strokeWidth="2.4" opacity={isShift ? 0.45 : 1} />
+              <text x="60" y="46" fill="#38bdf8" fontSize="10">IS₀</text>
+            </>
           ) : (
-            <line x1="75" y1="45" x2="225" y2="175" stroke="#38bdf8" strokeWidth="2.2" opacity={isShift ? 0.45 : 1} />
+            <>
+              <line x1="75" y1="45" x2="225" y2="175" stroke="#38bdf8" strokeWidth="2.4" opacity={isShift ? 0.45 : 1} />
+              <text x="215" y="172" fill="#38bdf8" fontSize="10">IS₀</text>
+            </>
           )}
-          <text x="215" y="170" fill="#38bdf8" fontSize="10">IS₀</text>
 
           {/* Shifted IS */}
           {isShift > 0 && (
             mode === 'inv' ? (
-              <line x1={150 + isShift} y1="35" x2={150 + isShift} y2="180" stroke="#f59e0b" strokeWidth="2.8" />
+              <>
+                <line x1={150 + isShift} y1="35" x2={150 + isShift} y2="185" stroke="#f59e0b" strokeWidth="2.8" />
+                <text x={154 + isShift} y="42" fill="#f59e0b" fontSize="10" fontWeight="bold">IS₁</text>
+              </>
+            ) : mode === 'liq' ? (
+              <>
+                <line x1={55 + isShift} y1="50" x2={180 + isShift} y2="175" stroke="#f59e0b" strokeWidth="2.8" />
+                <text x={60 + isShift} y="46" fill="#f59e0b" fontSize="10" fontWeight="bold">IS₁</text>
+              </>
             ) : (
-              <line x1={75 + isShift} y1="45" x2={225 + isShift} y2="175" stroke="#f59e0b" strokeWidth="2.8" />
+              <>
+                <line x1={75 + isShift} y1="45" x2={225 + isShift} y2="175" stroke="#f59e0b" strokeWidth="2.8" />
+                <text x={215 + isShift} y="172" fill="#f59e0b" fontSize="10" fontWeight="bold">IS₁</text>
+              </>
             )
           )}
 
           {/* Base LM */}
           {mode === 'liq' ? (
-            <path d="M 55 150 L 210 150 Q 250 150 275 55" fill="none" stroke="#10b981" strokeWidth="2.2" opacity={lmShift ? 0.45 : 1} />
+            <path d="M 48 150 L 215 150 Q 250 150 278 55" fill="none" stroke="#10b981" strokeWidth="2.4" opacity={lmShift ? 0.45 : 1} />
           ) : (
-            <line x1="75" y1="175" x2="225" y2="45" stroke="#10b981" strokeWidth="2.2" opacity={lmShift ? 0.45 : 1} />
+            <line x1="75" y1="175" x2="225" y2="45" stroke="#10b981" strokeWidth="2.4" opacity={lmShift ? 0.45 : 1} />
           )}
-          <text x="226" y="48" fill="#10b981" fontSize="10">LM₀</text>
+          <text x={mode === 'liq' ? 268 : 226} y="48" fill="#10b981" fontSize="10">LM₀</text>
 
           {/* Shifted LM */}
           {lmShift > 0 && (
             mode === 'liq' ? (
-              <path d="M 55 150 L 245 150 Q 275 150 295 75" fill="none" stroke="#ec4899" strokeWidth="2.8" />
+              <>
+                <path d="M 48 150 L 245 150 Q 272 150 294 82" fill="none" stroke="#ec4899" strokeWidth="2.8" />
+                <text x="278" y="76" fill="#ec4899" fontSize="10" fontWeight="bold">LM₁</text>
+              </>
             ) : (
-              <line x1={75 + lmShift} y1="175" x2={225 + lmShift} y2="45" stroke="#ec4899" strokeWidth="2.8" />
+              <>
+                <line x1={75 + lmShift} y1="175" x2={225 + lmShift} y2="45" stroke="#ec4899" strokeWidth="2.8" />
+                <text x={226 + lmShift} y="48" fill="#ec4899" fontSize="10" fontWeight="bold">LM₁</text>
+              </>
             )
+          )}
+
+          {/* Exact Equilibria E0 & E1 */}
+          <line x1={e0.x} y1={e0.y} x2={e0.x} y2="190" stroke="#64748b" strokeDasharray="3 3" strokeWidth="1" />
+          <line x1="40" y1={e0.y} x2={e0.x} y2={e0.y} stroke="#64748b" strokeDasharray="3 3" strokeWidth="1" />
+          <circle cx={e0.x} cy={e0.y} r="4.5" fill="#38bdf8" />
+          <text x={e0.x} y="204" fill="#38bdf8" fontSize="10" textAnchor="middle">Y₀</text>
+          <text x="35" y={e0.y + 3} fill="#38bdf8" fontSize="10" textAnchor="end">i₀</text>
+
+          {e1 && (
+            <>
+              <line x1={e1.x} y1={e1.y} x2={e1.x} y2="190" stroke="#f59e0b" strokeDasharray="3 3" strokeWidth="1.2" />
+              <line x1="40" y1={e1.y} x2={e1.x} y2={e1.y} stroke="#f59e0b" strokeDasharray="3 3" strokeWidth="1.2" />
+              <circle cx={e1.x} cy={e1.y} r="5.5" fill={policy === 'fiscal' ? '#f59e0b' : '#ec4899'} />
+              {Math.abs(e1.x - e0.x) > 5 && (
+                <text x={e1.x} y="204" fill="#f59e0b" fontSize="10" fontWeight="bold" textAnchor="middle">Y₁</text>
+              )}
+              {Math.abs(e1.y - e0.y) > 5 && (
+                <text x="35" y={e1.y + 3} fill="#f59e0b" fontSize="10" fontWeight="bold" textAnchor="end">i₁</text>
+              )}
+            </>
           )}
         </svg>
         <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2 text-xs">
@@ -262,6 +370,17 @@ function AsadLab() {
   const [horizon, setHorizon] = useState('short');
   const [pol, setPol] = useState('fiscal');
 
+  // Exact AS-AD geometry:
+  // AD0: (75, 45) -> (235, 175) => y = 45 + 0.8125*(x - 75)
+  // AD1 (shifted right +40): (115, 45) -> (275, 175) => y = 45 + 0.8125*(x - 115)
+  // Short-run AS: (75, 175) -> (255, 55) => y = 175 - 0.6667*(x - 75)
+  //   E0 = AD0 ∩ AS_short: 1.4792*(x - 75) = 130 => x = 162.9, y = 116.4
+  //   E_short = AD1 ∩ AS_short: (115-75)*0.8125 = 32.5 => 1.4792*(x-75) = 162.5 => x = 184.9, y = 101.8
+  // Long-run vertical AS at Y* = 162.9:
+  //   E_long = AD1 at x=162.9 => y = 45 + 0.8125*(47.9) = 83.9 (Y stays Y*, P jumps high!)
+  const e0 = { x: 162.9, y: 116.4 };
+  const eNew = horizon === 'short' ? { x: 184.9, y: 101.8 } : { x: 162.9, y: 83.9 };
+
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -274,24 +393,69 @@ function AsadLab() {
           <button onClick={() => setPol('money')} className={`px-2.5 py-1 rounded-lg font-medium cursor-pointer ${pol === 'money' ? 'bg-indigo-500 text-white' : 'bg-slate-800 text-slate-300'}`}>Geld M ↑</button>
         </div>
       </div>
-      <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-        <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-center">
-          <div className="text-slate-400">Reales BIP (Y)</div>
-          <div className={`text-lg font-bold mt-1 ${horizon === 'short' ? 'text-emerald-400' : 'text-amber-300'}`}>
-            {horizon === 'short' ? 'Y ↑ steigt' : 'Y = Y* konstant!'}
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+        <svg viewBox="0 0 320 220" className="w-full rounded-xl bg-slate-900/90 border border-slate-800 p-2">
+          <line x1="40" y1="190" x2="295" y2="190" stroke="#64748b" strokeWidth="1.5" />
+          <line x1="40" y1="190" x2="40" y2="20" stroke="#64748b" strokeWidth="1.5" />
+          <text x="290" y="205" fill="#94a3b8" fontSize="11" textAnchor="end">Y (reales BIP)</text>
+          <text x="15" y="26" fill="#94a3b8" fontSize="11">P</text>
+
+          {/* Long-run vertical AS at Y* */}
+          <line x1={e0.x} y1="25" x2={e0.x} y2="190" stroke="#10b981" strokeWidth={horizon === 'long' ? 2.8 : 1.8} strokeDasharray={horizon === 'long' ? undefined : '5 4'} />
+          <text x={e0.x + 6} y="34" fill="#10b981" fontSize="10" fontWeight="bold">AS lang (Y*)</text>
+
+          {/* Short-run upward AS */}
+          <line x1="75" y1="175" x2="255" y2="55" stroke="#94a3b8" strokeWidth={horizon === 'short' ? 2.6 : 1.5} opacity={horizon === 'short' ? 1 : 0.4} />
+          <text x="242" y="52" fill="#cbd5e1" fontSize="10">AS kurz</text>
+
+          {/* AD0 & AD1 */}
+          <line x1="75" y1="45" x2="235" y2="175" stroke="#38bdf8" strokeWidth="2.2" opacity="0.55" />
+          <text x="72" y="40" fill="#38bdf8" fontSize="10">AD₀</text>
+          <line x1="115" y1="45" x2="275" y2="175" stroke="#f59e0b" strokeWidth="2.8" />
+          <text x="115" y="40" fill="#f59e0b" fontSize="10" fontWeight="bold">AD₁ ({pol === 'fiscal' ? 'G↑' : 'M↑'})</text>
+
+          {/* E0 & E_new */}
+          <circle cx={e0.x} cy={e0.y} r="4.5" fill="#38bdf8" />
+          <line x1="40" y1={e0.y} x2={e0.x} y2={e0.y} stroke="#64748b" strokeDasharray="3 3" strokeWidth="1" />
+          <text x="35" y={e0.y + 4} fill="#38bdf8" fontSize="10" textAnchor="end">P₀</text>
+          <text x={e0.x} y="204" fill="#10b981" fontSize="10" fontWeight="bold" textAnchor="middle">Y*</text>
+
+          <circle cx={eNew.x} cy={eNew.y} r="5.5" fill="#f43f5e" />
+          <line x1="40" y1={eNew.y} x2={eNew.x} y2={eNew.y} stroke="#f43f5e" strokeDasharray="3 3" strokeWidth="1.2" />
+          <text x="35" y={eNew.y + 4} fill="#f43f5e" fontSize="10" fontWeight="bold" textAnchor="end">P₁</text>
+          {horizon === 'short' && (
+            <>
+              <line x1={eNew.x} y1={eNew.y} x2={eNew.x} y2="190" stroke="#f43f5e" strokeDasharray="3 3" strokeWidth="1.2" />
+              <text x={eNew.x + 6} y="204" fill="#f43f5e" fontSize="10" fontWeight="bold" textAnchor="middle">Y₁</text>
+            </>
+          )}
+        </svg>
+
+        <div className="space-y-2.5 text-xs">
+          <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1.5">
+            <div className="flex justify-between">
+              <span className="text-slate-400">Reales BIP (Y):</span>
+              <strong className={horizon === 'short' ? 'text-emerald-400' : 'text-amber-300'}>
+                {horizon === 'short' ? 'Y ↑ steigt (kurzfristig!)' : 'Y = Y* konstant!'}
+              </strong>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-slate-400">Preisniveau (P):</span>
+              <strong className="text-rose-400">P ↑ steigt {horizon === 'long' ? 'stark (proportional)' : 'moderat'}</strong>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-slate-400">Zins (i) &amp; Effekt:</span>
+              <strong className="text-sky-300">
+                {horizon === 'short' && pol === 'fiscal' && 'i ↑ (teilw. Crowding Out)'}
+                {horizon === 'short' && pol === 'money' && 'i ↓ (Expansiv wirkt)'}
+                {horizon === 'long' && pol === 'fiscal' && 'i ↑↑ (100 % Crowding Out!)'}
+                {horizon === 'long' && pol === 'money' && 'i konstant (Geld neutral!)'}
+              </strong>
+            </div>
           </div>
-        </div>
-        <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-center">
-          <div className="text-slate-400">Preisniveau (p)</div>
-          <div className="text-lg font-bold mt-1 text-rose-400">p ↑ steigt {horizon === 'long' ? 'stark' : ''}</div>
-        </div>
-        <div className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-center">
-          <div className="text-slate-400">Zins (i) & Effekt</div>
-          <div className="text-sm font-bold mt-1.5 text-sky-300">
-            {horizon === 'short' && pol === 'fiscal' && 'i ↑ (teilw. Crowding Out)'}
-            {horizon === 'short' && pol === 'money' && 'i ↓ (Expansiv wirkt)'}
-            {horizon === 'long' && pol === 'fiscal' && 'i ↑↑ (100 % Crowding Out!)'}
-            {horizon === 'long' && pol === 'money' && 'i konstant (Geld neutral!)'}
+          <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200">
+            <strong>Ruddies-Synthese:</strong> Kurzfristig wirkt Nachfragepolitik (AD → rechts), langfristig steht AS senkrecht bei Y* — dann steigt nur noch das Preisniveau P!
           </div>
         </div>
       </div>

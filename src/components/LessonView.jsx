@@ -9,6 +9,7 @@ import QuizEngine from './QuizEngine';
 import BionicText from './BionicText';
 import GlossaryText, { LessonGlossaryStrip } from './GlossaryText';
 import FormulaVisualizer from './FormulaVisualizer';
+import DeepDivePanel from './DeepDivePanel';
 
 export default function LessonView({
   subject,
@@ -73,7 +74,7 @@ export default function LessonView({
       <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-full apple-glass">
         {[
           { id: 'video', label: '1. Erklärvideo & Reel', icon: PlayCircle },
-          { id: 'summary', label: '2. Formeln, Spickzettel & Lab', icon: BookOpen },
+          { id: 'summary', label: '2. Deep-Dive, Formeln & Lab', icon: BookOpen },
           { id: 'quiz', label: `3. Übungen (${lesson.exercises.length})`, icon: CheckSquare },
         ].map((tab) => {
           const Icon = tab.icon;
@@ -173,10 +174,13 @@ export default function LessonView({
         </div>
       )}
 
-      {/* STEP 2: VISUAL FORMULAS + SUMMARY + INTERACTIVE LAB */}
+          {/* STEP 2: VISUAL FORMULAS + FULL SLIDE DEEP-DIVE + SUMMARY + INTERACTIVE LAB */}
       {step === 'summary' && (
         <div className="space-y-4 animate-slide-up">
-          {/* Rich Visual Formula Breakdown (Variables + Purpose + Example + Trap) */}
+          {/* Complete Slide-Level Deep Dive (100% of Prof Slides, Tables & Exam Phrases) */}
+          <DeepDivePanel lessonId={lesson.id} subjectShort={subject.short} onAwardXp={onAwardXp} />
+
+          {/* Rich Visual Formula Breakdown + Interactive Labs */}
           <FormulaVisualizer lessonId={lesson.id} />
 
           {lesson.diagramId && <InteractiveDiagrams diagramId={lesson.diagramId} />}
