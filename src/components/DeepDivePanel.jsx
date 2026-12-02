@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { BookMarked, ChevronDown, ChevronUp, CheckCircle2, Quote } from 'lucide-react';
+import { BookMarked, ChevronDown, ChevronUp, CheckCircle2, Quote, Lightbulb, ArrowRight } from 'lucide-react';
 import { DEEP_DIVE } from '../data/deepDive';
 import GlossaryText from './GlossaryText';
 
-export default function DeepDivePanel({ lessonId, subjectShort, onAwardXp }) {
+export default function DeepDivePanel({ lessonId, subjectShort, onAwardXp, compact = false }) {
   const sections = DEEP_DIVE[lessonId] || [];
   const [openIdx, setOpenIdx] = useState(0);
   const [readMap, setReadMap] = useState({});
@@ -19,7 +19,7 @@ export default function DeepDivePanel({ lessonId, subjectShort, onAwardXp }) {
   const readCount = Object.keys(readMap).length;
 
   return (
-    <div className="rounded-[24px] apple-glass p-5 space-y-3.5 border border-[#0a84ff]/25">
+    <div className={`rounded-[24px] apple-glass ${compact ? 'p-4' : 'p-5'} space-y-3.5 border border-[#0a84ff]/25`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-[10px] bg-[#5e5ce6]/20 text-[#a5b4fc] flex items-center justify-center">
@@ -27,15 +27,15 @@ export default function DeepDivePanel({ lessonId, subjectShort, onAwardXp }) {
           </div>
           <div>
             <div className="text-[10px] font-semibold uppercase tracking-wider text-[#a5b4fc]">
-              Vollständiger Vorlesungsstoff · 100 % Folien-Tiefe
+              Bildlicher Deep-Dive · 100 % Folien-Tiefe
             </div>
             <h3 className="text-base font-semibold text-[#f5f5f7]">
-              Deep-Dive: Alle Details, Tabellen &amp; Wirkungsketten
+              Alltagsbilder, Wirkungsketten &amp; alle Folien-Details
             </h3>
           </div>
         </div>
         <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-white/[0.06] text-[#98989d]">
-          {readCount} / {sections.length} Blöcke durchgearbeitet
+          {readCount} / {sections.length} Blöcke abgehakt
         </span>
       </div>
 
@@ -72,17 +72,63 @@ export default function DeepDivePanel({ lessonId, subjectShort, onAwardXp }) {
               </button>
 
               {isOpen && (
-                <div className="px-4 pb-4 pt-1 space-y-3 border-t border-white/[0.06] text-xs sm:text-[13px] text-[#e5e5ea] leading-relaxed">
-                  <ul className="space-y-2 pt-2">
-                    {sec.points.map((pt, pIdx) => (
-                      <li key={pIdx} className="flex items-start gap-2">
-                        <span className="text-[#0a84ff] font-bold mt-0.5">•</span>
-                        <span>
-                          <GlossaryText text={pt} subjectShort={subjectShort} />
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+                <div className="px-4 pb-4 pt-2.5 space-y-3.5 border-t border-white/[0.06] text-xs sm:text-[13px] text-[#e5e5ea] leading-relaxed">
+                  {/* Vivid Visual Everyday Analogy Banner */}
+                  {sec.analogy && (
+                    <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#ff9f0a]/15 via-[#ff9f0a]/8 to-transparent border border-[#ff9f0a]/35 space-y-1">
+                      <div className="text-[10px] font-bold uppercase tracking-wider text-[#ffd60a] flex items-center gap-1.5">
+                        <Lightbulb className="w-3.5 h-3.5" /> Bildlich vorgestellt (Sofort im Kopf!)
+                      </div>
+                      <p className="text-[13px] text-white font-medium leading-snug">{sec.analogy}</p>
+                    </div>
+                  )}
+
+                  {/* Visual Connected Causal Flowchain */}
+                  {sec.flow && sec.flow.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5 p-3 rounded-2xl bg-white/[0.03] border border-white/[0.07]">
+                      {sec.flow.map((stepTxt, fIdx) => (
+                        <React.Fragment key={fIdx}>
+                          <div className="px-2.5 py-1.5 rounded-xl bg-[#0a84ff]/15 border border-[#0a84ff]/35 text-[11.5px] font-semibold text-[#e5e5ea] flex items-center gap-1.5">
+                            <span className="w-4 h-4 rounded-full bg-[#0a84ff] text-white text-[10px] font-bold flex items-center justify-center shrink-0">
+                              {fIdx + 1}
+                            </span>
+                            <span>{stepTxt}</span>
+                          </div>
+                          {fIdx < sec.flow.length - 1 && (
+                            <ArrowRight className="w-3.5 h-3.5 text-[#64d2ff] shrink-0" />
+                          )}
+                        </React.Fragment>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Visual Bullet Cards */}
+                  <div className="grid grid-cols-1 gap-2">
+                    {sec.points.map((pt, pIdx) => {
+                      const colonIdx = pt.indexOf(':');
+                      const hasLead = colonIdx > 0 && colonIdx < 52;
+                      return (
+                        <div
+                          key={pIdx}
+                          className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-start gap-2.5"
+                        >
+                          <span className="w-5 h-5 rounded-lg bg-[#0a84ff]/20 text-[#64d2ff] font-mono text-[10px] font-bold flex items-center justify-center mt-0.5 shrink-0">
+                            {pIdx + 1}
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            {hasLead ? (
+                              <>
+                                <strong className="text-white">{pt.slice(0, colonIdx + 1)}</strong>{' '}
+                                <GlossaryText text={pt.slice(colonIdx + 1).trim()} subjectShort={subjectShort} />
+                              </>
+                            ) : (
+                              <GlossaryText text={pt} subjectShort={subjectShort} />
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
 
                   {sec.table && (
                     <div className="overflow-x-auto rounded-xl border border-white/[0.08]">

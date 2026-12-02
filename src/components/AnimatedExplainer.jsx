@@ -5,6 +5,8 @@ import {
 } from 'lucide-react';
 import BionicText from './BionicText';
 import InteractiveDiagrams from './InteractiveDiagrams';
+import DeepDivePanel from './DeepDivePanel';
+import { DEEP_DIVE } from '../data/deepDive';
 import { playCorrect, playWrong } from '../utils/soundFx';
 
 const IS_LOCAL =
@@ -31,6 +33,10 @@ export default function AnimatedExplainer({
   const [midCheckOpen, setMidCheckOpen] = useState(false);
   const [midCheckPicked, setMidCheckPicked] = useState(null);
   const [useSubjectFallbackReel, setUseSubjectFallbackReel] = useState(false);
+  const [showDeepDiveInVideo, setShowDeepDiveInVideo] = useState(false);
+
+  const deepBlocks = DEEP_DIVE[lesson.id] || [];
+  const activeDeepBlock = deepBlocks[Math.min(deepBlocks.length - 1, computedSceneIdx)] || deepBlocks[0];
 
   const audioRef = useRef(null);
   const videoRef = useRef(null);
@@ -251,18 +257,32 @@ export default function AnimatedExplainer({
           </button>
         </div>
 
-        {/* ELI12 / Alltagshaken Toggle */}
+        {/* ELI12 & Deep-Dive im Video Toggles */}
         {(mode === 'simpleclub' || mode === 'step') && (
-          <button
-            onClick={() => setEli12((e) => !e)}
-            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
-              eli12
-                ? 'bg-[#ff9f0a]/20 border-[#ff9f0a]/50 text-[#ffd60a]'
-                : 'bg-[#1c1c1e]/90 border-white/[0.08] text-[#98989d] hover:text-white'
-            }`}
-          >
-            <Brain className="w-3.5 h-3.5" /> {eli12 ? '💡 Einfach-Modus AN' : '💡 Einfach erklärt (ELI12)'}
-          </button>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {deepBlocks.length > 0 && (
+              <button
+                onClick={() => setShowDeepDiveInVideo((d) => !d)}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
+                  showDeepDiveInVideo
+                    ? 'bg-[#5e5ce6]/25 border-[#5e5ce6]/60 text-[#c7d2fe]'
+                    : 'bg-[#1c1c1e]/90 border-white/[0.08] text-[#98989d] hover:text-white'
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5" /> {showDeepDiveInVideo ? '📚 Deep-Dive im Video AN' : '📚 Deep-Dive im Video'}
+              </button>
+            )}
+            <button
+              onClick={() => setEli12((e) => !e)}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
+                eli12
+                  ? 'bg-[#ff9f0a]/20 border-[#ff9f0a]/50 text-[#ffd60a]'
+                  : 'bg-[#1c1c1e]/90 border-white/[0.08] text-[#98989d] hover:text-white'
+              }`}
+            >
+              <Brain className="w-3.5 h-3.5" /> {eli12 ? '💡 Einfach-Modus AN' : '💡 Einfach erklärt'}
+            </button>
+          </div>
         )}
       </div>
 
@@ -468,6 +488,13 @@ export default function AnimatedExplainer({
                 </div>
               )}
 
+              {/* Vivid SimpleClub Analogy Sticker directly inside the 2D Whiteboard Stage! */}
+              {activeDeepBlock?.analogy && (
+                <div className="px-3.5 py-2.5 rounded-xl bg-[#ff9f0a]/12 border border-[#ff9f0a]/35 text-xs sm:text-[13px] text-[#fef3c7] leading-snug">
+                  <strong className="text-[#ffd60a]">🖼️ Bildlich:</strong> {activeDeepBlock.analogy}
+                </div>
+              )}
+
               {scene?.highlight && (visibleBulletCount >= bullets.length || mode === 'simpleclub') && (
                 <div
                   className="mt-3 px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold text-white"
@@ -491,6 +518,13 @@ export default function AnimatedExplainer({
           {lesson.diagramId && (
             <div className="p-4 bg-[#0d0e12] border-t border-white/[0.08]">
               <InteractiveDiagrams diagramId={lesson.diagramId} />
+            </div>
+          )}
+
+          {/* Optional Full Visual Deep-Dive directly inside Tab 1 when toggled */}
+          {showDeepDiveInVideo && deepBlocks.length > 0 && (
+            <div className="p-4 bg-[#0d0e12] border-t border-white/[0.08]">
+              <DeepDivePanel lessonId={lesson.id} subjectShort={subject.short} onAwardXp={onAwardXp} compact />
             </div>
           )}
 
