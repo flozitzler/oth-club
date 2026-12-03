@@ -100,6 +100,39 @@ export const upsSubject = {
           ],
           answer: 2,
           explanation: 'Der Gewinn/Periodenüberschuss mehrt das Eigenkapital und steht immer auf der Passivseite!'
+        },
+        {
+          id: 'ups-1-q4',
+          type: 'mc',
+          question: 'Die COPYFIX AG kauft eine Fertigungsanlage für 10 MEUR auf Ziel (Kredit). Welcher der 5 Bilanzvorgänge liegt vor?',
+          options: [
+            'Aktivtausch',
+            'Passivtausch',
+            'Bilanzverlängerung (Anlagen +10 auf Aktivseite, Verbindlichkeiten +10 auf Passivseite)',
+            'Bilanzverkürzung'
+          ],
+          answer: 2,
+          explanation: 'Sowohl die Aktivseite (Anlagevermögen +10) als auch die Passivseite (Fremdkapital +10) wachsen → Bilanzverlängerung (erfolgsneutral, kein Aufwand!).'
+        },
+        {
+          id: 'ups-1-q5',
+          type: 'mc',
+          question: 'Die COPYFIX AG tilgt einen Bankkredit über 5 MEUR bar aus der Kasse. Welcher Bilanzvorgang entsteht — und ist das ein Aufwand?',
+          options: [
+            'Bilanzverkürzung (Kasse −5, Bankverbindlichkeiten −5); Auszahlung JA, Aufwand NEIN!',
+            'Aktivtausch; Auszahlung JA, Aufwand JA',
+            'Erfolgswirksamer Aufwand, der das Eigenkapital um 5 MEUR senkt',
+            'Passivtausch ohne Veränderung der Bilanzsumme'
+          ],
+          answer: 0,
+          explanation: 'Kredittilgung ist eine reine Bilanzverkürzung (Auszahlung, aber KEIN Aufwand — nur Zinsen sind Aufwand!).'
+        },
+        {
+          id: 'ups-1-q6',
+          type: 'tf',
+          question: 'Aussage: „Die planmäßige Abschreibung (AfA) einer Maschine um 4 MEUR führt sofort zu einer Auszahlung von 4 MEUR aus der Kasse.“',
+          answer: false,
+          explanation: 'Falsch! Abschreibungen sind unbare Aufwendungen (Aufwand JA → Eigenkapital sinkt; Auszahlung NEIN → Kasse bleibt unverändert; genau deshalb wird AfA im Cash-Flow wieder addiert!).'
         }
       ]
     },
@@ -177,6 +210,46 @@ export const upsSubject = {
           question: 'Aussage: „Bei einer Bestandsminderung im Fertigwarenlager liefert das Umsatzkostenverfahren ein höheres Betriebsergebnis als das Gesamtkostenverfahren.“',
           answer: false,
           explanation: 'Falsch! GKV und UKV liefern IMMER exakt dasselbe Betriebsergebnis – sie unterscheiden sich nur im Ausweis.'
+        },
+        {
+          id: 'ups-2-q4',
+          type: 'calc',
+          question: 'GKV-Vorzeichen-Drill: Umsatz = 120 MEUR, BestandsMINDERUNG Fertigprodukte = 6 MEUR, Material 40, Personal 30, AfA 12, Sonstiges 14. Berechne das Betriebsergebnis (MEUR).',
+          unit: 'MEUR',
+          answer: 18,
+          tolerance: 0.1,
+          hint: 'Im GKV wird eine BestandsMINDERUNG abgezogen (−6)! BE = 120 − 6 − (40+30+12+14).',
+          steps: [
+            'Gesamtleistung = 120 − 6 (Bestandsminderung!) = 114 MEUR',
+            'Gesamtkosten GKV = 40 + 30 + 12 + 14 = 96 MEUR',
+            'Betriebsergebnis = 114 − 96 = 18 MEUR'
+          ]
+        },
+        {
+          id: 'ups-2-q5',
+          type: 'mc',
+          question: 'Wie werden die Gesamtkosten des UKV aus den Gesamtkosten des GKV korrekt übergeleitet?',
+          options: [
+            'Gesamtkosten UKV = Gesamtkosten GKV MINUS Bestandserhöhung (bzw. PLUS Bestandsminderung)',
+            'Gesamtkosten UKV = Gesamtkosten GKV PLUS Bestandserhöhung',
+            'Beide Gesamtkosten sind bei Lagerveränderung immer identisch',
+            'Im UKV werden Abschreibungen komplett weggelassen'
+          ],
+          answer: 0,
+          explanation: 'Was zusätzlich ins Lager produziert wurde (Bestandserhöhung), steckt im GKV in den Kosten, im UKV aber NICHT in den Umsatzkosten → Gesamtkosten UKV = GKV − Bestandserhöhung!'
+        },
+        {
+          id: 'ups-2-q6',
+          type: 'mc',
+          question: 'In der COPYFIX-GuV beträgt EBT = 15 MEUR. Wie hoch sind Steueraufwand (40 %) und Periodenüberschuss?',
+          options: [
+            'Steuer = 4,5 MEUR · PÜ = 10,5 MEUR',
+            'Steuer = 6,0 MEUR · PÜ = 9,0 MEUR',
+            'Steuer = 3,0 MEUR · PÜ = 12,0 MEUR',
+            'Im TOPSIM-Planspiel fallen keine Steuern an'
+          ],
+          answer: 1,
+          explanation: 'TOPSIM-Regel: 40 % Steuern auf positives EBT (0,40 × 15 = 6,0 MEUR) → Periodenüberschuss = 60 % × EBT = 9,0 MEUR.'
         }
       ]
     },
@@ -262,6 +335,40 @@ export const upsSubject = {
           ],
           answer: 1,
           explanation: 'Herstellkosten entstehen für jedes hergestellte Stück (auch fürs Lager); Selbstkosten belasten nur die tatsächlich abgesetzten Einheiten.'
+        },
+        {
+          id: 'ups-3-q4',
+          type: 'calc',
+          question: 'Lager-Bestandsveränderung (Fortsetzung M5): Anfangsbestand 1.000 Stück à 2.000 € (= 2,00 MEUR), Zugang 4.000 Stück à 2.200 € → Ø-Satz = 2.160 €/Stück. Abgang = 3.500 Stück (Endbestand = 1.500 Stück). Wie hoch ist die Bestandsveränderung in MEUR (2 Nachkommastellen)?',
+          unit: 'MEUR',
+          answer: 1.24,
+          tolerance: 0.02,
+          hint: 'Endbestandswert = 1.500 × 2.160 € = 3,24 MEUR → minus Anfangsbestand 2,00 MEUR.',
+          steps: [
+            'Endbestand Menge = 1.000 + 4.000 − 3.500 = 1.500 Stück',
+            'Endbestand Wert = 1.500 × 2.160 € = 3,24 MEUR',
+            'Bestandsveränderung = 3,24 − 2,00 = +1,24 MEUR (Bestandserhöhung!)'
+          ]
+        },
+        {
+          id: 'ups-3-q5',
+          type: 'calc',
+          question: 'Selbstkosten-Schema: Herstellkosten HK = 90 MEUR, Bestandserhöhung = 6 MEUR, F&E = 8 MEUR, Vertrieb = 10 MEUR, Verwaltung = 6 MEUR. Wie hoch sind die Selbstkosten in MEUR?',
+          unit: 'MEUR',
+          answer: 108,
+          tolerance: 0.1,
+          hint: 'Achtung Vorzeichen: HKU = HK MINUS Bestandserhöhung (90 − 6 = 84)! Dann + F&E + Vertrieb + Verwaltung.',
+          steps: [
+            'Herstellkosten des Umsatzes (HKU) = 90 − 6 = 84 MEUR',
+            'Selbstkosten = 84 + 8 (F&E) + 10 (Vertrieb) + 6 (Verwaltung) = 108 MEUR'
+          ]
+        },
+        {
+          id: 'ups-3-q6',
+          type: 'tf',
+          question: 'Aussage: „Eine Bestandserhöhung im Fertigwarenlager wird sowohl im GKV als auch bei der Berechnung der Herstellkosten des Umsatzes (HKU) mit PLUS addiert.“',
+          answer: false,
+          explanation: 'Klassische Vorzeichenfalle! Im GKV wird eine Bestandserhöhung mit PLUS (+) addiert — bei der Überleitung von HK zu HKU wird sie dagegen mit MINUS (−) abgezogen!'
         }
       ]
     },
@@ -613,6 +720,45 @@ export const upsSubject = {
           question: 'Aussage: „Nach Belbin darf jede Person in einem 5-köpfigen Team immer nur exakt eine einzige Teamrolle ausüben, und Schwächen dürfen nicht vorkommen.“',
           answer: false,
           explanation: 'Falsch! Jede Belbin-Rolle hat bewusste „zulässige Schwächen“, und in kleineren Teams übernehmen Personen ganz normal mehrere Rollen gleichzeitig.'
+        },
+        {
+          id: 'ups-6-q4',
+          type: 'mc',
+          question: 'Welche drei Belbin-Teamrollen bilden die KOMMUNIKATIONSORIENTIERTE Gruppe?',
+          options: [
+            'Koordinator, Teamarbeiter, Weichensteller',
+            'Erfinder, Beobachter, Spezialist',
+            'Macher, Umsetzer, Perfektionist',
+            'Produktmanager, Controller, CEO'
+          ],
+          answer: 0,
+          explanation: 'Kommunikationsorientiert (Menschen): Koordinator (Überblick/Delegation), Teamarbeiter (Harmonie), Weichensteller (externe Netzwerke & Chancen).'
+        },
+        {
+          id: 'ups-6-q5',
+          type: 'mc',
+          question: 'Im TOPSIM-Planspiel sinkt der Kassenbestand am Periodenende unter die Mindestkasse von 0,10 MEUR. Was passiert automatisch?',
+          options: [
+            'Das Unternehmen erhält einen zinsfreien Zuschuss vom Staat',
+            'Das System nimmt automatisch einen teuren Überziehungskredit auf, um mindestens 0,10 MEUR Kasse herzustellen — das drückt Gewinn und Aktienkurs!',
+            'Die Produktion wird automatisch verdoppelt',
+            'Alle Kundenrechnungen werden sofort zu 100 % bar bezahlt'
+          ],
+          answer: 1,
+          explanation: 'Mindestkasse 0,10 MEUR im Blick behalten! Ein ungeplanter Überziehungskredit verursacht hohe Strafzinsen — besser vorher gezielt günstigeren kurz-/langfristigen Kredit planen!'
+        },
+        {
+          id: 'ups-6-q6',
+          type: 'mc',
+          question: 'Welches Risiko droht einem TOPSIM-Team, das ausschließlich aus „Erfindern“ und „Weichenstellern“ ohne „Umsetzer“ und „Perfektionist“ besteht?',
+          options: [
+            'Keine neuen Produktideen',
+            'Viele kreative Strategien, aber fehlerhafte Zahleneingaben, verpasste Fristen und mangelnde Detailkontrolle bei Cash-Flow & Kapazitäten',
+            'Zu hohe Disziplin bei der Umsetzung',
+            'Gar kein Risiko, weil kreative Rollen immer genügen'
+          ],
+          answer: 1,
+          explanation: 'Belbin-Kernbotschaft: Erst die Balance aus Wissen (Denken), Handlung (Umsetzer/Perfektionist!) und Kommunikation macht ein Planspiel-Team dauerhaft erfolgreich.'
         }
       ]
     }

@@ -584,7 +584,7 @@ export const MOCK_EXAMS = [
     faculty: 'FACULTY OF BUSINESS STUDIES',
     examTypeLabel: 'Written Exam\nWiSe 2026/27',
     moduleName: 'Corporate Communications',
-    title: 'Altklausur-Simulation: Corporate Communications (EN)',
+    title: 'Past Exam Simulation: Corporate Communications (EN)',
     prof: 'Prof. Dr. Claudia Wörz-Hackenberg',
     examFormat: 'Written Exam (Closed Book · English)',
     examDate: 'WiSe 2026/27 (Exam Period)',

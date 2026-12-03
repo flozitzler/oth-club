@@ -99,6 +99,45 @@ export const prmSubject = {
           question: 'True or False (Stacey Matrix): „When a project sits in the Anarchy zone (far from agreement and far from certainty), Scrum is the recommended standard methodology.“',
           answer: false,
           explanation: 'False! In Anarchy hilft keine PM-Methode – erst muss Klarheit geschaffen werden. Agile gehört in die Complex-Zone.'
+        },
+        {
+          id: 'prm-1-q4',
+          type: 'mc',
+          question: 'What does "Organizational Ambidexterity" mean in Project Management (Topic 1)?',
+          options: [
+            'Running only agile projects across the whole company',
+            'Mastering both Exploit (ongoing operations) and Explore (temporary, unique projects) simultaneously',
+            'Splitting every team into two shifts',
+            'Replacing the Iron Triangle with Scrum'
+          ],
+          answer: 1,
+          explanation: 'Operations = ongoing & repetitive (Exploit); Projects = temporary & unique (Explore). Ambidextrous organizations balance both!'
+        },
+        {
+          id: 'prm-1-q5',
+          type: 'mc',
+          question: 'Which order correctly ranks the PM terminology hierarchy from broadest to most specific?',
+          options: [
+            'Practice > Methodology > Approach',
+            'Approach (e.g. Agile principles) > Methodology (e.g. Scrum) > Practice (e.g. Daily Scrum)',
+            'Methodology > Practice > Approach',
+            'Daily > Approach > Methodology'
+          ],
+          answer: 1,
+          explanation: 'Hierarchie (Topic 2): Approach (übergeordnete Prinzipien) > Methodology (strukturiertes Rahmenwerk wie Scrum) > Practice (einzelne Technik wie Daily oder Burndown).'
+        },
+        {
+          id: 'prm-1-q6',
+          type: 'mc',
+          question: 'In the Stacey Matrix, which project type fits the COMPLICATED zone (moderate agreement & certainty)?',
+          options: [
+            'Exclusively Anarchy — no method works',
+            'Either Traditional OR Agile (or Hybrid) depending on context',
+            'Exclusively pure Scrum without any upfront planning',
+            'Only operations, never projects'
+          ],
+          answer: 1,
+          explanation: 'Klausurfalle: Simple → Traditional · Complicated → Traditional ODER Agile · Complex → Agile · Anarchy → erst Klarheit schaffen!'
         }
       ]
     },
@@ -185,6 +224,39 @@ export const prmSubject = {
           ],
           answer: 2,
           explanation: 'Principle 7: „Working software is the primary measure of progress.“'
+        },
+        {
+          id: 'prm-2-q4',
+          type: 'mc',
+          question: 'What is the exact difference between INCREMENTAL and ITERATIVE delivery?',
+          options: [
+            'Incremental builds finished usable pieces step-by-step; Iterative starts with a rough sketch, tests early, and refines continuously',
+            'Iterative delivers only at the very end; Incremental never tests with users',
+            'Both words are strict synonyms in agile development',
+            'Incremental applies only to Waterfall; Iterative only to Kanban'
+          ],
+          answer: 0,
+          explanation: 'Mona-Lisa-Merkbild: Incremental = fertiges Teilstück für Teilstück; Iterative = erst grobe Skizze, dann Feedback & schrittweise Verfeinerung (Scrum kombiniert beides!).'
+        },
+        {
+          id: 'prm-2-q5',
+          type: 'mc',
+          question: 'How does VUCA 2.0 positively reframe Volatility, Uncertainty, Complexity, and Ambiguity?',
+          options: [
+            'Velocity, Utility, Control, Automation',
+            'Vision, Understanding, Clarity, Agility',
+            'Value, Urgency, Compliance, Authority',
+            'Verification, Unity, Cost, Accuracy'
+          ],
+          answer: 1,
+          explanation: 'VUCA → VUCA 2.0 (Bill George): Volatility → Vision · Uncertainty → Understanding · Complexity → Clarity · Ambiguity → Agility!'
+        },
+        {
+          id: 'prm-2-q6',
+          type: 'tf',
+          question: 'True or False (Agile Manifesto): „Valuing working software over comprehensive documentation means documentation has zero value and should be completely eliminated.“',
+          answer: false,
+          explanation: 'False! Der Abschlusssatz des Agile Manifesto lautet ausdrücklich: „While there is value in the items on the right, we value the items on the left MORE.“'
         }
       ]
     },
@@ -307,6 +379,32 @@ export const prmSubject = {
           ],
           answer: 1,
           explanation: 'Original-Tabelle Folie 9: Velocity = completed work, Sprint-level, historical, future planning · Burndown = remaining work, Daily perspective, current Sprint progress.'
+        },
+        {
+          id: 'prm-3-q7',
+          type: 'mc',
+          question: 'PSM-I / Exam Classic: Who owns and facilitates the Daily Scrum, and what is its maximum timebox?',
+          options: [
+            'The Scrum Master must moderate it for up to 30 minutes',
+            'The Developers own the Daily Scrum (max. 15 minutes); the Scrum Master does NOT need to facilitate it',
+            'The Product Owner assigns tasks to each developer in 15 minutes',
+            'Stakeholders attend and reprioritize the Sprint Backlog daily'
+          ],
+          answer: 1,
+          explanation: 'Scrum Guide 2020: Das Daily Scrum gehört den Developers (15 Min Max-Timebox). Der SM coacht nur bei Bedarf, und Stakeholder schieben NIE Aufgaben direkt ins Sprint Backlog!'
+        },
+        {
+          id: 'prm-3-q8',
+          type: 'mc',
+          question: 'What happens to Product Backlog Items that do NOT meet the Definition of Done (DoD) at the end of a Sprint?',
+          options: [
+            'They are released anyway and patched in a Hardening Sprint',
+            'They are NOT part of the Increment and return to the Product Backlog for the Product Owner to re-order',
+            'They count half toward the team’s Velocity',
+            'The Sprint is automatically extended by 3 days'
+          ],
+          answer: 1,
+          explanation: 'Scrum Guide 2020: Unfertige Items (nicht Done) werden NICHT im Review als Increment präsentiert und gehen zurück ins Product Backlog (kein Sprint 0, kein Hardening Sprint, keine Sprint-Verlängerung!).'
         }
       ]
     },
@@ -395,6 +493,45 @@ export const prmSubject = {
             'Detractors (0–6) = 15 %',
             'NPS = 65 − 15 = +50'
           ]
+        },
+        {
+          id: 'prm-4-q4',
+          type: 'mc',
+          question: 'What do the four letters SCQA stand for in strategic consulting communication (Minto Pyramid)?',
+          options: [
+            'Strategy, Cost, Quality, Action',
+            'Situation, Complication, Question, Answer',
+            'Scope, Control, Quantity, Alignment',
+            'Stakeholders, Culture, Quotas, Audit'
+          ],
+          answer: 1,
+          explanation: 'SCQA (Situation → Complication → Question → Answer) strukturiert Executive Summaries und Consulting-Storylines glasklar!'
+        },
+        {
+          id: 'prm-4-q5',
+          type: 'mc',
+          question: 'How does Kurt Lewin’s 3-step Change Model differ from Prosci’s ADKAR model?',
+          options: [
+            'Lewin (Unfreeze → Change → Refreeze) looks at the ORGANIZATION level; ADKAR (Awareness–Desire–Knowledge–Ability–Reinforcement) diagnoses the INDIVIDUAL level',
+            'ADKAR is an organizational model; Lewin only covers individuals',
+            'Lewin uses a 1–5 scoring survey to find Barrier Points',
+            'Both models reject Force Field Analysis'
+          ],
+          answer: 0,
+          explanation: 'Klausurfalle: Lewin = Organisationsebene (inkl. Driving vs. Restraining Forces); ADKAR (Hiatt/Prosci) = Individuum (erster Score ≤ 3 = Barrier Point!).'
+        },
+        {
+          id: 'prm-4-q6',
+          type: 'mc',
+          question: 'In the BCG Portfolio Matrix, which strategic recommendation matches a "Cash Cow" (high market share, low market growth)?',
+          options: [
+            'Aggressive heavy investment to capture high growth',
+            'Milk / harvest stable cash flows with minimal reinvestment to fund Stars and Question Marks',
+            'Immediate liquidation',
+            'Turn it into a Dog'
+          ],
+          answer: 1,
+          explanation: 'BCG Matrix: Star (invest) · Cash Cow (milk/harvest) · Question Mark (selectively invest or divest) · Dog (liquidate/divest).'
         }
       ]
     },
@@ -498,6 +635,40 @@ export const prmSubject = {
           ],
           answer: 2,
           explanation: 'Supportive = on demand; Controlling = mandatory + Reviews; Directive = weist zusätzlich PMs zu.'
+        },
+        {
+          id: 'prm-5-q5',
+          type: 'calc',
+          question: 'Earned Value Prognose (EAC): Ein Projekt hat BAC = 100.000 €. Aktuell liegt EV = 40.000 € und AC = 50.000 € (CPI = 0,80). Wie hoch ist der prognostizierte Endkostenwert EAC (= BAC / CPI) in Euro?',
+          unit: '€',
+          answer: 125000,
+          tolerance: 50,
+          hint: 'CPI = EV / AC = 40.000 / 50.000 = 0,80 → EAC = BAC / CPI = 100.000 / 0,80.',
+          steps: [
+            'CPI = EV / AC = 40.000 / 50.000 = 0,80',
+            'EAC = BAC / CPI = 100.000 / 0,80 = 125.000 €',
+            'Restkosten ETC = EAC − AC = 125.000 − 50.000 = 75.000 €'
+          ]
+        },
+        {
+          id: 'prm-5-q6',
+          type: 'mc',
+          question: 'In Traffic-Light Reporting (Ampelstatus), what exactly distinguishes YELLOW from RED?',
+          options: [
+            'Yellow means minor delay; Red means project is already finished',
+            'Yellow = critical deviation that can still be solved WITHIN the project team; Red = critical deviation that CANNOT be solved inside the project and requires Steering Board escalation!',
+            'Yellow is only for budget; Red is only for scope',
+            'Yellow never requires corrective action'
+          ],
+          answer: 1,
+          explanation: 'Exakte Ampel-Definition (Topic 10): Grün = im Plan · Gelb = kritisch, IM Projekt lösbar · Rot = kritisch, NICHT im Projekt lösbar → Board-Entscheidung nötig!'
+        },
+        {
+          id: 'prm-5-q7',
+          type: 'tf',
+          question: 'True or False (Earned Value): „A positive Schedule Variance (SV = +700 €) means the project spent 700 € less than budgeted.“',
+          answer: false,
+          explanation: 'False! Obwohl SV in € ausgedrückt wird, ist SV = EV − PV eine reine ZEITaussage (ahead of schedule)! Budgetabweichung misst allein die Cost Variance CV = EV − AC.'
         }
       ]
     },
@@ -613,6 +784,32 @@ export const prmSubject = {
           ],
           answer: 0,
           explanation: 'Original Prof. Chow S. 8 (IDEO DVFR: Desirability, Feasibility, Viability, Responsibility) & S. 10 (Market Research = Business POV, numerical, large samples vs. DT = End-user POV, language-based, small focused samples, hidden insights)!'
+        },
+        {
+          id: 'prm-6-q6',
+          type: 'mc',
+          question: 'In the Matheson Portfolio Matrix, what should a company do with a "White Elephant" (low technical feasibility, low commercial potential)?',
+          options: [
+            'Double the budget immediately',
+            'Stop / kill the project to free resources for Pearls and Oysters',
+            'Treat it as a Bread & Butter project',
+            'Promote it to a Pearl'
+          ],
+          answer: 1,
+          explanation: 'Matheson Matrix: Pearl (high/high = Star) · Oyster (low feas./high pot. = breakthrough bet) · Bread & Butter (high/low = steady incremental) · White Elephant (low/low = STOP!).'
+        },
+        {
+          id: 'prm-6-q7',
+          type: 'mc',
+          question: 'Which PM certification is suitable for university students WITHOUT multi-year project leadership experience (Topic 15)?',
+          options: [
+            'PMI PMP (requires multi-year PM experience)',
+            'IPMA Level A (Certified Projects Director)',
+            'PMI CAPM, IPMA Level D, GPM Basis, PRINCE2 Foundation, or PSM I',
+            'None — all PM certificates require 5+ years of work'
+          ],
+          answer: 2,
+          explanation: 'Einsteiger-Zertifikate für Studierende: IPMA D, GPM Basis, PMI CAPM, PRINCE2 Foundation, PSM I. PMP verlangt mehrjährige PM-Berufserfahrung!'
         }
       ]
     }

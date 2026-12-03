@@ -102,6 +102,45 @@ export const iufSubject = {
           question: 'Aussage: „Bei der KI-Unterstützung im Managementprozess (Raisch/Krakowski) übernimmt die KI die finale Entscheidung und Verantwortung, während Manager Daten auswerten.“',
           answer: false,
           explanation: 'Umgekehrt! KI wertet Daten aus, generiert Szenarien und simuliert – das Management stellt die richtigen Fragen, gewichtet Werte/Ziele, entscheidet und trägt die Verantwortung.'
+        },
+        {
+          id: 'iuf-1-q4',
+          type: 'mc',
+          question: 'Welche 5 Kernfunktionen umfasst der klassische funktionale Ansatz der Unternehmensführung nach Koontz & O’Donnell?',
+          options: [
+            'Einkauf, Produktion, Marketing, Vertrieb, Buchhaltung',
+            'Planung, Organisation, Personaleinsatz, Führung, Kontrolle',
+            'Vision, Mission, Werte, Strategie, Kultur',
+            'Analyse, Prognose, Budgetierung, Audit, Reporting'
+          ],
+          answer: 1,
+          explanation: 'Funktionaler Aspekt (WAS tun Manager?): Planen, Organisieren, Personaleinsatz (Staffing), Führen (Leading), Kontrollieren.'
+        },
+        {
+          id: 'iuf-1-q5',
+          type: 'mc',
+          question: 'Welcher Slogan bildet laut Prof. Leffers (Kap. 4) die VISION der Bayer AG — und welcher die MISSION?',
+          options: [
+            'Vision: „Science for a better life“ · Mission: „Health for all, Hunger for none“',
+            'Vision: „Health for all, Hunger for none“ · Mission: „Science for a better life“',
+            'Beides sind die Unternehmenswerte LIFE',
+            'Vision: „Dynamic Shared Ownership“ · Mission: „90-Tage-Zyklen“'
+          ],
+          answer: 1,
+          explanation: 'Klassische Leffers-Falle! „Health for all, Hunger for none“ = VISION (erstrebenswertes Zukunftsbild), „Science for a better life“ = MISSION (Auftrag), LIFE = Werte.'
+        },
+        {
+          id: 'iuf-1-q6',
+          type: 'case',
+          question: 'Leffers-Schema (Bayer DSO): Zeige kurz, wie Bayers Dynamic Shared Ownership (DSO) ALLE DREI Aspekte der Unternehmensführung (institutionell, funktional, prozessual) gleichzeitig verändert.',
+          promptHint: 'Institutionell (Ebenen −50 %), funktional (Chef → Coach), prozessual (90-Tage-Zyklen statt starrer Jahresplanung).',
+          rubric: [
+            'Institutionell: Halbierung der Managementebenen & flachere Hierarchien („span of coaching“)',
+            'Funktional: Veränderung der Führungs- und Organisationsfunktion („vom Chef zum Coach“)',
+            'Prozessual: Willensbildung und -durchsetzung in schnellen 90-Tage-Zyklen statt Jahresplanung',
+            'Kritische Grenze an Bayer benannt (z. B. Überforderung von Coaches oder Abstimmungsprobleme)'
+          ],
+          modelAnswer: 'Bayers DSO greift in alle drei Führungsaspekte ein: Institutionell werden rund 50 % der Managementebenen abgebaut („span of coaching“ statt „span of control“). Funktional verschiebt sich die Führungsrolle nach Koontz/O’Donnell vom anweisenden Kontroll-Chef zum befähigenden Coach. Prozessual laufen Willensbildung und -durchsetzung nach Hahn in agilen 90-Tage-Zyklen ab. Grenze bei Bayer: Ohne kulturelle Begleitung drohen Rollenkonflikte und Koordinationsverluste zwischen den Teams.'
         }
       ]
     },
@@ -195,6 +234,39 @@ export const iufSubject = {
             'Grenze auf Bayer bezogen (z. B. top-down passt schlecht zu selbstorganisierten DSO-Teams)'
           ],
           modelAnswer: 'Horizontale Integration nach Bleicher bedeutet, dass Strukturen, Aktivitäten und Verhalten auf einer Ebene zusammenpassen. Bei Bayer DSO reicht es nicht, die Strukturen (Managementebenen) abzubauen, wenn Verhalten und Problemverhalten nicht mitziehen und Manager weiter kontrollieren statt coachen. Grenze: Das Modell denkt stark top-down und ist abstrakt – das passt nur bedingt zu selbstorganisierten, agilen DSO-Teams bei Bayer.'
+        },
+        {
+          id: 'iuf-2-q4',
+          type: 'mc',
+          question: 'Welchem Feld der St. Galler 9-Felder-Matrix nach Bleicher werden die Bayer-Werte „LIFE“ (Leadership, Integrity, Flexibility, Efficiency) zugeordnet?',
+          options: [
+            'Operativ / Aktivitäten',
+            'Strategisch / Strukturen',
+            'Normativ / Verhalten (Unternehmenskultur)',
+            'Operativ / Verhalten'
+          ],
+          answer: 2,
+          explanation: 'Grundlegende Werte und gelebte Kultur bestimmen die Legitimität und Haltung des gesamten Unternehmens → Normativ / Verhalten (Unternehmenskultur).'
+        },
+        {
+          id: 'iuf-2-q5',
+          type: 'mc',
+          question: 'Was unterscheidet „vertikale Integration“ von „horizontaler Integration“ im St. Galler Management-Modell?',
+          options: [
+            'Vertikale Integration verknüpft Normativ ↔ Strategisch ↔ Operativ (oben-unten); horizontale Integration stimmt Strukturen, Aktivitäten und Verhalten auf derselben Ebene ab',
+            'Vertikale Integration betrifft Lieferanten; horizontale Integration betrifft Konkurrenten',
+            'Horizontale Integration verbindet Vorstand und Werksebene; vertikale betrifft nur die Kultur',
+            'Beide Begriffe bedeuten dasselbe wie Metaintegration'
+          ],
+          answer: 0,
+          explanation: 'Merkhilfe: Vertikal = von oben nach unten (Normativ → Strategisch → Operativ); Horizontal = links-rechts auf einer Ebene (Strukturen ↔ Aktivitäten ↔ Verhalten).'
+        },
+        {
+          id: 'iuf-2-q6',
+          type: 'tf',
+          question: 'Aussage: „Im St. Galler Management-Modell steht die strategische Ebene für Effizienz (‚Dinge richtig tun‘) und die operative Ebene für Effektivität (‚die richtigen Dinge tun‘).“',
+          answer: false,
+          explanation: 'Genau umgekehrt! Strategisch = EFFEKTIVITÄT („die richtigen Dinge tun“ — Erfolgspotenziale sichern). Operativ = EFFIZIENZ („die Dinge richtig tun“ — Alltag wirtschaftlich umsetzen). Merkwort: L – E – E!'
         }
       ]
     },
@@ -283,6 +355,45 @@ export const iufSubject = {
           ],
           answer: 2,
           explanation: '02/2025 = Verbot Emotionserkennung am Arbeitsplatz; 08/2026 = Transparenzpflichten; 12/2027 = Hochrisiko-Pflichten im Personalbereich.'
+        },
+        {
+          id: 'iuf-3-q4',
+          type: 'mc',
+          question: 'Worin liegt der strukturelle Unterschied zwischen dem Kontinuum nach Tannenbaum/Schmidt und den Ohio-State-Studien?',
+          options: [
+            'Tannenbaum/Schmidt ordnen Führung auf EINEM Kontinuum (autoritär ↔ demokratisch); Ohio-State misst Aufgaben- und Mitarbeiterorientierung als ZWEI unabhängige Dimensionen',
+            'Ohio-State kennt nur autoritäre Führung',
+            'Tannenbaum/Schmidt nutzen die LPC-Skala',
+            'Beide Modelle berücksichtigen die Reifegradstufen R1–R4'
+          ],
+          answer: 0,
+          explanation: 'Ohio-State zeigte erstmals, dass eine Führungskraft gleichzeitig stark aufgaben- UND stark mitarbeiterorientiert sein kann (2 unabhängige Achsen!).'
+        },
+        {
+          id: 'iuf-3-q5',
+          type: 'mc',
+          question: 'Was beschreibt die „Jagged Frontier“ (Dell’Acqua et al. / BCG-Studie mit 758 Beratern) beim KI-Einsatz in Teams?',
+          options: [
+            'KI verbessert jede Aufgabe pauschal um +40 %',
+            'Innerhalb der KI-Grenze steigen Geschwindigkeit (+12 %) & Qualität (+40 %), aber AUSSERHALB der Grenze sinkt die Lösungsqualität um −19 Prozentpunkte durch blindes Vertrauen!',
+            'KI funktioniert nur in der Finanzabteilung',
+            'Emotionserkennung durch KI steigert die Produktivität am stärksten'
+          ],
+          answer: 1,
+          explanation: 'Deshalb bleiben Führungskräfte als „Qualitätsinstanz“ und „Architekt“ unverzichtbar: Sie müssen wissen, wo die gezackte Grenze der KI verläuft!'
+        },
+        {
+          id: 'iuf-3-q6',
+          type: 'mc',
+          question: 'Welche der folgenden vier Dimensionen gehört NICHT zu den „4 I’s“ der transformationalen Führung nach Bass?',
+          options: [
+            'Idealisierter Einfluss (Idealized Influence)',
+            'Inspirierende Motivation (Inspirational Motivation)',
+            'Intellektuelle Stimulierung (Intellectual Stimulation)',
+            'Institutionelle Kontrolle (Institutional Control)'
+          ],
+          answer: 3,
+          explanation: 'Die 4 I’s nach Bass: Idealisierter Einfluss, Inspirierende Motivation, Intellektuelle Stimulierung, Individuelle Berücksichtigung (ergänzt transaktionale Führung via Augmentationseffekt!).'
         }
       ]
     },
@@ -373,6 +484,46 @@ export const iufSubject = {
           question: 'Aussage: „Beim DCF-Verfahren erhält man den Shareholder Value, indem man vom Unternehmenswert das Eigenkapital abzieht.“',
           answer: false,
           explanation: 'Falsch! Shareholder Value = Unternehmenswert MINUS Fremdkapital (nicht minus Eigenkapital!).'
+        },
+        {
+          id: 'iuf-4-q4',
+          type: 'calc',
+          question: 'DuPont-Zerlegung: Ein Unternehmen erzielt 50 Mio. € Umsatz, 4 Mio. € Gewinn und setzt 25 Mio. € investiertes Kapital ein. Wie hoch ist der ROI in Prozent?',
+          unit: '%',
+          answer: 16,
+          tolerance: 0.1,
+          hint: 'ROI = Umsatzrentabilität (4/50 = 8 %) × Kapitalumschlag (50/25 = 2).',
+          steps: [
+            'Umsatzrentabilität = 4 / 50 = 8 %',
+            'Kapitalumschlag = 50 / 25 = 2,0',
+            'ROI = 8 % × 2,0 = 16 % (Kontrolle: 4 / 25 = 16 %)'
+          ]
+        },
+        {
+          id: 'iuf-4-q5',
+          type: 'calc',
+          question: 'DCF-Restwert (ewige Rente): Der nachhaltige Free Cashflow nach Jahr 3 beträgt 12 Mio. €, der WACC liegt bei 8 % (0,08). Wie hoch ist der UNABGEZINSTE Restwert (Terminal Value) am Ende von Jahr 3 in Mio. €?',
+          unit: 'Mio. €',
+          answer: 150,
+          tolerance: 0.5,
+          hint: 'Restwert = CF / WACC = 12 / 0,08.',
+          steps: [
+            'Ewige Rente (Terminal Value am Ende von Jahr 3): 12 Mio. € ÷ 0,08 = 150 Mio. €',
+            'Achtung für den Barwert: Danach mit (1 + 0,08)^3 abzinsen (Faktor des LETZTEN Planjahres, nicht hoch 4!)'
+          ]
+        },
+        {
+          id: 'iuf-4-q6',
+          type: 'mc',
+          question: 'Ein Projekt bringt eine Kapitalrendite (ROCE) von 4 %, der WACC des Unternehmens liegt aber bei 5 %. Wie ist das Projekt wertorientiert (EVA) zu bewerten?',
+          options: [
+            'Unbedingt durchführen, da +4 % Gewinn positiv ist',
+            'Ablehnen (bzw. desinvestieren), da ROCE < WACC → der EVA ist negativ (Wertvernichtung trotz Buchgewinn!)',
+            'Durchführen, solange der Kapitalumschlag über 1 liegt',
+            'WACC spielt bei EVA keine Rolle'
+          ],
+          answer: 1,
+          explanation: 'Dachgeschoss-/Mietshaus-Lektion aus Leffers Kap. 4: Positiver Gewinn ≠ Wertschaffung! Sobald ROCE < WACC, ist EVA = (ROCE − WACC) · Kapital < 0!'
         }
       ]
     },
@@ -460,6 +611,39 @@ export const iufSubject = {
           question: 'Aussage: „Empfehlungen (Soll-Regeln) im Deutschen Corporate Governance Kodex sind gesetzlich zwingend ohne Abweichungsmöglichkeit.“',
           answer: false,
           explanation: 'Falsch! Zwingend sind nur Grundsätze („Muss“). Von Empfehlungen („Soll“) darf man abweichen, muss dies aber jährlich erklären (Comply or Explain, § 161 AktG).'
+        },
+        {
+          id: 'iuf-5-q4',
+          type: 'mc',
+          question: 'Ab welcher Beschäftigtenzahl verpflichtet das Hinweisgeberschutzgesetz (HinSchG) Unternehmen in Deutschland zur Einrichtung interner Meldestellen?',
+          options: [
+            'Ab 50 Beschäftigten',
+            'Erst ab 250 Beschäftigten',
+            'Erst ab 500 Beschäftigten (wie DrittelbG)',
+            'Erst ab 2.000 Beschäftigten (wie MitbestG)'
+          ],
+          answer: 0,
+          explanation: 'Merke die 4 Schwellenwerte auf einen Blick: HinSchG ab 50 · DrittelbG > 500 · CSRD (Omnibus I) > 1.000 · MitbestG > 2.000!'
+        },
+        {
+          id: 'iuf-5-q5',
+          type: 'mc',
+          question: 'Was verbietet die EU-EmpCo-Richtlinie (seit 27.09.2026) im Bereich Nachhaltigkeitskommunikation ausdrücklich?',
+          options: [
+            'Jede Form von ESG-Reporting',
+            'Aussagen wie „klimaneutral“ rein auf Basis von CO₂-Kompensationszertifikaten ohne echte Emissionsreduktion',
+            'Freiwillige Spenden an Umweltorganisationen',
+            'Den Einsatz von KI in der Nachhaltigkeitsabteilung'
+          ],
+          answer: 1,
+          explanation: 'Die EmpCo-RL schiebt rein kompensationsbasiertem Greenwashing („klimaneutral dank Zertifikaten“) seit 09/2026 einen Riegel vor.'
+        },
+        {
+          id: 'iuf-5-q6',
+          type: 'tf',
+          question: 'Aussage: „Im deutschen dualistischen System der AG kann die Hauptversammlung oder der Aufsichtsrat dem Vorstand im Tagesgeschäft jederzeit direkte Weisungen erteilen.“',
+          answer: false,
+          explanation: 'Falsch! Der Vorstand leitet die AG in EIGENER Verantwortung (§ 76 AktG) und ist im Tagesgeschäft NICHT weisungsgebunden. Der Aufsichtsrat überwacht, bestellt und beruft ab.'
         }
       ]
     },
@@ -547,6 +731,45 @@ export const iufSubject = {
           question: 'Aussage: „Managementtheorien sind kulturfrei und gelten überall auf der Welt gleichermaßen als richtig.“',
           answer: false,
           explanation: 'Falsch! Laut Wörz (S. 25 & 73) ist auch die Theorie der Unternehmensführung kulturell determiniert und muss stets im räumlichen und zeitlichen Kontext beurteilt werden.'
+        },
+        {
+          id: 'iuf-6-q4',
+          type: 'mc',
+          question: 'Welche Eselsbrücke fasst alle 7 Funktionen von Unternehmenskultur im Wörz-Skript (Kap. 3) vollständig zusammen?',
+          options: [
+            'O-S-M-I-K-V-L: Orientierung, Sinnstiftung, Motivation, Integration/Identität, Koordination/Ordnung, Vereinfachung, Legitimation',
+            'P-O-S-L-C: Planung, Organisation, Staffing, Leadership, Control',
+            'V-R-I-O: Valuable, Rare, Inimitable, Organized',
+            'L-E-E: Legitimität, Effektivität, Effizienz'
+          ],
+          answer: 0,
+          explanation: '„Ohne Sinn Motiviert Immer Keiner Viele Leute“ → Orientierung, Sinnstiftung, Motivation, Integration, Koordination, Vereinfachung, Legitimation!'
+        },
+        {
+          id: 'iuf-6-q5',
+          type: 'mc',
+          question: 'Welches Merkmal unterscheidet das „German Codetermination Model“ vom US/UK „Investor Model“ (Steers & Osland)?',
+          options: [
+            'German Codetermination betont Shareholder-Quartalsdruck und Hire-and-Fire',
+            'German Codetermination betont Stakeholder-Orientierung (inkl. Gemeinden), Technical Mastery im Management, Aufsichtsrat + Betriebsrat und starken gesetzlichen Kündigungsschutz',
+            'Im Investor Model wählen die Arbeitnehmer die Hälfte des Aufsichtsrats',
+            'Beide Modelle sind im Kern identisch'
+          ],
+          answer: 1,
+          explanation: 'Investor Model (US/UK) = Aktionärsfokus, ROI, Quartalsdruck, geringer Schutz; German Codetermination = Stakeholder, Technical Mastery, duale Mitbestimmung.'
+        },
+        {
+          id: 'iuf-6-q6',
+          type: 'case',
+          question: 'Wörz-Faden: Ein Startup wächst von 40 auf 320 Mitarbeitende und merkt, dass der „Flurfunk“ nicht mehr reicht. Erkläre die Krise mithilfe von Dunbar, Harari und 2 Kulturfunktionen.',
+          promptHint: 'Dunbar’s Number (~150) überschritten → Übergang zu Hararis gemeinsamen Fiktionen → gezielte Kultur (Orientierung, Koordination, Integration).',
+          rubric: [
+            'Erklärt Dunbar (~150): Informelle Sprache/Klatsch trägt bis ~150 Personen',
+            'Erklärt Harari (>150): Großkooperation braucht gemeinsame Fiktionen (Werte, Marke, Regeln)',
+            'Nennt mindestens 2 der 7 Kulturfunktionen (z. B. Orientierung, Koordination, Integration)',
+            'Verbindet dies mit dem Übergang zu formalen Strukturen ohne die Kultur zu vernachlässigen'
+          ],
+          modelAnswer: 'Bis rund 150 Personen (Dunbar’s Number) genügen informelle Sprache, persönliche Beziehungen und Klatsch zur Koordination. Mit 320 Mitarbeitenden überschreitet das Startup diese Schwelle deutlich: Nach Yuval Harari braucht Großkooperation nun geteilte Fiktionen (klare Vision, gemeinsame Werte, formale Regeln). Eine bewusst gepflegte Kultur übernimmt dabei zentrale Funktionen wie Orientierung, Koordination und Integration (Wir-Gefühl), damit formale Strukturen auch im Alltag getragen werden.'
         }
       ]
     },
@@ -639,6 +862,39 @@ export const iufSubject = {
           ],
           answer: 1,
           explanation: 'Nach Byrne fühlen sich Menschen unter Ähnlichen wohler; diverse Teams brauchen daher länger für Identität und aktives Management für ein Wir-Gefühl.'
+        },
+        {
+          id: 'iuf-7-q4',
+          type: 'mc',
+          question: 'Welcher Konfiguration nach Henry Mintzberg (1979) entsprechen typischerweise ein Krankenhaus oder eine Universität mit hochqualifizierten Fachkräften im operativen Kern?',
+          options: [
+            'Maschinenbürokratie',
+            'Expertokratie (Professional Bureaucracy)',
+            'Einfache Struktur',
+            'Divisionalisierte Form'
+          ],
+          answer: 1,
+          explanation: 'Expertokratie: Der operative Kern (Ärzte, Professoren) trägt die Hauptmacht, standardisiert über Qualifikationen. Startup = Einfache Struktur; Agentur/Forschung = Adhocratie.'
+        },
+        {
+          id: 'iuf-7-q5',
+          type: 'tf',
+          question: 'Aussage: „Die informelle Organisation entsteht durch persönliche Netzwerke abseits des Organigramms und sollte von der Geschäftsleitung konsequent verboten werden.“',
+          answer: false,
+          explanation: 'Falsch! Die informelle Organisation lässt sich nicht verbieten — sie dient oft als unverzichtbares Korrektiv starrer formaler Regeln und muss vom Management bewusst einbezogen werden.'
+        },
+        {
+          id: 'iuf-7-q6',
+          type: 'mc',
+          question: 'Worin liegt der Unterschied zwischen Equity und Equality im DEI-Kapitel — und was warnen Dobbin & Kalev?',
+          options: [
+            'Equity gibt allen identisch dasselbe; Equality gleicht Barrieren aus',
+            'Equality = gleiche Mittel für alle; Equity = ungleiche Startbedingungen/Barrieren gezielt ausgleichen. Dobbin/Kalev warnen vor Stigma („Quotenmitarbeiter“) → Programme für ALLE öffnen!',
+            'Beide Begriffe bedeuten reine Frauenquoten',
+            'Equity bedeutet ausschließlich Beteiligung am Eigenkapital'
+          ],
+          answer: 1,
+          explanation: 'Equity gleicht strukturelle Barrieren aus, darf aber laut Skript nicht zulasten von Leistung/Motivation gehen — offene Programme für alle vermeiden Stigma (Dobbin/Kalev).'
         }
       ]
     },
@@ -766,6 +1022,32 @@ export const iufSubject = {
           ],
           answer: 1,
           explanation: 'VRIO (Resource-Based View nach Barney): Eine Ressource muss wertvoll (Valuable), selten (Rare), schwer imitierbar (Inimitable) und organisatorisch nutzbar (Organized) sein.'
+        },
+        {
+          id: 'iuf-8-q6',
+          type: 'mc',
+          question: 'Original-Übung Leffers Kap. 5 Folie 19: „Ryanair streicht Gratis-Getränke zur Kostenführerschaft“ und „VW nutzt konzernweit die Plattformen MQB/MEB in der Produktion“. Welche Strategieebenen sind das?',
+          options: [
+            'Beides sind Unternehmensstrategien',
+            'Ryanair = Geschäftsfeldstrategie („Wie gewinnen wir im Markt?“); VW MQB/MEB = Funktionalstrategie („Wie trägt die Funktion Produktion/F&E bei?“)',
+            'Ryanair = Funktionalstrategie; VW = Unternehmensstrategie',
+            'Beides sind rein operative Maßnahmen'
+          ],
+          answer: 1,
+          explanation: 'Exakte Folie-19-Zuordnung: Portfolio (Abspaltung/Zukauf) = Unternehmensstrategie · Wettbewerbsposition im Markt (Ryanair/Mercedes) = Geschäftsfeldstrategie · Einzelbereich F&E/HR/Produktion (VW-Plattform, dm-Azubis) = Funktionalstrategie!'
+        },
+        {
+          id: 'iuf-8-q7',
+          type: 'mc',
+          question: 'Welche vier Merkmale machen eine Geschäftseinheit (z. B. Bayer Crop Science) zu einer echten Strategischen Geschäftseinheit (SGE)?',
+          options: [
+            'Eigene Kunden/Wettbewerber, eigene Strategie, weitgehend unabhängig von anderen SGEs, eigene Ergebnisverantwortung',
+            'Mindestens 10.000 Mitarbeitende, Börsennotierung, eigener Vorstand, Sitz in Deutschland',
+            'Nur eigenes Marketingbudget und eigene Website',
+            'Gleiche Kunden und identische Produkte wie alle anderen Sparten'
+          ],
+          answer: 0,
+          explanation: 'Die 4 SGE-Kriterien aus Leffers Kap. 5: (1) eigener Kunden-/Wettbewerberkreis, (2) eigene Strategie möglich, (3) weitgehend unabhängig, (4) eigene Ergebnisverantwortung.'
         }
       ]
     }

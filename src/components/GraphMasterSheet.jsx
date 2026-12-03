@@ -344,47 +344,45 @@ const GRAPH_CARDS = [
       'EAC = BAC ÷ CPI · GP = SAZ − FAZ',
     ],
   },
-  // ===================== CC (Change & Consulting) =====================
+  // ===================== CC (Corporate Communications · EN) =====================
   {
-    id: 'cc-change-curve',
+    id: 'cc-salience-venn',
     subject: 'CC',
-    badge: 'CC · Kap. 1–4',
-    title: 'Change-Kurve (7 Phasen) & Kotter / ADKAR',
+    badge: 'CC · Ch. 1–5 (EN)',
+    title: 'Stakeholder Salience Model (7 Types) & Comm. Model',
     accent: 'pink',
     svg: () => (
       <svg viewBox="0 0 280 175" className="w-full h-40">
-        <line x1="24" y1="150" x2="262" y2="150" stroke="#94a3b8" strokeWidth="1.8" />
-        <line x1="24" y1="150" x2="24" y2="16" stroke="#94a3b8" strokeWidth="1.8" />
-        <text x="234" y="167" fill="#94a3b8" fontSize="9.5" fontWeight="700">Zeit</text>
-        <text x="6" y="24" fill="#94a3b8" fontSize="8.5" fontWeight="700">Leistung</text>
-        <path d="M 32 72 Q 56 84 74 62 Q 108 148 148 134 Q 186 116 218 52 Q 238 36 258 34" fill="none" stroke="#f472b6" strokeWidth="3" />
-        <circle cx="44" cy="76" r="3.5" fill="#fbbf24" />
-        <text x="28" y="64" fill="#fde68a" fontSize="8">1 Schock</text>
-        <circle cx="74" cy="62" r="3.5" fill="#38bdf8" />
-        <text x="62" y="52" fill="#7dd3fc" fontSize="8">2 Abwehr</text>
-        <circle cx="136" cy="136" r="4.5" fill="#fb7185" />
-        <text x="108" y="148" fill="#fda4af" fontSize="8.5" fontWeight="800">4 Tal der Tränen</text>
-        <circle cx="204" cy="68" r="3.5" fill="#34d399" />
-        <text x="174" y="62" fill="#6ee7b7" fontSize="8">5–6 Akzeptanz</text>
-        <circle cx="252" cy="35" r="4" fill="#34d399" />
-        <text x="206" y="26" fill="#6ee7b7" fontSize="8.5" fontWeight="800">7 Integration</text>
+        <circle cx="112" cy="72" r="46" fill="rgba(236,72,153,0.14)" stroke="#f472b6" strokeWidth="2.2" />
+        <circle cx="168" cy="72" r="46" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" strokeWidth="2.2" />
+        <circle cx="140" cy="116" r="46" fill="rgba(251,191,36,0.14)" stroke="#fbbf24" strokeWidth="2.2" />
+        <text x="64" y="42" fill="#f9a8d4" fontSize="9.5" fontWeight="800">POWER</text>
+        <text x="176" y="42" fill="#7dd3fc" fontSize="9.5" fontWeight="800">LEGITIMACY</text>
+        <text x="116" y="169" fill="#fde68a" fontSize="9.5" fontWeight="800">URGENCY</text>
+        <text x="80" y="70" fill="#cbd5e1" fontSize="7.5">Dormant</text>
+        <text x="171" y="70" fill="#cbd5e1" fontSize="7.5">Discret.</text>
+        <text x="120" y="144" fill="#cbd5e1" fontSize="7.5">Demanding</text>
+        <text x="122" y="55" fill="#e2e8f0" fontSize="7.5" fontWeight="700">Dominant</text>
+        <text x="84" y="108" fill="#fda4af" fontSize="7.5" fontWeight="700">Dangerous</text>
+        <text x="155" y="108" fill="#7dd3fc" fontSize="7.5" fontWeight="700">Dependent</text>
+        <text x="115" y="90" fill="#ffffff" fontSize="8.5" fontWeight="900">DEFINITIVE</text>
       </svg>
     ),
     chain: [
-      'Lewin 3 Schritte: Unfreeze (Auftauen) → Move (Verändern) → Refreeze (Verankern)',
-      'Change-Kurve: Schock → Verneinung → Einsicht → Tal der Tränen (Emotionale Akzeptanz!) → Ausprobieren → Erkenntnis → Integration',
-      'ADKAR (Individuum): Awareness → Desire → Knowledge → Ability → Reinforcement',
-      'Kotter 8 Stufen: Dringlichkeit erzeugen → Führungskoalition → Vision → Quick Wins → Kultur verankern',
+      '1 Attribute (Latent): Dormant (P) · Discretionary (L) · Demanding (U)',
+      '2 Attributes (Expectant): Dominant (P+L) · Dangerous (P+U, no legitimacy) · Dependent (L+U, no power!)',
+      '3 Attributes: DEFINITIVE (P+L+U) → must be communicated with IMMEDIATELY!',
+      'Communication Model: Source (Encode) → Channel (+ Noise) → Receiver (Decode inside Field of Experience) → Feedback',
     ],
     specialCases: [
-      'Klausur-Falle Phase 3 vs. 4: Rationale Einsicht reicht NICHT — erst im Tal der Tränen folgt emotionale Akzeptanz!',
-      'Widerstand ist kein Feind, sondern ein Signal für fehlende Information, Angst vor Verlust oder fehlende Beteiligung.',
-      'ADKAR-Engpass: Der niedrigste Wert (Barrier Point) blockiert den gesamten Wandel — Training hilft nichts ohne Desire!',
+      'Classic Exam Trap: Local residents (L+U = Dependent) gain press/media coverage → acquire Power → jump straight to Definitive!',
+      'Image (immediate mental picture) vs. Reputation (value judgement evolving over time — can rely on misinformation!).',
+      'Issue = proactive pre-emption · Crisis = reactive & immediate · Misinformation (no intent) vs. Disinformation (deliberate intent!).',
     ],
     formulas: [
-      'Lewin: Unfreeze → Move → Refreeze',
-      'ADKAR = A · D · K · A · R (Min = Engpass!)',
-      'NPS = % Promoters (9–10) − % Detractors (0–6)',
+      'Salience = Power ∩ Legitimacy ∩ Urgency (7 Types)',
+      'Identity (sent) → Image (now) → Reputation (over time)',
+      'Greenhushing: 85 % maintain ESG, only 16 % reaffirm publicly',
     ],
   },
   // ===================== UPS (Unternehmensplanspiel) =====================

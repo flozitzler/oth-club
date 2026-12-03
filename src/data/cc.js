@@ -5,61 +5,61 @@ export const ccSubject = {
   prof: 'Prof. Dr. Claudia Wörz-Hackenberg',
   color: '#ec4899',
   gradient: 'from-pink-500 to-rose-600',
-  badge: 'Closed Book · Englisch · 60 Min',
-  examInfo: '60 Min, Closed Book, Englisch (80 P. = 80 %) · Reflective Paper 20 % (So 06.12.) · −0,3 Bonus',
-  profTip: 'Pro Punkt ca. 45 Sekunden! Lerne die englischen „Exam Sentences“ aktiv mit den Schlüsselwörtern (proactive, reactive, immediate, intent, evolves over time). Querverbindungen zwischen Kapiteln (z. B. Buffering/Bridging, Transparency, Harari) bringen Zusatzpunkte!',
+  badge: 'Closed Book · English · 60 Min',
+  examInfo: '60 Min, Closed Book, English (80 pts = 80 %) · Reflective Paper 20 % (Sun 06.12.) · −0.3 Bonus',
+  profTip: 'Aim for ~45 seconds per point! Actively drill the English "Exam Sentences" with exact keywords (proactive, reactive, immediate, intent, evolves over time). Cross-chapter links (e.g., Buffering/Bridging, Transparency, Harari) earn valuable extra marks!',
   videoKey: 'cc',
   officialPdfs: [
-    { label: 'Prof. Wörz-Hackenberg – Skript Corporate Communications WS 26/27 (komplett, 69 Folien)', path: '03_Corporate Communications/01_Vorlesung/Skript Corporate Communications WS 2627.pdf' },
+    { label: 'Prof. Wörz-Hackenberg – Corporate Communications Script WS 26/27 (full, 69 slides)', path: '03_Corporate Communications/01_Vorlesung/Skript Corporate Communications WS 2627.pdf' },
   ],
   lessons: [
     {
       id: 'cc-1',
       title: 'Identity, Image, Reputation & Communication Model',
-      subtitle: 'Kap. 1–2: Cornelissen-Basics, Branding-Strukturen & Crowd-Casting',
+      subtitle: 'Ch. 1–2: Cornelissen Foundations, Branding Structures & Crowd-Casting',
       duration: '8 Min',
       xp: 60,
-      profPdf: { path: '03_Corporate Communications/01_Vorlesung/Skript Corporate Communications WS 2627.pdf', page: 11, label: 'Prof. Wörz Skript (S. 11–28)' },
-      originalVideo: { subjectKey: 'cc', startSec: 207, label: 'Kapitel-Video S. 2 (03:27)' },
+      profPdf: { path: '03_Corporate Communications/01_Vorlesung/Skript Corporate Communications WS 2627.pdf', page: 11, label: 'Prof. Wörz Script (pp. 11–28)' },
+      originalVideo: { subjectKey: 'cc', startSec: 207, label: 'Chapter Video p. 2 (03:27)' },
       scenes: [
         {
-          badge: 'Kapitel 1',
-          title: 'Von PR zu Stakeholder Engagement',
+          badge: 'Chapter 1',
+          title: 'From Tactical PR to Stakeholder Engagement',
           bullets: [
             'Cornelissen: Management function that establishes & nurtures relationships with stakeholders on which the organization is economically & socially dependent',
-            'Bis 1970er: taktische PR (Presse) → heute: Stakeholder Engagement (transparency, authenticity, interactivity)',
-            'Integrated Communication: alle 11 CC-Disziplinen sprechen mit EINER Stimme'
+            'Until 1970s: tactical PR (press focus) → today: Stakeholder Engagement (transparency, authenticity, interactivity)',
+            'Integrated Communication: all 11 CC disciplines speak with ONE consistent voice'
           ],
           highlight: 'Branding: Monolithic (BMW/Sony) · Endorsed (Nestlé/Kellogg) · Branded (P&G Ariel / Unilever Dove)',
-          caption: 'Die drei Branding-Strukturen mit Beispielen sind ein absoluter Klausurklassiker!'
+          caption: 'Knowing all three branding structures with concrete company examples is a classic exam favorite!'
         },
         {
-          badge: 'Exam-Klassiker!',
+          badge: 'Exam Classic!',
           title: 'Identity vs. Image vs. Reputation',
           bullets: [
-            'Corporate Identity: was die Firma SENDET (behavior, communication, symbolism)',
-            'Corporate Image: das IMMEDIATE mentale Bild beim Publikum (Momentaufnahme!)',
-            'Corporate Reputation: VALUE JUDGEMENT that evolves over time (auch aus misinformation!)'
+            'Corporate Identity: what the company SENDS (behavior, communication, symbolism)',
+            'Corporate Image: the IMMEDIATE mental picture held by audiences (a snapshot!)',
+            'Corporate Reputation: a collective VALUE JUDGEMENT that evolves over time (can even rely on misinformation!)'
           ],
-          highlight: 'Image & Reputation können nur BEEINFLUSST, niemals kontrolliert werden!',
-          caption: 'Exam sentence: „Identity is sent; image is immediate; reputation evolves over time.“'
+          highlight: 'Image & reputation can only be INFLUENCED—never directly controlled!',
+          caption: 'Exam sentence: "Identity is sent; image is immediate; reputation evolves over time."'
         },
         {
-          badge: 'Kapitel 2',
+          badge: 'Chapter 2',
           title: 'Communication Model & New Media',
           bullets: [
-            'Kette: Source → Encoding → Channel/Message → Decoding → Receiver → Response/Feedback (+ Noise)',
-            'Fields of Experience müssen sich überlappen – Decoding kann der Sender NICHT direkt steuern!',
-            'Traditional (broadcasting, one-to-many, controlled) vs. New Media (crowd-casting, many-to-many, messy & emergent)'
+            'Chain: Source → Encoding → Channel/Message → Decoding → Receiver → Response/Feedback (+ Noise)',
+            'Fields of Experience must overlap — the sender CANNOT directly control decoding!',
+            'Traditional Media (broadcasting, one-to-many, controlled) vs. New Media (crowd-casting, many-to-many, messy & emergent)'
           ],
-          highlight: 'Merkel-Zitat (SZ 2021): Echo chambers & Meinungsecken erschweren Kompromisse!',
-          caption: 'Das Kommunikationsmodell (2 überlappende Kreise + Feedback + Noise) unbedingt blind zeichnen können!'
+          highlight: 'Merkel quote (SZ 2021): Echo chambers & filter bubbles make democratic compromise much harder!',
+          caption: 'Make sure you can sketch the Communication Model (2 overlapping circles + feedback + noise) from memory!'
         }
       ],
       summary: {
-        tldr: 'Corporate Communication managt Stakeholder-Beziehungen über alle Kanäle integriert. Identity ist Innensicht, Image die sofortige Momentaufnahme, Reputation das langfristige Werturteil. Neue Medien verschieben Kommunikation von Broadcasting zu Crowd-Casting.',
-        merke: 'Identity = behavior, communication, symbolism · Image = immediate mental picture · Reputation = value judgement over time.',
-        trap: 'Image und Reputation NICHT verwechseln! Und: Reputation kann auch auf MISINFORMATION beruhen.',
+        tldr: 'Corporate Communication manages stakeholder relationships in an integrated way across all channels. Identity is internal self-presentation, image is the immediate mental snapshot, and reputation is the long-term value judgement. New media shifts communication from controlled broadcasting to messy crowd-casting.',
+        merke: 'Identity = behavior, communication, symbolism · Image = immediate mental picture · Reputation = value judgement evolving over time.',
+        trap: 'Never confuse Image with Reputation! And remember: Reputation can even be based on MISINFORMATION.',
         formula: 'Source (Encode) → Channel (+ Noise) → Receiver (Decode) → Feedback',
         example: 'Monolithic: BMW, Sony · Endorsed: Nestlé, Kellogg · Branded: P&G (Ariel), Unilever (Dove).'
       },
@@ -88,67 +88,106 @@ export const ccSubject = {
             'Integrated identity'
           ],
           answer: 2,
-          explanation: 'Branded = jede Produktmarke trägt eigenen Namen (P&G, Unilever). Monolithic = ein Name (BMW, Sony). Endorsed = Dachmarken-Badge (Nestlé, Kellogg).'
+          explanation: 'Branded = each product carries its own distinct brand name (P&G, Unilever). Monolithic = one single name (BMW, Sony). Endorsed = parent badge supports sub-brands (Nestlé, Kellogg).'
         },
         {
           id: 'cc-1-q3',
           type: 'tf',
-          question: 'True or False: „In the new media environment, corporate communication operates primarily via one-to-many broadcasting with fixed and controlled rules.“',
+          question: 'True or False: "In the new media environment, corporate communication operates primarily via one-to-many broadcasting with fixed and controlled rules."',
           answer: false,
-          explanation: 'False! Das beschreibt das TRADITIONAL media environment. New media = crowd-casting, many-to-many, content generation, messy & emergent, platforms/arenas!'
+          explanation: 'False! That describes the TRADITIONAL media environment. New media = crowd-casting, many-to-many, user content generation, messy & emergent platforms/arenas!'
+        },
+        {
+          id: 'cc-1-q4',
+          type: 'mc',
+          question: 'Nestlé puts its corporate "Nestlé" emblem on KitKat and Nesquik packages while keeping each product name prominent. Which branding structure is this?',
+          options: [
+            'Monolithic identity',
+            'Endorsed identity',
+            'Branded identity',
+            'Decentralized PR'
+          ],
+          answer: 1,
+          explanation: 'Endorsed identity combines a recognizable parent endorsement badge with distinct sub-brand names (classic examples: Nestlé, Kellogg).'
+        },
+        {
+          id: 'cc-1-q5',
+          type: 'mc',
+          question: 'In the Communication Model (Ch. 2), why can a company NEVER guarantee that stakeholders understand a message exactly as intended?',
+          options: [
+            'Because encoding happens after feedback',
+            'Because decoding happens inside the receiver’s own field of experience and can be distorted by noise',
+            'Because corporate identity excludes symbolism',
+            'Because traditional media does not use channels'
+          ],
+          answer: 1,
+          explanation: 'Decoding takes place inside the receiver’s Field of Experience, outside the sender’s direct control, and Noise can interfere at every stage.'
+        },
+        {
+          id: 'cc-1-q6',
+          type: 'case',
+          question: 'Exam Practice (English): In 3–4 crisp sentences, explain why a company’s corporate reputation can be severely damaged even if its internal corporate identity is completely honest.',
+          promptHint: 'Connect Identity (sent) → Decoding/Noise (Ch. 2) → Reputation can rely on misinformation + New Media crowd-casting.',
+          rubric: [
+            'Defines Corporate Identity (behavior, communication, symbolism sent by the firm)',
+            'Explains Reputation as a collective value judgement evolving over time that can rely on misinformation',
+            'Notes that decoding happens in the receiver’s field of experience (influence only, no control)',
+            'Links to messy, emergent many-to-many crowd-casting in the new media environment'
+          ],
+          modelAnswer: 'While corporate identity reflects what a company sends through behavior, communication, and symbolism, stakeholders form image and reputation through decoding inside their own fields of experience. Because corporate reputation is a collective value judgement that evolves over time—and can even be shaped by misinformation—organizations can influence but never control it. In today’s messy, emergent many-to-many crowd-casting environment, rumors or misinterpretations can rapidly distort reputation despite an honest internal identity.'
         }
       ]
     },
     {
       id: 'cc-2',
       title: 'Stakeholder Salience, Engagement & Media Framing',
-      subtitle: 'Kap. 3–4: 7 Salience-Typen, Power-Interest & Agenda Setting',
+      subtitle: 'Ch. 3–4: 7 Salience Types, Power-Interest Matrix & Agenda Setting',
       duration: '8 Min',
       xp: 70,
-      profPdf: { path: '03_Corporate Communications/01_Vorlesung/Skript Corporate Communications WS 2627.pdf', page: 30, label: 'Prof. Wörz Skript (S. 30–40)' },
-      originalVideo: { subjectKey: 'cc', startSec: 717, label: 'Kapitel-Video S. 4 (11:57)' },
+      profPdf: { path: '03_Corporate Communications/01_Vorlesung/Skript Corporate Communications WS 2627.pdf', page: 30, label: 'Prof. Wörz Script (pp. 30–40)' },
+      originalVideo: { subjectKey: 'cc', startSec: 717, label: 'Chapter Video p. 4 (11:57)' },
       diagramId: 'salience',
       scenes: [
         {
-          badge: 'Kapitel 3: Salience Model',
-          title: 'Power · Legitimacy · Urgency = 7 Typen',
+          badge: 'Chapter 3: Salience Model',
+          title: 'Power · Legitimacy · Urgency = 7 Types',
           bullets: [
-            '1 Attribut: Dormant (Power) · Discretionary (Legitimacy) · Demanding (Urgency)',
-            '2 Attribute: Dominant (P+L: Kunden/MA) · Dangerous (P+U: wilde Streiks) · Dependent (L+U: Anwohner ohne Macht!)',
-            '3 Attribute: DEFINITIVE (P+L+U) → must be communicated with immediately!'
+            '1 Attribute (Latent): Dormant (Power) · Discretionary (Legitimacy) · Demanding (Urgency)',
+            '2 Attributes (Expectant): Dominant (P+L: customers/staff) · Dangerous (P+U: wildcat strikes) · Dependent (L+U: residents without power!)',
+            '3 Attributes: DEFINITIVE (P+L+U) → must be communicated with immediately!'
           ],
-          highlight: 'Eselsbrücke: DEPENDENT hängt von anderen ab (Presse/Lobby) → hat KEINE Power!',
-          caption: 'Probiere gleich im interaktiven Salience-Venn-Diagramm alle 7 Kombinationen aus!'
+          highlight: 'Memory hook: DEPENDENT depends on others (press/lobbyists) → holds NO power of its own!',
+          caption: 'Try all 7 attribute combinations right below in the interactive Salience Lab!'
         },
         {
           badge: 'Matrix & Engagement',
           title: 'Power-Interest & Buffering vs. Bridging',
           bullets: [
-            'Quadranten: A Minimal effort · B Keep informed · C Keep satisfied · D Key players',
-            'Grenzen der Matrix: Infos verbreiten sich rasend schnell & Stakeholder wechseln blitzschnell Quadranten!',
-            'Management = Buffering (abschirmen, kurzfristig) vs. Engagement = Bridging (Partnerschaften, langfristig)'
+            'Quadrants: A Minimal effort · B Keep informed · C Keep satisfied · D Key players',
+            'Matrix limits: Information spreads at lightning speed & stakeholders jump quadrants rapidly!',
+            'Management = Buffering (shielding, short-term) vs. Engagement = Bridging (partnerships, long-term)'
           ],
-          highlight: '6 Engagement-Prinzipien: transparent/ehrlich · kein Verstecken · Kanalvielfalt · zuhören · Feedback geben · sorgfältige Dokumentation',
-          caption: 'Buffering vs. Bridging taucht in Kap. 3 UND Kap. 5 auf – super Querverbindung!'
+          highlight: '6 Engagement Principles: transparent/honest · no hiding · multi-channel · listen · give feedback · careful documentation',
+          caption: 'Buffering vs. Bridging appears in BOTH Ch. 3 and Ch. 5 — an ideal cross-chapter link!'
         },
         {
-          badge: 'Kapitel 4: Media Relations',
+          badge: 'Chapter 4: Media Relations',
           title: 'Agenda Setting (2 Levels) & Framing',
           bullets: [
-            'Medien haben einen starken „amplifying effect“ auf Reputation',
-            'First level: WHAT people think about (Thema) · Second level: HOW they think about it (Framing!)',
-            'Gegenseitige Abhängigkeit: Bis zu 80 % der Unternehmensnews stammen direkt aus der CC!'
+            'News media exert a powerful "amplifying effect" on corporate reputation',
+            'First level: WHAT people think about (the topic/object) · Second level: HOW they think about it (Framing!)',
+            'Mutual dependence: Up to 80 % of corporate news originates directly from Corporate Communications!'
           ],
-          highlight: 'Ziel: Corporate Frame mit News Frames abstimmen („corporate tale into a news story“)!',
-          caption: 'Journalisten misstrauen CC (nicht objektiv), aber brauchen ihren Content (80 %).'
+          highlight: 'Goal: Align the corporate frame with news frames ("turning a corporate tale into a news story")!',
+          caption: 'Journalists distrust CC as non-objective, yet depend heavily on CC content (up to 80 %).'
         }
       ],
       summary: {
-        tldr: 'Das Stakeholder Salience Model klassifiziert 7 Typen nach Power, Legitimacy und Urgency. Engagement setzt auf Bridging und Transparenz statt Buffering. Media Relations nutzt First-Level (Thema) und Second-Level Agenda Setting (Framing).',
-        merke: 'Dangerous = Power + Urgency (no legitimacy). Dependent = Legitimacy + Urgency (no power). Definitive = alle 3! 80 % der Firmennews kommen aus CC.',
-        trap: 'Dangerous und Dependent NICHT vertauschen! Und Grenzen der Power-Interest-Matrix parat haben (Info-Geschwindigkeit + schnelle Quadrantenwechsel).',
-        formula: 'Salience = Power ∩ Legitimacy ∩ Urgency → 7 Typen',
-        example: 'Anwohner neben einer lauten Fabrik haben Legitimacy + Urgency, aber keine eigene Macht → Dependent Stakeholder (nutzen Presse/Lobby → werden mit deren Power zu Definitive!).'
+        tldr: 'The Stakeholder Salience Model classifies 7 stakeholder types by Power, Legitimacy, and Urgency. Stakeholder Engagement prioritizes long-term Bridging and transparency over short-term Buffering. Media Relations leverages First-Level (topic) and Second-Level Agenda Setting (framing).',
+        merke: 'Dangerous = Power + Urgency (no legitimacy). Dependent = Legitimacy + Urgency (no power). Definitive = all 3! Up to 80 % of company news comes from CC.',
+        trap: 'Never mix up Dangerous and Dependent! And always remember the limits of the Power-Interest Matrix (speed of information + rapid quadrant shifts).',
+        formula: 'Salience = Power ∩ Legitimacy ∩ Urgency → 7 Types',
+        example: 'Local residents beside a noisy factory have Legitimacy + Urgency but no own power → Dependent stakeholders (once journalists join them, they gain Power and turn into Definitive stakeholders!).'
       },
       exercises: [
         {
@@ -162,7 +201,7 @@ export const ccSubject = {
             'Dormant stakeholder'
           ],
           answer: 2,
-          explanation: 'Dependent = Legitimacy + Urgency (keine eigene Power, hängen von anderen ab). Dangerous = Power + Urgency (z. B. wildcat strikes).'
+          explanation: 'Dependent = Legitimacy + Urgency (no own power, dependent on others such as press/NGOs). Dangerous = Power + Urgency (e.g., wildcat strikes, no legitimacy).'
         },
         {
           id: 'cc-2-q2',
@@ -175,66 +214,105 @@ export const ccSubject = {
             'There is no difference; both mean framing'
           ],
           answer: 0,
-          explanation: 'First level = object of communication (what); second level = framing (how the issue is perceived).'
+          explanation: 'First level = object of communication (what people think about); second level = framing (how the issue is evaluated/perceived).'
         },
         {
           id: 'cc-2-q3',
           type: 'tf',
-          question: 'True or False: „Stakeholder engagement focuses primarily on buffering the organization from external interference to achieve short-term business goals.“',
+          question: 'True or False: "Stakeholder engagement focuses primarily on buffering the organization from external interference to achieve short-term business goals."',
           answer: false,
-          explanation: 'False! Buffering & short-term ist Stakeholder MANAGEMENT. Stakeholder ENGAGEMENT bedeutet Bridging, Partnerschaften & long-term goals!'
+          explanation: 'False! Buffering and short-term protection define Stakeholder MANAGEMENT. Stakeholder ENGAGEMENT emphasizes Bridging, partnerships, and long-term mutual goals!'
+        },
+        {
+          id: 'cc-2-q4',
+          type: 'mc',
+          question: 'A group of activists stages an unauthorized wildcat strike that halts factory operations immediately. They have Power and Urgency, but NO Legitimacy. Which salience type are they?',
+          options: [
+            'Dependent stakeholder',
+            'Dangerous stakeholder',
+            'Demanding stakeholder',
+            'Dominant stakeholder'
+          ],
+          answer: 1,
+          explanation: 'Power + Urgency without Legitimacy = Dangerous stakeholder (classic lecture example: wildcat strikes or coercive sabotage).'
+        },
+        {
+          id: 'cc-2-q5',
+          type: 'mc',
+          question: 'What is a key limitation of the classic Power-Interest Matrix (Quadrants A–D) in today’s digital communication landscape?',
+          options: [
+            'It has too many quadrants to draw in an exam',
+            'Information spreads at high speed and stakeholders can switch quadrants rapidly (e.g., from Minimal Effort to Key Players via social media)',
+            'It excludes customers and employees completely',
+            'It only measures financial profit'
+          ],
+          answer: 1,
+          explanation: 'Static categorization fails when viral news lets low-power stakeholders mobilize allies and jump straight into Quadrant D (Key Players) overnight.'
+        },
+        {
+          id: 'cc-2-q6',
+          type: 'case',
+          question: 'Exam Practice (English): Explain the "mutual dependence" between journalists and Corporate Communications (Ch. 4) and how CC turns a "corporate tale into a news story."',
+          promptHint: 'Mention up to 80 % CC-sourced news, journalist skepticism, news values/frames, and second-level agenda setting.',
+          rubric: [
+            'Notes mutual dependence: up to 80 % of corporate news originates from CC, yet CC needs media reach/credibility',
+            'Mentions journalists’ skepticism (CC is seen as non-objective)',
+            'Explains framing / second-level agenda setting (shaping HOW audiences think about the topic)',
+            'States the goal: aligning the corporate frame with journalists’ news frames (relevance, timeliness, conflict, human interest)'
+          ],
+          modelAnswer: 'Journalists and corporate communicators live in mutual dependence: journalists often view CC with skepticism as biased, yet up to 80 % of corporate news originates from CC materials, while firms need media reach and its amplifying effect on reputation. To turn a corporate tale into a news story, CC uses agenda setting—not only placing a topic on the agenda (first level) but aligning the corporate frame with journalists’ news frames (second-level agenda setting/framing).'
         }
       ]
     },
     {
       id: 'cc-3',
       title: 'Issues, Crisis & Misleading Information',
-      subtitle: 'Kap. 5–6: Proaktiv vs. Reaktiv, 4 Strategien & Mis- vs. Disinformation',
+      subtitle: 'Ch. 5–6: Proactive vs. Reactive, 4 Issue Strategies & Mis- vs. Disinformation',
       duration: '8 Min',
       xp: 65,
-      profPdf: { path: '03_Corporate Communications/01_Vorlesung/Skript Corporate Communications WS 2627.pdf', page: 42, label: 'Prof. Wörz Skript (S. 42–49)' },
-      originalVideo: { subjectKey: 'cc', startSec: 1159, label: 'Kapitel-Video S. 5 (19:19)' },
+      profPdf: { path: '03_Corporate Communications/01_Vorlesung/Skript Corporate Communications WS 2627.pdf', page: 42, label: 'Prof. Wörz Script (pp. 42–49)' },
+      originalVideo: { subjectKey: 'cc', startSec: 1159, label: 'Chapter Video p. 5 (19:19)' },
       scenes: [
         {
-          badge: 'Kapitel 5: 4 Definitionen',
+          badge: 'Chapter 5: 4 Definitions',
           title: 'Issue (Proactive) vs. Crisis (Reactive)',
           bullets: [
             'Issue = unsettled matter ready for a decision · Issues Management = PROACTIVE pre-emption',
             'Crisis = requires IMMEDIATE action, threatens existence · Crisis Management = REACTIVE damage limitation',
             'Lifecycle: latent → active → intense → Crisis!'
           ],
-          highlight: '4 Issue Strategies: Buffering (schweigen) · Advocacy (andere ändern) · Bridging (selbst anpassen) · Thought Leadership (Vorreiter)',
-          caption: 'Achtung: Advocacy ändert die Meinung ANDERER; Bridging ändert das EIGENE Verhalten!'
+          highlight: '4 Issue Strategies: Buffering (stay silent) · Advocacy (change others) · Bridging (adapt yourself) · Thought Leadership (lead the debate)',
+          caption: 'Careful: Advocacy tries to change OTHERS’ views; Bridging changes YOUR OWN practices!'
         },
         {
           badge: 'Crisis Communication',
-          title: 'Strategie nach wahrgenommener Schuld',
+          title: 'Strategy Based on Perceived Culpability',
           bullets: [
-            'Nicht verantwortlich wahrgenommen (4 Optionen, S. 44) → 1. Deny/Accuse · 2. Distance/Downplay · 3. Connect to positively valued things · 4. Stress higher-order values',
-            'Direkt verantwortlich / culpable → Verantwortung übernehmen, entschuldigen, entschädigen, korrigieren!',
-            'Entscheidend ist die WAHRGENOMMENE Schuld in der Öffentlichkeit!'
+            'Perceived NOT responsible (4 options, slide 44) → 1. Deny/Accuse · 2. Distance/Downplay · 3. Connect to positively valued things · 4. Stress higher-order values',
+            'Directly responsible / culpable → accept responsibility, apologize, compensate, take corrective action!',
+            'What matters most is PERCEIVED responsibility in the public eye!'
           ],
-          highlight: 'Exam sentence: „If directly responsible, accept responsibility, apologize, compensate, take corrective action.“',
-          caption: 'Leugnen bei offensichtlicher Schuld zerstört die Reputation komplett.'
+          highlight: 'Exam sentence: "If directly responsible, accept responsibility, apologize, compensate, take corrective action."',
+          caption: 'Denying obvious guilt destroys corporate reputation permanently.'
         },
         {
-          badge: 'Kapitel 6: Falschinfos',
-          title: 'Mis- vs. Disinformation, Angreifer & Abwehr',
+          badge: 'Chapter 6: Misleading Info',
+          title: 'Mis- vs. Disinformation, Threat Actors & Defense',
           bullets: [
-            'Misinformation = falsch OHNE Absicht · Disinformation = DELIBERATE (mit Absicht, für Profit/Schaden)!',
-            'Fake News (Social Media) · Deepfakes (KI-manipuliert)',
-            '3 Threat Actors: Trolls (Bosheit/Dogma) · Profiteers (Geld) · Foreign Flags (staatlich gesteuert)'
+            'Misinformation = false WITHOUT malicious intent · Disinformation = DELIBERATE (with intent to profit or harm)!',
+            'Fake News (social media viral falsehoods) · Deepfakes (AI-manipulated media)',
+            '3 Threat Actors: Trolls (malice/dogma) · Profiteers (financial gain) · Foreign Flags (state-backed groups)'
           ],
-          highlight: '3 Gegenmaßnahmen: 1) Social Listening · 2) Aktive direkte Kommunikation · 3) Verantwortung im SENIOR (!) Management!',
-          caption: 'Die Professorin betont mit Ausrufezeichen: Abwehr ist Chefsache im Senior Management!'
+          highlight: '3 Defenses: 1) Social Listening · 2) Active direct communication · 3) Responsibility anchored in SENIOR (!) Management!',
+          caption: 'Prof. Wörz underlines with an exclamation mark: Defense belongs in SENIOR management!'
         }
       ],
       summary: {
-        tldr: 'Issues Management ist proaktiv (Buffering, Advocacy, Bridging, Thought Leadership), Crisis Management reaktiv nach wahrgenommener Schuld. Misinformation (unabsichtlich) und Disinformation (absichtlich) unterscheiden sich allein an der Absicht.',
+        tldr: 'Issues Management is proactive (Buffering, Advocacy, Bridging, Thought Leadership), whereas Crisis Management is reactive and depends on perceived culpability. Misinformation (unintentional) and Disinformation (deliberate) are separated solely by intent.',
         merke: 'Issue = proactive · Crisis = immediate & reactive · Misinformation = no intent · Disinformation = deliberate intent · Preparation = senior (!) management.',
-        trap: 'Advocacy (Meinung der anderen ändern) ≠ Bridging (eigene Praxis ändern)! Und falsch sind sowohl Mis- als auch Disinformation – der Unterschied liegt allein in der ABSICHT!',
-        formula: 'Latent → Active → Intense → Crisis   |   Schuld hoch → Apologize + Compensate + Correct',
-        example: 'Ein Produkt hat Kunden verletzt (Unternehmen schuld) → Keine Buffering/Denial-Strategie! Sofort Verantwortung übernehmen, entschuldigen, Rückruf/Entschädigung & Prozesskorrektur.'
+        trap: 'Advocacy (changing others’ opinion) ≠ Bridging (changing your own behavior)! And BOTH misinformation and disinformation are false — the sole dividing line is INTENT!',
+        formula: 'Latent → Active → Intense → Crisis   |   High Culpability → Apologize + Compensate + Correct',
+        example: 'A defective product injured customers (company is culpable) → Never use Buffering or Denial! Immediately accept responsibility, apologize, recall/compensate, and fix the process.'
       },
       exercises: [
         {
@@ -248,7 +326,7 @@ export const ccSubject = {
             'Misinformation is spread by state actors, disinformation by customers'
           ],
           answer: 2,
-          explanation: 'Beide sind falsch/irreführend – der Unterschied liegt ausschließlich in der Absicht (intent)!'
+          explanation: 'Both are false or misleading — the dividing line is exclusively INTENT!'
         },
         {
           id: 'cc-3-q2',
@@ -261,7 +339,7 @@ export const ccSubject = {
             'Thought leadership'
           ],
           answer: 1,
-          explanation: 'Advocacy versucht die Meinung anderer per Kampagne/Lobbying zu ändern. Bridging passt das eigene Verhalten an!'
+          explanation: 'Advocacy tries to change stakeholders’ minds via campaigns/lobbying without changing internal practices. Bridging adapts the firm’s own behavior!'
         },
         {
           id: 'cc-3-q3',
@@ -274,65 +352,98 @@ export const ccSubject = {
             'Discretionary stakeholders'
           ],
           answer: 2,
-          explanation: 'Trolls = aus Bosheit/Dogma (kein Profit); Profiteers = finanzieller Gewinn; Foreign flags = state-backed groups!'
+          explanation: 'Trolls act out of malice/dogma (no profit motive); Profiteers seek financial gain; Foreign flags are state-backed groups!'
+        },
+        {
+          id: 'cc-3-q4',
+          type: 'mc',
+          question: 'Which organizational level MUST hold responsibility for preparing against and defending corporate reputation from disinformation attacks (Ch. 6)?',
+          options: [
+            'Interns managing social media accounts',
+            'External ad agencies only',
+            'Senior (!) management',
+            'Only the IT helpdesk'
+          ],
+          answer: 2,
+          explanation: 'Ch. 6 emphasizes explicitly: alongside social listening and active direct communication, responsibility MUST sit in SENIOR (!) management!'
+        },
+        {
+          id: 'cc-3-q5',
+          type: 'tf',
+          question: 'True or False: "When a company is NOT perceived as responsible for a crisis, its only viable response is silence (buffering)."',
+          answer: false,
+          explanation: 'False! Slide 44 lists 4 active options when perceived NOT responsible: (1) Deny/Accuse, (2) Distance/Downplay, (3) Connect to positively valued things, (4) Stress higher-order values.'
+        },
+        {
+          id: 'cc-3-q6',
+          type: 'case',
+          question: 'Exam Practice (English): Contrast Issues Management vs. Crisis Management along the issue lifecycle, and explain how perceived culpability shapes the crisis response.',
+          promptHint: 'Include latent → active → intense → crisis, proactive vs. reactive, and both culpable vs. non-culpable responses.',
+          rubric: [
+            'Names the lifecycle: latent → active → intense → crisis',
+            'Contrasts Issues Management (proactive pre-emption) vs. Crisis Management (reactive, immediate damage limitation)',
+            'Explains that PERCEIVED culpability decides the crisis strategy',
+            'States culpable response (accept responsibility, apologize, compensate, corrective action) vs. non-culpable options (deny, distance, connect to positive values, stress higher-order values)'
+          ],
+          modelAnswer: 'Issues develop along a lifecycle from latent to active to intense before escalating into a crisis. Issues management acts proactively to pre-empt escalation (via buffering, advocacy, bridging, or thought leadership), whereas crisis management is reactive, immediate damage limitation when organizational existence is threatened. In a crisis, perceived culpability determines the strategy: if perceived not culpable, a firm may deny, distance, connect to positively valued achievements, or stress higher-order values; if directly culpable, it must accept responsibility, apologize, compensate, and take corrective action.'
         }
       ]
     },
     {
       id: 'cc-4',
       title: 'AI in CC, CSR, ESG & Greenhushing',
-      subtitle: 'Kap. 7–8: Davenport & Mittal, 5 CSR-Ansätze & 85 % vs. 16 %',
+      subtitle: 'Ch. 7–8: Davenport & Mittal, 5 CSR Approaches & 85 % vs. 16 %',
       duration: '8 Min',
       xp: 65,
-      profPdf: { path: '03_Corporate Communications/01_Vorlesung/Skript Corporate Communications WS 2627.pdf', page: 51, label: 'Prof. Wörz Skript (S. 51–60)' },
-      originalVideo: { subjectKey: 'cc', startSec: 1539, label: 'Kapitel-Video S. 7 (25:39)' },
+      profPdf: { path: '03_Corporate Communications/01_Vorlesung/Skript Corporate Communications WS 2627.pdf', page: 51, label: 'Prof. Wörz Script (pp. 51–60)' },
+      originalVideo: { subjectKey: 'cc', startSec: 1539, label: 'Chapter Video p. 7 (25:39)' },
       scenes: [
         {
-          badge: 'Kapitel 7: CC & AI',
+          badge: 'Chapter 7: CC & AI',
           title: '4 Opportunities vs. 4 Challenges',
           bullets: [
-            'Opportunities (GPT-3): Automated creation · Improved quality · More variety · PERSONALIZED CONTENT (wichtigste!)',
-            'Challenges: Deepfakes billiger/häufiger · Content Ownership & IP ungelöst · Ethik & Haftung · Mensch wird Prompter/Editor',
-            'Querverbindung IUF (Harari): Hyper-Personalisierung gefährdet Integrated Communication & gemeinsame Fiktionen!'
+            'Opportunities (GenAI): Automated creation · Improved quality · More variety · PERSONALIZED CONTENT (most important!)',
+            'Challenges: Cheaper/more frequent deepfakes · Unresolved content ownership & IP · Ethics & liability · Human shifts to prompter/editor',
+            'Cross-link (Harari): Hyper-personalization threatens Integrated Communication & shared social fictions!'
           ],
           highlight: 'Davenport & Mittal (HBR): Generative AI upends content creation!',
-          caption: 'Die Harari-Brücke aus der Gruppenarbeit (S. 53) bringt in einer Diskussionsfrage fette Extrapunkte!'
+          caption: 'Weaving in the Harari link from class group work (slide 53) earns strong bonus marks in essay questions!'
         },
         {
-          badge: 'Kapitel 8: CSR & ESG',
+          badge: 'Chapter 8: CSR & ESG',
           title: 'Carroll & 5 CSR Approaches (Cornelissen)',
           bullets: [
-            'Carroll (1991): Economic, Legal, Ethical, Philanthropic responsibilities simultaneously',
-            'Nur CC-Team: Defensive · Charitable · Promotional (= GREENWASHING!)',
-            'Ganze Organisation: Strategic (Management Systems) · Transformational / CSR 2.0 (Business Models, inkl. future generations)'
+            'Carroll (1991): Economic, Legal, Ethical, and Philanthropic responsibilities pursued simultaneously',
+            'CC team only: Defensive · Charitable · Promotional (= GREENWASHING!)',
+            'Spread across whole organization: Strategic (Management Systems) · Transformational / CSR 2.0 (Business Models, incl. future generations)'
           ],
-          highlight: 'ESG (Investoren-Sicht!): Environment · Social · Governance → messbare Ratings!',
-          caption: 'CSR = unternehmerische Verantwortung · ESG = messbare Bewertungskriterien für Investoren.'
+          highlight: 'ESG (Investor lens!): Environment · Social · Governance → measurable ratings!',
+          caption: 'CSR = corporate societal responsibility · ESG = measurable evaluation criteria for investors.'
         },
         {
-          badge: 'Top-Trend 2025/26!',
-          title: 'Greenhushing statt Greenwashing',
+          badge: 'Top Trend 2025/26!',
+          title: 'Greenhushing Instead of Greenwashing',
           bullets: [
-            'Hawkins & Cooper (HBR 2025): Von 85 % der Firmen, die ESG halten/ausbauen, kommunizieren es nur 16 % öffentlich!',
-            'Greenhushing = mehr tun als sagen (strategisches Schweigen gegen politischen Backlash)',
-            'Winston (HBR): Megatrends bleiben → Coca-Cola CEO: „Stop saying ESG, keep the strategy“'
+            'Hawkins & Cooper (HBR 2025): Among 85 % of firms maintaining/expanding ESG, only 16 % reaffirm it publicly!',
+            'Greenhushing = doing more than you say (strategic silence to avoid political backlash)',
+            'Winston (HBR): Megatrends persist → Coca-Cola CEO: "Stop saying ESG, keep the strategy"'
           ],
-          highlight: 'Kritik (Kap. 3-Brücke): Greenhushing verstößt gegen Transparenz & verschenkt Reputation!',
-          caption: 'Greenwashing = mehr sagen als tun · Greenhushing = mehr tun als sagen!'
+          highlight: 'Critique (Ch. 3 link): Greenhushing violates transparency & forfeits hard-earned reputation!',
+          caption: 'Greenwashing = say more than you do · Greenhushing = do more than you say!'
         }
       ],
       summary: {
-        tldr: 'KI bringt personalisierte Inhalte, aber auch Deepfakes, IP- und Ethikfragen. Bei CSR laufen Defensive/Charitable/Promotional (Greenwashing) nur im CC-Team; erst Strategic und Transformational prägen das ganze Unternehmen. Greenhushing (85 % tun es, nur 16 % sagen es) vermeidet politischen Gegenwind, opfert aber Transparenz.',
-        merke: 'Promotional CSR = Greenwashing · Strategic/Transformational = spread across organization · Greenhushing = 85 % vs. 16 % (Hawkins & Cooper 2025).',
-        trap: 'Greenwashing ≠ Greenhushing! Und ESG nicht mit CSR gleichsetzen (ESG = messbare Kriterien aus Investorensicht).',
+        tldr: 'Generative AI enables personalized content at scale, but creates deepfake, IP, and ethical challenges. In CSR, Defensive/Charitable/Promotional (greenwashing) stay siloed in CC; only Strategic and Transformational embed responsibility across the whole organization. Greenhushing (85 % act, only 16 % speak) avoids short-term political backlash but sacrifices transparency.',
+        merke: 'Promotional CSR = Greenwashing · Strategic/Transformational = spread across the organization · Greenhushing = 85 % vs. 16 % (Hawkins & Cooper 2025).',
+        trap: 'Never equate Greenwashing with Greenhushing! And do not treat ESG as identical to CSR (ESG = measurable investor-facing criteria).',
         formula: 'Carroll CSR = Economic + Legal + Ethical + Philanthropic',
-        example: 'Eine Firma investiert stark in grüne Energie, streicht aber das Wort „ESG“ aus allen Pressemitteilungen → Greenhushing (wie Coca-Cola CEO Quincey).'
+        example: 'A firm invests heavily in renewable energy yet removes the acronym "ESG" from all press releases → Greenhushing (e.g., Coca-Cola CEO James Quincey).'
       },
       exercises: [
         {
           id: 'cc-4-q1',
           type: 'mc',
-          question: 'In Cornelissen’s five CSR approaches, which one is equated with „greenwashing“ and run mainly by PR/event managers?',
+          question: 'In Cornelissen’s five CSR approaches, which one is equated with "greenwashing" and run mainly by PR/event managers?',
           options: [
             'Defensive approach',
             'Promotional approach',
@@ -340,12 +451,12 @@ export const ccSubject = {
             'Transformational approach (CSR 2.0)'
           ],
           answer: 1,
-          explanation: 'Promotional = PR-Kampagnen/Events durch CC (= Greenwashing). Erst Strategic und Transformational sind in der gesamten Organisation verankert.'
+          explanation: 'Promotional CSR = PR campaigns and events run mainly by CC (= Greenwashing). Only Strategic and Transformational CSR are embedded across the whole organization.'
         },
         {
           id: 'cc-4-q2',
           type: 'mc',
-          question: 'What does „greenhushing“ mean according to Hawkins & Cooper (HBR 2025)?',
+          question: 'What does "greenhushing" mean according to Hawkins & Cooper (HBR 2025)?',
           options: [
             'Exaggerating sustainability achievements in flashy ads',
             'Abandoning all sustainability programs immediately',
@@ -353,55 +464,94 @@ export const ccSubject = {
             'Using AI to generate ESG reports automatically'
           ],
           answer: 2,
-          explanation: 'Greenhushing = mehr tun als sagen (strategisches Schweigen) – senkt kurzfristig politisches Risiko, verstößt aber gegen Transparenz.'
+          explanation: 'Greenhushing = doing more than you say (strategic silence) — lowers short-term political exposure, but undermines transparency and wastes reputation value.'
         },
         {
           id: 'cc-4-q3',
           type: 'tf',
-          question: 'True or False: „In the strategic and transformational CSR approaches, responsibility remains solely inside the corporate communications department.“',
+          question: 'True or False: "In the strategic and transformational CSR approaches, responsibility remains solely inside the corporate communications department."',
           answer: false,
-          explanation: 'False! Nur die ersten drei (Defensive, Charitable, Promotional) laufen im CC-Team; Strategic & Transformational sind „spread across the organization“.'
+          explanation: 'False! Only the first three (Defensive, Charitable, Promotional) sit inside CC; Strategic & Transformational are "spread across the organization."'
+        },
+        {
+          id: 'cc-4-q4',
+          type: 'mc',
+          question: 'According to Davenport & Mittal (HBR), what is considered the single most transformative opportunity of Generative AI in Corporate Communications?',
+          options: [
+            'Eliminating all human editors permanently',
+            'Hyper-personalized content creation tailored to individual stakeholder segments',
+            'Replacing ESG metrics with PR slogans',
+            'Guaranteeing zero IP or copyright disputes'
+          ],
+          answer: 1,
+          explanation: 'Personalized content is highlighted as the strongest opportunity alongside automated drafting, improved quality, and greater variety — while human editors remain essential.'
+        },
+        {
+          id: 'cc-4-q5',
+          type: 'mc',
+          question: 'How does ESG primarily differ from CSR?',
+          options: [
+            'ESG focuses only on charity donations, while CSR measures stock returns',
+            'ESG provides measurable Environment, Social, and Governance criteria mainly used by investors and rating agencies',
+            'CSR is legally binding worldwide while ESG is illegal',
+            'There is no conceptual difference between CSR and ESG'
+          ],
+          answer: 1,
+          explanation: 'CSR is the broader corporate societal responsibility (Carroll’s 4 dimensions), whereas ESG translates sustainability into measurable Environment, Social, and Governance investor criteria.'
+        },
+        {
+          id: 'cc-4-q6',
+          type: 'case',
+          question: 'Exam Practice (English): Critically evaluate "greenhushing" (Hawkins & Cooper, 2025) by weighing its short-term benefit against Stakeholder Engagement principles from Chapter 3.',
+          promptHint: 'Cite 85 % vs. 16 %, contrast with greenwashing, mention political backlash avoidance, and critique via transparency/reputation.',
+          rubric: [
+            'Defines greenhushing accurately (doing more than saying; 85 % maintain/expand ESG, only 16 % publicly reaffirm)',
+            'Contrasts greenhushing with greenwashing (promotional CSR: saying more than doing)',
+            'States the short-term motive: avoiding political, media, or activist backlash',
+            'Critiques via Ch. 3 Stakeholder Engagement: violates transparency/openness and forfeits long-term reputation & trust'
+          ],
+          modelAnswer: 'Greenhushing—doing more on sustainability than a company communicates—has surged as Hawkins & Cooper (2025) show 85 % of firms maintain or expand ESG while only 16 % reaffirm it publicly, the exact opposite of greenwashing (promotional CSR). In the short term, staying silent helps companies dodge polarized political or activist backlash. However, viewed through Chapter 3’s stakeholder engagement principles, greenhushing violates transparency and openness, prevents honest dialogue, and wastes hard-earned long-term corporate reputation.'
         }
       ]
     },
     {
       id: 'cc-5',
       title: 'Employee Communication & Intercultural CC',
-      subtitle: 'Kap. 9–10: 5 Ziele, Kanalvielfalt & Culture A ↔ Culture B',
+      subtitle: 'Ch. 9–10: 5 Goals, Channel Diversity & Culture A ↔ Culture B',
       duration: '6 Min',
       xp: 55,
-      profPdf: { path: '03_Corporate Communications/01_Vorlesung/Skript Corporate Communications WS 2627.pdf', page: 62, label: 'Prof. Wörz Skript (S. 62–68)' },
-      originalVideo: { subjectKey: 'cc', startSec: 1905, label: 'Kapitel-Video S. 9 (31:45)' },
+      profPdf: { path: '03_Corporate Communications/01_Vorlesung/Skript Corporate Communications WS 2627.pdf', page: 62, label: 'Prof. Wörz Script (pp. 62–68)' },
+      originalVideo: { subjectKey: 'cc', startSec: 1905, label: 'Chapter Video p. 9 (31:45)' },
       scenes: [
         {
-          badge: 'Kapitel 9',
-          title: 'Employee Communication: 5 Ziele & Anforderungen',
+          badge: 'Chapter 9',
+          title: 'Employee Communication: 5 Goals & Requirements',
           bullets: [
-            'Mitarbeitende = crucial stakeholders & stärkste brand/culture ADVOCATES!',
+            'Employees = crucial internal stakeholders & the company’s strongest brand and culture ADVOCATES!',
             '5 Goals: Driving motivation · Creating emotions · Getting feedback · Creating awareness · Building knowledge',
-            'Requirements: Battle for attention (attraktiv!) · safe & easy channels · multi-directional (top-down, bottom-up, horizontal, criss-cross) · location-independent'
+            'Requirements: Win the battle for attention (engaging!) · safe & easy channels · multi-directional (top-down, bottom-up, horizontal, criss-cross) · location-independent'
           ],
-          highlight: 'Goldene Regel: NO UNIVERSAL SOLUTION – Kanäle an die Diversität der Belegschaft anpassen!',
-          caption: 'Beispiel Werk vs. Büro: Produktionsmitarbeiter ohne PC-Platz brauchen andere Kanäle (App/Schwarzes Brett/Team-Meetings) als Büro-Teams!'
+          highlight: 'Golden Rule: NO UNIVERSAL SOLUTION — tailor channels to the diversity of your workforce!',
+          caption: 'Factory vs. office example: shift workers without PCs need mobile apps, boards, or briefings rather than intranet-only emails!'
         },
         {
-          badge: 'Kapitel 10',
+          badge: 'Chapter 10',
           title: 'Cultures and Communication',
           bullets: [
-            'Gleiches Modell wie Kap. 2, aber Fields of Experience = CULTURE A (Source) & CULTURE B (Receiver)!',
-            'Je kleiner die Überlappung, desto größer Noise & Missverständnisse',
-            'Wichtig (S. 68): Kultur ist NICHT nur nationale Kultur – auch Unternehmens-, Abteilungs-, Berufs- & Generationenkultur!'
+            'Same base model as Ch. 2, but Fields of Experience become CULTURE A (Source) & CULTURE B (Receiver)!',
+            'The smaller the overlap, the higher the Noise and risk of decoding misunderstandings',
+            'Crucial (slide 68): Culture is NOT only national culture — it also includes corporate, departmental, professional & generational culture!'
           ],
-          highlight: 'Kanäle müssen in BEIDEN Kulturen verfügbar sein, sonst fließt keine Info!',
-          caption: 'Exam sentence: „Culture is not only national culture, but also corporate, professional, or generational culture.“'
+          highlight: 'Channels MUST be accessible in BOTH cultures, otherwise communication breaks down!',
+          caption: 'Exam sentence: "Culture is not only national culture, but also corporate, professional, or generational culture."'
         }
       ],
       summary: {
-        tldr: 'Mitarbeitende sind entscheidende Markenbotschafter; interne Kommunikation braucht attraktive, sichere, multidirektionale Kanäle ohne Patentrezept (no universal solution). Interkulturelle Kommunikation ersetzt im Basismodell die Erfahrungsfelder durch Culture A und B – weit über Nationalkultur hinaus.',
-        merke: '5 Employee-Goals: Motivation, Emotions, Feedback, Awareness, Knowledge. Kultur = national + corporate + professional + generational!',
-        trap: 'Bei Lösungen für Employee Communication niemals EIN Tool (z. B. nur Intranet) für alle empfehlen – alte & neue Kanäle nach Zielgruppenprofil kombinieren!',
+        tldr: 'Employees are decisive brand advocates; internal communication requires engaging, safe, multi-directional channels with no universal one-size-fits-all solution. Intercultural communication replaces fields of experience with Culture A and Culture B—extending far beyond nationality.',
+        merke: '5 Employee Goals: Motivation, Emotions, Feedback, Awareness, Knowledge. Culture = national + corporate + departmental + professional + generational!',
+        trap: 'Never recommend a SINGLE channel (e.g., intranet only) for Employee Communication — always combine digital and traditional channels matched to workforce profiles!',
         formula: 'Culture A (Encode) → Shared Channel → Culture B (Decode)',
-        example: 'Produktion ohne Firmen-E-Mail vs. Homeoffice-Büro: Multichannel-Mix aus Mitarbeiter-App, Team-Briefings & Intranet statt „one-size-fits-all“.'
+        example: 'Factory shift workers without corporate email vs. remote office staff: combine mobile employee app, face-to-face team briefings & intranet instead of "one-size-fits-all."'
       },
       exercises: [
         {
@@ -415,20 +565,53 @@ export const ccSubject = {
             'Only target office staff since production workers are not brand advocates'
           ],
           answer: 2,
-          explanation: 'No universal solution! Kanäle müssen zum Profil der diversen Mitarbeitenden passen, traditionelle Kanäle nicht vergessen, multi-directional kommunizieren.'
+          explanation: 'No universal solution! Channels must fit diverse employee profiles, keep traditional channels where needed, and enable multi-directional communication.'
         },
         {
           id: 'cc-5-q2',
           type: 'tf',
-          question: 'True or False (Ch. 10): „In Corporate Communications, intercultural communication refers exclusively to communication between different national cultures.“',
+          question: 'True or False (Ch. 10): "In Corporate Communications, intercultural communication refers exclusively to communication between different national cultures."',
           answer: false,
-          explanation: 'False! Folie S. 68 betont ausdrücklich: Kultur umfasst auch Unternehmens-, Abteilungs-, Berufs- und Generationenkulturen!'
+          explanation: 'False! Slide 68 stresses explicitly that culture encompasses corporate, departmental, professional, and generational cultures as well!'
         },
         {
           id: 'cc-5-q3',
+          type: 'mc',
+          question: 'Which list correctly states ALL FIVE goals of Employee Communication (Ch. 9)?',
+          options: [
+            'Selling products, cutting wages, monitoring staff, legal compliance, press releases',
+            'Driving motivation, creating emotions, getting feedback, creating awareness, building knowledge',
+            'Buffering, advocacy, bridging, thought leadership, denial',
+            'Power, legitimacy, urgency, salience, framing'
+          ],
+          answer: 1,
+          explanation: 'The 5 Goals (M-E-F-A-K): Driving motivation, Creating emotions, Getting feedback, Creating awareness, Building knowledge.'
+        },
+        {
+          id: 'cc-5-q4',
+          type: 'mc',
+          question: 'In the intercultural Communication Model (Culture A ↔ Culture B), what happens if a chosen communication channel is only available in Culture A?',
+          options: [
+            'Decoding accuracy improves automatically',
+            'Noise drops to zero because only Culture A encodes',
+            'The message fails to reach Culture B properly, causing severe noise and communication breakdown',
+            'Culture B automatically adopts Culture A’s values'
+          ],
+          answer: 2,
+          explanation: 'Ch. 10 requires that channels be available and accepted in BOTH Culture A and Culture B, otherwise information flow breaks down.'
+        },
+        {
+          id: 'cc-5-q5',
+          type: 'tf',
+          question: 'True or False: "Multi-directional employee communication includes top-down, bottom-up, horizontal, and criss-cross flows."',
+          answer: true,
+          explanation: 'True! Modern employee communication is multi-directional (top-down, bottom-up, horizontal across peers, and criss-cross across departments/levels).'
+        },
+        {
+          id: 'cc-5-q6',
           type: 'case',
           question: 'Exam Practice (English, 60-Min-Style): Explain in 3–4 English sentences why a factory with both Gen-Z office employees and shift workers without corporate emails faces communication challenges, linking Ch. 9 and Ch. 10.',
-          promptHint: 'Verknüpfe „no universal solution / channel fit“ (Kap. 9) + „different cultures = generational/professional, small overlap“ (Kap. 10).',
+          promptHint: 'Link "no universal solution / channel fit" (Ch. 9) + "different cultures = generational/professional, small overlap" (Ch. 10).',
           rubric: [
             'Mentions employees are diverse / no universal solution (Ch. 9)',
             'Links channel availability & attractiveness (battle for attention, traditional + digital mix)',

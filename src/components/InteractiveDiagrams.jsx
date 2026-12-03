@@ -688,21 +688,21 @@ function SalienceLab() {
   const [u, setU] = useState(true);
 
   const map = {
-    '100': { name: 'Dormant', ex: 'Prospective customers (Macht, aber kein Druck)' },
-    '010': { name: 'Discretionary', ex: 'Recipients of corporate charity' },
-    '001': { name: 'Demanding', ex: 'Sole demonstrator (laut, aber ohne Macht/Legitimität)' },
-    '110': { name: 'Dominant', ex: 'Employees, customers, owners, banks' },
+    '100': { name: 'Dormant', ex: 'Prospective customers (Power, but no legitimacy or urgency)' },
+    '010': { name: 'Discretionary', ex: 'Recipients of corporate charity (Legitimacy only)' },
+    '001': { name: 'Demanding', ex: 'Sole demonstrator (Urgency only — loud, no power or legitimacy)' },
+    '110': { name: 'Dominant', ex: 'Employees, customers, owners, banks (Power + Legitimacy)' },
     '101': { name: 'Dangerous ⚠️', ex: 'Wildcat strikes (Power + Urgency, NO legitimacy!)' },
-    '011': { name: 'Dependent ⚠️', ex: 'Local residents relying on press/lobby (NO power!)' },
+    '011': { name: 'Dependent ⚠️', ex: 'Local residents relying on press/lobby (Legitimacy + Urgency, NO power!)' },
     '111': { name: 'DEFINITIVE 🔥', ex: 'Shareholders demanding instant CEO change → communicate IMMEDIATELY!' },
-    '000': { name: 'Non-Stakeholder', ex: 'Wähle mindestens 1 Attribut aus!' },
+    '000': { name: 'Non-Stakeholder', ex: 'Select at least 1 attribute above!' },
   };
   const key = `${p ? 1 : 0}${l ? 1 : 0}${u ? 1 : 0}`;
   const res = map[key];
 
   return (
     <div className="space-y-3 text-xs">
-      <div className="text-sm font-semibold text-pink-300">Interaktiv: Stakeholder Salience Model (Cornelissen)</div>
+      <div className="text-sm font-semibold text-pink-300">Interactive Lab: Stakeholder Salience Model (Cornelissen)</div>
       <div className="flex flex-wrap gap-2">
         {[
           ['Power', p, setP],
@@ -722,7 +722,7 @@ function SalienceLab() {
       </div>
       <div className="p-3.5 rounded-xl bg-pink-500/10 border border-pink-500/30">
         <div className="text-base font-bold text-white">{res.name}</div>
-        <div className="text-slate-300 mt-1"><strong>Beispiel (Folie):</strong> {res.ex}</div>
+        <div className="text-slate-300 mt-1"><strong>Lecture Example:</strong> {res.ex}</div>
       </div>
     </div>
   );

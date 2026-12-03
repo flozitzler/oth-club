@@ -126,6 +126,39 @@ export const wpSubject = {
             'Aber/Einschränkung: Staatsversagen, Höhe der EGK unbekannt, Kosten-Nutzen-Analyse nötig'
           ],
           modelAnswer: 'Der Kommentator hat nur teilweise Recht. CO₂-Emissionen sind ein negativer externer Effekt (SGK > GK → zu viele Flüge, zu niedriger Preis). Marktbasierte Instrumente wie Pigou-Steuer oder Zertifikate sind jedoch effizienter als ein Verbot, weil sie Vermeidungsanreize setzen. Aber: Auch staatliche Eingriffe bergen Staatsversagen (Informationsmängel, Ausweichreaktionen) – eine Kosten-Nutzen-Analyse ist nötig.'
+        },
+        {
+          id: 'wp-1-q5',
+          type: 'mc',
+          question: 'Welche Kombination von Eigenschaften kennzeichnet ein klassisches Allmendegut (z. B. offene Fischgründe in internationalen Gewässern)?',
+          options: [
+            'Nicht rivalisierend und ausschließbar (wie Pay-TV)',
+            'Rivalisierend im Konsum, aber nicht ausschließbar → Gefahr der Übernutzung!',
+            'Weder rivalisierend noch ausschließbar (wie Landesverteidigung)',
+            'Rivalisierend und problemlos ausschließbar (wie ein Brot)'
+          ],
+          answer: 1,
+          explanation: 'Allmendegüter sind rivalisierend (ein gefangener Fisch fehlt dem anderen), aber nicht ausschließbar → Tragik der Allmende (Übernutzung). Klubgüter = nicht rival + ausschließbar; Öffentliche Güter = nicht rival + nicht ausschließbar.'
+        },
+        {
+          id: 'wp-1-q6',
+          type: 'mc',
+          question: 'Was unterscheidet Adverse Selektion von Moral Hazard bei asymmetrischer Information?',
+          options: [
+            'Adverse Selektion tritt VOR Vertragsabschluss auf (Hidden Characteristics, z. B. „Market for Lemons“); Moral Hazard NACH Vertragsabschluss (Hidden Action, z. B. riskanteres Verhalten mit Vollkasko)',
+            'Adverse Selektion tritt nur bei Monopolen auf; Moral Hazard nur bei öffentlichen Gütern',
+            'Moral Hazard tritt vor Vertragsabschluss auf; Adverse Selektion danach',
+            'Beide Begriffe bedeuten identisch das Trittbrettfahrerproblem'
+          ],
+          answer: 0,
+          explanation: 'Klausur-Standard: Adverse Selektion = ex ante (vor Vertrag, Qualitätsunsicherheit → gute Risiken wandern ab). Moral Hazard = ex post (nach Vertrag, verändertes Risikoverhalten).'
+        },
+        {
+          id: 'wp-1-q7',
+          type: 'tf',
+          question: 'Aussage: „Bei einem positiven externen Konsumeffekt (z. B. Schutzimpfung) produziert der freie Markt eine zu hohe Menge zum zu hohen Preis.“',
+          answer: false,
+          explanation: 'Falsch! Beim positiven externen Effekt liegt der soziale Grenznutzen ÜBER dem privaten Grenznutzen → der freie Markt produziert ZU WENIG (x_M < x*)! Korrektur erfolgt über eine Pigou-Subvention statt Steuer.'
         }
       ]
     },
@@ -227,6 +260,45 @@ export const wpSubject = {
           question: 'Aussage: „Bei rationalen Erwartungen kann die Politik die Arbeitslosigkeit durch wiederholte expansive Programme kurzfristig zuverlässig senken.“',
           answer: false,
           explanation: 'Falsch! Bei rationalen Erwartungen antizipieren die Akteure das Programm sofort in den Lohnforderungen – dann sinkt die Arbeitslosigkeit nicht einmal kurzfristig.'
+        },
+        {
+          id: 'wp-2-q5',
+          type: 'mc',
+          question: 'Wer gehört zu den typischen GEWINNERN einer unerwartet hohen Inflation?',
+          options: [
+            'Gläubiger mit langfristig festverzinslichen Krediten',
+            'Rentner (Transfer-Lag) und Arbeitnehmer mit starren Tarifverträgen (Lohn-Lag)',
+            'Schuldner (inkl. hochverschuldeter Staat), weil der Realwert nominaler Schulden schrumpft',
+            'Steuerzahler bei progressivem Einkommensteuertarif (kalte Progression)'
+          ],
+          answer: 2,
+          explanation: 'Unerwartete Inflation entwertet nominale Schulden → Schuldner & Staat (zusätzlich über kalte Progression!) gewinnen, während Gläubiger, Sparer, Arbeitnehmer und Rentner real verlieren.'
+        },
+        {
+          id: 'wp-2-q6',
+          type: 'mc',
+          question: 'Welche drei Effekte von KI auf den Arbeitsmarkt unterscheiden Acemoglu & Restrepo in Prof. Ruddies’ Vorlesung?',
+          options: [
+            'Verdrängungseffekt (Displacement), Produktivitätseffekt und Wiedereinsetzungseffekt (Reinstatement / neue Aufgaben)',
+            'Einkommenseffekt, Substitutionseffekt und Vermögenseffekt',
+            'Lohn-Lag, Transfer-Lag und Wirkungs-Lag',
+            'Crowding Out, Haavelmo-Effekt und Pigou-Effekt'
+          ],
+          answer: 0,
+          explanation: 'Acemoglu & Restrepo: Verdrängung (Aufgaben automatisiert) vs. Produktivität (höhere Nachfrage) vs. Wiedereinsetzung (neue menschliche Aufgaben entstehen — entscheidend für langfristige Beschäftigung!).'
+        },
+        {
+          id: 'wp-2-q7',
+          type: 'case',
+          question: 'Ruddies-Stil: „Die EZB sollte dauerhaft 5 % Inflation zulassen, damit die Arbeitslosigkeit nachhaltig niedrig bleibt.“ Bewerte graphisch & verbal nach dem 5-Schritt-Schema.',
+          promptHint: 'Urteil (nur kurzfristig!) → Modifizierte Phillips-Kurve A → B (Bewegung AUF Kurve) → B → C (Verschiebung NACH OBEN) → Aber (rationale Erwartungen) → Fazit.',
+          rubric: [
+            'Urteil: Aussage stimmt allenfalls sehr kurzfristig, langfristig FALSCH',
+            'Kurzfristig (A → B): Überraschungsinflation senkt Reallohn w/p → Beschäftigung steigt auf kurzfristiger PK',
+            'Langfristig (B → C): Lohnanpassung verschiebt PK nach oben → Rückkehr zur natürlichen AL-Quote u* bei höherer Inflation',
+            'Einschränkung: Bei rationalen Erwartungen entfällt sogar der kurzfristige Effekt (direkt A → C)'
+          ],
+          modelAnswer: 'Die Aussage ist langfristig falsch und gilt allenfalls sehr kurzfristig. In der modifizierten Phillips-Kurve senkt überraschende Inflation zunächst den Reallohn (Bewegung A → B auf der kurzfristigen PK), wodurch die Arbeitslosigkeit kurz sinkt. Da Arbeitnehmer ihre Inflationserwartungen jedoch anpassen und höhere Nominallöhne durchsetzen, verschiebt sich die PK nach oben (B → C): Langfristig kehrt die Arbeitslosigkeit zu u* zurück, nur die Inflation bleibt dauerhaft höher. Bei rationalen Erwartungen tritt nicht einmal der kurzfristige Beschäftigungseffekt ein.'
         }
       ]
     },
@@ -327,6 +399,39 @@ export const wpSubject = {
           ],
           answer: 1,
           explanation: '1/(1−c) + (−c/(1−c)) = (1−c)/(1−c) = 1. Achtung: Im IS-LM-Modell gilt es wegen steigender Zinsen (Crowding Out) nicht mehr!'
+        },
+        {
+          id: 'wp-3-q5',
+          type: 'calc',
+          question: 'Gegeben: Konsumquote c = 0,75. Der Staat erhöht die Pauschalsteuern T um ΔT = +40 Mrd. € (bei konstantem G). Um wie viel Mrd. € verändert sich Y* im Einnahmen-Ausgaben-Modell? (Vorzeichen beachten!)',
+          unit: 'Mrd. €',
+          answer: -120,
+          tolerance: 1,
+          hint: 'Steuermultiplikator = −c / (1 − c) = −0,75 / 0,25 = −3.',
+          steps: [
+            'Steuermultiplikator: ΔY / ΔT = −c / (1 − c) = −0,75 / 0,25 = −3',
+            'ΔY = −3 × (+40 Mrd. €) = −120 Mrd. €'
+          ]
+        },
+        {
+          id: 'wp-3-q6',
+          type: 'mc',
+          question: 'Welche Kombination beschreibt das NEOKLASSISCHE Paradigma (Kap. 2.1) korrekt?',
+          options: [
+            'Privatsektor instabil · starre Löhne · antizyklische Prozesspolitik',
+            'Privatsektor stabil · flexible Preise/Löhne · Saysches Theorem · Neutralität des Geldes · Ordnungspolitik',
+            'Dauerhafte Unterbeschäftigung im Gleichgewicht · Staatsausgaben als Hauptmotor',
+            'Zins ausschließlich durch Spekulationskasse bestimmt'
+          ],
+          answer: 1,
+          explanation: 'Neoklassik: Selbstheilungskräfte des Marktes, Say („Angebot schafft sich seine Nachfrage“), flexible Reallöhne (∂Y/∂N = w/p), langfristig neutrales Geld, Fokus auf Ordnungspolitik.'
+        },
+        {
+          id: 'wp-3-q7',
+          type: 'tf',
+          question: 'Aussage: „Das Haavelmo-Theorem (ΔY = ΔG bei ΔG = ΔT) gilt uneingeschränkt auch im IS-LM-Modell mit normal steigender LM-Kurve.“',
+          answer: false,
+          explanation: 'Falsch! Das Haavelmo-Theorem gilt NUR im Einnahmen-Ausgaben-Modell (fixer Zins). Im IS-LM-Modell lässt ΔY > 0 die Geldnachfrage und den Zins i steigen → teilweises Crowding Out drückt den Multiplikator unter 1!'
         }
       ]
     },
@@ -428,6 +533,45 @@ export const wpSubject = {
           question: 'Aussage: „Bei einem Rückgang des Preisniveaus p verschiebt sich im IS-LM-Modell die IS-Kurve nach rechts.“',
           answer: false,
           explanation: 'Falsch! Ein niedrigeres Preisniveau p erhöht die reale Geldmenge M/p und verschiebt daher die LM-Kurve nach rechts (nicht die IS-Kurve!).'
+        },
+        {
+          id: 'wp-4-q5',
+          type: 'mc',
+          question: 'Wann kommt es im IS-LM-Modell zu VOLLSTÄNDIGEM Crowding Out (expansive Fiskalpolitik steigert Y um genau 0)?',
+          options: [
+            'Wenn die LM-Kurve waagerecht verläuft (Liquiditätsfalle)',
+            'Wenn die LM-Kurve senkrecht verläuft (klassischer Bereich) ODER die IS-Kurve waagerecht ist',
+            'Wenn die IS-Kurve senkrecht verläuft (Investitionsfalle)',
+            'Immer sobald die Konsumquote c unter 0,5 liegt'
+          ],
+          answer: 1,
+          explanation: 'Bei senkrechter LM (keine zinselastische Spekulationskasse) steigt i nach IS-Rechtsverschiebung so stark, bis private Investitionen I exakt um ΔG verdrängt sind → ΔY = 0!'
+        },
+        {
+          id: 'wp-4-q6',
+          type: 'mc',
+          question: 'Welcher Politik-Mix (Kombination aus Fiskal- und Geldpolitik) kann das BIP Y steigern, OHNE dass der Zinssatz i steigt (also ohne Crowding Out)?',
+          options: [
+            'Expansive Fiskalpolitik (IS rechts) kombiniert mit akkommodierender expansiver Geldpolitik (LM rechts)',
+            'Restriktive Fiskalpolitik (IS links) kombiniert mit restriktiver Geldpolitik (LM links)',
+            'Alleinige Steuererhöhung (IS links)',
+            'Alleinige Leitzinserhöhung (LM links)'
+          ],
+          answer: 0,
+          explanation: 'IS nach rechts treibt i hoch, LM nach rechts drückt i herunter → bei abgestimmtem Policy Mix steigt Y kräftig bei konstantem Zins i (0 Crowding Out)!'
+        },
+        {
+          id: 'wp-4-q7',
+          type: 'case',
+          question: 'Ruddies-Stil: „In einer tiefen Rezession mit Nullzinsen sollte allein die Zentralbank die Konjunktur ankurbeln, der Staat darf nichts tun.“ Bewerte im IS-LM-Modell.',
+          promptHint: 'Nenne beide Fallen (Liquiditätsfalle LM waagerecht + Investitionsfalle IS senkrecht), durchbrochene Wirkungskette & volle Fiskalwirkung ohne Crowding Out.',
+          rubric: [
+            'Urteil: Aussage ist in der Nullzins-/Depressionslage FALSCH (Geldpolitik allein stößt an Grenzen)',
+            'Liquiditätsfalle (LM waagerecht): Zusätzliches Geld versickert in der Spekulationskasse → i sinkt nicht weiter',
+            'Investitionsfalle (IS senkrecht): Selbst niedrigere Zinsen beleben I bei extremem Pessimismus nicht',
+            'Schluss: In beiden Fallen ist die geldpolitische Wirkungskette durchbrochen, während expansive Fiskalpolitik (IS rechts) ohne Crowding Out voll wirkt'
+          ],
+          modelAnswer: 'Die Aussage ist in einer tiefen Rezession mit Nullzinsen falsch. Im IS-LM-Modell drohen hier die Liquiditätsfalle (LM waagerecht: zusätzliches Geld versickert in der Spekulationskasse, i fällt nicht weiter) und die Investitionsfalle (IS senkrecht: Unternehmen investieren trotz billiger Kredite aus Pessimismus nicht). In beiden Fällen ist die geldpolitische Wirkungskette durchbrochen. Gerade dann wirkt expansive Fiskalpolitik (IS nach rechts) maximal und ohne Crowding Out — allerdings unter Beachtung von Time-Lags und Schuldenregeln.'
         }
       ]
     },
@@ -515,6 +659,45 @@ export const wpSubject = {
           question: 'Aussage: „Im AS-AD-Modell führt expansive Fiskalpolitik langfristig zu einer dauerhaften Erhöhung des realen BIP über Y* hinaus.“',
           answer: false,
           explanation: 'Falsch! Langfristig steht AS senkrecht bei Y*. Steigende Preise lassen M/p schrumpfen, der Zins steigt, bis private Investitionen exakt um ΔG verdrängt werden (vollständiges Crowding Out).'
+        },
+        {
+          id: 'wp-5-q4',
+          type: 'mc',
+          question: 'Welche Wirkungskette erklärt den FALLENDEN Verlauf der aggregierten Nachfragekurve AD im p-Y-Diagramm?',
+          options: [
+            'p ↓ → reale Geldmenge M/p ↑ → LM nach rechts → Zins i ↓ → Investitionen I ↑ → BIP Y ↑',
+            'p ↓ → Reallohn w/p steigt → Arbeitsnachfrage steigt → Y ↑',
+            'p ↓ → Staatsausgaben G steigen automatisch → IS nach rechts',
+            'p ↓ → Haushalte kaufen weniger Güter (Giffen-Paradoxon)'
+          ],
+          answer: 0,
+          explanation: 'Wichtig bei Ruddies: AD ist KEINE Mikro-Nachfragekurve! Sie entsteht aus dem IS-LM-Gleichgewicht über den Realkasseneffekt (p ↓ → M/p ↑ → LM rechts → i ↓ → I ↑ → Y ↑).'
+        },
+        {
+          id: 'wp-5-q5',
+          type: 'mc',
+          question: 'Ein negativer Angebotsschock (z. B. drastisch steigende Energiepreise) trifft die Volkswirtschaft. Wie verschiebt sich die kurzfristige AS-Kurve und was passiert mit Y und p?',
+          options: [
+            'AS nach links/oben → Y sinkt und p steigt gleichzeitig (Stagflation!)',
+            'AS nach rechts/unten → Y steigt und p sinkt',
+            'AD nach rechts → Y steigt und p steigt',
+            'Weder AS noch AD bewegen sich'
+          ],
+          answer: 0,
+          explanation: 'Höhere Produktionskosten verschieben AS nach links/oben → sinkendes BIP (Rezession) bei gleichzeitig steigendem Preisniveau (Inflation) = klassisches Stagflations-Dilemma!'
+        },
+        {
+          id: 'wp-5-q6',
+          type: 'case',
+          question: 'Ruddies-Stil: „Vergleiche die kurz- und langfristige Wirkung einer expansiven Fiskalpolitik (G ↑) mit einer expansiven Geldpolitik (M ↑) im AS-AD-Modell.“',
+          promptHint: 'Trenne sauber: kurzfristig (w̄ starr, AS steigend) vs. langfristig (AS senkrecht bei Y*): Crowding Out bei Fiskal vs. Geldneutralität bei Geld.',
+          rubric: [
+            'Kurzfristig (AS steigend): Beide verschieben AD nach rechts → Y ↑ und p ↑ (Fiskal: i ↑; Geld: i ↓)',
+            'Langfristig Fiskal (AS senkrecht): Nur p ↑ → M/p ↓ → LM links → i ↑ bis Y = Y* (vollständiges Crowding Out!)',
+            'Langfristig Geld (AS senkrecht): p steigt proportional zu M → M/p kehrt zurück → Y und i unverändert (Neutralität des Geldes!)',
+            'Fazit: Nachhaltiges Wachstum über Y* hinaus erfordert Angebotspolitik (AS nach rechts)'
+          ],
+          modelAnswer: 'Kurzfristig (bei starrem Nominallohn w̄ und steigender AS) verschieben beide Maßnahmen die AD nach rechts, sodass Y und p steigen (Fiskalpolitik treibt i hoch, Geldpolitik senkt i). Langfristig steht AS senkrecht bei Y*: Expansive Fiskalpolitik führt dann zu p ↑, sinkendem M/p und steigendem i, bis private Investitionen vollständig verdrängt sind (vollständiges Crowding Out, Y unverändert). Expansive Geldpolitik erhöht langfristig lediglich p proportional zu M, sodass M/p, i und Y unverändert bleiben (Neutralität des Geldes). Dauerhaftes Wachstum erfordert daher Angebotspolitik (AS nach rechts).'
         }
       ]
     },
@@ -630,6 +813,32 @@ export const wpSubject = {
           ],
           answer: 1,
           explanation: 'M1 = Bargeldumlauf + Sichteinlagen der Nichtbanken. M2 ergänzt Spar- (≤3M) & Termineinlagen (≤2J); M3 ergänzt u. a. kurzfristige Bankschuldverschreibungen.'
+        },
+        {
+          id: 'wp-6-q6',
+          type: 'mc',
+          question: 'Wie lauten die drei Time-Lags diskretionärer Fiskalpolitik in Prof. Ruddies’ exakter Terminologie?',
+          options: [
+            'Erkennungs-Lag, Handlungs-Lag (nicht Entscheidungs-Lag!) und Wirkungs-Lag',
+            'Inflations-Lag, Zins-Lag und Steuer-Lag',
+            'Planungs-Lag, Budget-Lag und Prüfungs-Lag',
+            'Bargeld-Lag, Reserve-Lag und Tender-Lag'
+          ],
+          answer: 0,
+          explanation: 'Exakte Klausur-Terminologie: Erkennungs-Lag, Handlungs-Lag, Wirkungs-Lag. Wegen dieser Verzögerungen besteht die Gefahr, dass Konjunkturprogramme zu spät („prozyklisch“) im Aufschwung ankommen!'
+        },
+        {
+          id: 'wp-6-q7',
+          type: 'mc',
+          question: 'Warum argumentiert Prof. Ruddies gegen staatliche Erhaltungssubventionen für schrumpfende Branchen und gegen gezielte Industriepolitik?',
+          options: [
+            'Weil Subventionen die Zentralbankgeldmenge direkt erhöhen',
+            'Wegen der „Anmaßung von Wissen“ (Hayek) — der Staat weiß nicht besser als der Markt, welche Branchen zukunftsfähig sind, und entzieht florierenden Branchen über Steuern Ressourcen',
+            'Weil automatische Stabilisatoren bereits alle Strukturprobleme lösen',
+            'Weil die EZB Subventionen über den Mindestreservesatz verbietet'
+          ],
+          answer: 1,
+          explanation: 'Ordnungspolitische Kernlinie: Statt Strukturwandel durch Erhaltungssubventionen zu bremsen („Anmaßung von Wissen“), sollte der Staat Rahmenbedingungen verbessern (Bildung, Infrastruktur, flexible Arbeitsmärkte).'
         }
       ]
     }
