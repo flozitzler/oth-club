@@ -540,6 +540,12 @@ export default function AnimatedExplainer({
                   <BionicText text={scene.highlight} enabled={bionicMode} />
                 </div>
               )}
+              {/* Subtle Studio StudyFlow Character Accent (Max on even scenes, Lea on odd scenes) */}
+              <img
+                src={`${import.meta.env.BASE_URL}avatars/${computedSceneIdx % 2 === 0 ? 'max' : 'lea'}.png`}
+                alt={computedSceneIdx % 2 === 0 ? 'Max erklärt' : 'Lea erklärt'}
+                className="hidden sm:block pointer-events-none select-none absolute right-3 bottom-6 h-32 md:h-40 w-auto object-contain drop-shadow-[0_10px_22px_rgba(0,0,0,0.45)] opacity-95"
+              />
             </div>
 
             {/* Clean ultra-thin bottom progress line (zero boxy subtitle dock!) */}
