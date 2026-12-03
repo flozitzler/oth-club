@@ -17,8 +17,9 @@ export const prmSubject = {
     { label: 'Topic 09–10 – OKR & Planning/Monitoring Tools', path: '02_Project Management - Methods and Tools/01_Vorlesung/Topic 10.pdf' },
     { label: 'vhb Modul 05 – Earned Value Methodology (EN)', path: '02_Project Management - Methods and Tools/02_Methoden-Module vhb/English/05 Earned Value.pdf' },
     { label: 'Topic 13 – Project Portfolio Management', path: '02_Project Management - Methods and Tools/01_Vorlesung/Topic 13.pdf' },
-    { label: 'Topic 14 – Slides Prof. Rosan Chow: Design Thinking Workshop (NEU ELO!)', path: '02_Project Management - Methods and Tools/01_Vorlesung/Topic 14 - Design Thinking und Codesign/Slides Chow - Design Thinking Workshop.pdf' },
+    { label: 'Topic 14 – Slides Prof. Rosan Chow: Design Thinking Workshop 03.12. (NEU ELO-Fassung!)', path: '02_Project Management - Methods and Tools/01_Vorlesung/Topic 14 - Design Thinking und Codesign/Slides Chow - Design Thinking Workshop 03.12. (ELO-Fassung).pdf' },
     { label: 'Topic 15 – PM Certifications', path: '02_Project Management - Methods and Tools/01_Vorlesung/Topic 15.pdf' },
+    { label: 'Mock Exam #2 (12.11.2026) – Lösung & Analyse (NEU!)', path: '02_Project Management - Methods and Tools/05_Vorbereitung/2026-11-12 PRM Mock Exam 2 - Lösung und Analyse.pdf' },
   ],
   lessons: [
     {
@@ -294,6 +295,18 @@ export const prmSubject = {
           caption: 'Lessons Learned (Projektende) ≠ Retrospective (jeder Sprint, wirkt sofort)!'
         },
         {
+          badge: 'NEU: Mock Exam #2 (12.11.2026)',
+          title: 'Die 6 Rollen-Fallen & User Story + Acceptance Criteria (3 Cs)',
+          bullets: [
+            'Mock #2 Q1 (6 P. Zuordnung): „Wie viel Arbeit im Sprint?“ = Development Team (NIE Scrum Master!) · „Arbeit am Sprint-Ende abnehmen/ablehnen“ = Product Owner (NIE Stakeholder!) · „Product Backlog verfeinern (accountable)“ = Product Owner (Team hilft nur!) · „Impediments entfernen“ = Scrum Master!',
+            'Mock #2 Distraktoren: „Project Manager“ & „Responsible Manager“ gibt es in Scrum NICHT — immer falsch!',
+            'Mock #2 Q2 (9 P. Bildaufgabe — 2 Karten!): Karte links = User Story (Card: As a [role], I want [goal], so that [benefit]) · Karte rechts = Acceptance Criteria (Confirmation — NICHT der „so that“-Teil!!). Zusammen = 3 Cs (Card, Conversation, Confirmation)!',
+            'Verbesserungs-Check (INVEST & Given-When-Then): Links fehlte „so that…“ + vages „a text message“; rechts stand Bearbeiten („remove text / save modified“) statt Löschen → immer komplett neu ausformulieren + mit „because…“ begründen!'
+          ],
+          highlight: 'Goldregel Mock #2: Rechts auf der Story-Karte stehen die ACCEPTANCE CRITERIA (Confirmation), NICHT der „so that“-Satz! Und bei „Improve“ IMMER voll ausformulieren + 1.–4. nummerieren!',
+          caption: 'Direkt aus deiner Original-Probeklausur #2 (12.11.2026) — auch in der PRM-Altklausur-Simulation trainierbar!'
+        },
+        {
           badge: 'Topic 5 & 6',
           title: 'Kanban, Scrumban & Scaling',
           bullets: [
@@ -405,6 +418,32 @@ export const prmSubject = {
           ],
           answer: 1,
           explanation: 'Scrum Guide 2020: Unfertige Items (nicht Done) werden NICHT im Review als Increment präsentiert und gehen zurück ins Product Backlog (kein Sprint 0, kein Hardening Sprint, keine Sprint-Verlängerung!).'
+        },
+        {
+          id: 'prm-3-q9',
+          type: 'mc',
+          question: 'Original Mock Exam #2 (12.11.2026, Q1): Who decides (1) how much work the team commits to in a Sprint, (2) has authority to accept/reject work at Sprint end, and (3) is responsible for refining the Product Backlog?',
+          options: [
+            '(1) Scrum Master · (2) Stakeholder(s) · (3) Development Team',
+            '(1) Development Team · (2) Product Owner · (3) Product Owner',
+            '(1) Project Manager · (2) Scrum Master · (3) Responsible Manager',
+            '(1) Product Owner · (2) Development Team · (3) Scrum Master'
+          ],
+          answer: 1,
+          explanation: 'Exakter offizieller Mock-#2-Lösungsschlüssel von Prof. Jaritz: „Wie viel“ = Development Team · Abnehmen/Ablehnen = Product Owner (Stakeholder geben nur Feedback!) · Product Backlog Refinement verantwortlich = Product Owner!'
+        },
+        {
+          id: 'prm-3-q10',
+          type: 'mc',
+          question: 'Original Mock Exam #2 (12.11.2026, Q2): An agile artifact shows TWO index cards — left: „As Peter, I want to delete a text message.“ and right: „I can select any text message. I can remove the text. I can save the modified message.“ What are the TWO elements and the biggest weakness on the right card?',
+          options: [
+            'Left = Sprint Goal, Right = „so that“-benefit; no weakness',
+            'Left = User Story (Card, missing „so that“ benefit & role), Right = Acceptance Criteria (Confirmation — contradicts the story because it describes editing/saving text instead of deleting!)',
+            'Left = Definition of Done, Right = Burndown Chart',
+            'Left = Epic, Right = Sprint Backlog'
+          ],
+          answer: 1,
+          explanation: 'Die 2 Elemente einer Story-Karte sind User Story (Card) + Acceptance Criteria (Confirmation; zusammen mit Conversation = 3 Cs!). Rechts stand fälschlicherweise Bearbeiten statt Löschen — niemals als „so that“-Teil verwechseln!'
         }
       ]
     },
@@ -678,7 +717,7 @@ export const prmSubject = {
       subtitle: 'Inkl. neuem ELO-Deck von Prof. Rosan Chow (DVFR, Open-ended, Market Research vs. DT)',
       duration: '9 Min',
       xp: 75,
-      profPdf: { path: '02_Project Management - Methods and Tools/01_Vorlesung/Topic 14 - Design Thinking und Codesign/Slides Chow - Design Thinking Workshop.pdf', page: 1, label: 'Prof. Chow Design Thinking (NEU ELO!)' },
+      profPdf: { path: '02_Project Management - Methods and Tools/01_Vorlesung/Topic 14 - Design Thinking und Codesign/Slides Chow - Design Thinking Workshop 03.12. (ELO-Fassung).pdf', page: 1, label: 'Prof. Chow Design Thinking 03.12. (ELO-Fassung)' },
       originalVideo: { subjectKey: 'prm', startSec: 3202, label: 'Kapitel-Video S. 22 (53:22)' },
       scenes: [
         {
@@ -697,12 +736,24 @@ export const prmSubject = {
           title: '5 Modi, Abduktion & Co-Creation',
           bullets: [
             'Stanford d.school (iterativ!): Empathize → Define (POV ohne Lösung!) → Ideate (HMW, flare) → Prototype (billig/low-res) → Test',
-            'Roger Martin: Abductive reasoning („logic of what might be“) + Integrative Thinking + Constraints als Ansporn!',
-            'Osborn Brainstorming: Kritik vertagen, verrückte Ideen willkommen, kombinieren, Quantität',
-            'Co-Creation & Convivial Toolbox: 4 Stufen (doing → adapting → making → creating) · Bisociation'
+            '5 HP D-School Pillars (Chow ELO-Fassung!): Human-centered Design · Experimentation & Prototyping · Bias towards Action · Show don’t tell · Power of Iteration',
+            'Roger Martin: Abductive reasoning („logic of what might be“) + Integrative Thinking + Constraints als Ansporn · IDEO DVFR: Desirability, Feasibility, Viability, Responsibility',
+            'Co-Creation & Convivial Toolbox: 4 Stufen (doing → adapting → making → creating) · Osborn Brainstorming (Kritik vertagen, Quantität)'
           ],
           highlight: '„Prototype as if you know you’re right, test as if you know you’re wrong.“',
-          caption: 'Workshop Do 03.12. bei Rosan Chow direkt hier verknüpfen!'
+          caption: 'Aktualisiert mit Prof. Chows offizieller ELO-Fassung vom 03.12.!'
+        },
+        {
+          badge: 'NEU ELO 03.12. (Prof. Chow)',
+          title: 'Wallet Challenge, HMW-Fragen, Reinecke & Interviews',
+          bullets: [
+            'Wallet Challenge Bootcamp (Schritte 0–10): Baseline → Interview → Dig deeper → Capture findings → POV → Meet user needs → Feedback → Reflect → Build → Feedback → Wrap up.',
+            'Close-ended vs. Open-ended Design Questions: Close-ended = Problem & Lösung vorab definiert · Open-ended („How might we…“) = Problem NICHT definiert & Lösung NICHT bekannt!',
+            'Market Research vs. Design Thinking (Reinecke 2016): MR = Business POV, statistisch/große Stichproben, Trends vs. DT = End-User POV, kleine fokussierte Stichproben, verborgene emotionale Insights.',
+            'Empathetic Interview Tips (Folie 8): Kurze offene Fragen · nach Geschichten fragen · wiederholt „Warum?“ · „usually“ vermeiden (stattdessen „When was the last time…“) · eine Frage auf einmal · Stille aushalten · Körpersprache & Widersprüche beobachten!'
+          ],
+          highlight: 'Interview-Goldregel (Folie 8): Nie „Was machst du normalerweise (usually)?“ fragen – immer nach einer konkreten letzten Story („When was the last time…“)!',
+          caption: 'Alle 8 Seiten der neuen ELO-Fassung vom 03.12. komplett integriert.'
         },
         {
           badge: 'Topic 15: Standards',
@@ -810,6 +861,32 @@ export const prmSubject = {
           ],
           answer: 2,
           explanation: 'Einsteiger-Zertifikate für Studierende: IPMA D, GPM Basis, PMI CAPM, PRINCE2 Foundation, PSM I. PMP verlangt mehrjährige PM-Berufserfahrung!'
+        },
+        {
+          id: 'prm-6-q8',
+          type: 'mc',
+          question: 'NEU (Prof. Chow ELO-Fassung 03.12., Folie 8): Welche Regel gilt für ein gutes Empathetic Interview im Design Thinking?',
+          options: [
+            'Viele Fragen gleichzeitig stellen und jede Gesprächspause sofort mit Lösungsvorschlägen füllen',
+            'Nach „usually“ (was der Nutzer normalerweise tut) fragen, um verallgemeinerte Antworten zu bekommen',
+            'Kurze offene Fragen stellen, nach konkreten Geschichten („When was the last time…“) statt „usually“ fragen, wiederholt „Why?“ stellen, Stille aushalten und Körpersprache beobachten',
+            'Nur geschlossene Ja/Nein-Fragen in einer großen Online-Umfrage stellen'
+          ],
+          answer: 2,
+          explanation: 'Exakt laut Prof. Chow ELO-Fassung Folie 8: Offene, kurze Fragen, eine Frage auf einmal, konkrete Stories („When was the last time…“ statt „usually“), mehrfach „Why?“, Stille nicht fürchten und Widersprüche/Körpersprache beachten!'
+        },
+        {
+          id: 'prm-6-q9',
+          type: 'mc',
+          question: 'NEU (Prof. Chow ELO-Fassung 03.12.): Was unterscheidet eine Open-ended Design Question („How might we…“) von einer Close-ended Question?',
+          options: [
+            'Bei einer Open-ended Question stehen Problem und Lösung bereits exakt fest',
+            'Bei einer Close-ended Question sind Problem und Lösung bereits vorab definiert; bei einer Open-ended Question („How might we…“) sind weder Problem noch Lösung vorab festgelegt',
+            'Open-ended Questions sind in Design Thinking verboten',
+            'Beide Begriffe bedeuten identisch dasselbe'
+          ],
+          answer: 1,
+          explanation: 'Original Prof. Chow ELO-Fassung: Close-ended = problem & solution defined; Open-ended („How might we…“) = problem NOT defined & solution NOT known — ideal für Design Thinking!'
         }
       ]
     }

@@ -385,6 +385,49 @@ const GRAPH_CARDS = [
       'Realisierte Strat. = Bewusst + Emergent (Mintzberg)',
     ],
   },
+  {
+    id: 'iuf-strategie-kap5',
+    subject: 'IUF',
+    badge: 'IUF · NEU Kap. 5.2–5.3 & Krones',
+    title: 'VRIO/TOWS, Porter/Outpacing, Blue Ocean & Krones/China',
+    accent: 'cyan',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        {/* Porter 2x2 + Blue Ocean + Krones */}
+        <rect x="14" y="16" width="122" height="44" rx="6" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" strokeWidth="1.5" />
+        <text x="22" y="34" fill="#7dd3fc" fontSize="8.8" fontWeight="800">Kostenführerschaft</text>
+        <text x="22" y="49" fill="#cbd5e1" fontSize="7.8">Aldi · Ryanair · Shein</text>
+        <rect x="144" y="16" width="122" height="44" rx="6" fill="rgba(52,211,153,0.14)" stroke="#34d399" strokeWidth="1.5" />
+        <text x="152" y="34" fill="#6ee7b7" fontSize="8.8" fontWeight="800">Differenzierung</text>
+        <text x="152" y="49" fill="#cbd5e1" fontSize="7.8">Miele · Apple · Lufthansa</text>
+        <rect x="14" y="66" width="122" height="44" rx="6" fill="rgba(251,191,36,0.14)" stroke="#fbbf24" strokeWidth="1.5" />
+        <text x="22" y="84" fill="#fde68a" fontSize="8.8" fontWeight="800">Kosten-/Diff.-Fokus</text>
+        <text x="22" y="99" fill="#cbd5e1" fontSize="7.8">FlixBus/Dacia · Porsche/Rolex</text>
+        <rect x="144" y="66" width="122" height="44" rx="6" fill="rgba(251,113,133,0.16)" stroke="#fb7185" strokeWidth="1.5" />
+        <text x="152" y="84" fill="#fda4af" fontSize="8.8" fontWeight="800">Stuck in the Middle!</text>
+        <text x="152" y="99" fill="#cbd5e1" fontSize="7.8">Galeria (3 Insolvenzen)</text>
+        <rect x="14" y="118" width="252" height="46" rx="7" fill="rgba(167,139,250,0.12)" stroke="#a78bfa" strokeWidth="1.5" />
+        <text x="22" y="135" fill="#c4b5fd" fontSize="8.5" fontWeight="800">Outpacing: Toyota→Lexus · BYD→Denza | Blue Ocean ERRC: Cirque du Soleil</text>
+        <text x="22" y="152" fill="#6ee7b7" fontSize="8">Krones/China: 1) Upgrade (TCO) · 2) Value (AntOn/WINTEC) · 3) Pay-per-use · 4) New Biz</text>
+      </svg>
+    ),
+    chain: [
+      'Analyse (Kap. 5.2): PESTEL (US-Zölle) + Hindsight Bias → Pre-Mortem (Klein) + Five Forces (Streaming) + Strateg. Gruppen',
+      'Innen: VRIO (O=Nein → Xerox ungenutzter Vorteil!) · Dynamic Capabilities (Teece: Sensing → Seizing → Transforming · Netflix)',
+      'Synthese: SWOT → TOWS (SO/WO/ST/WT · Mercedes 2026) · Gap-Analyse (Bayer Xarelto Patentklippe −1–1,5 Mrd. €!)',
+      'Optionen (Kap. 5.3): Ansoff (Netflix/LEGO) · 80-%-Erfahrungskurve · BCG (Apple) & McKinsey (Bayer) · Wertkette „Fit“ (ZARA vs. Shein)',
+    ],
+    specialCases: [
+      'BCG-Falle (Folie 43): 6 Grenzen (u. a. Marktabgrenzung BMW, Verbundeffekte iPhone-Ökosystem, selbsterfüllende Prophezeiung).',
+      'Blue Ocean (Kim/Mauborgne): ERRC = Eliminieren, Reduzieren, Steigern, Neu schaffen (Nutzen ↑ & Kosten ↓) — Kritik: wird schnell rot!',
+      'Gastvortrag Krones (Dr. Plank): China-Treiber (Überkapazitäten, Auslands-Margen, 15. Fünfjahresplan) → Zweitmarken-Peers: Jungheinrich AntOn & ENGEL WINTEC!',
+    ],
+    formulas: [
+      'Rel. Marktanteil = eigener Anteil ÷ größter Konkurrent (>1 = Führer)',
+      '80-%-Kurve: 1.000→100 € · 2.000→80 € · 4.000→64 € · 8.000→51 €',
+      'Krones TCO = CAPEX + OPEX · TOWS = SO / WO / ST / WT',
+    ],
+  },
   // ===================== PRM (Projektmanagement) =====================
   {
     id: 'prm-evm',

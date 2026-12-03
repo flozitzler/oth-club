@@ -17,6 +17,7 @@ export const upsSubject = {
     { label: 'LU 5 – Deckungsbeitragsrechnung (Klausurstoff)', path: '05_Unternehmensplanspiel/03_Lernunterlagen Rechnungswesen (Prüfung)/5 - Deckungsbeitragsrechnung.pdf' },
     { label: 'LU 6 – Cash-Flow & Liquidität (QUIZ NÄCHSTE WOCHE!)', path: '05_Unternehmensplanspiel/03_Lernunterlagen Rechnungswesen (Prüfung)/6 - Cash-Flow.pdf' },
     { label: 'Teilnehmerhandbuch TOPSIM General Management', path: '05_Unternehmensplanspiel/02_Einführung und Handbuch/1 - Teilnehmerhandbuch TOPSIM General Management.pdf' },
+    { label: 'Spielbetrieb Aufgabe P1 – Image- und Werbevideo (NEU ELO!)', path: '05_Unternehmensplanspiel/01_Spielbetrieb (wöchentlich)/Aufgabe P1 - Image- und Werbevideo.pdf' },
   ],
   lessons: [
     {
@@ -678,6 +679,18 @@ export const upsSubject = {
           ],
           highlight: 'Erfolgsformel im Planspiel: Klare Teamrollen + DB-Rechnung vor Preisentscheidung + Cash-Flow-Check!',
           caption: 'Perfekte Brücke zwischen Spielbetrieb (50 % Note) und Rechnungswesen-Prüfung (50 % Note).'
+        },
+        {
+          badge: 'NEU (ELO): Spielbetrieb P1',
+          title: 'Aufgabe P1 – Image- & Werbevideo (COPYFIX AG)',
+          bullets: [
+            'Vorgaben: exakt 60 Sekunden (±10 % Toleranz, also 54–66 s), max. 2 USPs klar herausarbeiten, Zielgruppe = Bürofachhandel & Geschäftskunden (B2B)!',
+            '10 Merkmale guter Werbung: Zielgruppenfokus, klare Kernbotschaft, Emotion + Nutzen, Originalität, Glaubwürdigkeit, prägnante Visualisierung, Wiedererkennung (Marke), Call-to-Action, Konsistenz & rechtliche Sauberkeit.',
+            'Plenum-Voting & Spiel-Effekt: Erhält euer Video >10 % der Stimmen im Plenum → direkter Bekanntheits-Bonus in Markt 1!',
+            'Benotung (2 Prüfer, Abrundungsregel): −0,5 Notenmalus bei Zeit- oder Fristverstoß · +1,0 Bonusmöglichkeit bei Bestehensgrenze 4,0.'
+          ],
+          highlight: 'Achtung P1-Falle: Maximal 2 USPs & 54–66 Sekunden strikt einhalten – sonst drohen sofort −0,5 Malus!',
+          caption: 'Direkt aus der neuen ELO-Datei „Aufgabe P1 - Image- und Werbevideo.pdf“!'
         }
       ],
       summary: {
@@ -759,6 +772,19 @@ export const upsSubject = {
           ],
           answer: 1,
           explanation: 'Belbin-Kernbotschaft: Erst die Balance aus Wissen (Denken), Handlung (Umsetzer/Perfektionist!) und Kommunikation macht ein Planspiel-Team dauerhaft erfolgreich.'
+        },
+        {
+          id: 'ups-6-q7',
+          type: 'mc',
+          question: 'NEU (ELO Aufgabe P1 – Image- und Werbevideo): Welche formalen Vorgaben gelten für das COPYFIX-Werbevideo und welchen Spielvorteil bringt ein erfolgreiches Plenum-Voting?',
+          options: [
+            '5 Minuten Länge, mindestens 8 USPs, kein Einfluss auf das Spielergebnis',
+            '60 Sekunden (±10 % = 54–66 s), maximal 2 USPs, Zielgruppe Bürofachhandel/Unternehmen; >10 % der Plenum-Stimmen bringen einen Bekanntheits-Bonus in Markt 1 (bei Zeit-/Fristverstoß drohen −0,5 Notenmalus)',
+            '30 Sekunden ohne Ton; ausschließlich für Privatkunden',
+            'Beliebige Länge ohne Bewertungsrelevanz'
+          ],
+          answer: 1,
+          explanation: 'Exakt aus Aufgabe P1 (ELO): 60 s (±10 %), max. 2 USPs, B2B-Zielgruppe (Bürofachhandel/Unternehmen), >10 % Stimmen im Plenum → Bekanntheits-Bonus in Markt 1; Zeit-/Fristverstoß = −0,5 Malus!'
         }
       ]
     }

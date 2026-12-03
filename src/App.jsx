@@ -325,7 +325,7 @@ export default function App() {
 
   const handleShareApp = async () => {
     const url = window.location.href.split('#')[0];
-    const text = `StudyFlow – Interaktive Lern-App fürs 7. Semester OTH Regensburg (WP, IUF, PRM, CC, UPS): 31 16:9-Videos, 5 Altklausuren, 6 Podcasts, Swipe-Karten & Masterblatt 👉 ${url}`;
+    const text = `StudyFlow – Interaktive Lern-App fürs 7. Semester OTH Regensburg (WP, IUF, PRM, CC, UPS): 33 16:9-Videos, 5 Altklausuren, 6 Podcasts, Swipe-Karten & Masterblatt 👉 ${url}`;
     if (navigator.share) {
       try {
         await navigator.share({ title: 'StudyFlow', text, url });

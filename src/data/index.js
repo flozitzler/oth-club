@@ -54,8 +54,8 @@ export const CATCHUP_PLAN = [
   {
     week: 'Woche 3 (14.12.–20.12.)',
     tag: 'Closed-Book-Kern II',
-    focus: 'IUF Leffers Kap 4.3–5.1 & Wörz (Lektion 5–8) + WP IS-LM & AS-AD (Lektion 3–5)',
-    lessons: ['iuf-5', 'iuf-6', 'iuf-7', 'iuf-8', 'wp-3', 'wp-4'],
+    focus: 'IUF Leffers Kap 4.3–5.3, Krones-Gastvortrag & Wörz (Lektion 5–10) + WP IS-LM & AS-AD (Lektion 3–4)',
+    lessons: ['iuf-5', 'iuf-6', 'iuf-7', 'iuf-8', 'iuf-9', 'iuf-10', 'wp-3', 'wp-4'],
     podcast: 'iuf',
   },
   {
@@ -89,7 +89,7 @@ export const PRM_SEARCH_INDEX = [
   { term: 'Principle 10 Simplicity', topic: 'Topic 3', rule: 'Maximizing the amount of work NOT done = Wert zuerst durch kurze Zyklen & Feedback. NICHT „möglichst wenige PBIs“!' },
   { term: 'Scrum Roles & Cancel Sprint', topic: 'Topic 4', rule: 'PO (1 Person, max. Value, bricht als EINZIGER Sprint ab) · Developers (Sprint Backlog, Sizing, DoD) · SM (Servant Leader, leitet NICHT Daily).' },
   { term: 'Artifacts & Commitments', topic: 'Topic 4', rule: 'Product Backlog → Product Goal · Sprint Backlog → Sprint Goal · Increment → Definition of Done (DoD).' },
-  { term: 'Acceptance Criteria vs. DoD', topic: 'Topic 4', rule: 'AC = funktional für EIN PBI (PO/Stakeholder). DoD = globaler Qualitätsstandard für ALLE Items (Scrum Team).' },
+  { term: 'Acceptance Criteria vs. DoD & User Story (Mock #2!)', topic: 'Topic 4', rule: 'Story-Karte = 2 Elemente: Links User Story (Card: As a [role], I want [goal], so that [benefit] · INVEST) + Rechts Acceptance Criteria (Confirmation, Given-When-Then — NICHT „so that“!). AC = 1 PBI (PO); DoD = global für ALLE Items (Scrum Team).' },
   { term: 'Kanban vs. Scrumban', topic: 'Topic 5', rule: 'Kanban: Pull, WIP-Limit, KEINE Sprints/Rollen, nicht für große Projekte. Scrumban: Iterationen ≤2W, KEINE Rollen, 1J/6M/3M Planning Buckets + Trigger + Work Freeze.' },
   { term: 'SAFe vs. Scrum@Scale vs. SoS', topic: 'Topic 6', rule: 'SAFe: Enterprise, ART (50–125), RTE. S@S: SM Cycle (how, EAT) + PO Cycle (what, EMS). SoS: Ambassadors, leichte Koordination.' },
   { term: 'SCQA & NPS', topic: 'Topic 7', rule: 'Situation, Complication, Question, Answer. NPS (Bain) = % Promoters (9–10) − % Detractors (0–6).' },
@@ -99,6 +99,6 @@ export const PRM_SEARCH_INDEX = [
   { term: 'Earned Value (EVM)', topic: 'Topic 11', rule: 'EV IMMER vorne! CV = EV−AC, SV = EV−PV, CPI = EV/AC, SPI = EV/PV, EAC = BAC/CPI. < 0 bzw. < 1 = schlecht!' },
   { term: 'PMO vs. Project Office', topic: 'Topic 12', rule: 'PMO = dauerhaft, Governance-Standards (Directive weist PMs zu!). PO = temporär für EIN Projekt.' },
   { term: 'NPV & Matheson Portfolio Matrix', topic: 'Topic 13', rule: 'Investitionsjahr = t0, Folgejahr = t1! Pearl (H/H), Oyster (L/H), Bread & Butter (H/L), White Elephant (L/L → stoppen).' },
-  { term: 'Design Thinking & Abduction', topic: 'Topic 14', rule: '5 Modi iterativ: Empathize, Define (POV ohne Lösung!), Ideate, Prototype (low-res), Test. Abduction (Martin) = logic of what might be.' },
+  { term: 'Design Thinking, HMW & Interviews (Chow 03.12.)', topic: 'Topic 14', rule: '5 Modi iterativ: Empathize, Define (POV ohne Lösung!), Ideate (HMW = open-ended), Prototype (low-res), Test. Abduction (Martin). Reinecke 2016: DT = End-User POV, kleine Stichprobe, Insights. Interview: „When was the last time…“ statt „usually“!' },
   { term: 'De-facto vs. De-jure Standards', topic: 'Topic 15', rule: 'De-facto: PMBOK, ICB 4.0, PRINCE2. De-jure: DIN 69900/1, ISO 21500. PMP braucht > 5 Jahre Erfahrung!' },
 ];

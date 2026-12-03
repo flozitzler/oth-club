@@ -15,8 +15,10 @@ export const iufSubject = {
     { label: 'Leffers Kap. 3 – Managementkompetenz und Führung', path: '01_Internationale Unternehmensführung/01_Teil Leffers - Strategisches Management/01_Vorlesung/Kap 3 - Managementkompetenz und Führung.pdf' },
     { label: 'Leffers Kap. 4 (Teil 1) – Normatives Management & Wertorientierung', path: '01_Internationale Unternehmensführung/01_Teil Leffers - Strategisches Management/01_Vorlesung/Kap 4 - Normatives Management (Teil 1).pdf' },
     { label: 'Leffers Kap. 4 (Teil 2) – Verfassung, Governance, Kultur, ESG', path: '01_Internationale Unternehmensführung/01_Teil Leffers - Strategisches Management/01_Vorlesung/Kap 4 - Normatives Management (Teil 2).pdf' },
-    { label: 'Leffers Kap. 5 (Teil 1) – Strategisches Management (NEU aus ELO!)', path: '01_Internationale Unternehmensführung/01_Teil Leffers - Strategisches Management/01_Vorlesung/Kap 5 - Strategisches Management (Teil 1).pdf' },
+    { label: 'Leffers Kap. 5 (Teil 1) – Strategisches Management (Grundlagen)', path: '01_Internationale Unternehmensführung/01_Teil Leffers - Strategisches Management/01_Vorlesung/Kap 5 - Strategisches Management (Teil 1).pdf' },
+    { label: 'Leffers Kap. 5 (Teil 2) – Strategische Analyse & Optionen (NEU ELO!)', path: '01_Internationale Unternehmensführung/01_Teil Leffers - Strategisches Management/01_Vorlesung/Kap 5 - Strategisches Management (Teil 2).pdf' },
     { label: 'Wörz-Hackenberg – Skript IUF Organisation WS 26/27 (komplett)', path: '01_Internationale Unternehmensführung/02_Teil Wörz-Hackenberg - Organisation/01_Vorlesung/Skript IUF Organisation WS 2627.pdf' },
+    { label: 'Gastvortrag Dr. Plank (Krones AG) – Reaction to Chinese Competition (NEU ELO!)', path: '01_Internationale Unternehmensführung/02_Teil Wörz-Hackenberg - Organisation/02_Zusatzmaterial/Gastvortrag Plank 13.11.2026 - Reaction to Chinese Competition.pptx' },
   ],
   lessons: [
     {
@@ -944,16 +946,16 @@ export const iufSubject = {
           caption: 'Original-Übung von Folie 19 direkt im Quiz üben!'
         },
         {
-          badge: 'Ausblick Kap. 5.2–5.3 (Lehrbuch-Standard)',
-          title: 'Strategische Analyse & Optionen (bis ELO-Upload Teil 2)',
+          badge: 'Original Folie 18–20',
+          title: 'Übung Strategieebenen & Brücke zu Kap. 5.2–5.3',
           bullets: [
-            'Umweltanalyse (außen): PESTEL (Makro) + Porter Five Forces (Branche: Rivalität, Lieferanten, Abnehmer, Ersatzprodukte, neue Anbieter)',
-            'Unternehmensanalyse (innen): Wertkette (Porter) + RBV / VRIO (Valuable, Rare, Inimitable, Organized) → mündet in SWOT-Matrix',
-            'Geschäftsfeld-Optionen (Porter): Kostenführerschaft · Differenzierung · Nischenstrategie (Falle: „Stuck in the Middle“!)',
-            'Wachstumsoptionen (Ansoff): Marktdurchdringung · Marktentwicklung · Produktentwicklung · Diversifikation'
+            'Unternehmensstrategie (Portfolio): Bayer prüft Consumer-Health-Abspaltung · Siemens kauft Altair',
+            'Geschäftsfeldstrategie (Wettbewerb im Markt): Ryanair streicht Gratis-Getränke · Mercedes-Benz „Value over Volume“',
+            'Funktionalstrategie (Funktionsbereich): VW MQB/MEB-Plattform · BMW baut Batteriewerk · dm stellt 1.000 Azubis ein',
+            'Weiter in den nächsten 2 Kapiteln: Kap. 5.2 Strategische Analyse (PESTEL, VRIO, SWOT/TOWS) & Kap. 5.3 Optionen (Ansoff, BCG, McKinsey, Porter, Blue Ocean) + Krones-Gastvortrag!'
           ],
-          highlight: 'Ergänzt aus Standard-Literatur (Welge/Al-Laham, Porter, Barney), da Kap. 5.2–5.5 auf ELO noch folgt!',
-          caption: 'So bist du für den gesamten Strategie-Prozess von Analyse bis Optionen schon jetzt perfekt vorbereitet.'
+          highlight: 'Auf ELO jetzt komplett verfügbar: Kap. 5 Teil 2 (54 Folien) ist vollständig in Lektion 9 & 10 eingearbeitet!',
+          caption: 'Prüfungs-Tipp: Immer genau unterscheiden, ob Portfolio (Unternehmen), Wettbewerb (Geschäftsfeld) oder Bereich (Funktion) gemeint ist.'
         }
       ],
       summary: {
@@ -1048,6 +1050,317 @@ export const iufSubject = {
           ],
           answer: 0,
           explanation: 'Die 4 SGE-Kriterien aus Leffers Kap. 5: (1) eigener Kunden-/Wettbewerberkreis, (2) eigene Strategie möglich, (3) weitgehend unabhängig, (4) eigene Ergebnisverantwortung.'
+        }
+      ]
+    },
+    {
+      id: 'iuf-9',
+      title: 'NEU (ELO): Leffers Kap. 5.2 – Strategische Analyse',
+      subtitle: 'PESTEL & Zölle, Hindsight Bias, Five Forces, VRIO/Xerox, Dynamic Capabilities, SWOT/TOWS & Bayer-Gap',
+      duration: '10 Min',
+      xp: 85,
+      profPdf: { path: '01_Internationale Unternehmensführung/01_Teil Leffers - Strategisches Management/01_Vorlesung/Kap 5 - Strategisches Management (Teil 2).pdf', page: 1, label: 'Prof. Leffers Kap. 5 Teil 2 (54 Folien, NEU ELO!)' },
+      scenes: [
+        {
+          badge: 'Globale Umwelt (Folien 3–13)',
+          title: 'PESTEL, US-Zölle, Hindsight Bias & Schwache Signale',
+          bullets: [
+            '3 Analyse-Ebenen: Globale Umwelt (PESTEL, Megatrends, Szenarien) → Branche (Five Forces, Strategische Gruppen) → Unternehmen (Kernkompetenzen, VRIO, Benchmarking) → Synthese: SWOT/TOWS!',
+            'PESTEL-Praxis US-Zölle Auto (Stand 11/2026): Bis 2025 2,5 % Zoll → April 2025 +25 % → Sommer 2025 USA–EU 15 %. Profiteure mit US-Werken: BMW (Spartanburg), Mercedes (Tuscaloosa), VW (Chattanooga).',
+            'Fall Daimler Truck China 2022 (Diesel vs. Gas-Lkw) → Rückschaufehler (Hindsight Bias, Fischhoff 1975): Im Nachhinein wirkt alles „klar“. Gegenmittel: Annahmen dokumentieren, Pre-Mortem (Klein 2007), Prozess statt nur Ergebnis bewerten!',
+            'Megatrends (≥25 Jahre, global, alle Lebensbereiche: Konnektivität, Silver Society, Neo-Ökologie, New Work) vs. Schwache Signale (Ansoff 1975): 2017 Transformer-Paper → 2022 ChatGPT → 2023 Massenmarkt.'
+          ],
+          highlight: 'Pre-Mortem (Gary Klein 2007): Vor der Entscheidung fragen „Stell dir vor, in 3 Jahren ist es gescheitert – warum?“',
+          caption: 'Direkt aus Leffers’ neuem Original-PDF „Kap 5 - Strategisches Management (Teil 2).pdf“ (Folien 3–13)!'
+        },
+        {
+          badge: 'Branchenanalyse (Folien 14–18)',
+          title: 'Porters Five Forces (Streaming) & Strategische Gruppen',
+          bullets: [
+            'Porters Five Forces (1980/2008): (1) Rivalität bestehender Wettbewerber, (2) Bedrohung durch neue Anbieter, (3) Verhandlungsmacht der Lieferanten, (4) Verhandlungsmacht der Abnehmer, (5) Bedrohung durch Ersatzprodukte.',
+            'Original-Übung Streaming-Markt (Netflix, Disney+): Niedrige Wechselkosten (hohe Abnehmermacht!), starker Wettbewerb um Exklusiv-Inhalte (hohe Lieferantenmacht bei Studios/Stars), enorme Rivalität & Substitute (YouTube, TikTok, Gaming).',
+            'Strategische Gruppen: Unternehmen mit ähnlichem Geschäftsmodell innerhalb einer Branche, getrennt durch Mobilitätsbarrieren.',
+            'Original-Beispiel Lebensmittelhandel: Aldi/Lidl (Discounter) · Edeka/Rewe (Vollsortimenter) · Kaufland/Globus (SB-Warenhaus) · Alnatura (Bio) · Flink (Quick Commerce).'
+          ],
+          highlight: 'Wettbewerb ist innerhalb derselben strategischen Gruppe am härtesten – Wechsel zwischen Gruppen verhindern Mobilitätsbarrieren!',
+          caption: 'Klausur-Tipp: Bei Five Forces immer alle 5 Kräfte sauber benennen und konkret an der Branche begründen!'
+        },
+        {
+          badge: 'Unternehmensanalyse (Folien 19–27)',
+          title: 'Outside-in vs. Inside-out, VRIO (Xerox), Dynamic Capabilities',
+          bullets: [
+            'Marktorientiert (outside-in, Porter): Zuerst attraktive Branche wählen, dann Ressourcen aufbauen vs. Ressourcenorientiert (inside-out, Wernerfelt/Barney/Prahalad-Hamel): Baum-Metapher – Wurzeln = Kernkompetenzen, Früchte = Endprodukte (Honda Motoren, Canon Optik/Lithografie, Amazon IT/AWS, Trumpf Laser für ASML)!',
+            'VRIO-Modell (Barney 1991) mit 5 Stufen: Wettbewerbsnachteil → Gleichheit → vorübergehender Vorteil → UNGENUTZTER Vorteil (V+R+I=Ja, O=Nein!) → dauerhafter Vorteil.',
+            'Prüfungsklassiker Xerox (O = Nein!): Xerox PARC erfand Maus & grafische Oberfläche, organisierte aber keine Vermarktung → Apple & Microsoft machten das Geschäft! Übung auf Folie 24: IKEA VRIO!',
+            'Dynamic Capabilities (Teece 1997/2007): Sensing (erkennen) → Seizing (ergreifen) → Transforming (umbauen) – Beispiel Netflix (1997 DVD → 2007 Streaming → 2013 Originals → 2022/23 Werbe-Abo & Passwort-Teilen beendet). Benchmarking (Camp 1989): intern / Wettbewerber / branchenfremd – ersetzt aber keine eigene Strategie!'
+          ],
+          highlight: 'VRIO-Falle: Ohne O („Organized“) entsteht nur ein UNGENUTZTER Wettbewerbsvorteil (Original-Beispiel Xerox)!',
+          caption: 'Dynamic Capabilities erklären, wie sich Unternehmen in dynamischen Märkten immer wieder neu erfinden.'
+        },
+        {
+          badge: 'Synthese & Gap (Folien 28–33)',
+          title: 'SWOT/TOWS (Mercedes 2026) & Gap-Analyse (Bayer Patentklippe)',
+          bullets: [
+            'SWOT (Andrews 1971): Intern = Strengths & Weaknesses · Extern = Opportunities & Threats. Erst die TOWS-Matrix (Weihrich 1982) macht daraus Strategien: SO (Ausbauen) · WO (Aufholen) · ST (Absichern) · WT (Vermeiden)!',
+            'Original-Beispiel Mercedes-Benz 2026: Marke/Luxus (S) + E-Plattform/Software-Schwäche & China-Druck (W/T) → konkrete SO/WO/ST/WT-Optionen ableiten (inkl. KI-Lab-Checkliste auf Folie 30).',
+            'Gap-Analyse (Ansoff 1965): Differenz zwischen Zielkurve und Status-quo-Projektion = Gesamtlücke → zerfällt in Operative Lücke (Effizienz im Bestand) und Strategische Lücke (neue Produkte/Märkte nötig!).',
+            'Bayer-Anker Patentklippe (Folie 32): US-Patent für Blockbuster Xarelto 2025 abgelaufen (1–1,5 Mrd. € Umsatzverlust allein 2025!), Eylea folgt 2027 → strategische Antwort: Pipeline-Wachstum mit Nubeqa, Kerendia, Beyonttra, Lynkuet & Asundexian!'
+          ],
+          highlight: 'Bayer-Patentklippe (Xarelto −1–1,5 Mrd. €) ist das Paradebeispiel für eine STRATEGISCHE Lücke, die reine Kostensenkung nicht schließen kann!',
+          caption: 'SWOT analysiert – TOWS leitet 4 konkrete Stoßrichtungen ab (SO, WO, ST, WT)!'
+        }
+      ],
+      summary: {
+        tldr: 'Kap. 5.2 verbindet Außenanalyse (PESTEL, Megatrends, Schwache Signale, Five Forces, Strategische Gruppen) mit Innenanalyse (Kernkompetenzen, VRIO, Dynamic Capabilities, Benchmarking) und überführt sie über SWOT/TOWS und Gap-Analyse (Bayer Patentklippe!) in konkrete Handlungsoptionen.',
+        merke: 'Hindsight Bias (Fischhoff) → Pre-Mortem (Klein)! VRIO ohne O = ungenutzter Vorteil (Xerox). Dynamic Capabilities (Teece) = Sensing → Seizing → Transforming (Netflix). TOWS = SO/WO/ST/WT. Bayer-Gap = Xarelto-Patentklippe (−1–1,5 Mrd. €).',
+        trap: 'SWOT ist noch KEINE Strategie – erst die TOWS-Matrix verknüpft S/W mit O/T! Und eine strategische Lücke (Patentklippe) lässt sich niemals nur operativ durch Kostensenken schließen!',
+        formula: 'Gesamtlücke (Ansoff) = Operative Lücke + Strategische Lücke   |   Dynamic Capabilities = Sensing → Seizing → Transforming',
+        example: 'Xerox erfand Maus & GUI (V+R+I = Ja), war aber nicht organisiert (O = Nein) → ungenutzter Vorteil, genutzt von Apple & Microsoft!'
+      },
+      exercises: [
+        {
+          id: 'iuf-9-q1',
+          type: 'mc',
+          question: 'Leffers Kap. 5 Teil 2 (Folie 8–9, Fall Daimler Truck China 2022): Welcher psychologische Denkfehler wird durch das Rollenspiel illustriert und welches Gegenmittel nach Gary Klein (2007) schlägt die Vorlesung vor?',
+          options: [
+            'Halo-Effekt; Gegenmittel: mehr Hierarchieebenen',
+            'Rückschaufehler (Hindsight Bias, Fischhoff 1975); Gegenmittel: Annahmen vorab dokumentieren, Pre-Mortem (Klein 2007) und Prozess statt nur Ergebnis bewerten',
+            'Groupthink; Gegenmittel: Benchmarking',
+            'Ankereffekt; Gegenmittel: BCG-Matrix'
+          ],
+          answer: 1,
+          explanation: 'Im Rückblick wirkt die China-Gas-Lkw-Entwicklung „offensichtlich“ (Hindsight Bias, Fischhoff 1975). Gegenmittel laut Folie 9: Annahmen dokumentieren, Pre-Mortem (Klein 2007) und Entscheidungsprozess bewerten!'
+        },
+        {
+          id: 'iuf-9-q2',
+          type: 'mc',
+          question: 'Im VRIO-Modell nach Barney (1991, Folie 21–22) erfüllt eine Ressource V (Valuable), R (Rare) und I (Inimitable), scheitert aber an O (Organized). Was ist die Folge und welches Original-Beispiel nennt Prof. Leffers?',
+          options: [
+            'Wettbewerbsnachteil – Beispiel Nokia',
+            'Wettbewerbsgleichheit – Beispiel Aldi',
+            'Ungenutzter Wettbewerbsvorteil – Beispiel Xerox (erfand Maus & GUI im PARC, nutzte sie aber nicht → Apple & Microsoft)',
+            'Dauerhafter Wettbewerbsvorteil – Beispiel Trumpf'
+          ],
+          answer: 2,
+          explanation: 'Die 5 VRIO-Stufen auf Folie 21–22: V=Nein (Nachteil) → R=Nein (Gleichheit) → I=Nein (vorübergehend) → O=Nein (UNGENUTZTER Vorteil, Beispiel Xerox!) → alle 4 Ja (dauerhafter Vorteil).'
+        },
+        {
+          id: 'iuf-9-q3',
+          type: 'mc',
+          question: 'Aus welchen drei Fähigkeiten bestehen die Dynamic Capabilities nach Teece (1997/2007, Folie 25) – illustriert am Wandel von Netflix (DVD → Streaming → Originals → Werbe-Abo)?',
+          options: [
+            'Planning, Organizing, Controlling',
+            'Sensing (Chancen/Risiken erkennen), Seizing (ergreifen/investieren), Transforming (Organisation umbauen)',
+            'Strengths, Weaknesses, Opportunities',
+            'Eliminating, Reducing, Raising'
+          ],
+          answer: 1,
+          explanation: 'Dynamic Capabilities (Teece): Sensing → Seizing → Transforming. Netflix erkannte Streaming früh (Sensing), investierte in Plattform & Originals (Seizing) und baute das Geschäftsmodell um bis zum DVD-Ende 2023 (Transforming).'
+        },
+        {
+          id: 'iuf-9-q4',
+          type: 'mc',
+          question: 'Worin liegt laut Gap-Analyse (Ansoff 1965, Folie 31–32) das Kernproblem von Bayers Patentklippe (Xarelto US-Patent 2025 abgelaufen: 1–1,5 Mrd. € Umsatzverlust; Eylea 2027)?',
+          options: [
+            'Eine rein operative Lücke, die allein durch Überstunden in der Produktion geschlossen wird',
+            'Eine strategische Lücke, die nicht allein durch Effizienz im Bestandsgeschäft, sondern nur durch neue Produkte (z. B. Nubeqa, Kerendia, Beyonttra) geschlossen werden kann',
+            'Ein reiner Buchungsfehler in der Bilanz',
+            'Eine Schwäche im Benchmarking'
+          ],
+          answer: 1,
+          explanation: 'Exakt laut Folie 32: Wenn Blockbuster-Patente auslaufen (Xarelto −1–1,5 Mrd. € in 2025, Eylea 2027), reicht operative Optimierung nicht – Bayer braucht neue Wachstumstreiber aus der Pipeline (strategische Lücke!).'
+        },
+        {
+          id: 'iuf-9-q5',
+          type: 'mc',
+          question: 'Wie erweitert die TOWS-Matrix (Weihrich 1982, Folie 28–29) die klassische SWOT-Analyse (Andrews 1971)?',
+          options: [
+            'Sie ersetzt externe Faktoren komplett durch interne Kennzahlen',
+            'Sie verknüpft interne Stärken/Schwächen gezielt mit externen Chancen/Risiken zu vier konkreten Strategierichtungen: SO (Ausbauen), WO (Aufholen), ST (Absichern), WT (Vermeiden)',
+            'Sie berechnet den relativen Marktanteil',
+            'Sie ist identisch mit Porters Wertkette'
+          ],
+          answer: 1,
+          explanation: 'SWOT ist nur Bestandsaufnahme; erst TOWS (Weihrich 1982) leitet konkrete Strategieoptionen ab: SO (Ausbauen), WO (Aufholen), ST (Absichern), WT (Vermeiden) – auf Folie 29 am Beispiel Mercedes-Benz 2026!'
+        },
+        {
+          id: 'iuf-9-q6',
+          type: 'tf',
+          question: 'Aussage (Folie 17–18 & 27): „Im deutschen Lebensmittelhandel gehören Aldi/Lidl, Edeka/Rewe und Flink derselben strategischen Gruppe an, und durch Benchmarking allein lässt sich eine eigene Strategie vollständig ersetzen.“',
+          answer: false,
+          explanation: 'Doppelt falsch! (1) Aldi/Lidl (Discounter), Edeka/Rewe (Vollsortimenter) und Flink (Quick Commerce) bilden VERSCHIEDENE strategische Gruppen mit Mobilitätsbarrieren. (2) Folie 27 warnt explizit: Wer nur kopiert (Benchmarking), ersetzt keine eigene Strategie!'
+        },
+        {
+          id: 'iuf-9-q7',
+          type: 'mc',
+          question: 'Was unterscheidet „Schwache Signale“ (Ansoff 1975, Folie 11) von einem Megatrend – und welches Praxisbeispiel nennt Prof. Leffers?',
+          options: [
+            'Schwache Signale dauern immer über 50 Jahre; Beispiel: Urbanisierung',
+            'Schwache Signale sind frühe, noch unscharfe Vorboten großer Umbrüche – Beispiel: 2017 Transformer-Paper → 2022 ChatGPT → 2023 Massenmarkt (Megatrends wirken dagegen ≥25 Jahre global in allen Lebensbereichen)',
+            'Schwache Signale treten nur im Marketing auf',
+            'Megatrends sind kurzfristige Modeerscheinungen unter 2 Jahren'
+          ],
+          answer: 1,
+          explanation: 'Megatrends = ≥25 Jahre, global, alle Lebensbereiche (z. B. Silver Society, Neo-Ökologie). Schwache Signale (Ansoff 1975) = frühe, unscharfe Vorboten wie das 2017er Transformer-Paper vor dem ChatGPT-Durchbruch!'
+        }
+      ]
+    },
+    {
+      id: 'iuf-10',
+      title: 'NEU (ELO): Leffers Kap. 5.3 & Krones-Gastvortrag',
+      subtitle: 'Ansoff, Erfahrungskurve, BCG/McKinsey (Apple & Bayer), Porter, Wertkette, Blue Ocean & Krones/China',
+      duration: '11 Min',
+      xp: 90,
+      profPdf: { path: '01_Internationale Unternehmensführung/01_Teil Leffers - Strategisches Management/01_Vorlesung/Kap 5 - Strategisches Management (Teil 2).pdf', page: 33, label: 'Prof. Leffers Kap. 5 Teil 2 (ab F. 33) + Gastvortrag Krones' },
+      scenes: [
+        {
+          badge: 'Wachstum & Kosten (Folien 33–38)',
+          title: 'Ansoff-Matrix (LEGO & Netflix) & 80-%-Erfahrungskurve',
+          bullets: [
+            'Ansoff-Matrix (1957): Marktdurchdringung (alt/alt, geringstes Risiko) · Marktentwicklung (altes Produkt/neuer Markt) · Produktentwicklung (neues Produkt/alter Markt) · Diversifikation (neu/neu, höchstes Risiko – Warnbeispiel LEGO 2004 fast Pleite → „back to the brick“!).',
+            'Original-Übung Netflix (Folien 33–34): Ende Passwort-Teilen = Marktdurchdringung · Werbe-Abo & 190 Länder = Marktentwicklung · Originals & Live-Sport = Produktentwicklung · Handyspiele = Diversifikation!',
+            '80-%-Erfahrungskurve (Henderson/BCG): Bei jeder Verdopplung der kumulierten Produktionsmenge sinken reale Stückkosten potenziell um ~20 % (1.000. Stück 100 € → 2.000. 80 € → 4.000. 64 € → 8.000. 51 €; Praxisbeispiel: E-Auto-Batterien!).',
+            '4 Ursachen (Folie 36): Lerneffekte (Flugzeugbau) · Skaleneffekte (Autobau Großserie) · Techn. Fortschritt (Solarzellen) · Rationalisierung/Gleichteile (VW-Plattformen). Grenze: sinkt NICHT automatisch; Technologiesprünge entwerten Erfahrung!'
+          ],
+          highlight: 'Merksatz Folie 36: Lerneffekte entstehen durch Erfahrung über die Zeit, Skaleneffekte durch Größe – beide verstärken sich!',
+          caption: 'Achtung Klausurfalle: Die Erfahrungskurve gilt v. a. für Massenprodukte und verführt zu einseitigem Kostenfokus!'
+        },
+        {
+          badge: 'Portfolio-Analyse (Folien 39–45)',
+          title: 'BCG-Matrix (Apple), 6 Grenzen & McKinsey-Übung Bayer',
+          bullets: [
+            'BCG-Matrix (Henderson 1970): Marktwachstum × Relativer Marktanteil (eigener Anteil ÷ Anteil größter Konkurrent; > 1 = Marktführer). Geldfluss: Cash Cows (Abschöpfen) finanzieren Question Marks (Offensive/Rückzug) & Stars (Investieren); Poor Dogs → Desinvestieren.',
+            'Original-Beispiel Apple (Folie 42): Question Mark = Vision Pro & Apple Intelligence · Star = Services (App Store, iCloud, Pay) · Cash Cow = iPhone & Mac (Diskussion: wegen Ökosystem mehr als nur Cash Cow!) · Poor Dog = iPod (2022 eingestellt).',
+            '6 BCG-Grenzen (Folie 43): Nur 2 Faktoren · Marktabgrenzung (BMW: Marktführer im Premium oder klein im Gesamtmarkt?) · Erfahrungskurve gilt nicht überall · Verbundeffekte („Dog“ stützt andere Sparten) · Selbsterfüllend · Demotivation der „Dog“-Teams!',
+            'McKinsey/GE-Portfolio (9 Felder: Marktattraktivität × Wettbewerbsstärke → Wachsen / Selektiv / Abschöpfen) & Übung Bayer (Folie 45): Pharmaceuticals (wachsend/Patentklippe + Pipeline), Crop Science (Weltmarktführer, aber Glyphosat-Klagen & Agrarpreise), Consumer Health (stabil, Handelsmarken-Druck) → Aufspalten?'
+          ],
+          highlight: 'Relativer Marktanteil = 30 % ÷ 20 % = 1,5 (> 1 ⇒ Marktführer)! Kreisgröße im Portfolio = Umsatz!',
+          caption: 'Bayers 3 Divisionen im McKinsey-Portfolio einordnen & begründen können – perfekter Leffers-Klausurstoff!'
+        },
+        {
+          badge: 'Wettbewerb & Wertkette (Folien 46–54)',
+          title: 'Porter, Outpacing, Wertkette (ZARA/Shein) & Blue Ocean',
+          bullets: [
+            'Porters Wettbewerbsstrategien (1980/85): Kostenführerschaft (Aldi, Ryanair, IKEA) · Differenzierung (Miele, Apple, BMW) · Kostenfokus (FlixBus, Dacia) · Differenzierungsfokus (Porsche, Rolex, Manufactum). „Stuck in the middle“: Galeria (teurer als Online, weniger speziell als Fachhandel → 3 Insolvenzen seit 2020!).',
+            'Hybride Strategien / Outpacing (Gilbert/Strebel 1987): Kosten- & Leistungsvorteile NACHEINANDER kombinieren (Toyota 1960er → 1980er → Toyota & Lexus heute; BYD → Denza/Yangwang; IKEA, ZARA, dm).',
+            'Wertkette (Porter 1985) & „Fit“ (jede Aktivität zahlt ein!): Ryanair (nur B737, 25 Min Boden, Sekundärflughäfen, alles extra) vs. Lufthansa (Hubs FRA/MUC, gemischte Flotte, Business/Lounges + Tochter Eurowings) · Fallstudie ZARA (Hybrid, nah an Europa) vs. Shein (Kostenführer mit extremer Geschwindigkeit, Testauflagen 100–200 Stück) · 4-Airlines-Übung (+ Emirates hybrid/Differenzierung, Condor Kostenfokus).',
+            'Blue Ocean Strategy (Kim/Mauborgne 2005): Wettbewerb überflüssig machen durch Value Innovation (Nutzen ↑ UND Kosten ↓) mit dem ERRC-Raster (Eliminieren, Reduzieren, Steigern, Neu schaffen) – Beispiel Cirque du Soleil (Tiere/Stars eliminiert, Theater/Musik neu geschaffen; weitere: Nintendo Wii, Nespresso). Kritik: Blaue Ozeane werden schnell rot!'
+          ],
+          highlight: 'ERRC-Raster (Blue Ocean): Eliminieren · Reduzieren · Steigern · Neu schaffen – schafft Value Innovation!',
+          caption: 'Jedes Modell mit mindestens 1 Original-Folienbeispiel (Galeria, Toyota/BYD, Ryanair/Lufthansa, ZARA/Shein, Cirque du Soleil) merken!'
+        },
+        {
+          badge: 'Gastvortrag Dr. Plank (Krones AG)',
+          title: 'Reaction to Chinese Competition & 4 Premium-Optionen',
+          bullets: [
+            'Krones AG (Head of Group Strategy Dr. Josef Plank, 13.11.2026): ~5,7 Mrd. € Umsatz in 3 Segmenten – Filling & Packaging (~4,8 Mrd., Dynafill 80k/h, Contiroll 72k/h), Process Tech (~500 Mio.), Intralogistics (~400 Mio.).',
+            'China-Wettbewerb (EZB-Analogie 2024: Solar → E-Autos/Batterien → Maschinenbau im ~15-Jahres-Zyklus): 3 Treiber – (1) inländische Überkapazitäten, (2) höhere Margen im Ausland, (3) Rückenwind durch 15. Fünfjahresplan 2026–2030 (<2025 Lücken schließen, <2035 Weltspitze, <2050 globaler Benchmark).',
+            '4 Strategiefelder „Ansoff to Rethink Premium“ (Infront Consulting): (1) Upgrade Premium (TCO = CAPEX + OPEX optimieren), (2) Grow into Value Segment (fit-for-purpose / Zweitmarke!), (3) Reinvent Premium (Outcome-Promises, Pay-per-use), (4) Opening up new business areas (Software/Ökosysteme).',
+            'Peer-Beispiele für Value-Zweitmarken: Jungheinrich „AntOn by Jungheinrich“ (mit chinesischer EP Equipment seit 06/2025) & ENGEL „WINTEC powered by Engel“ (seit 2014)! Reflective Paper: 2 Seiten (Key Insights · Strategische Reaktionen & Priorisierung für Krones · Persönliche Reflexion).'
+          ],
+          highlight: 'Krones-Kernfrage: Premium upgraden (TCO senken) ODER per Zweitmarke ins Value-Segment (wie Jungheinrich AntOn / ENGEL WINTEC)?',
+          caption: 'Perfekte Praxisanwendung von Ansoff, Porter & Hybrid-Strategien direkt aus der Regensburger Spitzenindustrie!'
+        }
+      ],
+      summary: {
+        tldr: 'Kap. 5.3 deckt alle großen Strategie-Optionen ab: Wachstum (Ansoff), Kosten (80-%-Erfahrungskurve), Portfolio (BCG & McKinsey inkl. Bayer), Wettbewerb (Porter, Stuck in the Middle, Outpacing, Wertkette & Blue Ocean ERRC) – ergänzt um den Krones-Gastvortrag zur strategischen Antwort auf chinesischen Wettbewerb.',
+        merke: 'BCG rel. Marktanteil = eigen ÷ größter Konkurrent (>1 Marktführer). Galeria = Stuck in the Middle. Outpacing = Toyota→Lexus / BYD→Denza. Blue Ocean = ERRC (Cirque du Soleil). Krones 4 Felder = Upgrade Premium (TCO) · Grow into Value (Jungheinrich AntOn / ENGEL WINTEC) · Reinvent Premium · New Business Areas.',
+        trap: 'Erfahrungskurve sinkt NICHT von selbst (aktives Management nötig & Technologiesprünge entwerten sie!). In der BCG-Matrix niemals Verbundeffekte vergessen (z. B. iPhone-Ökosystem oder „Dog“ als Türöffner)!',
+        formula: 'Rel. Marktanteil = Eigener Anteil ÷ Anteil größter Konkurrent   |   TCO = CAPEX + OPEX   |   ERRC = E–R–R–C',
+        example: 'Netflix in Ansoff (Folie 34): Passwort-Teilen-Ende = Durchdringung · Werbe-Abo/190 Länder = Marktentwicklung · Originals/Live-Sport = Produktentwicklung · Handyspiele = Diversifikation!'
+      },
+      exercises: [
+        {
+          id: 'iuf-10-q1',
+          type: 'mc',
+          question: 'Original-Übung Leffers Kap. 5 Teil 2 (Folie 33–34): Wie ordnet die Musterlösung Netflix’ Strategien korrekt in die Ansoff-Matrix (1957) ein?',
+          options: [
+            'Handyspiele = Marktdurchdringung; Ende Passwort-Teilen = Diversifikation',
+            'Ende Passwort-Teilen = Marktdurchdringung; Werbe-Abo & 190 Länder = Marktentwicklung; Originals & Live-Sport = Produktentwicklung; Handyspiele = Diversifikation',
+            'Originals = Marktentwicklung; Werbe-Abo = Produktentwicklung',
+            'Alle vier Maßnahmen sind reine Marktdurchdringung'
+          ],
+          answer: 1,
+          explanation: 'Exakte Musterlösung Folie 34: Passwort-Teilen beenden = Marktdurchdringung · Werbe-Abo/190 Länder = Marktentwicklung · Originals/Live-Sport = Produktentwicklung · Handyspiele = Diversifikation!'
+        },
+        {
+          id: 'iuf-10-q2',
+          type: 'calc',
+          question: 'Leffers Folie 35 (80-%-Erfahrungskurve): Das 1.000. Stück eines Produkts kostet 100 €. Wie viel kostet das 4.000. Stück (nach zwei Verdopplungen der kumulierten Menge) bei einer 80-%-Erfahrungskurve?',
+          unit: '€',
+          answer: 64,
+          tolerance: 0.5,
+          hint: 'Bei jeder Verdopplung (1.000 → 2.000 → 4.000) multiplizierst du die Stückkosten mit 0,8.',
+          steps: [
+            '1.000. Stück = 100 €',
+            '1. Verdopplung (2.000. Stück) = 100 € × 0,8 = 80 €',
+            '2. Verdopplung (4.000. Stück) = 80 € × 0,8 = 64 € (und 8.000. Stück = 51,20 €)'
+          ]
+        },
+        {
+          id: 'iuf-10-q3',
+          type: 'mc',
+          question: 'BCG-Matrix (Folie 40–43): Ein Geschäftsbereich hat 30 % Marktanteil, der größte Konkurrent hat 20 %, das Marktwachstum ist niedrig. Wie lautet der relative Marktanteil, das BCG-Feld und eine zentrale Grenze der Matrix?',
+          options: [
+            'Rel. Marktanteil 0,67 → Poor Dog; Grenze: zu viele Faktoren',
+            'Rel. Marktanteil 1,5 (>1 Marktführer) → Cash Cow (Abschöpfen); Grenzen: nur 2 Faktoren, Marktabgrenzung (BMW), Verbundeffekte („Dog“ stützt andere Sparten) & selbsterfüllende Prophezeiung',
+            'Rel. Marktanteil 1,5 → Question Mark (Desinvestieren)',
+            'Rel. Marktanteil 10 % → Star (Investieren)'
+          ],
+          answer: 1,
+          explanation: '30 % ÷ 20 % = 1,5 (> 1 = Marktführer) + niedriges Wachstum = Cash Cow (Normstrategie: Abschöpfen, um Stars & Question Marks zu finanzieren). Grenzen auf Folie 43 genau merken!'
+        },
+        {
+          id: 'iuf-10-q4',
+          type: 'mc',
+          question: 'Porter vs. Gilbert/Strebel (Folien 46–48): Welches Unternehmen dient Prof. Leffers als Warnbeispiel für „Stuck in the Middle“, und was beschreibt „Outpacing“?',
+          options: [
+            'Ryanair = Stuck in the Middle; Outpacing = Verzicht auf Qualität',
+            'Galeria (teurer als Online, weniger speziell als Fachhandel → 3 Insolvenzen seit 2020) = Stuck in the Middle; Outpacing (Gilbert/Strebel 1987) kombiniert Kosten- & Leistungsvorteile nacheinander (z. B. Toyota → Lexus, BYD → Denza)',
+            'Porsche = Stuck in the Middle; Outpacing = reine Kostenführerschaft',
+            'Aldi = Stuck in the Middle; Outpacing = Blue Ocean'
+          ],
+          answer: 1,
+          explanation: 'Exakt laut Folien 47–48: Galeria ist das deutsche Paradebeispiel für „zwischen den Stühlen“. Outpacing nach Gilbert/Strebel (1987) kombiniert erst Kosten-, dann Leistungsvorteile (Toyota→Lexus, BYD→Denza).'
+        },
+        {
+          id: 'iuf-10-q5',
+          type: 'mc',
+          question: 'Fallstudie Wertkette (Folie 50–51) & Blue Ocean (Folie 54): Welche Aussage zu ZARA vs. Shein sowie zum ERRC-Raster (Cirque du Soleil) ist richtig?',
+          options: [
+            'ZARA betreibt reine Kostenführerschaft ohne Filialen; ERRC steht für Efficiency, Risk, Return, Cost',
+            'ZARA = Hybrid (nah an Europa, eigene Top-Filialen), Shein = Kostenführerschaft mit extremer Geschwindigkeit (Testauflagen 100–200 Stück); ERRC = Eliminieren, Reduzieren, Steigern, Neu schaffen (Value Innovation: Nutzen ↑ UND Kosten ↓!)',
+            'Shein produziert nur in Europa; Blue Oceans bleiben dauerhaft ohne Wettbewerber',
+            'Bei Porter zählt nur eine einzelne Aktivität der Wertkette, nicht der „Fit“ zwischen ihnen'
+          ],
+          answer: 1,
+          explanation: 'Folie 50–51: Porter „Fit“ = jede Aktivität zahlt ein; ZARA = Hybrid vs. Shein = extrem schnelle Kostenführerschaft (100–200 Stück Tests). Folie 54: Blue Ocean ERRC (Cirque du Soleil) steigert Nutzen und senkt Kosten zugleich – Kritik: Blaue Ozeane werden schnell rot!'
+        },
+        {
+          id: 'iuf-10-q6',
+          type: 'mc',
+          question: 'Gastvortrag Dr. Josef Plank (Krones AG, 13.11.2026): Welche drei Haupttreiber verstärken den internationalen Vorstoß chinesischer Maschinenbau-Wettbewerber?',
+          options: [
+            'Sinkende Produktionskapazitäten in China, niedrigere Margen im Ausland und fehlende Industriepolitik',
+            'Inländische Überkapazitäten in China, attraktivere Margen im Ausland und gezielter politischer Rückenwind (15. Fünfjahresplan 2026–2030: Weltspitze bis 2035)',
+            'Ausschließlich Wechselkursschwankungen des Euro',
+            'Ein vollständiger Verzicht auf Exporte nach Europa'
+          ],
+          answer: 1,
+          explanation: 'Exakt aus Dr. Planks Krones-Präsentation (ECB-Analogie Solar/EV → Maschinenbau): (1) Domestic overcapacity, (2) Higher margins abroad, (3) Political tailwinds (15th Five-Year Plan 2026–2030).'
+        },
+        {
+          id: 'iuf-10-q7',
+          type: 'mc',
+          question: 'Gastvortrag Krones AG (Infront-Framework „Ansoff to Rethink Premium“): Welche beiden Industrie-Beispiele zeigt Dr. Plank für das Strategiefeld „Grow into Value Segment“ (Fit-for-purpose-Zweitmarke)?',
+          options: [
+            'Nokia & Blackberry',
+            'Jungheinrich („AntOn by Jungheinrich“ mit EP Equipment seit 06/2025) und ENGEL („WINTEC powered by Engel“ seit 2014)',
+            'Galeria & Condor',
+            'Apple Vision Pro & iPod'
+          ],
+          answer: 1,
+          explanation: 'Die 4 Strategiefelder aus dem Krones-Vortrag: (1) Upgrade Premium (TCO = CAPEX + OPEX), (2) Grow into Value Segment (Beispiele Jungheinrich AntOn & ENGEL WINTEC!), (3) Reinvent Premium (Pay-per-use/Outcome), (4) New Business Areas (Software/Ökosysteme).'
         }
       ]
     }
