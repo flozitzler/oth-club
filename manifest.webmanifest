@@ -1,37 +1,17 @@
 {
-  "name": "OTH Club · 7. Semester OTH Regensburg",
-  "short_name": "OTH Club",
-  "description": "Interaktive Lern-App für WP, IUF, PRM, CC & UPS im 7. Semester an der OTH Regensburg – mit Erklärclips, Podcasts, Swipe-Karten, Klausur-Sprint & WP Zeichen-Trainer.",
+  "name": "StudyFlow · Interaktive Lern-App (7. Semester OTH)",
+  "short_name": "StudyFlow",
+  "description": "Deine interaktive StudyFlow Lern-App für WP, IUF, PRM, CC & UPS – mit 16:9 SimpleClub-Videos, Graphen-Master-Blatt, Altklausuren, Formeln & Labs, Podcasts und Fokus-Studio.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#020617",
-  "theme_color": "#4f46e5",
+  "background_color": "#0d1015",
+  "theme_color": "#1d63ff",
   "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
     {
       "src": "./icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
-  ],
-  "id": "./",
-  "scope": "./"
+  ]
 }
