@@ -411,89 +411,120 @@ export default function App() {
   const NavItems = () => (
     <div className="flex flex-col h-full justify-between gap-5">
       <div className="space-y-5">
-        {/* macOS App Brand Header */}
+        {/* StudyFlow Brand Header */}
         <div className="flex items-center justify-between px-1">
           <div onClick={openDashboard} className="flex items-center gap-2.5 cursor-pointer group">
-            <div className="w-9 h-9 rounded-[11px] bg-gradient-to-b from-[#0a84ff] to-[#0066cc] flex items-center justify-center shadow-[0_4px_14px_rgba(10,132,255,0.35),inset_0_1px_0_rgba(255,255,255,0.3)] group-hover:brightness-110 transition">
-              <GraduationCap className="w-5 h-5 text-white" />
+            <div className="w-9 h-9 rounded-[12px] bg-gradient-to-br from-[#2b7fff] via-[#4f46e5] to-[#539186] flex items-center justify-center shadow-[0_4px_16px_rgba(43,127,255,0.38),inset_0_1px_0_rgba(255,255,255,0.3)] group-hover:brightness-110 transition">
+              <Sparkles className="w-5 h-5 text-white" />
             </div>
             <div>
-              <div className="font-semibold text-[15px] tracking-[-0.02em] text-[#f5f5f7] leading-none">
-                OTH Club
+              <div className="font-bold text-[16px] tracking-[-0.025em] text-white leading-none flex items-center gap-1.5">
+                StudyFlow
+                <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-[#75c5b5]/15 text-[#75c5b5] border border-[#75c5b5]/30">
+                  PRO
+                </span>
               </div>
-              <div className="text-[11px] text-[#8e8e93] mt-0.5">7. Semester · OTH Regensburg</div>
+              <div className="text-[11px] text-[#98a2b3] mt-0.5">7. Semester · OTH Regensburg</div>
             </div>
           </div>
           <button
             onClick={toggleSound}
             title={soundOn ? 'Sound-Effekte aus' : 'Sound-Effekte an'}
-            className="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] flex items-center justify-center text-[#98989d] hover:text-white cursor-pointer transition"
+            className="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] flex items-center justify-center text-[#98a2b3] hover:text-white cursor-pointer transition"
           >
-            {soundOn ? <Volume2 className="w-3.5 h-3.5 text-[#0a84ff]" /> : <VolumeX className="w-3.5 h-3.5 text-[#636366]" />}
+            {soundOn ? <Volume2 className="w-3.5 h-3.5 text-[#75c5b5]" /> : <VolumeX className="w-3.5 h-3.5 text-[#667085]" />}
           </button>
         </div>
 
-        {/* Apple Fitness-Style Daily Ring / Goal Card */}
-        <div className="p-3 rounded-2xl bg-[#1c1c1e]/90 border border-white/[0.08] space-y-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+        {/* StudyFlow Daily Goal Ring Bar */}
+        <div className="p-3 rounded-2xl bg-[#161a22] border border-white/[0.08] space-y-2">
           <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-[#f5f5f7] flex items-center gap-1.5">
+            <span className="font-semibold text-[#f4f6fa] flex items-center gap-1.5">
               <Flame className="w-3.5 h-3.5 text-[#ff9f0a]" /> Tagesziel
             </span>
-            <span className="tabular-nums text-[#0a84ff] font-semibold">
+            <span className="tabular-nums text-[#75c5b5] font-bold">
               {state.dailyXp || 0} / {DAILY_GOAL} XP
             </span>
           </div>
-          <div className="h-1.5 rounded-full bg-white/[0.08] overflow-hidden">
+          <div className="h-2 rounded-full bg-white/[0.08] overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#0a84ff] to-[#64d2ff] transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-[#2b7fff] to-[#75c5b5] transition-all duration-500"
               style={{ width: `${dailyPct}%` }}
             />
           </div>
         </div>
 
-        {/* macOS Sidebar Navigation */}
-        <nav className="space-y-0.5 text-[13px]">
+        {/* Grouped, Ultra-Findable StudyFlow Navigation */}
+        <nav className="space-y-3.5 text-[13px]">
           {[
-            { id: 'dashboard', label: 'Start & Lernplan', icon: Home, onClick: openDashboard },
-            { id: 'methods', label: 'Lernmethoden', icon: Brain, badge: '5', onClick: openMethods },
-            { id: 'glossary', label: 'Formeln & Abkürzungen', icon: BookOpen, badge: 'Lab', onClick: openGlossary },
-            { id: 'exams', label: 'Altklausuren', icon: FileCheck2, badge: '5', onClick: openExams },
-            { id: 'swipe', label: 'Swipe-Karten', icon: Layers, badge: '85+', onClick: openSwipe },
-            { id: 'blitz', label: 'Klausur-Sprint', icon: Flame, badge: '3 ❤️', onClick: openBlitz },
-            { id: 'wp-draw', label: 'WP Zeichen-Trainer', icon: Pencil, badge: '9', onClick: openGraphTrainer },
-            { id: 'graph-master', label: 'Graphen-Master-Blatt', icon: Sparkles, badge: 'Alle', onClick: openGraphMaster },
-            { id: 'podcasts', label: 'Podcasts (Fahrt)', icon: Headphones, badge: '7', onClick: () => openPodcast('ups-cashflow-special') },
-            { id: 'trainer', label: 'Fehler & PRM-Suche', icon: Zap, badge: state.wrongIds.length > 0 ? String(state.wrongIds.length) : null, onClick: openTrainer },
-          ].map((item) => {
-            const Icon = item.icon;
-            const active = view.type === item.id;
-            return (
-              <button
-                key={item.id}
-                onClick={item.onClick}
-                style={active ? { backgroundColor: activeAccent.hex, boxShadow: `0 2px 12px ${activeAccent.glow}` } : undefined}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-[11px] font-medium transition cursor-pointer ${
-                  active
-                    ? 'text-white'
-                    : 'text-[#d1d1d6] hover:bg-white/[0.06] hover:text-white'
-                }`}
-              >
-                <span className="flex items-center gap-2.5">
-                  <Icon className={`w-4 h-4 ${active ? 'text-white' : 'text-[#8e8e93]'}`} />
-                  <span>{item.label}</span>
-                </span>
-                {item.badge && (
-                  <span
-                    className={`text-[10px] px-2 py-0.5 rounded-full font-semibold tabular-nums ${
-                      active ? 'bg-white/20 text-white' : 'bg-white/[0.07] text-[#98989d]'
-                    }`}
-                  >
-                    {item.badge}
-                  </span>
-                )}
-              </button>
-            );
-          })}
+            {
+              group: 'Lernen',
+              items: [
+                { id: 'dashboard', label: 'Home & Fächer', icon: Home, onClick: openDashboard },
+                { id: 'methods', label: 'Lernmethoden', icon: Brain, badge: '5', onClick: openMethods },
+                { id: 'glossary', label: 'Formeln & Labs', icon: BookOpen, badge: '13', onClick: openGlossary },
+                { id: 'swipe', label: 'Swipe-Karten', icon: Layers, badge: '85+', onClick: openSwipe },
+              ],
+            },
+            {
+              group: 'Prüfung & Graphen',
+              items: [
+                { id: 'graph-master', label: 'Graphen-Master-Blatt', icon: Sparkles, badge: 'Neu', onClick: openGraphMaster },
+                { id: 'exams', label: 'Altklausuren', icon: FileCheck2, badge: '5', onClick: openExams },
+                { id: 'wp-draw', label: 'WP Zeichen-Trainer', icon: Pencil, badge: '9', onClick: openGraphTrainer },
+                { id: 'blitz', label: 'Klausur-Sprint', icon: Flame, badge: '3 ❤️', onClick: openBlitz },
+              ],
+            },
+            {
+              group: 'Audio & Suche',
+              items: [
+                { id: 'podcasts', label: 'Podcasts (Fahrt)', icon: Headphones, badge: '7', onClick: () => openPodcast('ups-cashflow-special') },
+                { id: 'trainer', label: 'Fehler & PRM-Suche', icon: Zap, badge: state.wrongIds.length > 0 ? String(state.wrongIds.length) : null, onClick: openTrainer },
+              ],
+            },
+          ].map((section) => (
+            <div key={section.group} className="space-y-1">
+              <div className="px-3 text-[10px] font-bold uppercase tracking-[0.1em] text-[#667085]">
+                {section.group}
+              </div>
+              <div className="space-y-0.5">
+                {section.items.map((item) => {
+                  const Icon = item.icon;
+                  const active = view.type === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={item.onClick}
+                      style={active ? { backgroundColor: activeAccent.hex, boxShadow: `0 2px 14px ${activeAccent.glow}` } : undefined}
+                      className={`w-full flex items-center justify-between px-3 py-2 rounded-[11px] font-medium transition cursor-pointer ${
+                        active
+                          ? 'text-white'
+                          : 'text-[#d0d5dd] hover:bg-white/[0.06] hover:text-white'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <Icon className={`w-4 h-4 ${active ? 'text-white' : 'text-[#98a2b3]'}`} />
+                        <span>{item.label}</span>
+                      </span>
+                      {item.badge && (
+                        <span
+                          className={`text-[10px] px-2 py-0.5 rounded-full font-semibold tabular-nums ${
+                            active
+                              ? 'bg-white/20 text-white'
+                              : item.badge === 'Neu'
+                              ? 'bg-[#75c5b5]/20 text-[#75c5b5]'
+                              : 'bg-white/[0.07] text-[#98a2b3]'
+                          }`}
+                        >
+                          {item.badge}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </nav>
 
         {/* macOS Control Center — Fokus & Atmosphäre */}
@@ -727,8 +758,8 @@ export default function App() {
           {sharedToast ? <><Check className="w-3.5 h-3.5" /> Link kopiert</> : <><Share2 className="w-3.5 h-3.5" /> Mit Kommilitonen teilen</>}
         </button>
         {!streamMode && (
-          <div className="flex items-center justify-between px-1 pt-0.5 text-[11px] text-[#636366]">
-            <span>OTH Club · WiSe 26/27</span>
+          <div className="flex items-center justify-between px-1 pt-0.5 text-[11px] text-[#667085]">
+            <span>StudyFlow · WiSe 26/27</span>
             {account?.isAdmin && (
               <button
                 onClick={openAdmin}
@@ -830,13 +861,13 @@ export default function App() {
           </div>
         )}
 
-        {/* iOS Translucent Mobile Header */}
+        {/* StudyFlow Mobile Header */}
         <header className="lg:hidden flex items-center justify-between px-4 py-3 border-b border-white/[0.08] sticky top-0 z-20 apple-sidebar">
           <div onClick={openDashboard} className="flex items-center gap-2 cursor-pointer">
-            <div className="w-8 h-8 rounded-[10px] bg-gradient-to-b from-[#0a84ff] to-[#0066cc] flex items-center justify-center shadow-sm">
-              <GraduationCap className="w-4 h-4 text-white" />
+            <div className="w-8 h-8 rounded-[10px] bg-gradient-to-br from-[#2b7fff] via-[#4f46e5] to-[#539186] flex items-center justify-center shadow-sm">
+              <Sparkles className="w-4 h-4 text-white" />
             </div>
-            <span className="font-semibold text-[15px] tracking-[-0.02em] text-[#f5f5f7]">OTH Club</span>
+            <span className="font-bold text-[15px] tracking-[-0.02em] text-white">StudyFlow</span>
           </div>
           <div className="flex items-center gap-2">
             <button
@@ -899,6 +930,8 @@ export default function App() {
               onOpenPodcast={openPodcast}
               onOpenTrainer={openTrainer}
               onOpenGraphTrainer={openGraphTrainer}
+              onOpenGraphMaster={openGraphMaster}
+              onOpenMethods={openMethods}
               onOpenSwipe={openSwipe}
               onOpenBlitz={openBlitz}
               onOpenExams={openExams}
@@ -996,10 +1029,10 @@ export default function App() {
         {/* iOS Translucent Bottom Tab Bar on Mobile */}
         <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 apple-sidebar border-t border-white/[0.08] grid grid-cols-5 py-2 px-1 text-[10px]">
           {[
-            { id: 'dashboard', label: 'Start', icon: Home, onClick: openDashboard },
-            { id: 'swipe', label: 'Swipe', icon: Layers, onClick: openSwipe },
+            { id: 'dashboard', label: 'Home', icon: Home, onClick: openDashboard },
+            { id: 'graph-master', label: 'Graphen', icon: Sparkles, onClick: openGraphMaster },
             { id: 'exams', label: 'Klausur', icon: FileCheck2, onClick: openExams },
-            { id: 'blitz', label: 'Sprint', icon: Flame, onClick: openBlitz },
+            { id: 'swipe', label: 'Swipe', icon: Layers, onClick: openSwipe },
             { id: 'podcasts', label: 'Audio', icon: Headphones, onClick: () => openPodcast('ups-cashflow-special') },
           ].map((t) => {
             const Icon = t.icon;

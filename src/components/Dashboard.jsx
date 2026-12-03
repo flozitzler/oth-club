@@ -28,6 +28,8 @@ export default function Dashboard({
   onOpenPodcast,
   onOpenTrainer,
   onOpenGraphTrainer,
+  onOpenGraphMaster,
+  onOpenMethods,
   onOpenSwipe,
   onOpenBlitz,
   onOpenExams,
@@ -70,10 +72,10 @@ export default function Dashboard({
       {/* Classic Header Restored — Pure Apple SF Typography & Glass KPIs */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
         <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#0a84ff]">
-            <span>OTH Club · 7. Semester OTH Regensburg</span>
-            <span className="px-2.5 py-0.5 rounded-full bg-[#30d158]/15 text-[#30d158] border border-[#30d158]/25 text-[11px] font-medium">
-              Geprüft &amp; aktuell
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#75c5b5]">
+            <span>StudyFlow · 7. Semester OTH Regensburg</span>
+            <span className="px-2.5 py-0.5 rounded-full bg-[#75c5b5]/15 text-[#75c5b5] border border-[#75c5b5]/30 text-[11px] font-semibold">
+              31 SimpleClub-Videos · Geprüft
             </span>
           </div>
 
@@ -108,8 +110,8 @@ export default function Dashboard({
             </div>
           )}
 
-          <p className="text-[14px] text-[#98989d] max-w-2xl">
-            Erklär-Reels im Papier-Diorama → Swipe-Karten → Klausur-Sprint → WP Zeichen-Trainer → Podcasts für unterwegs.
+          <p className="text-[14px] text-[#98a2b3] max-w-2xl">
+            16:9 SimpleClub-Videos &amp; Deep-Dive → Graphen-Master-Blatt → Altklausuren → Formeln &amp; Labs → Podcasts.
           </p>
         </div>
 
@@ -234,47 +236,55 @@ export default function Dashboard({
         </div>
       </div>
 
-      {/* Classic 5 Learning Modes Strip — Apple Bento App-Icon Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+      {/* StudyFlow Quick-Launch Tool Grid (Find everything in 1 second!) */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {[
           {
+            title: 'Graphen-Master-Blatt',
+            sub: 'Alle Kurven, Wirkungsketten & Formeln',
+            badge: 'NEU',
+            icon: Sparkles,
+            accent: '#75c5b5',
+            onClick: onOpenGraphMaster || onOpenGraphTrainer,
+          },
+          {
             title: '5 Altklausuren',
-            sub: 'Original Prof-Stil mit Timer & Note 1,0–5,0',
-            badge: 'NOTE 1,0–5,0',
+            sub: 'Original Prof-Stil + Note 1,0–5,0',
+            badge: 'EXAM',
             icon: FileCheck2,
             accent: '#30d158',
             onClick: onOpenExams,
           },
           {
-            title: 'Swipe-Karteikarten',
-            sub: '85+ Merksätze, Fallen & Spaced Repetition',
-            badge: '85+ KARTEN',
+            title: 'Formeln & Labs',
+            sub: '13 Live-Rechner inkl. Realwert',
+            badge: '13 LABS',
+            icon: BookOpen,
+            accent: '#2b7fff',
+            onClick: onOpenGlossary,
+          },
+          {
+            title: 'Lernmethoden',
+            sub: 'Active Recall, Feynman & Leitner',
+            badge: '5 MODI',
+            icon: Zap,
+            accent: '#a78bfa',
+            onClick: onOpenMethods || onOpenSwipe,
+          },
+          {
+            title: 'Swipe-Karten',
+            sub: '85+ Merksätze & Spaced Repetition',
+            badge: '85+',
             icon: Layers,
-            accent: '#5e5ce6',
+            accent: '#ff9f0a',
             onClick: onOpenSwipe,
           },
           {
-            title: 'Klausur-Sprint',
-            sub: '22-Sek.-Blitzquiz mit Highscore & Combo',
-            badge: '3 ❤️ · COMBO',
-            icon: Flame,
-            accent: '#ff375f',
-            onClick: onOpenBlitz,
-          },
-          {
-            title: 'WP Zeichen-Trainer',
-            sub: 'Blind zeichnen + korrigiertes Overlay',
-            badge: '9 GRAPHEN',
-            icon: Pencil,
-            accent: '#ff9f0a',
-            onClick: onOpenGraphTrainer,
-          },
-          {
             title: 'Podcasts (Fahrt)',
-            sub: '~70 Min Audio inkl. Cash-Flow-Spezial',
-            badge: '7 PODCASTS',
+            sub: '~70 Min Audio inkl. Cash-Flow',
+            badge: '7 AUDIO',
             icon: Headphones,
-            accent: '#64d2ff',
+            accent: '#38bdf8',
             onClick: () => onOpenPodcast('ups-cashflow-special'),
           },
         ].map((card) => {
@@ -283,27 +293,27 @@ export default function Dashboard({
             <button
               key={card.title}
               onClick={card.onClick}
-              className="p-4 rounded-[22px] apple-glass apple-glass-hover text-left cursor-pointer flex flex-col justify-between gap-3.5 group"
+              className="p-4 rounded-[22px] apple-glass apple-glass-hover text-left cursor-pointer flex flex-col justify-between gap-3 group"
             >
               <div className="flex items-center justify-between w-full">
                 <div
-                  className="w-10 h-10 rounded-[12px] flex items-center justify-center shadow-inner"
+                  className="w-9 h-9 rounded-[11px] flex items-center justify-center"
                   style={{ backgroundColor: `${card.accent}22`, color: card.accent }}
                 >
-                  <Icon className="w-5 h-5" />
+                  <Icon className="w-4 h-4" />
                 </div>
                 <span
-                  className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full"
-                  style={{ backgroundColor: `${card.accent}1f`, color: card.accent }}
+                  className="text-[9.5px] font-bold px-2 py-0.5 rounded-full"
+                  style={{ backgroundColor: `${card.accent}22`, color: card.accent }}
                 >
                   {card.badge}
                 </span>
               </div>
               <div>
-                <div className="font-semibold text-[15px] tracking-[-0.01em] text-[#f5f5f7] group-hover:text-white">
+                <div className="font-semibold text-[14px] tracking-[-0.01em] text-[#f4f6fa] group-hover:text-white leading-snug">
                   {card.title}
                 </div>
-                <div className="text-xs text-[#98989d] mt-1 leading-relaxed">{card.sub}</div>
+                <div className="text-[11.5px] text-[#98a2b3] mt-1 leading-snug">{card.sub}</div>
               </div>
             </button>
           );
@@ -334,8 +344,8 @@ export default function Dashboard({
           </div>
 
           <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-1">
-            <span className="text-xs text-white/80">
-              Erklärclip &amp; 9:16 Reel → Spickzettel → {nextLesson.exercises.length} Übungen
+            <span className="text-xs text-white/85">
+              16:9 SimpleClub-Video &amp; Deep-Dive → Spickzettel → {nextLesson.exercises.length} Übungen
             </span>
             <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#0066cc] font-semibold text-sm shadow-md group-hover:scale-[1.02] transition">
               <Play className="w-4 h-4 fill-[#0066cc]" /> Lektion starten
