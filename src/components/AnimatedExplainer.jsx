@@ -232,7 +232,7 @@ export default function AnimatedExplainer({
           <button
             onClick={() => { setMode('step'); setManualScene(0); setStepRevealIdx(1); }}
             className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-medium transition cursor-pointer ${
-              mode === 'step' ? 'bg-[#5e5ce6] text-white shadow-sm' : 'text-[#98989d] hover:text-white'
+              mode === 'step' ? 'bg-[#75c5b5] text-slate-950 font-semibold shadow-sm' : 'text-[#98989d] hover:text-white'
             }`}
           >
             <Zap className="w-3.5 h-3.5" /> Klick-Schritte
@@ -265,7 +265,7 @@ export default function AnimatedExplainer({
                 onClick={() => setShowDeepDiveInVideo((d) => !d)}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
                   showDeepDiveInVideo
-                    ? 'bg-[#5e5ce6]/25 border-[#5e5ce6]/60 text-[#c7d2fe]'
+                    ? 'bg-[#75c5b5]/20 border-[#75c5b5]/55 text-[#a7f3d0]'
                     : 'bg-[#1c1c1e]/90 border-white/[0.08] text-[#98989d] hover:text-white'
                 }`}
               >
@@ -303,16 +303,22 @@ export default function AnimatedExplainer({
             }}
           />
 
-          {/* Exact Reverse-Engineered SimpleClub Wirtschaft Stage (#1d1d1d Charcoal / #75c5b5 Mint / #539186 Zusammenfassung) */}
-          {(() => {
-            const isSummarySlide = scenes.length > 1 && computedSceneIdx === scenes.length - 1;
-            return (
+          {/* Distinct StudyFlow Interactive Motion-Clip Stage (Zero character-text overlap; Playback bar right below!) */}
           <div
-            className="relative min-h-[380px] p-6 sm:p-9 flex flex-col justify-between overflow-hidden transition-colors duration-500"
+            className="relative min-h-[340px] p-5 sm:p-7 flex flex-col justify-between overflow-hidden"
             style={{
-              backgroundColor: isSummarySlide ? '#539186' : '#1d1d1d',
+              background: 'linear-gradient(145deg, #131926 0%, #10141e 65%, #121c22 100%)',
+              backgroundImage: 'radial-gradient(rgba(117,197,181,0.12) 1px, transparent 1px)',
+              backgroundSize: '22px 22px',
             }}
           >
+            {/* Subtle StudyFlow triple-wave top-right ambient motif */}
+            <svg viewBox="0 0 360 110" fill="none" className="pointer-events-none select-none absolute top-0 right-0 w-72 opacity-20" aria-hidden="true">
+              <path d="M 10 34 C 110 8, 210 64, 350 28" stroke="#75c5b5" strokeWidth="3" strokeLinecap="round" />
+              <path d="M 10 56 C 110 30, 210 86, 275 56" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" />
+              <path d="M 10 78 C 110 52, 210 108, 350 72" stroke="#75c5b5" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="305" cy="56" r="5" fill="#e8743b" />
+            </svg>
 
             {/* Mid-Video Active-Recall Pause Overlay */}
             {midCheckOpen && quickCheckQ && (
@@ -386,81 +392,73 @@ export default function AnimatedExplainer({
               </div>
             )}
 
-            {/* Minimal SimpleClub Wirtschaft Top Row (Zero HUD clutter — white Zusammenfassung badge on last slide!) */}
-            <div className="relative z-10 flex items-center justify-between gap-2">
-              <span
-                className="text-[11px] font-bold uppercase tracking-[0.14em]"
-                style={{ color: isSummarySlide ? 'rgba(255,255,255,0.85)' : '#7a7d7a' }}
-              >
-                STUDYFLOW · {subject.short} · {computedSceneIdx + 1}/{scenes.length}
-              </span>
-              {isSummarySlide ? (
-                <span className="px-3.5 py-1 bg-white text-[#539186] text-xs font-semibold tracking-wide">
-                  Zusammenfassung
+            {/* StudyFlow Motion-Clip Header with Clean Host Avatar Pill (NEVER overlaps body text!) */}
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
+              <div className="flex items-center gap-2">
+                <span
+                  className="text-[11px] font-bold px-3 py-1 rounded-full text-slate-950"
+                  style={{ backgroundColor: subject.color }}
+                >
+                  {scene?.badge || `Baustein ${computedSceneIdx + 1}`}
                 </span>
-              ) : (
-                <div className="flex items-center gap-2 text-[11px] text-[#919491]">
-                  {playing ? (
-                    <div className="flex items-end gap-0.5 h-3" aria-label="Audio läuft">
-                      <span className="w-0.5 bg-[#75c5b5] animate-pulse h-1.5" />
-                      <span className="w-0.5 bg-[#e5d84e] animate-bounce h-3" />
-                      <span className="w-0.5 bg-[#75c5b5] animate-pulse h-2" />
-                    </div>
-                  ) : (
-                    <Volume2 className="w-3.5 h-3.5 text-[#75c5b5]" />
-                  )}
-                  <span>Max &amp; Lea</span>
-                </div>
-              )}
+                <span className="text-[11px] font-semibold text-[#98a2b3] font-mono">
+                  {computedSceneIdx + 1} / {scenes.length}
+                </span>
+              </div>
+              <div className="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-white/[0.06] border border-white/[0.1]">
+                <img
+                  src={`${import.meta.env.BASE_URL}avatars/${computedSceneIdx % 2 === 0 ? 'max' : 'lea'}.png`}
+                  alt={computedSceneIdx % 2 === 0 ? 'Max' : 'Lea'}
+                  className="w-6 h-6 rounded-full object-cover object-top bg-[#1b2434] ring-1 ring-[#75c5b5]/50"
+                />
+                <span className="text-[11px] font-semibold text-[#f4f6fa]">
+                  {computedSceneIdx % 2 === 0 ? 'Max' : 'Lea'} erklärt
+                </span>
+                {playing ? (
+                  <div className="flex items-end gap-0.5 h-3" aria-label="Audio läuft">
+                    <span className="w-0.5 bg-[#75c5b5] animate-pulse h-1.5" />
+                    <span className="w-0.5 bg-[#e8743b] animate-bounce h-3" />
+                    <span className="w-0.5 bg-[#75c5b5] animate-pulse h-2" />
+                  </div>
+                ) : (
+                  <Volume2 className="w-3.5 h-3.5 text-[#75c5b5]" />
+                )}
+              </div>
             </div>
 
-            {/* ELI12 Everyday Hook (clean minimal line, zero boxy clutter) */}
+            {/* ELI12 Everyday Hook Banner */}
             {eli12 && lesson.summary && (
-              <div className="relative z-10 mt-3 pl-3.5 border-l-2 border-[#e5d84e] text-xs sm:text-sm text-[#e5e5e3] space-y-1 animate-slide-up">
-                <div className="text-[10px] uppercase tracking-widest text-[#e5d84e] font-semibold">
-                  Einfach erklärt (ELI12)
+              <div className="relative z-10 mt-3 p-3.5 rounded-2xl bg-[#e8743b]/12 border border-[#e8743b]/35 text-xs sm:text-sm text-[#fef3c7] space-y-1 animate-slide-up">
+                <div className="text-[10px] uppercase tracking-widest text-[#fb923c] font-bold">
+                  💡 Einfach erklärt (ELI12)
                 </div>
                 <div><BionicText text={lesson.summary.tldr} enabled={bionicMode} /></div>
                 {lesson.summary.example && (
-                  <div className="text-[#c8cac7] text-xs">
-                    <span className="text-[#e5d84e]">→</span> <BionicText text={lesson.summary.example} enabled={bionicMode} />
+                  <div className="text-[#fed7aa] text-xs">
+                    <span className="text-[#e8743b] font-bold">→</span> <BionicText text={lesson.summary.example} enabled={bionicMode} />
                   </div>
                 )}
               </div>
             )}
 
-            {/* Exact SimpleClub Wirtschaft Typography & Layout (ALL-CAPS Mint Title + Italic Serif + ○ Bullets + Yellow →) */}
-            <div key={`${computedSceneIdx}-${mode}`} className="relative z-10 my-6 space-y-5 animate-slide-up">
-              <div className="text-center space-y-1">
-                <h3
-                  className="text-2xl sm:text-3xl font-extrabold uppercase tracking-[0.04em] leading-tight"
-                  style={{
-                    color: isSummarySlide ? '#f2f2f0' : '#75c5b5',
-                    fontFamily: '"DIN Condensed", "Arial Narrow", system-ui, sans-serif',
-                  }}
-                >
-                  {scene?.title}
-                </h3>
-                <div
-                  className="text-xs italic uppercase tracking-[0.16em]"
-                  style={{ color: isSummarySlide ? 'rgba(255,255,255,0.75)' : '#8f928f' }}
-                >
-                  {scene?.badge || `Teil ${computedSceneIdx + 1}`}
-                </div>
-              </div>
+            {/* Clean StudyFlow Interactive Cards Body (Full Width, Zero Character Overlap!) */}
+            <div key={`${computedSceneIdx}-${mode}`} className="relative z-10 my-5 space-y-3.5 animate-slide-up">
+              <h3 className="text-xl sm:text-2xl font-bold text-white tracking-[-0.02em] leading-snug">
+                {scene?.title}
+              </h3>
 
-              {/* Clean floating hollow-circle bullets (exact MT1QAGextqs style — zero cards!) */}
-              <ul className="space-y-3 max-w-2xl mx-auto">
+              <ul className="space-y-2.5">
                 {bullets.slice(0, visibleBulletCount).map((b, i) => (
                   <li
                     key={i}
-                    className="flex items-start gap-3 text-sm sm:text-[16px] leading-relaxed animate-slide-up"
-                    style={{ color: isSummarySlide ? '#ffffff' : '#dadcd9' }}
+                    className="flex items-start gap-3 p-3 rounded-2xl bg-white/[0.04] border border-white/[0.08] text-sm sm:text-[15px] text-[#e5e7eb] leading-snug animate-slide-up"
                   >
                     <span
-                      className="w-2.5 h-2.5 rounded-full border-2 mt-2 shrink-0"
-                      style={{ borderColor: isSummarySlide ? '#ffffff' : '#75c5b5' }}
-                    />
+                      className="w-5 h-5 rounded-lg flex items-center justify-center text-[10.5px] font-extrabold text-slate-950 mt-0.5 shrink-0"
+                      style={{ backgroundColor: subject.color }}
+                    >
+                      {i + 1}
+                    </span>
                     <div className="flex-1">{renderKineticBullet(b)}</div>
                   </li>
                 ))}
@@ -468,11 +466,11 @@ export default function AnimatedExplainer({
 
               {/* Tap-to-Reveal button in ADHD Step Mode */}
               {mode === 'step' && (
-                <div className="pt-2 text-center">
+                <div className="pt-1">
                   {stepRevealIdx < bullets.length ? (
                     <button
                       onClick={() => setStepRevealIdx((n) => n + 1)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#75c5b5] hover:opacity-90 text-[#1d1d1d] font-bold text-xs cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2b7fff] hover:bg-[#4d94ff] text-white font-bold text-xs cursor-pointer shadow"
                     >
                       Nächsten Punkt aufdecken ({stepRevealIdx}/{bullets.length}) →
                     </button>
@@ -482,112 +480,59 @@ export default function AnimatedExplainer({
                         setManualScene(computedSceneIdx + 1);
                         setStepRevealIdx(1);
                       }}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#e5d84e] hover:opacity-90 text-[#1d1d1d] font-bold text-xs cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#75c5b5] hover:opacity-90 text-slate-950 font-bold text-xs cursor-pointer shadow"
                     >
                       <CheckCircle2 className="w-4 h-4" /> Nächste Szene ({computedSceneIdx + 2}/{scenes.length}) →
                     </button>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white">
-                      <CheckCircle2 className="w-4 h-4" /> Alle Szenen durch! Jetzt direkt zu den Übungen 👇
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#75c5b5]">
+                      <CheckCircle2 className="w-4 h-4" /> Alle Szenen durch! Direkt zu den Übungen 👇
                     </span>
                   )}
                 </div>
               )}
 
-              {/* Minimal Wirkungskette inline with yellow arrows */}
+              {/* Compact StudyFlow Wirkungskette Chips */}
               {activeDeepBlock?.flow && activeDeepBlock.flow.length > 0 && (
-                <div className="max-w-2xl mx-auto pt-1 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm">
+                <div className="p-3 rounded-2xl bg-[#75c5b5]/[0.07] border border-[#75c5b5]/25 flex flex-wrap items-center gap-1.5 text-xs">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#75c5b5] mr-1">Flow:</span>
                   {activeDeepBlock.flow.map((step, idx) => (
                     <React.Fragment key={idx}>
-                      <span
-                        className="font-medium"
-                        style={{
-                          color: isSummarySlide ? '#ffffff' : '#f2f2f0',
-                          fontFamily: 'Georgia, "Times New Roman", serif',
-                          fontStyle: 'italic',
-                        }}
-                      >
+                      <span className="px-2.5 py-1 rounded-xl bg-[#161e2c] border border-white/10 text-[#f4f6fa] font-medium">
                         {step}
                       </span>
                       {idx < activeDeepBlock.flow.length - 1 && (
-                        <span className="text-[#e5d84e] font-bold">→</span>
+                        <span className="text-[#e8743b] font-bold">→</span>
                       )}
                     </React.Fragment>
                   ))}
                 </div>
               )}
 
-              {/* Subtle yellow-arrow analogy line */}
+              {/* Warm Flow-Orange Analogy Callout */}
               {activeDeepBlock?.analogy && (
-                <div
-                  className="max-w-2xl mx-auto flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed"
-                  style={{ color: isSummarySlide ? 'rgba(255,255,255,0.92)' : '#c9cbc8' }}
-                >
-                  <span className="text-[#e5d84e] font-bold shrink-0">→</span>
-                  <span>{activeDeepBlock.analogy}</span>
+                <div className="px-3.5 py-2.5 rounded-2xl bg-[#e8743b]/10 border border-[#e8743b]/30 text-xs sm:text-[13px] text-[#ffedd5] leading-snug">
+                  <strong className="text-[#fb923c]">🖼️ Bildlich:</strong> {activeDeepBlock.analogy}
                 </div>
               )}
 
-              {/* Centered Italic Serif Formula / Key Highlight (exact MT1QAGextqs math aesthetic!) */}
               {scene?.highlight && (visibleBulletCount >= bullets.length || mode === 'simpleclub') && (
-                <div
-                  className="max-w-2xl mx-auto pt-2 text-center text-base sm:text-lg italic"
-                  style={{
-                    color: '#f2f2f0',
-                    fontFamily: 'Georgia, "Times New Roman", serif',
-                  }}
-                >
-                  <BionicText text={scene.highlight} enabled={bionicMode} />
+                <div className="px-3.5 py-2.5 rounded-2xl bg-[#2b7fff]/12 border border-[#2b7fff]/35 text-xs sm:text-sm font-semibold text-white">
+                  💡 <BionicText text={scene.highlight} enabled={bionicMode} />
                 </div>
               )}
-              {/* Subtle Studio StudyFlow Character Accent (Max on even scenes, Lea on odd scenes) */}
-              <img
-                src={`${import.meta.env.BASE_URL}avatars/${computedSceneIdx % 2 === 0 ? 'max' : 'lea'}.png`}
-                alt={computedSceneIdx % 2 === 0 ? 'Max erklärt' : 'Lea erklärt'}
-                className="hidden sm:block pointer-events-none select-none absolute right-3 bottom-6 h-32 md:h-40 w-auto object-contain drop-shadow-[0_10px_22px_rgba(0,0,0,0.45)] opacity-95"
-              />
             </div>
 
-            {/* Clean ultra-thin bottom progress line (zero boxy subtitle dock!) */}
-            <div className="relative z-10 space-y-2">
-              {scene?.caption && (
-                <div
-                  className="text-center text-xs italic"
-                  style={{ color: isSummarySlide ? 'rgba(255,255,255,0.85)' : '#919491' }}
-                >
-                  <BionicText text={scene.caption} enabled={bionicMode} />
-                </div>
-              )}
-              <div className="h-[2px] w-full bg-white/15 overflow-hidden">
-                <div
-                  className="h-full transition-all duration-300"
-                  style={{
-                    width: `${Math.max(2, Math.min(100, (currentTime / Math.max(1, duration)) * 100))}%`,
-                    backgroundColor: isSummarySlide ? '#ffffff' : '#75c5b5',
-                  }}
-                />
+            {/* Clean Caption Strip */}
+            {scene?.caption && (
+              <div className="relative z-10 px-4 py-2.5 rounded-xl bg-black/45 border border-white/[0.08] text-xs sm:text-[13px] text-[#cbd5e1] text-center">
+                <BionicText text={scene.caption} enabled={bionicMode} />
               </div>
-            </div>
+            )}
           </div>
-            );
-          })()}
 
-          {/* Live Interactive Curve / Model right below the SimpleClub Stage if lesson has a diagram! */}
-          {lesson.diagramId && (
-            <div className="p-4 bg-[#0d0e12] border-t border-white/[0.08]">
-              <InteractiveDiagrams diagramId={lesson.diagramId} />
-            </div>
-          )}
-
-          {/* Optional Full Visual Deep-Dive directly inside Tab 1 when toggled */}
-          {showDeepDiveInVideo && deepBlocks.length > 0 && (
-            <div className="p-4 bg-[#0d0e12] border-t border-white/[0.08]">
-              <DeepDivePanel lessonId={lesson.id} subjectShort={subject.short} onAwardXp={onAwardXp} compact />
-            </div>
-          )}
-
-          {/* Video Controls Bar */}
-          <div className="px-4 py-3 bg-[#141416]/95 border-t border-white/[0.08] space-y-2.5">
+          {/* PLAYBACK BAR DIRECTLY BELOW THE MOTION-CLIP STAGE (as requested!) */}
+          <div className="px-4 py-3.5 bg-[#12161f] border-t border-white/[0.08] space-y-2.5">
             <div className="flex gap-1.5">
               {scenes.map((sc, i) => {
                 const segStart = (i / scenes.length) * duration;
@@ -598,7 +543,7 @@ export default function AnimatedExplainer({
                     key={i}
                     onClick={() => jumpScene(i)}
                     title={sc.title}
-                    className="flex-1 h-2 rounded-full bg-slate-800 overflow-hidden cursor-pointer group"
+                    className="flex-1 h-2 rounded-full bg-white/[0.08] overflow-hidden cursor-pointer group"
                   >
                     <div
                       className="h-full transition-all duration-150"
@@ -616,7 +561,7 @@ export default function AnimatedExplainer({
               <div className="flex items-center gap-2">
                 <button
                   onClick={togglePlay}
-                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl font-bold text-xs text-slate-950 cursor-pointer transition hover:opacity-90"
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs text-slate-950 cursor-pointer transition hover:opacity-90 shadow-sm"
                   style={{ backgroundColor: subject.color }}
                 >
                   {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
@@ -624,14 +569,14 @@ export default function AnimatedExplainer({
                 </button>
                 <button
                   onClick={() => jumpScene(computedSceneIdx - 1)}
-                  className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"
+                  className="p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 cursor-pointer"
                   title="Vorherige Szene"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => jumpScene(computedSceneIdx + 1)}
-                  className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"
+                  className="p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 cursor-pointer"
                   title="Nächste Szene"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -646,7 +591,7 @@ export default function AnimatedExplainer({
                       setCurrentTime(0);
                     }
                   }}
-                  className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 cursor-pointer"
+                  className="p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 cursor-pointer"
                   title="Von vorn"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -654,18 +599,32 @@ export default function AnimatedExplainer({
               </div>
 
               <div className="flex items-center gap-3 text-xs">
-                <span className="font-mono text-slate-400">
+                <span className="font-mono text-[#98a2b3]">
                   {formatTime(currentTime)} / {formatTime(duration)}
                 </span>
                 <button
                   onClick={() => setSpeed((s) => (s === 1 ? 1.25 : s === 1.25 ? 1.5 : 1))}
-                  className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-mono cursor-pointer"
+                  className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 font-mono cursor-pointer"
                 >
                   <FastForward className="w-3.5 h-3.5" /> {speed}×
                 </button>
               </div>
             </div>
           </div>
+
+          {/* INTERACTIVE GRAPH ONE LEVEL BELOW THE PLAYBACK BAR! */}
+          {lesson.diagramId && (
+            <div className="p-4 bg-[#0e121a] border-t border-white/[0.08]">
+              <InteractiveDiagrams diagramId={lesson.diagramId} />
+            </div>
+          )}
+
+          {/* Optional Full Visual Deep-Dive directly inside Tab 1 when toggled */}
+          {showDeepDiveInVideo && deepBlocks.length > 0 && (
+            <div className="p-4 bg-[#0e121a] border-t border-white/[0.08]">
+              <DeepDivePanel lessonId={lesson.id} subjectShort={subject.short} onAwardXp={onAwardXp} compact />
+            </div>
+          )}
         </div>
       ) : mode === 'pdf' && lesson.profPdf ? (
         <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-900">

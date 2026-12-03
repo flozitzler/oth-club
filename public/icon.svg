@@ -1,21 +1,19 @@
-<svg width="512" height="512" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512">
   <defs>
-    <linearGradient id="sf-bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#1d63ff" />
-      <stop offset="55%" stop-color="#2563eb" />
-      <stop offset="100%" stop-color="#3ba896" />
+    <linearGradient id="sf-tile" x1="6" y1="6" x2="94" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#162033" />
+      <stop offset="55%" stop-color="#1b2d4a" />
+      <stop offset="100%" stop-color="#1c3d3c" />
     </linearGradient>
-    <linearGradient id="sf-w1" x1="12" y1="22" x2="52" y2="30" gradientUnits="userSpaceOnUse">
+    <linearGradient id="sf-stroke" x1="12" y1="25" x2="88" y2="75" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="100%" stop-color="#baf4e8" />
-    </linearGradient>
-    <linearGradient id="sf-w2" x1="12" y1="38" x2="52" y2="44" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#93c5fd" />
-      <stop offset="100%" stop-color="#ffffff" />
+      <stop offset="55%" stop-color="#7dd3fc" />
+      <stop offset="100%" stop-color="#75c5b5" />
     </linearGradient>
   </defs>
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#sf-bg)" />
-  <path d="M13 28C18 18 26 18 32 26C38 34 46 34 51 24" stroke="url(#sf-w1)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M13 40C18 30 26 30 32 38C38 46 46 46 51 36" stroke="url(#sf-w2)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.92" />
-  <circle cx="51" cy="24" r="3" fill="#ffd43b" />
+  <rect x="4" y="4" width="92" height="92" rx="24" fill="url(#sf-tile)" />
+  <path d="M 16 30 C 37 18, 57 42, 84 30" fill="none" stroke="url(#sf-stroke)" stroke-width="8.5" stroke-linecap="round"/>
+  <path d="M 16 50 C 37 38, 57 62, 65 50" fill="none" stroke="url(#sf-stroke)" stroke-width="8.5" stroke-linecap="round"/>
+  <path d="M 16 70 C 37 58, 57 82, 84 70" fill="none" stroke="url(#sf-stroke)" stroke-width="8.5" stroke-linecap="round"/>
+  <circle cx="81" cy="50" r="7" fill="#e8743b"/>
 </svg>

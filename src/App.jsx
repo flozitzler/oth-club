@@ -4,7 +4,7 @@ import {
   Volume2, VolumeX, Share2, Check, Shield, FileCheck2, Waves, Eye,
   Maximize2, Minimize2, Radio, BookOpen, User, Brain, Sparkles, SlidersHorizontal, ChevronDown
 } from 'lucide-react';
-import { StudyFlowWordmark } from './components/StudyFlowLogo';
+import { StudyFlowWordmark, StudyFlowGlobalBackdrop } from './components/StudyFlowLogo';
 import { SUBJECTS, SUBJECT_MAP } from './data';
 import Dashboard from './components/Dashboard';
 import SubjectView from './components/SubjectView';
@@ -628,7 +628,7 @@ export default function App() {
                     title={v.desc}
                     className={`px-2 py-1 rounded-full text-[10px] font-medium transition cursor-pointer ${
                       active
-                        ? 'bg-[#5e5ce6] text-white shadow-sm'
+                        ? 'bg-[#75c5b5] text-slate-950 font-semibold shadow-sm'
                         : 'bg-white/[0.05] text-[#98989d] hover:bg-white/[0.11] hover:text-white'
                     }`}
                   >
@@ -792,6 +792,8 @@ export default function App() {
 
   return (
     <div className={`min-h-screen bg-transparent text-[#f5f5f7] flex relative ${largeFont ? 'text-[16px]' : ''}`}>
+      {/* Subtle StudyFlow Triple-Wave Global Brand Backdrop */}
+      <StudyFlowGlobalBackdrop />
       {/* Live Immersive Ambient Backdrop */}
       <AmbientBackdrop mode={visualMode} intensity={vibeIntensity} />
 

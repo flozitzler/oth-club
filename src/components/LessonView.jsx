@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   ArrowLeft, PlayCircle, BookOpen, CheckSquare, AlertTriangle, Lightbulb,
-  Calculator, Sparkles, ArrowRight, CheckCircle2, Layers
+  Calculator, Sparkles, ArrowRight, CheckCircle2, Layers, PenTool, Eye, EyeOff, RotateCcw
 } from 'lucide-react';
 import AnimatedExplainer from './AnimatedExplainer';
 import InteractiveDiagrams from './InteractiveDiagrams';
@@ -10,6 +10,207 @@ import BionicText from './BionicText';
 import GlossaryText, { LessonGlossaryStrip } from './GlossaryText';
 import FormulaVisualizer from './FormulaVisualizer';
 import DeepDivePanel from './DeepDivePanel';
+import { DEEP_DIVE } from '../data/deepDive';
+import { StudyFlowLogo } from './StudyFlowLogo';
+
+function KlausurTransferTrainer({ lesson, subject, onAwardXp }) {
+  const sections = DEEP_DIVE[lesson.id] || [];
+  const transferCards = sections.length > 0
+    ? sections.map((sec, idx) => ({
+        id: `${lesson.id}-tr-${idx}`,
+        title: sec.title,
+        prompt: sec.analogy
+          ? `Erkläre in eigenen Worten für die Klausur: ${sec.title}. (Denkhilfe: ${sec.analogy.slice(0, 110)}${sec.analogy.length > 110 ? '…' : ''})`
+          : `Formuliere die klausurrelevante Kernaussage zu „${sec.title}“ in 2–3 präzisen Sätzen.`,
+        solution: sec.examPhrase || (sec.points && sec.points[0]) || lesson.summary.merke,
+        checkpoints: (sec.points || []).slice(0, 3),
+        flow: Array.isArray(sec.flow) && sec.flow.length >= 2 ? sec.flow : null,
+      }))
+    : [
+        {
+          id: `${lesson.id}-tr-fallback`,
+          title: lesson.title,
+          prompt: `Fasse die wichtigste Kernaussage und typische Klausurfalle zu „${lesson.title}“ kurz zusammen.`,
+          solution: `${lesson.summary.merke} — Achtung Falle: ${lesson.summary.trap}`,
+          checkpoints: [lesson.summary.tldr],
+          flow: null,
+        },
+      ];
+
+  const [cardIdx, setCardIdx] = useState(0);
+  const [drafts, setDrafts] = useState({});
+  const [revealed, setRevealed] = useState({});
+  const [mastered, setMastered] = useState({});
+  const [flowStep, setFlowStep] = useState({});
+
+  useEffect(() => {
+    setCardIdx(0);
+    setDrafts({});
+    setRevealed({});
+    setMastered({});
+    setFlowStep({});
+  }, [lesson.id]);
+
+  const card = transferCards[Math.min(cardIdx, transferCards.length - 1)];
+  const isRevealed = !!revealed[card.id];
+  const isMastered = !!mastered[card.id];
+  const currentFlowCount = flowStep[card.id] ?? 1;
+  const masteredCount = Object.keys(mastered).length;
+
+  const handleMarkMastered = () => {
+    if (isMastered) return;
+    setMastered((m) => ({ ...m, [card.id]: true }));
+    if (onAwardXp) onAwardXp(20);
+  };
+
+  return (
+    <div className="rounded-[24px] bg-[#141923] border border-[#75c5b5]/25 p-5 space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-xl bg-[#75c5b5]/15 border border-[#75c5b5]/30 flex items-center justify-center shrink-0">
+            <PenTool className="w-4 h-4 text-[#75c5b5]" />
+          </div>
+          <div>
+            <div className="text-[10px] font-bold uppercase tracking-wider text-[#75c5b5] flex items-center gap-1.5">
+              <StudyFlowLogo size={14} variant="flat" /> Klausur-Transfer &amp; Active Recall
+            </div>
+            <h3 className="text-sm font-semibold text-white">
+              Freitext-Training &amp; Wirkungsketten ({masteredCount}/{transferCards.length} sitzen)
+            </h3>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {transferCards.map((c, idx) => {
+            const active = idx === cardIdx;
+            const done = !!mastered[c.id];
+            return (
+              <button
+                key={c.id}
+                onClick={() => setCardIdx(idx)}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition cursor-pointer border ${
+                  active
+                    ? 'bg-[#75c5b5] text-slate-950 border-[#75c5b5]'
+                    : done
+                      ? 'bg-[#30d158]/15 text-[#30d158] border-[#30d158]/35'
+                      : 'bg-white/[0.04] text-[#98989d] border-white/[0.08] hover:text-white'
+                }`}
+              >
+                {done ? '✓ ' : ''}{idx + 1}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Blind Wirkungsketten-Trainer (if section has a causal chain) */}
+      {card.flow && (
+        <div className="p-3.5 rounded-2xl bg-[#0e131b] border border-white/[0.08] space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#e8743b]">
+              🔗 Wirkungskette blind testen ({Math.min(currentFlowCount, card.flow.length)}/{card.flow.length})
+            </span>
+            <div className="flex items-center gap-1.5">
+              {currentFlowCount < card.flow.length ? (
+                <button
+                  onClick={() => setFlowStep((s) => ({ ...s, [card.id]: (s[card.id] ?? 1) + 1 }))}
+                  className="px-2.5 py-1 rounded-full bg-[#e8743b]/15 border border-[#e8743b]/40 text-[#ffb088] text-[11px] font-semibold hover:bg-[#e8743b]/25 transition cursor-pointer"
+                >
+                  Nächsten Schritt aufdecken →
+                </button>
+              ) : (
+                <button
+                  onClick={() => setFlowStep((s) => ({ ...s, [card.id]: 1 }))}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/[0.06] text-[#98989d] hover:text-white text-[11px] font-medium transition cursor-pointer"
+                >
+                  <RotateCcw className="w-3 h-3" /> Neu starten
+                </button>
+              )}
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {card.flow.map((stepText, idx) => {
+              const shown = idx < currentFlowCount;
+              return (
+                <React.Fragment key={idx}>
+                  <span
+                    className={`px-2.5 py-1 rounded-lg text-xs border transition ${
+                      shown
+                        ? 'bg-[#75c5b5]/12 border-[#75c5b5]/30 text-[#e2f5f0] font-medium'
+                        : 'bg-white/[0.03] border-dashed border-white/[0.15] text-[#636366] select-none'
+                    }`}
+                  >
+                    {shown ? stepText : `Schritt ${idx + 1} (???)`}
+                  </span>
+                  {idx < card.flow.length - 1 && (
+                    <ArrowRight className="w-3.5 h-3.5 text-[#75c5b5]/60 shrink-0" />
+                  )}
+                </React.Fragment>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Freitext Active Recall */}
+      <div className="space-y-2.5">
+        <div className="text-sm font-semibold text-white">{card.title}</div>
+        <p className="text-xs text-[#c7c7cc] leading-relaxed">{card.prompt}</p>
+        <textarea
+          rows={3}
+          value={drafts[card.id] || ''}
+          onChange={(e) => setDrafts((d) => ({ ...d, [card.id]: e.target.value }))}
+          placeholder="Deine Stichpunkte oder Klausur-Antwort (freiwillig — allein das gedankliche Formulieren stärkt den Abruf)…"
+          className="w-full rounded-2xl bg-[#0b0f17] border border-white/[0.10] focus:border-[#75c5b5]/60 focus:outline-none px-3.5 py-2.5 text-xs sm:text-sm text-[#f5f5f7] placeholder:text-[#636366] resize-y"
+        />
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <button
+            onClick={() => setRevealed((r) => ({ ...r, [card.id]: !r[card.id] }))}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.14] text-xs font-semibold text-white transition cursor-pointer"
+          >
+            {isRevealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+            {isRevealed ? 'Musterlösung ausblenden' : 'Musterlösung vergleichen'}
+          </button>
+
+          {isRevealed && (
+            <button
+              onClick={handleMarkMastered}
+              disabled={isMastered}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer ${
+                isMastered
+                  ? 'bg-[#30d158]/20 text-[#30d158] border border-[#30d158]/35'
+                  : 'bg-[#75c5b5] text-slate-950 hover:bg-[#8ad6c7]'
+              }`}
+            >
+              <CheckCircle2 className="w-3.5 h-3.5" />
+              {isMastered ? 'Sitz sicher (+20 XP)' : 'Verstanden & sitzt (+20 XP)'}
+            </button>
+          )}
+        </div>
+
+        {isRevealed && (
+          <div className="p-4 rounded-2xl bg-[#0e151d] border border-[#75c5b5]/30 space-y-2.5 animate-slide-up">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#75c5b5]">
+              Muster-Formulierung für volle Punktzahl
+            </div>
+            <p className="text-xs sm:text-sm text-[#e8f5f2] leading-relaxed">
+              <GlossaryText text={card.solution} subjectShort={subject.short} />
+            </p>
+            {card.checkpoints.length > 0 && (
+              <ul className="space-y-1 pt-1 border-t border-white/[0.07]">
+                {card.checkpoints.map((pt, i) => (
+                  <li key={i} className="text-xs text-[#c7c7cc] flex gap-2">
+                    <span className="text-[#e8743b] font-bold">✓</span>
+                    <span><GlossaryText text={pt} subjectShort={subject.short} /></span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export default function LessonView({
   subject,
@@ -213,8 +414,8 @@ export default function LessonView({
               </p>
             </div>
 
-            <div className="p-4 rounded-[22px] bg-[#5e5ce6]/12 border border-[#5e5ce6]/30 space-y-2">
-              <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#a5a3ff]">
+            <div className="p-4 rounded-[22px] bg-[#141923] border border-[#75c5b5]/30 space-y-2">
+              <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#75c5b5]">
                 <Calculator className="w-4 h-4" /> Formel / Schema &amp; Beispiel
               </div>
               <div className="px-3 py-2 rounded-xl bg-black/50 border border-white/[0.08] font-mono text-xs text-[#e5e5ea]">
@@ -238,22 +439,25 @@ export default function LessonView({
         </div>
       )}
 
-      {/* STEP 3: QUIZ / EXERCISES */}
+      {/* STEP 3: QUIZ / EXERCISES + KLAUSUR-TRANSFER & WIRKUNGSKETTEN */}
       {step === 'quiz' && (
-        <QuizEngine
-          key={lesson.id}
-          exercises={lesson.exercises}
-          subjectColor={subject.color}
-          onRecordResult={(exId, ok) => onRecordExercise(exId, ok)}
-          completeLabel={nextLesson ? `Weiter: ${nextLesson.title} →` : 'Fach-Übersicht öffnen →'}
-          onCompleteAll={(score, total, navigateNow) => {
-            onMarkLessonDone(lesson.id, lesson.xp);
-            if (navigateNow) {
-              if (nextLesson) onOpenLesson(subject.id, nextLesson.id);
-              else onBack();
-            }
-          }}
-        />
+        <div className="space-y-5 animate-slide-up">
+          <QuizEngine
+            key={lesson.id}
+            exercises={lesson.exercises}
+            subjectColor={subject.color}
+            onRecordResult={(exId, ok) => onRecordExercise(exId, ok)}
+            completeLabel={nextLesson ? `Weiter: ${nextLesson.title} →` : 'Fach-Übersicht öffnen →'}
+            onCompleteAll={(score, total, navigateNow) => {
+              onMarkLessonDone(lesson.id, lesson.xp);
+              if (navigateNow) {
+                if (nextLesson) onOpenLesson(subject.id, nextLesson.id);
+                else onBack();
+              }
+            }}
+          />
+          <KlausurTransferTrainer lesson={lesson} subject={subject} onAwardXp={onAwardXp} />
+        </div>
       )}
     </div>
   );
