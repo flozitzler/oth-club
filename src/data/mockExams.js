@@ -160,14 +160,14 @@ export const MOCK_EXAMS = [
     hilfsmittelLabel: 'Zugelassene Hilfsmittel:',
     hilfsmittel: 'nicht-programmierbarer Taschenrechner (Teil A: EVA/WACC); keine Skripte',
     durationMin: 90,
-    totalPoints: 60,
-    modeTag: 'Closed Book · Teil A Leffers (Bayer) + Teil B Wörz',
+    totalPoints: 72,
+    modeTag: 'Closed Book · Teil A Leffers (Kap. 1–5 & Bayer) + Teil B Wörz',
     hinweise: [
       'Bitte tragen Sie oben Namen, Vornamen, Semestergruppe und Matrikelnummer ein.',
-      'Die Klausur besteht aus zwei Teilen: Teil A (Prof. Dr. Leffers, 32 Punkte, Fallstudie Bayer AG) und Teil B (Prof. Dr. Wörz-Hackenberg, 28 Punkte, Organisation & Kultur).',
-      'Begründen Sie im Teil A jede Modellzuordnung explizit mit „weil…“, stellen Sie konkreten Bezug zur Bayer AG (DSO) her und nennen Sie Grenzen des Modells.',
+      'Die Klausur besteht aus zwei Teilen: Teil A (Prof. Dr. Leffers, 44 Punkte, Kap. 1–5 inkl. Strategisches Management & Bayer AG) und Teil B (Prof. Dr. Wörz-Hackenberg, 28 Punkte, Organisation & Kultur).',
+      'Begründen Sie im Teil A jede Modellzuordnung explizit mit „weil…“, stellen Sie konkreten Bezug zur Bayer AG (DSO / Patentklippe / Portfolio) her und nennen Sie Grenzen des Modells.',
       'Im Teil B achten Sie auf präzise Theoriebezüge (Dunbar, Harari, Steers/Osland, Mintzberg, Byrne).',
-      'Es sind alle 5 Aufgaben zu bearbeiten; nutzen Sie die angegebenen Wort-Richtwerte als Orientierung.',
+      'Es sind alle 6 Aufgaben zu bearbeiten; nutzen Sie die angegebenen Wort-Richtwerte als Orientierung.',
     ],
     instructions:
       'Originalformat: Gemeinsame 90-Minuten-Klausur aus Teil A (Leffers: Bayer-DSO, Bleicher, Fiedler, CAPM/WACC/EVA) und Teil B (Wörz-Hackenberg: Dunbar/Harari, Regionalmodelle, Organisation/Mintzberg, DEI).',
@@ -277,6 +277,28 @@ export const MOCK_EXAMS = [
         ],
         modelAnswer:
           'a) Die divisionale Organisation ist ein Einliniensystem (klare Einheit der Auftragserteilung, 2. Ebene nach Objekt/Sparte, 3. Ebene nach Funktion): schnell und marktnahe, birgt aber Spartenegoismus und Doppelstrukturen. Die Matrixorganisation ist ein Mehrliniensystem (zwei gleichberechtigte Dimensionen): Sie ermöglicht Mehrperspektivität und kürzeste Wege, führt aber oft zu Kompetenzkonflikten und hohem Abstimmungsaufwand. b) Nach Mintzberg gibt es kein „one fits all“ – die optimale Struktur richtet sich nach Größe, Branche, Dynamik und Kultur. In diversen Teams zeigt Donn Byrnes Similarity-Attraction-Paradigma, dass Menschen sich zunächst unter Ähnlichen wohler fühlen; Führungskräfte müssen daher bewusst gemeinsame Ziele und verbindende Ähnlichkeiten fördern, um ein starkes Wir-Gefühl aufzubauen.',
+      },
+      {
+        id: 'iuf-ex-6',
+        type: 'open',
+        points: 12,
+        wordGuide: '150–210 Wörter',
+        title: 'Aufgabe 6 (NEU: Kap. 5.2–5.3 & Krones)',
+        subtitle: 'Strategische Analyse & Optionen: VRIO, Bayer-Portfolio & Porter/China',
+        intro: 'Bei der Bayer AG ist 2025 das US-Patent für den Blockbuster Xarelto ausgelaufen (−1 bis 1,5 Mrd. € Umsatzverlust); gleichzeitig prüft der Vorstand die Zukunft der drei Divisionen Pharmaceuticals, Crop Science und Consumer Health.',
+        subQuestions: [
+          'a) Erklären Sie die Xarelto-Patentklippe mithilfe der Gap-Analyse (Ansoff) und ordnen Sie zwei Bayer-Divisionen begründet ins McKinsey-Portfolio ein (6 Punkte).',
+          'b) Erläutern Sie die 5. Stufe im VRIO-Modell (Barney) am Vorlesungsbeispiel Xerox und nennen Sie 2 strategische Handlungsfelder gegen chinesische Wettbewerber aus dem Krones-Gastvortrag (6 Punkte).',
+        ],
+        prompt: 'Wenden Sie das Leffers-Schema an: Modell + Autor → begründete Zuordnung („weil…“) → Bayer-/Praxisbezug → Grenze.',
+        rubric: [
+          { label: 'Gap-Analyse (Ansoff 1965): Xarelto-Patentklippe = STRATEGISCHE Lücke (operative Kostensenkung reicht nicht → neue Pipeline Nubeqa, Kerendia, Beyonttra nötig)', pts: 2 },
+          { label: 'McKinsey-Portfolio: Mind. 2 Bayer-Divisionen korrekt eingeordnet + Normstrategie (z. B. Pharma: hohe Attraktivität / mittlere Stärke → Wachsen/Selektiv; Crop Science: Marktführer aber Glyphosat/Agrarpreise → Selektiv/Halten; Consumer Health → Abschöpfen/Carve-out prüfen) + Grenze genannt', pts: 4 },
+          { label: 'VRIO (Barney 1991): V+R+I = Ja, aber O = Nein → UNGENUTZTER Wettbewerbsvorteil; Original-Beispiel Xerox PARC (Maus & GUI erfunden, aber nicht vermarktet → Apple/Microsoft)', pts: 3 },
+          { label: 'Gastvortrag Krones AG (Dr. Plank): Mind. 2 der 4 Premium-Felder genannt (Upgrade Premium über TCO = CAPEX+OPEX · Grow into Value mit Zweitmarke wie Jungheinrich AntOn / ENGEL WINTEC · Reinvent Premium Pay-per-use · New Business Areas)', pts: 3 },
+        ],
+        modelAnswer:
+          'a) Nach der Gap-Analyse (Ansoff 1965) stellt Bayers Xarelto-Patentklippe (−1 bis 1,5 Mrd. € Umsatzverlust 2025, Eylea 2027) eine strategische Lücke dar, weil reine operative Effizienzsteigerung im Bestandsgeschäft den Wegfall nicht ausgleichen kann – Bayer braucht neue Produkte wie Nubeqa, Kerendia und Beyonttra. Im McKinsey-Portfolio (Marktattraktivität × Wettbewerbsstärke) liegt Pharmaceuticals bei hoher Marktattraktivität und mittlerer Stärke (Patentklippe vs. Pipeline) → Normstrategie: selektiv investieren/wachsen. Crop Science hat hohe Wettbewerbsstärke (Weltmarktführer), aber gedrückte Attraktivität durch schwache Agrarpreise und Glyphosat-Klagen → Normstrategie: selektiv/Ertrag sichern. Grenze: Das Portfolio blendet aktuelle Sanierungszwänge (29,8 Mrd. € Schulden) und niedrige Verkaufserlöse bei einer sofortigen Aufspaltung aus.\nb) Im VRIO-Modell (Barney 1991) führt eine Ressource, die wertvoll (V), selten (R) und schwer imitierbar (I), aber organisatorisch nicht genutzt (O = Nein) ist, lediglich zu einem ungenutzten Wettbewerbsvorteil – klassisches Beispiel ist Xerox PARC (erfand Maus und grafische Oberfläche, vermarktete sie aber nicht → Apple & Microsoft profitierten). Im Krones-Gastvortrag (Dr. Plank) werden gegen chinesische Wettbewerber vier Handlungsfelder unterschieden, insbesondere (1) Upgrade Premium über niedrigere Gesamtkosten (TCO = CAPEX + OPEX) und (2) Grow into Value Segment über eine Fit-for-purpose-Zweitmarke (Peer-Beispiele: Jungheinrich „AntOn“ und ENGEL „WINTEC“).',
       },
     ],
   },

@@ -1,5 +1,166 @@
 [
   {
+    "id": "iuf-kap5-special",
+    "subjectId": "iuf",
+    "filename": "08_SPECIAL_IUF_Kap5_Strategie_Krones_Podcast.mp3",
+    "url": "/podcasts/08_SPECIAL_IUF_Kap5_Strategie_Krones_Podcast.mp3",
+    "title": "NEU-SPEZIAL: IUF Kap. 5 (Strategie) & Krones/China",
+    "subtitle": "Alle 73 neuen ELO-Folien + Gastvortrag Dr. Plank: VRIO/Xerox, TOWS, Bayer-Gap, BCG/McKinsey, Porter, Blue Ocean & Krones",
+    "description": "Dein neuer Spezial-Podcast für den gesamten neuen ELO-Stoff in IUF: Leffers Kap. 5.1–5.3 (Chandler/Mintzberg, Honda, 5 P, PESTEL/Zölle, Daimler Truck/Hindsight Bias/Pre-Mortem, Five Forces, VRIO/Xerox, Dynamic Capabilities/Netflix, TOWS Mercedes, Bayer Patentklippe & McKinsey-Portfolio, Ansoff, Erfahrungskurve, Porter/Galeria, Outpacing, ZARA/Shein, Blue Ocean ERRC) + Gastvortrag Krones AG (China-Wettbewerb, TCO, Jungheinrich AntOn & ENGEL WINTEC) + 4 Blitz-Quizfragen!",
+    "color": "#6366f1",
+    "durationSec": 361.1,
+    "chapters": [
+      {
+        "title": "1. Kap. 5.1: Chandler vs. Mintzberg, Honda & 5 P",
+        "startSec": 0.4
+      },
+      {
+        "title": "2. Kap. 5.2: PESTEL, Hindsight Bias, VRIO (Xerox) & Bayer-Gap",
+        "startSec": 63.9
+      },
+      {
+        "title": "3. Kap. 5.3: Ansoff, Erfahrungskurve, BCG/McKinsey, Porter & Blue Ocean",
+        "startSec": 144.9
+      },
+      {
+        "title": "4. Gastvortrag Krones AG (Dr. Plank): Reaktion auf China-Wettbewerb",
+        "startSec": 230.5
+      },
+      {
+        "title": "5. Blitz-Quiz: 4 Fragen zum Mitsprechen",
+        "startSec": 295.8
+      }
+    ],
+    "transcript": [
+      {
+        "chapter": "1. Kap. 5.1: Chandler vs. Mintzberg, Honda & 5 P",
+        "speaker": "Max",
+        "text": "Hey! Willkommen zum brandneuen I U F Spezial-Podcast für Kapitel fünf Strategisches Management und den Krones-Gastvortrag! In fünf kompakten Minuten haken wir den kompletten neuen ELO-Stoff von Professor Leffers ab.",
+        "startSec": 0.4
+      },
+      {
+        "chapter": "1. Kap. 5.1: Chandler vs. Mintzberg, Honda & 5 P",
+        "speaker": "Lea",
+        "text": "Starten wir direkt mit Kapitel fünf Punkt eins: Strategie hat zwei große Sichtweisen. Alfred Chandler sieht Strategie als rationalen, vorausschauenden Plan. Henry Mintzberg dagegen sieht sie als Muster im Strom von Entscheidungen, das oft erst im Rückblick sichtbar wird.",
+        "startSec": 12.5
+      },
+      {
+        "chapter": "1. Kap. 5.1: Chandler vs. Mintzberg, Honda & 5 P",
+        "speaker": "Max",
+        "text": "Und das Paradebeispiel für eine emergente Strategie ist Honda in den U S A ab neunzehnhundertneunundfünfzig! Der Plan mit großen Rennmaschinen scheiterte technisch, aber Kunden verliebten sich in die winzigen Super Cubs der Mitarbeiter. Realisierte Strategie ist also immer bewusste plus emergente Strategie!",
+        "startSec": 27.5
+      },
+      {
+        "chapter": "1. Kap. 5.1: Chandler vs. Mintzberg, Honda & 5 P",
+        "speaker": "Lea",
+        "text": "Merk dir außerdem Mintzbergs fünf P mit je einem Folienbeispiel: Plan wie V W zweitausenddreißig, Ploy als Spielzug zur Abschreckung, Pattern wie I K E A mit dem Flachpaket, Position wie Aldi oder Miele und Perspective wie Apples Design-Denkweise. Und ein echter K K V muss aus Kundensicht wichtig, wahrgenommen und dauerhaft sein!",
+        "startSec": 43.8
+      },
+      {
+        "chapter": "2. Kap. 5.2: PESTEL, Hindsight Bias, VRIO (Xerox) & Bayer-Gap",
+        "speaker": "Max",
+        "text": "Jetzt ab in die neuen vierundfünfzig Folien von Kapitel fünf Punkt zwei! Bei der Umweltanalyse schauen wir von außen nach innen: globale Umwelt mit PESTEL, Branche mit Porters Five Forces und strategischen Gruppen, und innen mit Kernkompetenzen, V R I O und Dynamic Capabilities.",
+        "startSec": 63.9
+      },
+      {
+        "chapter": "2. Kap. 5.2: PESTEL, Hindsight Bias, VRIO (Xerox) & Bayer-Gap",
+        "speaker": "Lea",
+        "text": "Zwei Mega-Prüfungsklassiker daraus: Erstens der Rückschaufehler, also Hindsight Bias nach Baruch Fischhoff am Rollenspiel Daimler Truck China! Gegenmittel nach Gary Klein ist das Pre-Mortem: Vor der Entscheidung fragen, warum das Projekt in drei Jahren gescheitert sein könnte.",
+        "startSec": 80.2
+      },
+      {
+        "chapter": "2. Kap. 5.2: PESTEL, Hindsight Bias, VRIO (Xerox) & Bayer-Gap",
+        "speaker": "Max",
+        "text": "Und zweitens die fünfte Stufe im V R I O Modell nach Barney! Wenn eine Ressource wertvoll, selten und schwer imitierbar ist, aber das O für Organized fehlt, entsteht nur ein ungenutzter Wettbewerbsvorteil. Originalbeispiel Xerox: Sie erfanden Maus und grafische Oberfläche, aber Apple und Microsoft machten das Milliarden-Geschäft!",
+        "startSec": 95.3
+      },
+      {
+        "chapter": "2. Kap. 5.2: PESTEL, Hindsight Bias, VRIO (Xerox) & Bayer-Gap",
+        "speaker": "Lea",
+        "text": "Genau! Und in dynamischen Märkten braucht es Dynamic Capabilities nach Teece: Sensing, Seizing, Transforming, wie bei Netflix vom D V D Versand bis zu Originals und Werbe-Abo. Ganz wichtig für den Bayer-Anker: S W O T ist noch keine Strategie, erst die T O W S Matrix liefert S O, W O, S T und W T. Und Bayers Xarelto-Patentklippe mit ein bis eineinhalb Milliarden Euro Umsatzverlust ist eine klassische strategische Lücke nach Ansoff!",
+        "startSec": 115.6
+      },
+      {
+        "chapter": "3. Kap. 5.3: Ansoff, Erfahrungskurve, BCG/McKinsey, Porter & Blue Ocean",
+        "speaker": "Max",
+        "text": "Weiter zu Kapitel fünf Punkt drei: Strategische Optionen! In der Ansoff-Matrix warnt L E G O zweitausendvier vor blinder Diversifikation, und Netflix nutzt alle vier Felder vom Ende des Passwort-Teilens bis zu Handyspielen. Bei der achtzig-Prozent-Erfahrungskurve sinken reale Stückkosten bei jeder Mengenverdopplung um rund zwanzig Prozent, von hundert auf achtzig auf vierundsechzig Euro – aber nicht automatisch!",
+        "startSec": 144.9
+      },
+      {
+        "chapter": "3. Kap. 5.3: Ansoff, Erfahrungskurve, BCG/McKinsey, Porter & Blue Ocean",
+        "speaker": "Lea",
+        "text": "In der B C G Matrix gilt: Relativer Marktanteil größer eins heißt Marktführer. Cash Cows finanzieren Stars und Question Marks. Aber Achtung vor den sechs Grenzen am Beispiel Apple: Das iPhone wirkt wie eine Cash Cow, ist aber das unverzichtbare Eintrittstor für den Star Services! Und in der McKinsey-Übung für Bayer solltest du Pharma als selektiv wachsen, Crop Science als halten trotz Glyphosat und Consumer Health als abschöpfen begründen können.",
+        "startSec": 168.5
+      },
+      {
+        "chapter": "3. Kap. 5.3: Ansoff, Erfahrungskurve, BCG/McKinsey, Porter & Blue Ocean",
+        "speaker": "Max",
+        "text": "Beim Wettbewerb nach Porter merkst du dir Galeria mit drei Insolvenzen als Warnbeispiel für Stuck in the Middle! Hybride Outpacing-Strategien nach Gilbert und Strebel kombinieren erst Kosten- und dann Leistungsvorteile, wie Toyota zu Lexus oder B Y D zu Denza.",
+        "startSec": 195.0
+      },
+      {
+        "chapter": "3. Kap. 5.3: Ansoff, Erfahrungskurve, BCG/McKinsey, Porter & Blue Ocean",
+        "speaker": "Lea",
+        "text": "In der Wertkette zählt der Fit aller Aktivitäten: Ryanair gegen Lufthansa und Z A R A hybrid gegen Shein als extrem schnellen Kostenführer mit Testauflagen von hundert bis zweihundert Stück. Und die Blue Ocean Strategy nach Kim und Mauborgne nutzt das E R R C Raster – Eliminieren, Reduzieren, Steigern, Neu schaffen – wie beim Cirque du Soleil!",
+        "startSec": 209.4
+      },
+      {
+        "chapter": "4. Gastvortrag Krones AG (Dr. Plank): Reaktion auf China-Wettbewerb",
+        "speaker": "Max",
+        "text": "Zum Schluss ein echter Insider-Schatz: der Gastvortrag von Doktor Josef Plank, Strategiechef der Krones A G, zum Thema chinesischer Wettbewerb! Wie bei Solar und Elektroautos drängen chinesische Maschinenbauer jetzt global nach vorn.",
+        "startSec": 230.5
+      },
+      {
+        "chapter": "4. Gastvortrag Krones AG (Dr. Plank): Reaktion auf China-Wettbewerb",
+        "speaker": "Lea",
+        "text": "Die drei Treiber sitzen blitzschnell: erstens inländische Überkapazitäten in China, zweitens höhere Margen im Ausland und drittens politischer Rückenwind durch den fünfzehnten Fünfjahresplan zweitausendsechsundzwanzig bis zweitausenddreißig mit dem Ziel Weltspitze bis zweitausendfünfunddreißig.",
+        "startSec": 243.0
+      },
+      {
+        "chapter": "4. Gastvortrag Krones AG (Dr. Plank): Reaktion auf China-Wettbewerb",
+        "speaker": "Max",
+        "text": "Und wie antwortet ein Premium-Hersteller wie Krones darauf? Mit vier strategischen Feldern nach Infront Consulting: Erstens Upgrade Premium über niedrigere Gesamtkosten T C O, also Anschaffung plus Betriebskosten. Zweitens Grow into Value Segment über eine eigene Fit-for-purpose-Zweitmarke!",
+        "startSec": 259.8
+      },
+      {
+        "chapter": "4. Gastvortrag Krones AG (Dr. Plank): Reaktion auf China-Wettbewerb",
+        "speaker": "Lea",
+        "text": "Dafür nannte Plank zwei super konkrete Vorbilder aus der Industrie: Jungheinrich mit der Zweitmarke AntOn by Jungheinrich zusammen mit E P Equipment, und E N G E L mit W I N T E C powered by Engel! Feld drei ist Reinvent Premium mit Pay-per-use-Modellen, und Feld vier sind neue Geschäftsfelder wie Software und Ökosysteme.",
+        "startSec": 277.5
+      },
+      {
+        "chapter": "5. Blitz-Quiz: 4 Fragen zum Mitsprechen",
+        "speaker": "Max",
+        "text": "Letzter Check für deine Klausur, vier Schnellfragen! Frage eins: Was passiert im V R I O Modell, wenn V, R und I erfüllt sind, aber O fehlt – und welches Beispiel nennt Professor Leffers?",
+        "startSec": 295.8
+      },
+      {
+        "chapter": "5. Blitz-Quiz: 4 Fragen zum Mitsprechen",
+        "speaker": "Lea",
+        "text": "Ungenutzter Wettbewerbsvorteil – Beispiel Xerox mit Maus und grafischer Oberfläche! Frage zwei: Welches Unternehmen ist das Paradebeispiel für Stuck in the Middle und wie heißt die Gegenstrategie von Toyota und B Y D?",
+        "startSec": 308.4
+      },
+      {
+        "chapter": "5. Blitz-Quiz: 4 Fragen zum Mitsprechen",
+        "speaker": "Max",
+        "text": "Galeria steckt zwischen den Stühlen, und Toyota zu Lexus sowie B Y D zu Denza sind Outpacing nach Gilbert und Strebel! Frage drei: Wie lauten die vier Buchstaben der Blue Ocean Strategy und welches Beispiel passt?",
+        "startSec": 321.8
+      },
+      {
+        "chapter": "5. Blitz-Quiz: 4 Fragen zum Mitsprechen",
+        "speaker": "Lea",
+        "text": "E R R C – Eliminieren, Reduzieren, Steigern, Neu schaffen am Beispiel Cirque du Soleil! Und Frage vier: Nenne zwei Strategiefelder gegen chinesische Konkurrenz aus dem Krones-Vortrag!",
+        "startSec": 335.3
+      },
+      {
+        "chapter": "5. Blitz-Quiz: 4 Fragen zum Mitsprechen",
+        "speaker": "Max",
+        "text": "Upgrade Premium über T C O und Grow into Value Segment über Zweitmarken wie Jungheinrich AntOn oder E N G E L Wintec! Mega stark – jetzt sitzt Kapitel fünf plus Krones absolut prüfungssicher. Viel Erfolg beim Lernen!",
+        "startSec": 347.2
+      }
+    ]
+  },
+  {
     "id": "ups-cashflow-special",
     "subjectId": "ups",
     "filename": "07_SPECIAL_CashFlow_Quiz_Podcast.mp3",

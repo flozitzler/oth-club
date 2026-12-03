@@ -494,7 +494,7 @@ export default function App() {
             {
               group: 'Audio & Suche',
               items: [
-                { id: 'podcasts', label: 'Podcasts (Fahrt)', icon: Headphones, badge: '7', onClick: () => openPodcast('ups-cashflow-special') },
+                { id: 'podcasts', label: 'Podcasts (Fahrt)', icon: Headphones, badge: '8', onClick: () => openPodcast('iuf-kap5-special') },
                 { id: 'trainer', label: 'Fehler & PRM-Suche', icon: Zap, badge: state.wrongIds.length > 0 ? String(state.wrongIds.length) : null, onClick: openTrainer },
               ],
             },
