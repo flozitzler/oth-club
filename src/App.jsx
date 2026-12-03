@@ -144,6 +144,10 @@ export default function App() {
   };
 
   useEffect(() => {
+    document.title = 'StudyFlow';
+  }, [view]);
+
+  useEffect(() => {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
     syncUserRecord(state, viewLabel(view));
     if (account) saveAccountLocalSnapshot(account, state);
@@ -321,10 +325,10 @@ export default function App() {
 
   const handleShareApp = async () => {
     const url = window.location.href.split('#')[0];
-    const text = `OTH Club – Interaktive Lern-App fürs 7. Semester OTH Regensburg (WP, IUF, PRM, CC, UPS): 5 Erklär-Reels, 5 Altklausuren, 6 Podcasts, Swipe-Karten & WP Zeichen-Trainer 👉 ${url}`;
+    const text = `StudyFlow – Interaktive Lern-App fürs 7. Semester OTH Regensburg (WP, IUF, PRM, CC, UPS): 31 16:9-Videos, 5 Altklausuren, 6 Podcasts, Swipe-Karten & Masterblatt 👉 ${url}`;
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'OTH Club · 7. Semester OTH Regensburg', text, url });
+        await navigator.share({ title: 'StudyFlow', text, url });
         return;
       } catch {}
     }

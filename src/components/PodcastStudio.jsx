@@ -75,7 +75,7 @@ export default function PodcastStudio({ initialPodcastId = null, onListenXp }) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-400">
-            <Car className="w-4 h-4" /> OTH Club · Lern-Podcasts für die Fahrt
+            <Car className="w-4 h-4" /> StudyFlow · Lern-Podcasts für die Fahrt
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
             Alle 5 Fächer im 2-Moderatoren-Podcast

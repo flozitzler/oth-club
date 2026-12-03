@@ -43,7 +43,7 @@ export default function FormulaGlossaryHub() {
       {/* Header */}
       <div className="space-y-1.5">
         <div className="text-xs font-semibold text-[#0a84ff]">
-          OTH Club · Nachschlagewerk für alle 5 Prüfungsfächer
+          StudyFlow · Nachschlagewerk für alle 5 Prüfungsfächer
         </div>
         <h1 className="text-3xl font-semibold tracking-[-0.025em] text-[#f5f5f7]">
           Formeln &amp; Abkürzungen – einfach &amp; visuell erklärt

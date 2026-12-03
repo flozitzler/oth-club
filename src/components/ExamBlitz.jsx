@@ -131,7 +131,7 @@ export default function ExamBlitz({ onAwardXp, onRecordExercise }) {
   const shareScore = () => {
     const label = subjectFilter === 'all' ? 'Alle 5 Fächer' : SUBJECTS.find((s) => s.id === subjectFilter)?.short;
     const url = window.location.href.split('#')[0];
-    const msg = `🔥 OTH Club Klausur-Sprint (${label}): ${score} Punkte · ${correctCount}/${deck.length} richtig · Max-Combo ${bestCombo}×! Schaffst du mehr? 👉 ${url}`;
+    const msg = `🔥 StudyFlow Klausur-Sprint (${label}): ${score} Punkte · ${correctCount}/${deck.length} richtig · Max-Combo ${bestCombo}×! Schaffst du mehr? 👉 ${url}`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(msg).catch(() => {});
     }

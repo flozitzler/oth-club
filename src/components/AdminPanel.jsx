@@ -176,7 +176,7 @@ export default function AdminPanel({ account = null }) {
             <div className="w-14 h-14 mx-auto rounded-2xl bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center">
               <Lock className="w-7 h-7 text-indigo-400" />
             </div>
-            <h1 className="text-xl font-extrabold text-white">OTH Club · Admin-Bereich</h1>
+            <h1 className="text-xl font-extrabold text-white">StudyFlow · Admin-Bereich</h1>
             <p className="text-xs text-slate-400">
               Geschützte interne Datenbank &amp; Lern-Statistiken. Nur für autorisierte Administratoren.
             </p>
