@@ -68,6 +68,9 @@ export default function Dashboard({
   const nextLesson = allLessons.find((l) => l.id === nextId) || allLessons[0];
 
   const level = Math.floor(xp / 250) + 1;
+  const levelXp = xp % 250;
+  const levelPct = Math.round((levelXp / 250) * 100);
+  const dailyPct = Math.min(100, Math.round((dailyXp / Math.max(1, dailyGoal)) * 100));
   const displayName = userName?.trim() || 'OTH-Studi';
 
   const saveName = (e) => {
@@ -79,12 +82,12 @@ export default function Dashboard({
   const activeWeek = CATCHUP_PLAN[activeWeekIdx] || CATCHUP_PLAN[0];
 
   return (
-    <div className="space-y-7 max-w-6xl mx-auto animate-slide-up">
-      {/* ===== 1. CALM STUDYFLOW HEADER (Clean KPIs + Account Sync, Share Button Removed!) ===== */}
+    <div className="space-y-6 max-w-6xl mx-auto animate-slide-up">
+      {/* ===== 1. CALM STUDYFLOW HEADER ===== */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#75c5b5]">
-            <StudyFlowLogo size={18} />
+            <StudyFlowLogo size={20} />
             <span>StudyFlow · 7. Semester OTH Regensburg</span>
           </div>
 
@@ -120,41 +123,96 @@ export default function Dashboard({
           )}
         </div>
 
-        {/* Minimalist KPI Pills */}
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-2 px-3 py-2 rounded-2xl bg-[#161a22] border border-white/[0.08] text-xs">
-            <Calendar className="w-3.5 h-3.5 text-[#e8743b]" />
-            <span className="font-semibold text-white tabular-nums">{daysLeft}d</span>
-            <span className="text-[#98a2b3]">bis Klausur</span>
+        {onOpenAccount && (
+          <button
+            onClick={onOpenAccount}
+            className="self-start md:self-center flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#161a22] hover:bg-[#1f2530] border border-white/[0.1] text-white text-xs font-semibold cursor-pointer transition"
+          >
+            <User className="w-3.5 h-3.5 text-[#75c5b5]" />
+            {account ? account.username : 'Account & Cloud-Sync'}
+          </button>
+        )}
+      </div>
+
+      {/* ===== 1b. CLEAR ADHS GAMIFICATION & EXAM-COUNTDOWN HUD (Level · Streak · XP · Tage) ===== */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        {/* Level & Gesamt-XP */}
+        <div className="p-3.5 rounded-2xl bg-[#141923] border border-[#75c5b5]/25 space-y-2">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-semibold text-[#75c5b5] flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5" /> Level {level}
+            </span>
+            <span className="font-mono text-[11px] text-[#98a2b3]">{xp} XP gesamt</span>
           </div>
-          <div className="flex items-center gap-2 px-3 py-2 rounded-2xl bg-[#161a22] border border-white/[0.08] text-xs">
-            <Flame className="w-3.5 h-3.5 text-[#ff9f0a]" />
-            <span className="font-semibold text-white tabular-nums">{streak}d · {dailyXp}/{dailyGoal} XP</span>
+          <div className="h-2 rounded-full bg-white/[0.07] overflow-hidden">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-[#0284c7] via-[#2dd4bf] to-[#75c5b5] transition-all duration-500"
+              style={{ width: `${Math.max(6, levelPct)}%` }}
+            />
           </div>
-          <div className="flex items-center gap-2 px-3 py-2 rounded-2xl bg-[#161a22] border border-white/[0.08] text-xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#75c5b5]" />
-            <span className="font-semibold text-white tabular-nums">Lvl {level} · {masteryPct}%</span>
+          <div className="text-[11px] text-[#98a2b3] tabular-nums">
+            Noch <strong className="text-white">{250 - levelXp} XP</strong> bis Level {level + 1}
           </div>
-          {onOpenAccount && (
-            <button
-              onClick={onOpenAccount}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#161a22] hover:bg-[#1f2530] border border-white/[0.1] text-white text-xs font-semibold cursor-pointer transition"
-            >
-              <User className="w-3.5 h-3.5 text-[#75c5b5]" />
-              {account ? account.username : 'Sync'}
-            </button>
-          )}
+        </div>
+
+        {/* Streak */}
+        <div className="p-3.5 rounded-2xl bg-[#141923] border border-[#ff9f0a]/25 space-y-1.5">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-semibold text-[#ff9f0a] flex items-center gap-1.5">
+              <Flame className="w-3.5 h-3.5" /> Lern-Streak
+            </span>
+            <span className="text-[11px] text-[#98a2b3]">{doneCount}/{totalLessons} Kap.</span>
+          </div>
+          <div className="text-xl font-bold text-white tabular-nums leading-tight">
+            {streak} {streak === 1 ? 'Tag' : 'Tage'} in Folge
+          </div>
+          <div className="text-[11px] text-[#98a2b3]">
+            Gesamtfortschritt: <strong className="text-[#75c5b5]">{masteryPct}%</strong>
+          </div>
+        </div>
+
+        {/* Tagesziel XP */}
+        <div className="p-3.5 rounded-2xl bg-[#141923] border border-[#38bdf8]/25 space-y-2">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-semibold text-[#38bdf8] flex items-center gap-1.5">
+              <Zap className="w-3.5 h-3.5" /> Tagesziel
+            </span>
+            <span className="font-mono text-[11px] text-white font-semibold tabular-nums">{dailyXp}/{dailyGoal} XP</span>
+          </div>
+          <div className="h-2 rounded-full bg-white/[0.07] overflow-hidden">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-[#38bdf8] to-[#30d158] transition-all duration-500"
+              style={{ width: `${Math.max(4, dailyPct)}%` }}
+            />
+          </div>
+          <div className="text-[11px] text-[#98a2b3]">
+            {dailyXp >= dailyGoal ? '🎉 Tagesziel heute geknackt!' : `Noch ${dailyGoal - dailyXp} XP für heute`}
+          </div>
+        </div>
+
+        {/* Prüfungs-Countdown */}
+        <div className="p-3.5 rounded-2xl bg-[#141923] border border-[#e8743b]/30 space-y-1.5">
+          <div className="flex items-center justify-between text-xs">
+            <span className="font-semibold text-[#e8743b] flex items-center gap-1.5">
+              <Calendar className="w-3.5 h-3.5" /> Prüfungszeit
+            </span>
+            <span className="text-[11px] text-[#98a2b3]">15.01.2027</span>
+          </div>
+          <div className="text-xl font-bold text-white tabular-nums leading-tight">
+            Noch {daysLeft} Tage
+          </div>
+          <div className="text-[11px] text-[#98a2b3]">
+            1. Prüfung: <strong className="text-white">UPS Rechnungswesen</strong>
+          </div>
         </div>
       </div>
 
-      {/* ===== 2. FLAGSHIP STUDYFLOW HERO ("WEITERLERNEN") WITH FLOWSULTING TRIPLE-WAVE ===== */}
+      {/* ===== 2. CLEAN FLAGSHIP HERO ("WEITERLERNEN" — NO wave background inside this card!) ===== */}
       <div
         onClick={() => onOpenLesson(nextLesson.subjectId, nextLesson.id)}
-        className="p-6 sm:p-7 rounded-[28px] bg-gradient-to-br from-[#162847] via-[#1a3454] to-[#1e4b49] border border-[#75c5b5]/30 shadow-[0_18px_48px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.12)] cursor-pointer group relative overflow-hidden flex flex-col sm:flex-row sm:items-center justify-between gap-6 transition hover:border-[#75c5b5]/60"
+        className="p-6 sm:p-7 rounded-[26px] bg-gradient-to-br from-[#141c2b] via-[#152030] to-[#13222a] border border-white/[0.12] shadow-[0_16px_42px_rgba(0,0,0,0.35)] cursor-pointer group flex flex-col sm:flex-row sm:items-center justify-between gap-6 transition hover:border-[#75c5b5]/55"
       >
-        <StudyFlowWaveBg className="absolute inset-0 w-full h-full opacity-95" />
-
-        <div className="relative z-10 space-y-2 max-w-2xl">
+        <div className="space-y-2 max-w-2xl">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[10.5px] font-bold uppercase tracking-[0.08em] px-2.5 py-1 rounded-full bg-[#e8743b] text-white">
               Weiterlernen · {nextLesson.subjectShort}
@@ -169,7 +227,7 @@ export default function Dashboard({
           <p className="text-xs sm:text-sm text-[#cbd5e1]/90">{nextLesson.subtitle}</p>
         </div>
 
-        <div className="relative z-10 shrink-0">
+        <div className="shrink-0">
           <span className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white text-[#142033] font-bold text-sm shadow-lg group-hover:scale-[1.03] transition">
             <Play className="w-4 h-4 fill-[#142033]" /> Lektion starten
           </span>

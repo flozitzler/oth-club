@@ -297,6 +297,94 @@ const GRAPH_CARDS = [
       'EVA = (ROIC − WACC) × NOA',
     ],
   },
+  {
+    id: 'iuf-bleicher-fiedler',
+    subject: 'IUF',
+    badge: 'IUF · Kap. 1–3 (Leffers)',
+    title: 'St. Galler 9-Felder-Matrix (Bleicher) & Fiedler 8 Oktanten',
+    accent: 'violet',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        {/* 3x3 St. Galler Matrix */}
+        <rect x="26" y="24" width="228" height="36" rx="6" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.6" />
+        <rect x="26" y="68" width="228" height="36" rx="6" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" strokeWidth="1.6" />
+        <rect x="26" y="112" width="228" height="36" rx="6" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.6" />
+        <line x1="102" y1="24" x2="102" y2="148" stroke="#64748b" strokeWidth="1.2" strokeDasharray="3 3" />
+        <line x1="178" y1="24" x2="178" y2="148" stroke="#64748b" strokeWidth="1.2" strokeDasharray="3 3" />
+        <text x="40" y="16" fill="#cbd5e1" fontSize="8.5" fontWeight="700">Strukturen</text>
+        <text x="115" y="16" fill="#cbd5e1" fontSize="8.5" fontWeight="700">Aktivitäten</text>
+        <text x="195" y="16" fill="#cbd5e1" fontSize="8.5" fontWeight="700">Verhalten</text>
+        <text x="34" y="45" fill="#7dd3fc" fontSize="9" fontWeight="800">NORMATIV</text>
+        <text x="110" y="45" fill="#e2e8f0" fontSize="8">Vision / Politik</text>
+        <text x="184" y="45" fill="#7dd3fc" fontSize="8" fontWeight="700">→ Legitimität</text>
+        <text x="34" y="89" fill="#fde68a" fontSize="9" fontWeight="800">STRATEGISCH</text>
+        <text x="110" y="89" fill="#e2e8f0" fontSize="8">Ebenen −50%</text>
+        <text x="184" y="89" fill="#fde68a" fontSize="8" fontWeight="700">→ Effektivität</text>
+        <text x="34" y="133" fill="#6ee7b7" fontSize="9" fontWeight="800">OPERATIV</text>
+        <text x="110" y="133" fill="#e2e8f0" fontSize="8">90-Tage-Zykl.</text>
+        <text x="184" y="133" fill="#6ee7b7" fontSize="8" fontWeight="700">→ Effizienz</text>
+        <text x="30" y="166" fill="#94a3b8" fontSize="8">Fiedler: Okt. 1–3 &amp; 8 = Aufgabe · Okt. 4–7 (Bayer KI-Team!) = Beziehung</text>
+      </svg>
+    ),
+    chain: [
+      'Bleicher-Integration: Normativ (Legitimität) ↔ Strategisch (Effektivität) ↔ Operativ (Effizienz) — Merkwort L-E-E!',
+      'Bayer DSO Zuordnung: 50 % weniger Ebenen = Strategisch/Strukturen · 90-Tage-Zyklen = Operativ/Strukturen · LIFE = Normativ/Verhalten',
+      'Horizontale Integration: Neue Struktur scheitert ohne Kultur-/Verhaltenswandel (Chef → Coach)!',
+      'Fiedler (1967): Stil ist FIX (LPC ≤57 Aufgabe, ≥64 Beziehung) → Situation anpassen! Rangfolge: 1. Beziehung · 2. Aufgabenstruktur · 3. Positionsmacht',
+    ],
+    specialCases: [
+      'Leffers-Falle: 90-Tage-Zyklen sind OPERATIV/Strukturen, NICHT strategisch! Und „Health for all, Hunger for none“ ist VISION (nicht Mission).',
+      'Fiedler-Falle: Neues Bayer-KI-Team (gut / niedrig / schwach) = Oktant 4 → BEZIEHUNGSORIENTIERT!',
+      'EU AI Act: Emotionserkennung seit 02/2025 verboten · Transparenz 08/2026 · Hochrisiko HR ab 12/2027.',
+    ],
+    formulas: [
+      'Leffers-Schema: Modell (+ Autor) → Zuordnung „weil…“ → Bayer → Grenze',
+      'k_e (CAPM) = r_f + β · (r_m − r_f) · SV = UW − FK',
+      'DCGK: Muss (Gesetz) · Soll (Comply or Explain) · Sollte',
+    ],
+  },
+  {
+    id: 'iuf-woerz-orga',
+    subject: 'IUF',
+    badge: 'IUF · Kap. 5–7 (Wörz & Strategie)',
+    title: 'Wörz-Faden (Dunbar → Harari → Kultur) & Mintzberg / KKV',
+    accent: 'violet',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        <rect x="16" y="26" width="76" height="48" rx="8" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" strokeWidth="1.8" />
+        <text x="26" y="47" fill="#7dd3fc" fontSize="9.5" fontWeight="800">≤ 150 MA</text>
+        <text x="24" y="62" fill="#e2e8f0" fontSize="8">Dunbar (Klatsch)</text>
+        <line x1="94" y1="50" x2="112" y2="50" stroke="#fbbf24" strokeWidth="2.2" />
+        <rect x="114" y="26" width="76" height="48" rx="8" fill="rgba(251,191,36,0.14)" stroke="#fbbf24" strokeWidth="1.8" />
+        <text x="124" y="47" fill="#fde68a" fontSize="9.5" fontWeight="800">&gt; 150 MA</text>
+        <text x="122" y="62" fill="#e2e8f0" fontSize="8">Harari (Fiktion)</text>
+        <line x1="192" y1="50" x2="208" y2="50" stroke="#34d399" strokeWidth="2.2" />
+        <rect x="210" y="26" width="58" height="48" rx="8" fill="rgba(52,211,153,0.14)" stroke="#34d399" strokeWidth="1.8" />
+        <text x="220" y="47" fill="#6ee7b7" fontSize="9.5" fontWeight="800">Kultur</text>
+        <text x="216" y="62" fill="#e2e8f0" fontSize="7.5">7 Funkt.</text>
+        <rect x="16" y="96" width="252" height="58" rx="8" fill="rgba(167,139,250,0.10)" stroke="#a78bfa" strokeWidth="1.5" />
+        <text x="28" y="114" fill="#c4b5fd" fontSize="9" fontWeight="800">Center-Autonomie: Cost → Revenue → Profit → Investment</text>
+        <text x="28" y="130" fill="#e2e8f0" fontSize="8">Mintzberg: Kein „One fits all“ · 5 P (Plan, Ploy, Pattern, Position, Persp.)</text>
+        <text x="28" y="145" fill="#6ee7b7" fontSize="8">KKV: 1) wichtig · 2) wahrgenommen · 3) dauerhaft · VRIO (Barney)</text>
+      </svg>
+    ),
+    chain: [
+      'Dunbar (≤150: Sprache/Klatsch) → Harari (>150: gemeinsame Fiktionen) → 7 Kulturfunktionen (O-S-M-I-K-V-L)',
+      '4 Regionalmodelle: Investor (US/UK) · Chinese Family (Guanxi) · Keiretsu (Main Bank, sozial stark!) · German Codetermination',
+      'Organisationsformen: Einlinie (funktional, Stablinie OHNE Weisung, divisional!) vs. Mehrlinie (Matrix, Tensor)',
+      'Strategie (Kap. 5): Beabsichtigt → Bewusst + Emergent (Honda Super Cub!) = Realisierte Strategie',
+    ],
+    specialCases: [
+      'Falle: Divisionale Organisation ist EINLINIE! Informelle Orga niemals verbieten (wichtiges Korrektiv).',
+      'DEI (Byrne): Similarity-Attraction → in diversen Teams gezielt Gemeinsamkeiten für Wir-Gefühl fördern; Programme für ALLE öffnen (Dobbin/Kalev).',
+      '3 Strategieebenen (Folie 19): Portfolio = Unternehmen · Wettbewerb = Geschäftsfeld · F&E/HR/Prod. = Funktional.',
+    ],
+    formulas: [
+      'O-S-M-I-K-V-L = 7 Funktionen von Kultur',
+      'Schwellen: HinSchG 50 · DrittelbG >500 · CSRD >1.000 · MitbestG >2.000',
+      'Realisierte Strat. = Bewusst + Emergent (Mintzberg)',
+    ],
+  },
   // ===================== PRM (Projektmanagement) =====================
   {
     id: 'prm-evm',
@@ -344,6 +432,46 @@ const GRAPH_CARDS = [
       'EAC = BAC ÷ CPI · GP = SAZ − FAZ',
     ],
   },
+  {
+    id: 'prm-stacey-agile',
+    subject: 'PRM',
+    badge: 'PRM · Topics 1–6 (Stacey, Agile Tree & Scrum)',
+    title: 'Stacey Matrix · Agile Tree · Scrum / Kanban / Scrumban',
+    accent: 'indigo',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        <line x1="34" y1="148" x2="256" y2="148" stroke="#94a3b8" strokeWidth="1.8" />
+        <line x1="34" y1="148" x2="34" y2="18" stroke="#94a3b8" strokeWidth="1.8" />
+        <text x="184" y="166" fill="#94a3b8" fontSize="8.5" fontWeight="700">How (Certainty → far)</text>
+        <text x="6" y="24" fill="#94a3b8" fontSize="8" fontWeight="700">What</text>
+        <rect x="42" y="106" width="66" height="36" rx="6" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" strokeWidth="1.6" />
+        <text x="54" y="127" fill="#7dd3fc" fontSize="9" fontWeight="800">SIMPLE</text>
+        <text x="48" y="138" fill="#cbd5e1" fontSize="7">Traditional</text>
+        <rect x="114" y="68" width="76" height="46" rx="6" fill="rgba(52,211,153,0.16)" stroke="#34d399" strokeWidth="1.8" />
+        <text x="128" y="88" fill="#6ee7b7" fontSize="9.5" fontWeight="800">COMPLEX</text>
+        <text x="124" y="102" fill="#e2e8f0" fontSize="8">→ Agile / Scrum!</text>
+        <rect x="196" y="22" width="64" height="42" rx="6" fill="rgba(251,113,133,0.18)" stroke="#fb7185" strokeWidth="1.8" />
+        <text x="204" y="40" fill="#fda4af" fontSize="9" fontWeight="800">ANARCHY</text>
+        <text x="200" y="54" fill="#ffe4e6" fontSize="7.2">No PM method!</text>
+      </svg>
+    ),
+    chain: [
+      'Iron Triangle: Traditional = Scope fix (plan-driven) · Agile = Time & Cost fix, Scope flexibel (value-driven)',
+      'Gemino (2021): 52,2 % Hybrid · Budget/Zeit kein Unterschied · Stakeholder Success: Agile & Hybrid klar besser!',
+      'Agile Tree (unten = höchste Wirkung!): Mindset (Boden) → Values → Principles → Frameworks → Practices (Blätter)',
+      'Scrum Guide 2020: PO (einziger Sprint-Abbruch!) · Developers (Daily 15m!) · SM (coacht, moderiert Daily NICHT!)',
+    ],
+    specialCases: [
+      'Stacey-Falle: In Anarchy ist „Scrum anwenden“ FALSE — erst Klarheit schaffen! Complicated = Traditional ODER Agile.',
+      'Kanban = Pull + WIP-Limit, KEINE Sprints, KEINE neuen Rollen · Scrumban = Planning Buckets (1J/6M/3M) + On-Demand Trigger.',
+      'ADKAR Barrier Point: IMMER beim ERSTEN Score ≤ 3 in Reihenfolge A→D→K→A→R starten (nicht beim niedrigsten!).',
+    ],
+    formulas: [
+      'Velocity = Σ Completed SP ÷ Sprints (NICHT geplant!)',
+      'NPS = % Promoters (9–10) − % Detractors (0–6)',
+      'NPV = −I₀ + Σ CF_t ÷ (1 + k)^t  (Invest in t0, erster CF in t1!)',
+    ],
+  },
   // ===================== CC (Corporate Communications · EN) =====================
   {
     id: 'cc-salience-venn',
@@ -383,6 +511,44 @@ const GRAPH_CARDS = [
       'Salience = Power ∩ Legitimacy ∩ Urgency (7 Types)',
       'Identity (sent) → Image (now) → Reputation (over time)',
       'Greenhushing: 85 % maintain ESG, only 16 % reaffirm publicly',
+    ],
+  },
+  {
+    id: 'cc-crisis-csr-culture',
+    subject: 'CC',
+    badge: 'CC · Ch. 5–10 (EN)',
+    title: 'Issue→Crisis Lifecycle · Disinformation · CSR/ESG · Culture A↔B',
+    accent: 'pink',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        <path d="M 24 136 Q 82 132 128 96 T 236 28" fill="none" stroke="#f472b6" strokeWidth="3" />
+        <circle cx="48" cy="133" r="4" fill="#38bdf8" />
+        <text x="30" y="122" fill="#7dd3fc" fontSize="8" fontWeight="700">Latent</text>
+        <circle cx="106" cy="108" r="4" fill="#34d399" />
+        <text x="84" y="96" fill="#6ee7b7" fontSize="8" fontWeight="700">Active</text>
+        <circle cx="164" cy="68" r="4" fill="#fbbf24" />
+        <text x="134" y="56" fill="#fde68a" fontSize="8" fontWeight="700">Intense</text>
+        <circle cx="228" cy="31" r="5.5" fill="#fb7185" />
+        <text x="194" y="20" fill="#fda4af" fontSize="9" fontWeight="900">CRISIS!</text>
+        <rect x="20" y="144" width="240" height="24" rx="6" fill="rgba(236,72,153,0.12)" stroke="#f472b6" strokeWidth="1.2" />
+        <text x="30" y="159" fill="#fbcfe8" fontSize="8" fontWeight="700">Culture A (Encode) → Shared Channel → Culture B (Decode)</text>
+      </svg>
+    ),
+    chain: [
+      'Issue Lifecycle: Latent → Active → Intense → Crisis (Issues Mgmt = PROACTIVE · Crisis Mgmt = REACTIVE)',
+      'Perceived Culpability: Directly responsible → Accept, apologize, compensate, correct! Not responsible → 4 Slide-44 options',
+      'Mis- vs. Disinformation: Exact divider = INTENT! 3 Threat Actors (Trolls, Profiteers, Foreign Flags) · Defense in SENIOR (!) Mgmt',
+      'Employee Comm (5 Goals: M-E-F-A-K): No universal solution! Culture A↔B includes corporate, professional & generational cultures!',
+    ],
+    specialCases: [
+      'Advocacy (change others’ minds) ≠ Bridging (adapt your own practices)!',
+      '5 CSR Approaches: Defensive/Charitable/Promotional (= Greenwashing!) sit in CC only; Strategic & Transformational span the whole firm.',
+      'Greenhushing critique (Hawkins & Cooper 2025): 85 % act, 16 % speak — dodges political backlash but violates Ch. 3 transparency!',
+    ],
+    formulas: [
+      '4 Issue Strategies: Buffering · Advocacy · Bridging · Thought Leadership',
+      'Carroll CSR = Economic + Legal + Ethical + Philanthropic',
+      '5 Employee Goals: Motivation · Emotions · Feedback · Awareness · Knowledge',
     ],
   },
   // ===================== UPS (Unternehmensplanspiel) =====================
@@ -430,6 +596,50 @@ const GRAPH_CARDS = [
       'db = p − kv · xBEP = Kf ÷ (p − kv)',
       'CF (indirekt) = JÜ + AfA + ΔRSt − ΔUV + ΔVerb',
       'Umsatz-BEP = Kf ÷ (db / p)',
+    ],
+  },
+  {
+    id: 'ups-gkv-cashflow-schema',
+    subject: 'UPS',
+    badge: 'UPS · LU 1–6 (COPYFIX AG · Prüfung Januar)',
+    title: 'GKV vs. UKV · DB I–V Treppe · Cash-Flow A/B/C & Belbin 3×3',
+    accent: 'amber',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        <rect x="16" y="16" width="120" height="66" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.5" />
+        <text x="26" y="34" fill="#7dd3fc" fontSize="9" fontWeight="800">DB I → V Treppe</text>
+        <text x="26" y="48" fill="#e2e8f0" fontSize="7.8">I: − var. (0€ Großabn.)</text>
+        <text x="26" y="60" fill="#e2e8f0" fontSize="7.8">II: − Erzeugnisfix · III: Werb.</text>
+        <text x="26" y="72" fill="#6ee7b7" fontSize="7.8" fontWeight="700">IV: Entw. · Σ DB V = BE!</text>
+
+        <rect x="144" y="16" width="120" height="66" rx="8" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" strokeWidth="1.5" />
+        <text x="154" y="34" fill="#fde68a" fontSize="9" fontWeight="800">Cash-Flow A / B / C</text>
+        <text x="154" y="48" fill="#e2e8f0" fontSize="7.8">A: PÜ + AfA − Zuschr. − ΔVorr/Ford</text>
+        <text x="154" y="60" fill="#6ee7b7" fontSize="7.8" fontWeight="700">Free CF = A + B (vor Div.!)</text>
+        <text x="154" y="72" fill="#fde68a" fontSize="7.8" fontWeight="700">Δ Kasse = A + B + C</text>
+
+        <rect x="16" y="94" width="248" height="64" rx="8" fill="rgba(52,211,153,0.10)" stroke="#34d399" strokeWidth="1.5" />
+        <text x="26" y="112" fill="#6ee7b7" fontSize="9" fontWeight="800">TOPSIM-Goldregeln &amp; Vorzeichen-Check</text>
+        <text x="26" y="127" fill="#e2e8f0" fontSize="8">• Bestandserhöhung: im GKV PLUS (+), bei HK → HKU MINUS (−)!</text>
+        <text x="26" y="140" fill="#e2e8f0" fontSize="8">• HK/Stück ÷ PRODUZIERT · Selbstkosten/DB/Stück ÷ ABGESETZT!</text>
+        <text x="26" y="153" fill="#fde68a" fontSize="8">• Steuer = 40 % EBT · Desinvest = 20 % RBW · Mindestkasse = 0,10 MEUR</text>
+      </svg>
+    ),
+    chain: [
+      'GKV & UKV liefern IMMER auf den Cent genau dasselbe Betriebsergebnis (EBT = BE − Zinsen → PÜ = 60 % EBT)!',
+      'Lager Ø-Satz = (Wert AB + Wert Zugang) ÷ (Menge AB + Menge Zugang) · BV = Endbestand − Anfangsbestand',
+      'Engpass (VHB): Immer nach RELATIVEM DB = Stück-DB ÷ Engpassminute priorisieren!',
+      'Belbin 3×3: Wissen (Erfinder, Beobachter, Spezialist) · Handlung (Macher, Umsetzer, Perfektionist) · Komm. (Koordinator, Teamarbeiter, Weichensteller)',
+    ],
+    specialCases: [
+      'Barkauf Maschine = Aktivtausch (Auszahlung JA, Aufwand NEIN) · Abschreibung = unbarer Aufwand (Auszahlung NEIN, CF PLUS!).',
+      'Periodenüberschuss steht auf der PASSIVSEITE (EK), Überziehungskredit ist Fremdkapital (wird in P1–P3 automatisch getilgt!).',
+      'Zuschreibungen sind unbare Erträge → im indirekten Cash-Flow MINUS (−)! Steigende Forderungen/Vorräte → MINUS (−)!',
+    ],
+    formulas: [
+      'Aktiva = Passiva · HKU = HK − Bestandserhöhung',
+      'Free CF = A + B · Δ Kasse = A + B + C (§ 297 Abs. 1 HGB)',
+      'Rel. DB = (p − k_v) ÷ Engpasszeit',
     ],
   },
 ];

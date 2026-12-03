@@ -1,19 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
   <defs>
-    <linearGradient id="sf-tile" x1="6" y1="6" x2="94" y2="94" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#162033" />
-      <stop offset="55%" stop-color="#1b2d4a" />
-      <stop offset="100%" stop-color="#1c3d3c" />
+    <linearGradient id="bgGrad" x1="10" y1="0" x2="90" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f1b33"/>
+      <stop offset="52%" stop-color="#081020"/>
+      <stop offset="100%" stop-color="#050812"/>
     </linearGradient>
-    <linearGradient id="sf-stroke" x1="12" y1="25" x2="88" y2="75" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="55%" stop-color="#7dd3fc" />
-      <stop offset="100%" stop-color="#75c5b5" />
+    <radialGradient id="ambientBloom" cx="46%" cy="50%" r="54%">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#0284c7" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#050812" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbBloom" cx="82%" cy="49%" r="26%">
+      <stop offset="0%" stop-color="#ff7a3d" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#e8743b" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#e8743b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbonTop" x1="16" y1="36" x2="72" y2="25" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="52%" stop-color="#5eead4"/>
+      <stop offset="100%" stop-color="#d1fae5"/>
     </linearGradient>
+    <linearGradient id="ribbonMid" x1="11" y1="56" x2="70" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="46%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#99f6e4"/>
+    </linearGradient>
+    <linearGradient id="ribbonBot" x1="17" y1="74" x2="74" y2="66" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#67e8f9"/>
+    </linearGradient>
+    <radialGradient id="orbGrad" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#fff1d0"/>
+      <stop offset="28%" stop-color="#ff9947"/>
+      <stop offset="72%" stop-color="#e8743b"/>
+      <stop offset="100%" stop-color="#b9380b"/>
+    </radialGradient>
+    <linearGradient id="rimGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#75c5b5" stop-opacity="0.52"/>
+      <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#e8743b" stop-opacity="0.42"/>
+    </linearGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="orbGlow" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
-  <rect x="4" y="4" width="92" height="92" rx="24" fill="url(#sf-tile)" />
-  <path d="M 16 30 C 37 18, 57 42, 84 30" fill="none" stroke="url(#sf-stroke)" stroke-width="8.5" stroke-linecap="round"/>
-  <path d="M 16 50 C 37 38, 57 62, 65 50" fill="none" stroke="url(#sf-stroke)" stroke-width="8.5" stroke-linecap="round"/>
-  <path d="M 16 70 C 37 58, 57 82, 84 70" fill="none" stroke="url(#sf-stroke)" stroke-width="8.5" stroke-linecap="round"/>
-  <circle cx="81" cy="50" r="7" fill="#e8743b"/>
+
+  <!-- Deep obsidian-ocean Apple squircle -->
+  <rect x="2" y="2" width="96" height="96" rx="23" fill="url(#bgGrad)"/>
+  <rect x="2" y="2" width="96" height="96" rx="23" fill="url(#ambientBloom)"/>
+  <rect x="2" y="2" width="96" height="96" rx="23" fill="url(#orbBloom)"/>
+  <rect x="2.75" y="2.75" width="94.5" height="94.5" rx="22.25" stroke="url(#rimGrad)" stroke-width="1.5"/>
+
+  <!-- Sculpted tapered liquid ribbons (top, flagship center, bottom) -->
+  <g filter="url(#softGlow)">
+    <!-- Top crest wave -->
+    <path d="M 19 35.5 C 29 21.5, 45 36.5, 67.5 26.5 C 69.5 25.6, 71.2 28.1, 69.4 29.8 C 46.5 44.5, 31.5 29.5, 22.8 39.2 C 20.5 41.5, 17.2 38.2, 19 35.5 Z" fill="url(#ribbonTop)"/>
+    <!-- Center flagship wave -->
+    <path d="M 12.5 54.8 C 25.5 36.5, 43.5 58.5, 67.2 46.2 C 69.8 44.8, 71.6 48.2, 69.2 50.4 C 44.5 67.8, 27.5 46.2, 17.4 59.4 C 14.8 62.2, 10.6 58.0, 12.5 54.8 Z" fill="url(#ribbonMid)"/>
+    <!-- Bottom ocean wave -->
+    <path d="M 18.5 73.2 C 31.5 58.5, 48.5 76.5, 72.5 65.8 C 74.6 64.9, 76.2 67.6, 74.2 69.3 C 49.5 84.2, 33.5 67.0, 22.6 77.0 C 20.2 79.2, 16.6 75.8, 18.5 73.2 Z" fill="url(#ribbonBot)"/>
+  </g>
+
+  <!-- Radiant Coral-Orange Momentum Orb -->
+  <circle cx="82" cy="49" r="8.2" fill="url(#orbGrad)" filter="url(#orbGlow)"/>
 </svg>

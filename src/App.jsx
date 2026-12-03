@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   Home, Headphones, Zap, GraduationCap, Menu, X, Pencil, Layers, Flame,
-  Volume2, VolumeX, Share2, Check, Shield, FileCheck2, Waves, Eye,
+  Volume2, VolumeX, Check, Shield, FileCheck2, Waves, Eye, ArrowLeft,
   Maximize2, Minimize2, Radio, BookOpen, User, Brain, Sparkles, SlidersHorizontal, ChevronDown
 } from 'lucide-react';
 import { StudyFlowWordmark, StudyFlowGlobalBackdrop } from './components/StudyFlowLogo';
@@ -85,6 +85,7 @@ export default function App() {
       ? { type: 'admin' }
       : { type: 'dashboard' }
   );
+  const [navHistory, setNavHistory] = useState([]);
   const [mobileMenu, setMobileMenu] = useState(false);
   const [soundOn, setSoundOn] = useState(isSoundEnabled);
   const [sharedToast, setSharedToast] = useState(false);
@@ -332,22 +333,42 @@ export default function App() {
     setTimeout(() => setSharedToast(false), 2600);
   };
 
-  const openDashboard = () => { setView({ type: 'dashboard' }); setMobileMenu(false); };
-  const openSubject = (subjectId) => { setView({ type: 'subject', subjectId }); setMobileMenu(false); };
-  const openLesson = (subjectId, lessonId) => { setView({ type: 'lesson', subjectId, lessonId }); setMobileMenu(false); };
-  const openPodcast = (podcastId = 'wp') => { setView({ type: 'podcasts', podcastId }); setMobileMenu(false); };
-  const openTrainer = () => { setView({ type: 'trainer' }); setMobileMenu(false); };
-  const openGraphTrainer = () => { setView({ type: 'wp-draw' }); setMobileMenu(false); };
-  const openGraphMaster = () => { setView({ type: 'graph-master' }); setMobileMenu(false); };
-  const openSwipe = () => { setView({ type: 'swipe' }); setMobileMenu(false); };
-  const openBlitz = () => { setView({ type: 'blitz' }); setMobileMenu(false); };
-  const openExams = () => { setView({ type: 'exams' }); setMobileMenu(false); };
-  const openGlossary = () => { setView({ type: 'glossary' }); setMobileMenu(false); };
-  const openMethods = () => { setView({ type: 'methods' }); setMobileMenu(false); };
+  const navigateTo = (nextView) => {
+    setNavHistory((prev) => [...prev.slice(-19), view]);
+    setView(nextView);
+    setMobileMenu(false);
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch {}
+  };
+
+  const goBack = () => {
+    if (navHistory.length > 0) {
+      const prevView = navHistory[navHistory.length - 1];
+      setNavHistory((prev) => prev.slice(0, -1));
+      setView(prevView);
+      setMobileMenu(false);
+    } else if (view.type === 'lesson' && view.subjectId) {
+      setView({ type: 'subject', subjectId: view.subjectId });
+    } else {
+      setView({ type: 'dashboard' });
+    }
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch {}
+  };
+
+  const openDashboard = () => { setNavHistory([]); setView({ type: 'dashboard' }); setMobileMenu(false); };
+  const openSubject = (subjectId) => navigateTo({ type: 'subject', subjectId });
+  const openLesson = (subjectId, lessonId) => navigateTo({ type: 'lesson', subjectId, lessonId });
+  const openPodcast = (podcastId = 'wp') => navigateTo({ type: 'podcasts', podcastId });
+  const openTrainer = () => navigateTo({ type: 'trainer' });
+  const openGraphTrainer = () => navigateTo({ type: 'wp-draw' });
+  const openGraphMaster = () => navigateTo({ type: 'graph-master' });
+  const openSwipe = () => navigateTo({ type: 'swipe' });
+  const openBlitz = () => navigateTo({ type: 'blitz' });
+  const openExams = () => navigateTo({ type: 'exams' });
+  const openGlossary = () => navigateTo({ type: 'glossary' });
+  const openMethods = () => navigateTo({ type: 'methods' });
   const openAdmin = () => {
     if (!account?.isAdmin) return;
-    setView({ type: 'admin' });
-    setMobileMenu(false);
+    navigateTo({ type: 'admin' });
   };
 
   const handleLogoutAccount = () => {
@@ -762,14 +783,8 @@ export default function App() {
           onClick={() => setAccountModalOpen(true)}
           className="w-full py-2.5 px-3 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/[0.1] text-[#f5f5f7] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition"
         >
-          <User className="w-3.5 h-3.5 text-[#64d2ff]" />
+          <User className="w-3.5 h-3.5 text-[#75c5b5]" />
           {account ? `${account.username} · Sync & Reset` : 'Account & Geräte-Sync'}
-        </button>
-        <button
-          onClick={handleShareApp}
-          className="w-full py-2.5 px-3 rounded-full bg-[#0a84ff] hover:bg-[#409cff] text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition shadow-[0_4px_14px_rgba(10,132,255,0.3)]"
-        >
-          {sharedToast ? <><Check className="w-3.5 h-3.5" /> Link kopiert</> : <><Share2 className="w-3.5 h-3.5" /> Mit Kommilitonen teilen</>}
         </button>
         {!streamMode && (
           <div className="flex items-center justify-between px-1 pt-0.5 text-[11px] text-[#667085]">
@@ -877,10 +892,49 @@ export default function App() {
           </div>
         )}
 
+        {/* StudyFlow Persistent Back-Arrow Bar (Desktop App & Browser — shown on all sub-views!) */}
+        {view.type !== 'dashboard' && (
+          <div className="sticky top-0 lg:top-0 z-20 px-4 sm:px-6 lg:px-8 py-2.5 bg-[#0b0f17]/80 backdrop-blur-xl border-b border-white/[0.07] flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <button
+                onClick={goBack}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.08] hover:bg-[#75c5b5]/20 hover:border-[#75c5b5]/45 border border-white/[0.10] text-white text-xs font-semibold cursor-pointer transition"
+                title="Zurück zur vorherigen Ansicht"
+              >
+                <ArrowLeft className="w-3.5 h-3.5 text-[#75c5b5]" /> Zurück
+              </button>
+              <button
+                onClick={openDashboard}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.10] text-[#98a2b3] hover:text-white text-xs font-medium cursor-pointer transition"
+              >
+                <Home className="w-3.5 h-3.5" /> Übersicht
+              </button>
+            </div>
+            <div className="flex items-center gap-2 text-[11px] text-[#98a2b3] tabular-nums">
+              <span className="text-[#ff9f0a] font-semibold">🔥 {state.streak}d</span>
+              <span>·</span>
+              <span className="text-[#75c5b5] font-semibold">Lvl {Math.floor(state.xp / 250) + 1}</span>
+              <span>·</span>
+              <span className="text-white font-semibold">{state.dailyXp}/{DAILY_GOAL} XP</span>
+            </div>
+          </div>
+        )}
+
         {/* StudyFlow Mobile Header */}
         <header className="lg:hidden flex items-center justify-between px-4 py-3 border-b border-white/[0.08] sticky top-0 z-20 apple-sidebar">
-          <div onClick={openDashboard} className="cursor-pointer">
-            <StudyFlowWordmark compact />
+          <div className="flex items-center gap-2">
+            {view.type !== 'dashboard' && (
+              <button
+                onClick={goBack}
+                className="p-2 rounded-full bg-white/[0.08] text-[#75c5b5] cursor-pointer"
+                title="Zurück"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+            )}
+            <div onClick={openDashboard} className="cursor-pointer">
+              <StudyFlowWordmark compact />
+            </div>
           </div>
           <div className="flex items-center gap-2">
             <button

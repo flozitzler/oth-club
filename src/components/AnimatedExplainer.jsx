@@ -255,6 +255,16 @@ export default function AnimatedExplainer({
           >
             <Film className="w-3.5 h-3.5" /> {subject.short} SimpleClub-Video (16:9)
           </button>
+          {lesson.originalVideo && (
+            <button
+              onClick={() => setMode('orig-video')}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-medium transition cursor-pointer ${
+                mode === 'orig-video' ? 'bg-[#e8743b] text-white shadow-sm' : 'text-[#98989d] hover:text-white'
+              }`}
+            >
+              <Play className="w-3.5 h-3.5" /> Kapitel-Langvideo
+            </button>
+          )}
         </div>
 
         {/* ELI12 & Deep-Dive im Video Toggles */}
@@ -646,6 +656,26 @@ export default function AnimatedExplainer({
             src={`/prof-pdf/${encodeURI(lesson.profPdf.path)}#page=${lesson.profPdf.page || 1}`}
             className="w-full h-[520px] bg-white"
           />
+        </div>
+      ) : mode === 'orig-video' && lesson.originalVideo ? (
+        <div className="rounded-[26px] overflow-hidden apple-glass">
+          <div className="p-3 sm:p-5 flex justify-center items-center bg-[#0d1118]">
+            <div className="w-full max-w-4xl aspect-video rounded-2xl overflow-hidden bg-black shadow-[0_20px_50px_rgba(0,0,0,0.75)] border border-white/10">
+              <video
+                key={`orig-${lesson.id}`}
+                controls
+                playsInline
+                className="w-full h-full object-contain bg-black"
+                src={`${import.meta.env.BASE_URL}videos/${subject.id}-chapter.mp4#t=${lesson.originalVideo.startSec || 0}`}
+              />
+            </div>
+          </div>
+          <div className="px-5 py-3 bg-[#1c1c1e]/90 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs text-[#98989d]">
+            <span className="text-[#f5f5f7] font-medium">
+              🎥 {subject.short} · {lesson.originalVideo.label} (separates Themen-Langvideo)
+            </span>
+            <span className="text-[11px] text-[#e8743b] font-medium">Springt direkt zur richtigen Kapitelstelle</span>
+          </div>
         </div>
       ) : (
         <div className="rounded-[26px] overflow-hidden apple-glass">
