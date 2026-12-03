@@ -2,8 +2,9 @@ import React, { useEffect, useState } from 'react';
 import {
   Home, Headphones, Zap, GraduationCap, Menu, X, Pencil, Layers, Flame,
   Volume2, VolumeX, Share2, Check, Shield, FileCheck2, Waves, Eye,
-  Maximize2, Minimize2, Radio, BookOpen, User, Brain, Sparkles
+  Maximize2, Minimize2, Radio, BookOpen, User, Brain, Sparkles, SlidersHorizontal, ChevronDown
 } from 'lucide-react';
+import { StudyFlowWordmark } from './components/StudyFlowLogo';
 import { SUBJECTS, SUBJECT_MAP } from './data';
 import Dashboard from './components/Dashboard';
 import SubjectView from './components/SubjectView';
@@ -89,6 +90,7 @@ export default function App() {
   const [sharedToast, setSharedToast] = useState(false);
   const [accountModalOpen, setAccountModalOpen] = useState(false);
   const [syncBanner, setSyncBanner] = useState('');
+  const [studioOpen, setStudioOpen] = useState(false);
 
   // ADHD Focus, Soundscapes, Visual Ambience & Twitch Stream HUD
   const [bionicMode, setBionicMode] = useState(() => {
@@ -411,21 +413,10 @@ export default function App() {
   const NavItems = () => (
     <div className="flex flex-col h-full justify-between gap-5">
       <div className="space-y-5">
-        {/* StudyFlow Brand Header */}
+        {/* StudyFlow Brand Header with Custom Flow-Wave Logo */}
         <div className="flex items-center justify-between px-1">
-          <div onClick={openDashboard} className="flex items-center gap-2.5 cursor-pointer group">
-            <div className="w-9 h-9 rounded-[12px] bg-gradient-to-br from-[#2b7fff] via-[#4f46e5] to-[#539186] flex items-center justify-center shadow-[0_4px_16px_rgba(43,127,255,0.38),inset_0_1px_0_rgba(255,255,255,0.3)] group-hover:brightness-110 transition">
-              <Sparkles className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <div className="font-bold text-[16px] tracking-[-0.025em] text-white leading-none flex items-center gap-1.5">
-                StudyFlow
-                <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-[#75c5b5]/15 text-[#75c5b5] border border-[#75c5b5]/30">
-                  PRO
-                </span>
-              </div>
-              <div className="text-[11px] text-[#98a2b3] mt-0.5">7. Semester · OTH Regensburg</div>
-            </div>
+          <div onClick={openDashboard} className="cursor-pointer hover:opacity-95 transition">
+            <StudyFlowWordmark />
           </div>
           <button
             onClick={toggleSound}
@@ -527,10 +518,31 @@ export default function App() {
           ))}
         </nav>
 
-        {/* macOS Control Center — Fokus & Atmosphäre */}
-        <div className="p-3 rounded-2xl bg-[#1c1c1e]/90 border border-white/[0.08] space-y-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
-          <div className="flex items-center justify-between text-[11px] font-semibold text-[#8e8e93] tracking-wide">
-            <span>Kontrollzentrum</span>
+        {/* StudyFlow Collapsible Fokus- & Design-Studio (Clean sidebar, 100% customization 1 click away!) */}
+        <div className="rounded-2xl bg-[#161a22] border border-white/[0.08] overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setStudioOpen((o) => !o)}
+            className="w-full px-3 py-2.5 flex items-center justify-between text-left hover:bg-white/[0.04] transition cursor-pointer"
+          >
+            <div className="flex items-center gap-2 min-w-0">
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#75c5b5] shrink-0" />
+              <div className="min-w-0">
+                <div className="text-[11.5px] font-semibold text-[#f4f6fa] leading-tight">
+                  Fokus &amp; Design-Studio
+                </div>
+                <div className="text-[10px] text-[#98a2b3] truncate">
+                  {focusSound ? `🎵 ${focusSound}` : '10 Sounds'} · {visualMode !== 'off' ? `✨ ${visualMode}` : '9 Vibes'}
+                </div>
+              </div>
+            </div>
+            <ChevronDown className={`w-4 h-4 text-[#98a2b3] shrink-0 transition-transform ${studioOpen ? 'rotate-180' : ''}`} />
+          </button>
+
+          {studioOpen && (
+          <div className="px-3 pb-3 pt-2 border-t border-white/[0.07] space-y-2.5">
+          <div className="flex items-center justify-between text-[10.5px] font-semibold text-[#98a2b3]">
+            <span>Quick-Combos &amp; Fidget</span>
             <button
               onClick={handleFidgetPop}
               title="Fidget Pop für unruhige Finger"
@@ -703,6 +715,8 @@ export default function App() {
               <Radio className="w-3 h-3 mx-auto mb-0.5" /> Stream
             </button>
           </div>
+          </div>
+          )}
         </div>
 
         {/* Classic 5 Subjects List with Colored Status Dots */}
@@ -863,11 +877,8 @@ export default function App() {
 
         {/* StudyFlow Mobile Header */}
         <header className="lg:hidden flex items-center justify-between px-4 py-3 border-b border-white/[0.08] sticky top-0 z-20 apple-sidebar">
-          <div onClick={openDashboard} className="flex items-center gap-2 cursor-pointer">
-            <div className="w-8 h-8 rounded-[10px] bg-gradient-to-br from-[#2b7fff] via-[#4f46e5] to-[#539186] flex items-center justify-center shadow-sm">
-              <Sparkles className="w-4 h-4 text-white" />
-            </div>
-            <span className="font-bold text-[15px] tracking-[-0.02em] text-white">StudyFlow</span>
+          <div onClick={openDashboard} className="cursor-pointer">
+            <StudyFlowWordmark compact />
           </div>
           <div className="flex items-center gap-2">
             <button
@@ -923,6 +934,7 @@ export default function App() {
               streamMode={streamMode}
               onSelectFocusSound={selectFocusSound}
               onSelectVisualMode={setVisualMode}
+              onApplyVibeCombo={applyVibeCombo}
               onToggleStreamMode={() => setStreamMode((s) => !s)}
               onActivateAdhdHardMode={activateAdhdHardMode}
               onOpenSubject={openSubject}
