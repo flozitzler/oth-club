@@ -384,6 +384,362 @@ const GRAPH_CARDS = [
     ],
   },
   {
+    id: 'wp-ea-45',
+    subject: 'WP',
+    badge: 'WP · Kap. 2 (Einnahmen-Ausgaben · 45°-Modell)',
+    title: 'Einnahmen-Ausgaben-Modell (45°-Linie, Multiplikator & Haavelmo)',
+    accent: 'blue',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        <line x1="34" y1="150" x2="260" y2="150" stroke="#94a3b8" strokeWidth="1.8" />
+        <line x1="34" y1="150" x2="34" y2="14" stroke="#94a3b8" strokeWidth="1.8" />
+        <text x="236" y="167" fill="#94a3b8" fontSize="9.5" fontWeight="700">BIP Y</text>
+        <text x="6" y="24" fill="#94a3b8" fontSize="9.5" fontWeight="700">Yᵈ</text>
+        {/* 45°-Linie */}
+        <line x1="34" y1="150" x2="210" y2="18" stroke="#94a3b8" strokeWidth="1.8" strokeDasharray="5 4" />
+        <text x="196" y="18" fill="#cbd5e1" fontSize="8.5" fontWeight="800">45° (Y=Yᵈ)</text>
+        {/* Yd0 = Ca + cY + I + G */}
+        <line x1="34" y1="114" x2="246" y2="48" stroke="#38bdf8" strokeWidth="2.4" />
+        <text x="228" y="60" fill="#7dd3fc" fontSize="8.5" fontWeight="800">Yᵈ₀</text>
+        {/* Yd1 (+ ΔG nach oben) */}
+        <line x1="34" y1="90" x2="246" y2="24" stroke="#34d399" strokeWidth="2.6" />
+        <text x="228" y="24" fill="#6ee7b7" fontSize="8.5" fontWeight="800">Yᵈ₁ (+ΔG)</text>
+        {/* Pfeil ΔG */}
+        <line x1="48" y1="108" x2="48" y2="87" stroke="#fbbf24" strokeWidth="2" />
+        <text x="52" y="102" fill="#fde68a" fontSize="8" fontWeight="800">ΔG</text>
+        {/* Gleichgewichte E0(118,87) & E1(172,46) */}
+        <circle cx="118" cy="87" r="4.2" fill="#38bdf8" stroke="#0f172a" strokeWidth="1.3" />
+        <circle cx="172" cy="46" r="4.2" fill="#34d399" stroke="#0f172a" strokeWidth="1.3" />
+        <line x1="118" y1="87" x2="118" y2="150" stroke="#38bdf8" strokeWidth="1.1" strokeDasharray="3 3" />
+        <line x1="172" y1="46" x2="172" y2="150" stroke="#34d399" strokeWidth="1.1" strokeDasharray="3 3" />
+        <text x="112" y="164" fill="#7dd3fc" fontSize="9" fontWeight="800">Y₀</text>
+        <text x="166" y="164" fill="#6ee7b7" fontSize="9" fontWeight="800">Y₁</text>
+        <text x="128" y="142" fill="#fde68a" fontSize="8.2" fontWeight="800">ΔY ≫ ΔG!</text>
+      </svg>
+    ),
+    chain: [
+      'Güternachfrage Yᵈ = C_a + c · Y + I + G schneidet die 45°-Linie (Y = Yᵈ) im Gleichgewicht Y₀',
+      'Expansive Fiskalpolitik (ΔG ↑) verschiebt Yᵈ parallel um ΔG nach oben auf Yᵈ₁',
+      'Über den Konsum-Kreislauf (Quote c) steigt das BIP um ein Vielfaches: ΔY = [1 ÷ (1 − c)] · ΔG',
+      'Steuersenkung (ΔT ↓) wirkt etwas schwächer: ΔY = [−c ÷ (1 − c)] · ΔT (weil Teil s = 1 − c gespart wird!)',
+    ],
+    specialCases: [
+      'Haavelmo-Theorem: Erhöht der Staat Ausgaben UND Steuern gleich stark (ΔG = ΔT), gilt trotzdem ΔY = +1 · ΔG (Multiplikator = 1)!',
+      'Restriktive Fiskalpolitik (ΔG ↓ oder ΔT ↑): Verschiebt Yᵈ nach unten → Y schrumpft um den Multiplikator!',
+      'Grenze des 45°-Modells: Zins i und Preise P sind noch fix → kein Crowding-Out (erst im IS-LM-Modell!).',
+    ],
+    formulas: [
+      'Yᵈ = C_a + c · Y + I + G',
+      'ΔY = [1 ÷ (1 − c)] · ΔG  (Ausgaben-Mult.)',
+      'Haavelmo (ΔG = ΔT): ΔY = ΔG',
+    ],
+  },
+  {
+    id: 'wp-is-ableitung',
+    subject: 'WP',
+    badge: 'WP · Kap. 2 (Herleitung der IS-Kurve)',
+    title: 'Ableitung der IS-Kurve aus Sparen S(Y) & Investieren I(i)',
+    accent: 'blue',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        {/* Oben: S(Y) & I(i) über Y */}
+        <line x1="34" y1="80" x2="256" y2="80" stroke="#94a3b8" strokeWidth="1.5" />
+        <line x1="34" y1="80" x2="34" y2="10" stroke="#94a3b8" strokeWidth="1.5" />
+        <text x="10" y="20" fill="#94a3b8" fontSize="8.5" fontWeight="700">S, I</text>
+        <line x1="44" y1="76" x2="236" y2="16" stroke="#38bdf8" strokeWidth="2.3" />
+        <text x="234" y="18" fill="#7dd3fc" fontSize="8.5" fontWeight="800">S(Y)</text>
+        <line x1="34" y1="54" x2="240" y2="54" stroke="#fbbf24" strokeWidth="2" />
+        <text x="210" y="50" fill="#fde68a" fontSize="8" fontWeight="800">I(i₀)</text>
+        <line x1="34" y1="30" x2="240" y2="30" stroke="#34d399" strokeWidth="2" />
+        <text x="210" y="27" fill="#6ee7b7" fontSize="8" fontWeight="800">I(i₁) [i₁&lt;i₀]</text>
+        <circle cx="114" cy="54" r="3.6" fill="#fbbf24" />
+        <circle cx="190" cy="30" r="3.6" fill="#34d399" />
+        {/* Projektionslinien runter ins IS-Diagramm */}
+        <line x1="114" y1="54" x2="114" y2="156" stroke="#fbbf24" strokeWidth="1.1" strokeDasharray="3 3" />
+        <line x1="190" y1="30" x2="190" y2="156" stroke="#34d399" strokeWidth="1.1" strokeDasharray="3 3" />
+        {/* Unten: IS (i über Y) */}
+        <line x1="34" y1="156" x2="256" y2="156" stroke="#94a3b8" strokeWidth="1.5" />
+        <line x1="34" y1="156" x2="34" y2="94" stroke="#94a3b8" strokeWidth="1.5" />
+        <text x="16" y="102" fill="#94a3b8" fontSize="9" fontWeight="700">i</text>
+        <text x="242" y="169" fill="#94a3b8" fontSize="9" fontWeight="700">Y</text>
+        <line x1="74" y1="98" x2="232" y2="148" stroke="#38bdf8" strokeWidth="2.6" />
+        <text x="234" y="148" fill="#7dd3fc" fontSize="9.5" fontWeight="800">IS</text>
+        <circle cx="114" cy="111" r="4" fill="#fbbf24" />
+        <circle cx="190" cy="135" r="4" fill="#34d399" />
+        <text x="108" y="169" fill="#fde68a" fontSize="8.5" fontWeight="800">Y₀</text>
+        <text x="184" y="169" fill="#6ee7b7" fontSize="8.5" fontWeight="800">Y₁</text>
+      </svg>
+    ),
+    chain: [
+      'Start oben: Bei Zins i₀ gilt I(i₀) = S(Y) beim Einkommen Y₀ → ergibt Punkt (Y₀, i₀) auf der IS-Kurve',
+      'Sinkt der Zins auf i₁ (< i₀), werden Kredite billiger → Firmen erhöhen Investitionen von I(i₀) auf I(i₁)',
+      'Neuer Schnittpunkt mit S(Y) liegt weiter rechts beim höheren Einkommen Y₁ (Multiplikator!)',
+      'Verbindet man (Y₀, i₀) und (Y₁, i₁) unten → FALLENDE IS-Kurve (alle Gütermarkt-Gleichgewichte)!',
+    ],
+    specialCases: [
+      'Verschiebung der IS: Höhere Staatsausgaben G ↑, Steuersenkung T ↓ oder höherer Optimismus verschieben die ganze IS nach RECHTS!',
+      'Steigung der IS: Je zinsunempfindlicher Investitionen sind, desto STEILER ist IS (Extremfall senkrecht = Investitionsfalle!).',
+    ],
+    formulas: [
+      'Gütermarkt: I(i) = S(Y)   bzw.   Y = C(Y−T) + I(i) + G',
+      'i ↓ → I ↑ → Y ↑  ⇒  IS fällt!',
+    ],
+  },
+  {
+    id: 'wp-lm-ableitung',
+    subject: 'WP',
+    badge: 'WP · Kap. 2 (Herleitung & Verschiebung LM)',
+    title: 'Ableitung der LM-Kurve (Geldmarkt) & Geldmengen-Shift',
+    accent: 'amber',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        {/* Links: Geldmarkt (i über M/P, L) */}
+        <line x1="22" y1="146" x2="128" y2="146" stroke="#94a3b8" strokeWidth="1.5" />
+        <line x1="22" y1="146" x2="22" y2="20" stroke="#94a3b8" strokeWidth="1.5" />
+        <text x="8" y="28" fill="#94a3b8" fontSize="8.5" fontWeight="700">i</text>
+        <text x="92" y="160" fill="#94a3b8" fontSize="8" fontWeight="700">L, M/P</text>
+        {/* Senkrechtes Geldangebot M/P */}
+        <line x1="76" y1="24" x2="76" y2="146" stroke="#fbbf24" strokeWidth="2.2" />
+        <text x="64" y="20" fill="#fde68a" fontSize="8" fontWeight="800">M/P</text>
+        {/* L(Y0) & L(Y1) */}
+        <line x1="36" y1="74" x2="112" y2="138" stroke="#38bdf8" strokeWidth="2.1" />
+        <text x="102" y="138" fill="#7dd3fc" fontSize="7.5" fontWeight="700">L(Y₀)</text>
+        <line x1="48" y1="42" x2="124" y2="106" stroke="#34d399" strokeWidth="2.1" />
+        <text x="108" y="96" fill="#6ee7b7" fontSize="7.5" fontWeight="700">L(Y₁)</text>
+        <circle cx="76" cy="108" r="3.6" fill="#38bdf8" />
+        <circle cx="76" cy="66" r="3.6" fill="#34d399" />
+        {/* Projektionen rüber zu LM */}
+        <line x1="76" y1="108" x2="188" y2="108" stroke="#38bdf8" strokeWidth="1" strokeDasharray="3 3" />
+        <line x1="76" y1="66" x2="228" y2="66" stroke="#34d399" strokeWidth="1" strokeDasharray="3 3" />
+        {/* Rechts: LM (i über Y) + Shift bei M↑ */}
+        <line x1="154" y1="146" x2="266" y2="146" stroke="#94a3b8" strokeWidth="1.5" />
+        <line x1="154" y1="146" x2="154" y2="20" stroke="#94a3b8" strokeWidth="1.5" />
+        <text x="142" y="28" fill="#94a3b8" fontSize="8.5" fontWeight="700">i</text>
+        <text x="252" y="160" fill="#94a3b8" fontSize="8.5" fontWeight="700">Y</text>
+        <line x1="164" y1="132" x2="246" y2="46" stroke="#fbbf24" strokeWidth="2.5" />
+        <text x="242" y="42" fill="#fde68a" fontSize="8.5" fontWeight="800">LM₀</text>
+        <line x1="184" y1="140" x2="262" y2="64" stroke="#34d399" strokeWidth="2.2" strokeDasharray="4 2" />
+        <text x="234" y="138" fill="#6ee7b7" fontSize="8" fontWeight="800">LM₁ (M↑)</text>
+        <circle cx="188" cy="108" r="3.6" fill="#38bdf8" />
+        <circle cx="228" cy="66" r="3.6" fill="#34d399" />
+      </svg>
+    ),
+    chain: [
+      'Links (Geldmarkt): Steigt das Einkommen von Y₀ auf Y₁, brauchen alle mehr Transaktionskasse → L(Y₀) wandert nach rechts auf L(Y₁)',
+      'Bei fixer realer Geldmenge M/P wird Geld knapp → Zins steigt von i₀ auf i₁ → rechts ergibt sich die STEIGENDE LM-Kurve!',
+      'Geldmengenerhöhung (M ↑): Mehr Angebot M/P → LM verschiebt sich nach RECHTS/UNTEN (Zins sinkt!)',
+      'Geldmengensenkung (M ↓) oder Preisanstieg (P ↑): Weniger reales M/P → LM verschiebt sich nach LINKS/OBEN (Zins steigt!)',
+    ],
+    specialCases: [
+      'Achtung Richtungsfalle: LM nach RECHTS = nach UNTEN (Zins sinkt, expansiv)! LM nach LINKS = nach OBEN (Zins steigt, restriktiv)!',
+      '3 Bereiche der LM: links flach (Liquiditätsfalle), Mitte steigend (Normalbereich), rechts senkrecht (Klassischer Bereich!).',
+    ],
+    formulas: [
+      'Geldmarkt: M ÷ P = L(Y, i)',
+      'M ↑ (oder P ↓) → LM rechts/unten',
+      'M ↓ (oder P ↑) → LM links/oben',
+    ],
+  },
+  {
+    id: 'wp-islm-quadranten',
+    subject: 'WP',
+    badge: 'WP · Kap. 2 (Klausuraufgabe Quadranten A, B, C, D & E)',
+    title: 'IS-LM Ungleichgewichte: Die 4 Quadranten (A, B, C, D) um E',
+    accent: 'rose',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        <line x1="30" y1="152" x2="262" y2="152" stroke="#94a3b8" strokeWidth="1.6" />
+        <line x1="30" y1="152" x2="30" y2="14" stroke="#94a3b8" strokeWidth="1.6" />
+        <text x="242" y="167" fill="#94a3b8" fontSize="9.5" fontWeight="700">Y</text>
+        <text x="14" y="24" fill="#94a3b8" fontSize="9.5" fontWeight="700">i</text>
+        {/* IS & LM kreuzen sich bei E(146,84) */}
+        <line x1="56" y1="22" x2="236" y2="146" stroke="#38bdf8" strokeWidth="2.5" />
+        <text x="238" y="146" fill="#7dd3fc" fontSize="9.5" fontWeight="800">IS</text>
+        <line x1="56" y1="146" x2="236" y2="22" stroke="#fbbf24" strokeWidth="2.5" />
+        <text x="238" y="26" fill="#fde68a" fontSize="9.5" fontWeight="800">LM</text>
+        {/* Gleichgewicht E */}
+        <circle cx="146" cy="84" r="5" fill="#34d399" stroke="#0f172a" strokeWidth="1.5" />
+        <text x="142" y="74" fill="#6ee7b7" fontSize="10" fontWeight="900">E</text>
+        {/* 4 Quadranten A, B, C, D */}
+        <text x="116" y="34" fill="#fda4af" fontSize="8.8" fontWeight="800">A: I&lt;S · L&lt;M/P</text>
+        <text x="128" y="46" fill="#cbd5e1" fontSize="8">← Y↓ · ↓ i↓</text>
+        <text x="186" y="82" fill="#fde68a" fontSize="8.5" fontWeight="800">B: I&lt;S · L&gt;M/P</text>
+        <text x="192" y="94" fill="#cbd5e1" fontSize="8">← Y↓ · ↑ i↑</text>
+        <text x="112" y="132" fill="#6ee7b7" fontSize="8.8" fontWeight="800">C: I&gt;S · L&gt;M/P</text>
+        <text x="126" y="144" fill="#cbd5e1" fontSize="8">→ Y↑ · ↑ i↑</text>
+        <text x="36" y="82" fill="#7dd3fc" fontSize="8.5" fontWeight="800">D: I&gt;S · L&lt;M/P</text>
+        <text x="42" y="94" fill="#cbd5e1" fontSize="8">→ Y↑ · ↓ i↓</text>
+      </svg>
+    ),
+    chain: [
+      'Punkt E (Schnittpunkt): Simultanes Gleichgewicht auf Gütermarkt (I = S) UND Geldmarkt (L = M/P)',
+      'Quadrant A (oben): Über IS (I < S → Y ↓) & über LM (L < M/P → i ↓)',
+      'Quadrant B (rechts): Über IS (I < S → Y ↓) & unter LM (L > M/P → i ↑)',
+      'Quadrant C (unten): Unter IS (I > S → Y ↑) & unter LM (L > M/P → i ↑) · Quadrant D (links): I > S (Y ↑) & L < M/P (i ↓)',
+    ],
+    specialCases: [
+      'Super-Eselsbrücke für die Klausur: ÜBER einer Kurve ist immer ÜBERANGEBOT (über IS = Güter-ÜA → Y runter; über LM = Geld-ÜA → Zins runter)!',
+      'UNTER einer Kurve ist immer ÜBERNACHFRAGE (unter IS = Güter-ÜN → Y hoch; unter LM = Geld-ÜN → Zins hoch)!',
+      'Der Geldmarkt passt sich viel schneller an als der Gütermarkt → Zins i springt zuerst vertikal auf LM, dann bewegt man sich auf LM Richtung E!',
+    ],
+    formulas: [
+      'Über IS: I < S (Y ↓)  |  Unter IS: I > S (Y ↑)',
+      'Über LM: L < M/P (i ↓)  |  Unter LM: L > M/P (i ↑)',
+      'Punkt E: I = S  und  L = M/P',
+    ],
+  },
+  {
+    id: 'wp-islm-politik-alle',
+    subject: 'WP',
+    badge: 'WP · Kap. 2 (Fiskal-/Geldpolitik & Senkrechte LM)',
+    title: 'IS-LM: Alle 4 Politik-Shifts + Klassischer Bereich (100 % Crowding-Out)',
+    accent: 'blue',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        {/* Links: Alle 4 Shifts Tabelle kompakt */}
+        <rect x="10" y="16" width="136" height="144" rx="8" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" strokeWidth="1.4" />
+        <text x="18" y="33" fill="#7dd3fc" fontSize="8.8" fontWeight="800">4 Politik-Richtungen</text>
+        <text x="18" y="54" fill="#6ee7b7" fontSize="8" fontWeight="700">1. Exp. Fiskal (G↑ / T↓)</text>
+        <text x="24" y="65" fill="#e2e8f0" fontSize="7.6">IS rechts → Y ↑, i ↑</text>
+        <text x="18" y="84" fill="#fda4af" fontSize="8" fontWeight="700">2. Restr. Fiskal (G↓ / T↑)</text>
+        <text x="24" y="95" fill="#e2e8f0" fontSize="7.6">IS links → Y ↓, i ↓</text>
+        <text x="18" y="114" fill="#6ee7b7" fontSize="8" fontWeight="700">3. Exp. Geld (M↑)</text>
+        <text x="24" y="125" fill="#e2e8f0" fontSize="7.6">LM rechts → Y ↑, i ↓</text>
+        <text x="18" y="144" fill="#fda4af" fontSize="8" fontWeight="700">4. Restr. Geld (M↓)</text>
+        <text x="24" y="154" fill="#e2e8f0" fontSize="7.6">LM links → Y ↓, i ↑</text>
+
+        {/* Rechts: Senkrechte LM (Klassischer Bereich -> 100 % Crowding-Out!) */}
+        <line x1="162" y1="148" x2="268" y2="148" stroke="#94a3b8" strokeWidth="1.5" />
+        <line x1="162" y1="148" x2="162" y2="24" stroke="#94a3b8" strokeWidth="1.5" />
+        <text x="164" y="19" fill="#fde68a" fontSize="8.3" fontWeight="800">Senkrechte LM (Klassik)</text>
+        <line x1="220" y1="30" x2="220" y2="148" stroke="#fbbf24" strokeWidth="2.6" />
+        <text x="224" y="38" fill="#fde68a" fontSize="8.5" fontWeight="800">LM</text>
+        <line x1="170" y1="74" x2="256" y2="140" stroke="#38bdf8" strokeWidth="2.1" />
+        <line x1="184" y1="36" x2="266" y2="98" stroke="#34d399" strokeWidth="2.2" />
+        <circle cx="220" cy="112" r="3.8" fill="#38bdf8" />
+        <circle cx="220" cy="63" r="3.8" fill="#34d399" />
+        <text x="226" y="92" fill="#fda4af" fontSize="7.8" fontWeight="800">i↑↑, Y fix!</text>
+        <text x="168" y="164" fill="#fda4af" fontSize="7.8" fontWeight="700">100 % Crowding-Out!</text>
+      </svg>
+    ),
+    chain: [
+      'Expansive vs. Restriktive Fiskalpolitik verschiebt IS nach rechts (Y ↑, i ↑) bzw. links (Y ↓, i ↓)',
+      'Expansive vs. Restriktive Geldpolitik verschiebt LM nach rechts (Y ↑, i ↓) bzw. links (Y ↓, i ↑)',
+      'Klassischer Bereich (LM senkrecht rechts): Keine Spekulationskasse mehr vorhanden → Geldmenge ist komplett gebunden',
+      'Expansive Fiskalpolitik (IS₀ → IS₁) treibt hier nur den Zins hoch (i₀ → i₁) → 100 % Crowding-Out (ΔY = 0)!',
+    ],
+    specialCases: [
+      'Merke die 3 LM-Bereiche: Links flach (Fiskal 100 %, Geld 0 %) · Mitte normal (beides wirkt mit Teil-CO) · Rechts senkrecht (Fiskal 0 % / 100 % CO, Geld 100 %)!',
+      'Policy Mix: Expansive Fiskalpolitik (IS rechts) + akkommodierende Geldpolitik (LM rechts) verhindert Zinsanstieg & Crowding-Out!',
+    ],
+    formulas: [
+      'Fiskal = IS-Shift (i & Y gleichgerichtet)',
+      'Geld = LM-Shift (i & Y gegenläufig)',
+      'Senkrechte LM: 100 % Crowding-Out!',
+    ],
+  },
+  {
+    id: 'wp-ad-herleitung',
+    subject: 'WP',
+    badge: 'WP · Kap. 2 (Herleitung der AD-Kurve aus IS-LM)',
+    title: 'Herleitung der AD-Kurve (Preisanstieg P₀ → P₁ schiebt LM links)',
+    accent: 'violet',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        {/* Oben: IS-LM (i über Y) */}
+        <line x1="34" y1="78" x2="256" y2="78" stroke="#94a3b8" strokeWidth="1.5" />
+        <line x1="34" y1="78" x2="34" y2="10" stroke="#94a3b8" strokeWidth="1.5" />
+        <text x="16" y="18" fill="#94a3b8" fontSize="9" fontWeight="700">i</text>
+        <line x1="68" y1="16" x2="232" y2="72" stroke="#38bdf8" strokeWidth="2.2" />
+        <text x="234" y="72" fill="#7dd3fc" fontSize="8.5" fontWeight="800">IS</text>
+        <line x1="120" y1="74" x2="226" y2="18" stroke="#34d399" strokeWidth="2.2" />
+        <text x="218" y="16" fill="#6ee7b7" fontSize="7.8" fontWeight="800">LM(P₀)</text>
+        <line x1="76" y1="74" x2="182" y2="18" stroke="#fb7185" strokeWidth="2.2" />
+        <text x="148" y="16" fill="#fda4af" fontSize="7.8" fontWeight="800">LM(P₁)</text>
+        <circle cx="176" cy="46" r="3.6" fill="#34d399" />
+        <circle cx="144" cy="36" r="3.6" fill="#fb7185" />
+        {/* Projektionen runter */}
+        <line x1="176" y1="46" x2="176" y2="156" stroke="#34d399" strokeWidth="1.1" strokeDasharray="3 3" />
+        <line x1="144" y1="36" x2="144" y2="156" stroke="#fb7185" strokeWidth="1.1" strokeDasharray="3 3" />
+        {/* Unten: AD (P über Y) */}
+        <line x1="34" y1="156" x2="256" y2="156" stroke="#94a3b8" strokeWidth="1.5" />
+        <line x1="34" y1="156" x2="34" y2="94" stroke="#94a3b8" strokeWidth="1.5" />
+        <text x="14" y="102" fill="#94a3b8" fontSize="9" fontWeight="700">P</text>
+        <text x="242" y="169" fill="#94a3b8" fontSize="9" fontWeight="700">Y</text>
+        <line x1="94" y1="98" x2="226" y2="150" stroke="#a78bfa" strokeWidth="2.6" />
+        <text x="228" y="150" fill="#c4b5fd" fontSize="9.5" fontWeight="800">AD</text>
+        <circle cx="176" cy="130" r="4" fill="#34d399" />
+        <circle cx="144" cy="117" r="4" fill="#fb7185" />
+        <text x="136" y="169" fill="#fda4af" fontSize="8.5" fontWeight="800">Y₁</text>
+        <text x="170" y="169" fill="#6ee7b7" fontSize="8.5" fontWeight="800">Y₀</text>
+      </svg>
+    ),
+    chain: [
+      'Ausgangspunkt: Preisniveau P₀ ergibt im oberen IS-LM-Diagramm LM(P₀) und Einkommen Y₀',
+      'Steigt das Preisniveau auf P₁ (> P₀), schrumpft die reale Geldmenge M/P ↓',
+      'Oben verschiebt sich LM nach links auf LM(P₁) → Zins i steigt → Investitionen I fallen → Y sinkt auf Y₁',
+      'Unten im P-Y-Diagramm verbindet man (Y₀, P₀) und (Y₁, P₁) → FALLENDE Gesamtnachfragekurve AD!',
+    ],
+    specialCases: [
+      'Verschiebung der AD-Kurve (bei gleichem P!): G ↑, T ↓ oder M ↑ schieben die gesamte AD-Kurve nach RECHTS!',
+      'Bewegung AUF AD (Preisänderung P) ≠ Verschiebung VON AD (Fiskal- oder Geldpolitik)!',
+    ],
+    formulas: [
+      'P ↑ → M/P ↓ → LM links → i ↑ → I ↓ → Y ↓',
+      'G ↑ / T ↓ / M ↑  ⇒  AD-Kurve nach rechts!',
+    ],
+  },
+  {
+    id: 'wp-keynes-gesamtsystem',
+    subject: 'WP',
+    badge: 'WP · Kap. 2 (Keynesianisches 4-Quadranten-Gesamtsystem)',
+    title: '4-Quadranten-Gesamtsystem: IS-LM ↔ AS-AD ↔ Y(N) ↔ Arbeitsmarkt',
+    accent: 'violet',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        {/* 4 vernetzte Quadranten */}
+        <rect x="12" y="12" width="122" height="72" rx="7" fill="rgba(56,189,248,0.10)" stroke="#38bdf8" strokeWidth="1.5" />
+        <text x="20" y="27" fill="#7dd3fc" fontSize="8.5" fontWeight="800">1. IS-LM (i über Y)</text>
+        <text x="20" y="42" fill="#e2e8f0" fontSize="7.4">G↑ / M↑ → IS / LM rechts</text>
+        <text x="20" y="55" fill="#fda4af" fontSize="7.4">P↑ → M/P↓ → LM leicht links</text>
+        <text x="20" y="70" fill="#6ee7b7" fontSize="7.5" fontWeight="700">→ Nachfrage Y &amp; Zins i</text>
+
+        <rect x="146" y="12" width="122" height="72" rx="7" fill="rgba(167,139,250,0.10)" stroke="#a78bfa" strokeWidth="1.5" />
+        <text x="154" y="27" fill="#c4b5fd" fontSize="8.5" fontWeight="800">2. AS-AD (P über Y)</text>
+        <text x="154" y="42" fill="#e2e8f0" fontSize="7.4">AD₀ → AD₁ (Nachfrage ↑)</text>
+        <text x="154" y="55" fill="#fde68a" fontSize="7.4">Kurzfr. (w̄ starr): Y↑ &amp; P↑</text>
+        <text x="154" y="70" fill="#fda4af" fontSize="7.5" fontWeight="700">Langfr. (Y*): nur P↑↑!</text>
+
+        <rect x="146" y="94" width="122" height="72" rx="7" fill="rgba(52,211,153,0.10)" stroke="#34d399" strokeWidth="1.5" />
+        <text x="154" y="109" fill="#6ee7b7" fontSize="8.5" fontWeight="800">3. Produktion Y(N, K̄)</text>
+        <text x="154" y="124" fill="#e2e8f0" fontSize="7.4">Höheres BIP Y braucht</text>
+        <text x="154" y="137" fill="#e2e8f0" fontSize="7.4">mehr Beschäftigung N!</text>
+        <text x="154" y="152" fill="#6ee7b7" fontSize="7.5" fontWeight="700">Y₀ → Y₂ ⇒ N₀ → N₂</text>
+
+        <rect x="12" y="94" width="122" height="72" rx="7" fill="rgba(251,191,36,0.10)" stroke="#fbbf24" strokeWidth="1.5" />
+        <text x="20" y="109" fill="#fde68a" fontSize="8.5" fontWeight="800">4. Arbeitsmarkt (w/p, N)</text>
+        <text x="20" y="124" fill="#e2e8f0" fontSize="7.4">Nominallohn w̄ kurzfr. fix!</text>
+        <text x="20" y="137" fill="#e2e8f0" fontSize="7.4">P ↑ → Reallohn w̄/P ↓</text>
+        <text x="20" y="152" fill="#6ee7b7" fontSize="7.5" fontWeight="700">→ Firmen stellen ein (AL ↓)!</text>
+      </svg>
+    ),
+    chain: [
+      'Quadrant 1 (IS-LM): Expansive Politik (G ↑ oder M ↑) schiebt IS oder LM nach rechts → Nachfrage steigt auf Y₁',
+      'Quadrant 2 (AS-AD): AD wandert nach rechts → Preise steigen (P₀ → P₁) → reale Geldmenge M/P ↓ bremst IS-LM leicht zurück auf Y₂',
+      'Quadrant 3 (Produktionsfunktion Y über N): Das höhere BIP Y₂ erfordert mehr Arbeitskräfte (N₀ → N₂)',
+      'Quadrant 4 (Arbeitsmarkt): Weil Nominallohn w̄ kurzfristig starr ist, senkt P ↑ den Reallohn w̄/P ↓ → unfreiwillige Arbeitslosigkeit sinkt!',
+    ],
+    specialCases: [
+      'Langfristige Neoklassische Synthese: Sobald Arbeitnehmer höhere Nominallöhne w fordern, steigt w/p zurück → Y fällt auf Y* (Fiskal: 100 % CO · Geld: Neutralität)!',
+      'Ruddies-Folie S. 192 Notation: Y₁ = Impuls bei konstantem P₀ (reines IS-LM) · Y₂ = echtes Kurzfrist-Ergebnis nach Preisanstieg P₁ (kleiner als Y₁)!',
+    ],
+    formulas: [
+      'Kurzfrist: G↑/M↑ → P↑ → w̄/P↓ → N↑ → Y₂ > Y₀',
+      'Rückkopplung: P↑ → M/P↓ → LM links → Y₂ < Y₁',
+      'Langfrist: w steigt mit P → Y zurück auf Y*',
+    ],
+  },
+  {
     id: 'wp-islm',
     subject: 'WP',
     badge: 'WP · Kap. 2–3 (Güter- & Geldmarkt)',
@@ -611,6 +967,109 @@ const GRAPH_CARDS = [
       'Obergrenze SRF = HRS + 25 BP',
       'Untergrenze EF = HRS − 15 BP (ab 09/2024)',
       'EF ≤ €STR ≤ SRF (Zinskorridor)',
+    ],
+  },
+  {
+    id: 'wp-geldschoepfung',
+    subject: 'WP',
+    badge: 'WP · Kap. 3.2 (Instrumente · Geldschöpfung & Multiplikator)',
+    title: 'Zentralbankgeldschöpfung, Aktive/Passive Giralgeldschöpfung & Multiplikator',
+    accent: 'emerald',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        {/* Oben: EZB schafft ZBG */}
+        <rect x="14" y="10" width="252" height="36" rx="7" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.5" />
+        <text x="24" y="25" fill="#7dd3fc" fontSize="8.8" fontWeight="800">1. EZB (Zentralbank) → schafft Zentralbankgeld (ZBG)</text>
+        <text x="24" y="39" fill="#e2e8f0" fontSize="7.6">Wertpapierkauf / Tender-Kredit an GB → Bargeld + Bankreserven (r = 1 %)</text>
+
+        {/* Pfeil nach unten */}
+        <line x1="140" y1="46" x2="140" y2="58" stroke="#fbbf24" strokeWidth="2" />
+
+        {/* Mitte: Geschäftsbank (GB) Bilanz: Aktiv vs. Passiv */}
+        <rect x="14" y="58" width="122" height="60" rx="7" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.5" />
+        <text x="22" y="73" fill="#6ee7b7" fontSize="8.3" fontWeight="800">Aktive Giralgeldsch.</text>
+        <text x="22" y="86" fill="#e2e8f0" fontSize="7.4">GB vergibt Kredit →</text>
+        <text x="22" y="98" fill="#e2e8f0" fontSize="7.4">Forderung (+) &amp; Giro (+)</text>
+        <text x="22" y="111" fill="#6ee7b7" fontSize="7.5" fontWeight="800">⇒ NEUES Buchgeld (M1↑)</text>
+
+        <rect x="144" y="58" width="122" height="60" rx="7" fill="rgba(251,191,36,0.10)" stroke="#fbbf24" strokeWidth="1.5" />
+        <text x="152" y="73" fill="#fde68a" fontSize="8.3" fontWeight="800">Passive Giralgeldsch.</text>
+        <text x="152" y="86" fill="#e2e8f0" fontSize="7.4">Kunde zahlt bar ein →</text>
+        <text x="152" y="98" fill="#e2e8f0" fontSize="7.4">Bargeld → Buchgeld</text>
+        <text x="152" y="111" fill="#fde68a" fontSize="7.5" fontWeight="800">⇒ M1 erst fix, aber ÜR↑!</text>
+
+        {/* Unten: Multiplikator-Formel */}
+        <rect x="14" y="126" width="252" height="40" rx="7" fill="rgba(167,139,250,0.14)" stroke="#a78bfa" strokeWidth="1.5" />
+        <text x="24" y="143" fill="#ffffff" fontSize="9.2" fontWeight="900">ΔM = m · ÜR   mit   m = 1 ÷ [ c + r · (1 − c) ]</text>
+        <text x="24" y="158" fill="#c4b5fd" fontSize="7.6">Beispiel S. 341: ÜR=1.500 €, r=25 %, c=1/3 → m = 2 → ΔM = 3.000 €</text>
+      </svg>
+    ),
+    chain: [
+      'Zentralbankgeldschöpfung: Nur die EZB schafft Zentralbankgeld (ZBG = Bargeld + Bankreserven bei der EZB)',
+      'Passive Giralgeldschöpfung: Bargeldeinzahlung bei einer Geschäftsbank (GB) erzeugt Überschussreserve (ÜR)',
+      'Aktive Giralgeldschöpfung: Kreditvergabe der GB verlängert ihre Bilanz (Forderung + Sichteinlage) → neues Buchgeld entsteht!',
+      'Grenzen der Geldschöpfung: Mindestreservepflicht (r = 1 %, 0 % Zins) & Bargeldquote (c) bestimmen den Multiplikator m = 1 ÷ [c + r·(1−c)]',
+    ],
+    specialCases: [
+      'Warum gab es nach 2008 trotz QE kaum Inflation? Banken ließen ÜR bei der EZB liegen statt Kredite zu vergeben → realer Multiplikator brach ein!',
+      'Steigen Bargeldquote c ODER Mindestreservesatz r, wird der Nenner größer → Geldschöpfungsmultiplikator m SINKT!',
+      'Mengentender (EZB setzt Zins fest, Repartierung bei Überzeichnung) vs. Zinstender (amerikanisch = eigener Zins vs. holländisch = einheitlicher Zins).',
+    ],
+    formulas: [
+      'm = 1 ÷ [c + r · (1 − c)]   |   ΔM = m · ÜR',
+      'M1 = Bargeld + Sichteinlagen (S. 309)',
+      'Langfristig: Inflation p ≈ m − y (M·V = P·Y)',
+    ],
+  },
+  {
+    id: 'wp-arbeitslosigkeit-typen',
+    subject: 'WP',
+    badge: 'WP · Kap. 3.3 (Arbeitsmarktpolitik & Strukturelle AL)',
+    title: '4 Arten der Arbeitslosigkeit (v. a. Strukturelle AL) & Politik-Mix',
+    accent: 'amber',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        <rect x="12" y="12" width="124" height="58" rx="7" fill="rgba(56,189,248,0.10)" stroke="#38bdf8" strokeWidth="1.4" />
+        <text x="20" y="28" fill="#7dd3fc" fontSize="8.5" fontWeight="800">1. Friktionell (Suche)</text>
+        <text x="20" y="42" fill="#e2e8f0" fontSize="7.4">Kurzer Jobwechsel</text>
+        <text x="20" y="56" fill="#6ee7b7" fontSize="7.4">→ Vermittlung / normal</text>
+
+        <rect x="144" y="12" width="124" height="58" rx="7" fill="rgba(52,211,153,0.10)" stroke="#34d399" strokeWidth="1.4" />
+        <text x="152" y="28" fill="#6ee7b7" fontSize="8.5" fontWeight="800">2. Saisonal (Wetter)</text>
+        <text x="152" y="42" fill="#e2e8f0" fontSize="7.4">Bau, Tourismus, Winter</text>
+        <text x="152" y="56" fill="#6ee7b7" fontSize="7.4">→ Saison-Kurzarbeit</text>
+
+        <rect x="12" y="78" width="124" height="62" rx="7" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" strokeWidth="1.5" />
+        <text x="20" y="94" fill="#fde68a" fontSize="8.5" fontWeight="800">3. Konjunkturell</text>
+        <text x="20" y="108" fill="#e2e8f0" fontSize="7.4">Rezession / Nachfrage ↓</text>
+        <text x="20" y="121" fill="#fde68a" fontSize="7.4" fontWeight="700">→ Fiskal- / Geldpolitik</text>
+        <text x="20" y="133" fill="#cbd5e1" fontSize="7.2">+ Kurzarbeitergeld</text>
+
+        <rect x="144" y="78" width="124" height="62" rx="7" fill="rgba(251,113,133,0.14)" stroke="#fb7185" strokeWidth="1.7" />
+        <text x="152" y="94" fill="#fda4af" fontSize="8.5" fontWeight="900">4. STRUKTURELL!</text>
+        <text x="152" y="108" fill="#ffe4e6" fontSize="7.4">Mismatch: Quali / Region</text>
+        <text x="152" y="121" fill="#fda4af" fontSize="7.4" fontWeight="700">✗ KEIN Konjunkturpaket!</text>
+        <text x="152" y="133" fill="#6ee7b7" fontSize="7.2" fontWeight="700">✓ Bildung, Umschulung!</text>
+
+        <rect x="12" y="146" width="256" height="22" rx="6" fill="rgba(167,139,250,0.12)" stroke="#a78bfa" strokeWidth="1.2" />
+        <text x="22" y="160" fill="#c4b5fd" fontSize="7.6" fontWeight="700">Ruddies: Ordnungspolitik &amp; Bildung statt Erhaltungssubventionen („Anmaßung von Wissen“)</text>
+      </svg>
+    ),
+    chain: [
+      'Ursache genau diagnostizieren: Nicht jede Arbeitslosigkeit hat denselben Grund — falsches Mittel schadet!',
+      'Konjunkturelle AL (Nachfragemangel): Kurzarbeit + stabilisierende Makropolitik',
+      'Strukturelle AL (Mismatch nach Qualifikation, Branche oder Region): Konjunkturprogramme verpuffen in Inflation!',
+      'Lösung bei struktureller AL: Aktive AMP (Weiterbildung, Umschulung, Mobilität), Bildungsreformen & flexible Arbeitsmärkte',
+    ],
+    specialCases: [
+      'Passive AMP (ALG I / Bürgergeld): Sichert Einkommen, aber zu hohe Lohnersatzraten senken den Suchanreiz (Reservationslohn ↑).',
+      'Insider-Outsider-Effekt: Hohe Tariflöhne schützen Beschäftigte (Insider), versperren Arbeitslosen (Outsidern) aber den Einstieg.',
+      'Erhaltungssubventionen (z. B. für schrumpfende Industrien): Laut Prof. Ruddies schädlich („Anmaßung von Wissen“ nach Hayek)!',
+    ],
+    formulas: [
+      'Natürliche AL (u*) ≈ Friktionell + Strukturell',
+      'Abh. AL-Quote = AL ÷ (Eᵃ + AL)  [immer höchste Quote!]',
+      'Aktive AMP (Qualifizierung) vs. Passive AMP (Lohnersatz)',
     ],
   },
   // ===================== IUF (Internationale Unternehmensführung) =====================

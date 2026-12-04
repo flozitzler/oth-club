@@ -51,12 +51,37 @@ export const GRAPH_GUIDES = {
   'wp-ezb-korridor': {
     why: 'Wichtige Vorlesungsgrafik (Kap. 3.2, aktualisiert auf das neue EZB-Rahmenwerk seit Sept. 2024!): Geschäftsbanken leihen sich am Interbankenmarkt täglich Zentralbankgeld (ZBG) zum Tagesgeldsatz €STR. Warum kann €STR niemals nach oben ausbrechen? Weil jede Bank sich notfalls unbegrenzt Geld bei der EZB zur Obergrenze SRF (HRS + 25 BP) holen kann → das Angebot A knickt dort waagerecht nach rechts ab! Und warum fällt €STR nie unter den Boden? Weil jede Bank überschüssiges Geld sicher zur Untergrenze EF (HRS − 15 BP) bei der EZB parken kann → die Nachfrage N knickt dort waagerecht nach rechts ab!',
     terms: [
-      { sym: 'ZBG', full: 'Zentralbankgeld (x-Achse)', desc: 'Menge an Liquidität, die Geschäftsbanken untereinander am Interbankenmarkt handeln.' },
-      { sym: '€STR', full: 'Euro Short-Term Rate (y-Achse: Tagesgeldsatz)', desc: 'Tatsächlicher Marktzinssatz für Übernachtkredite zwischen Banken — bleibt sicher im Korridor gefangen!' },
-      { sym: 'SRF', full: 'Spitzenrefinanzierungsfazilität (Obergrenze = HRS + 25 BP)', desc: 'Maximalzins: Hier knickt das Geldangebot A waagerecht nach rechts ab (keine Bank zahlt mehr!).' },
-      { sym: 'HRS', full: 'Hauptrefinanzierungssatz (Mitte)', desc: 'Klassischer Leitzins für wöchentliche Offenmarktgeschäfte (Tender) der EZB.' },
+      { sym: 'ZBG', full: 'Zentralbankgeld (x-Achse: Geldmenge zwischen Banken & EZB)', desc: 'Bargeld + Guthaben der Geschäftsbanken (GB) bei der EZB (Mindestreserve + Überschussreserve). Nur die EZB kann ZBG schaffen!' },
+      { sym: 'GB', full: 'Geschäftsbanken (z. B. Sparkasse, Deutsche Bank)', desc: 'Leihen sich untereinander ZBG am Interbankenmarkt (zum Geldmarktsatz €STR) und schaffen per Kreditvergabe Buchgeld (Giralgeld) für Kunden!' },
+      { sym: '€STR', full: 'Geldmarktsatz / Euro Short-Term Rate (y-Achse)', desc: 'Tagesgeldsatz, zu dem sich Geschäftsbanken (GB) über Nacht ZBG leihen — bleibt immer im Korridor [EF ; SRF] gefangen!' },
+      { sym: 'SRF', full: 'Spitzenrefinanzierungsfazilität (Obergrenze = HRS + 25 BP)', desc: 'Maximalzins: Hier knickt das Geldangebot A waagerecht nach rechts ab (keine GB zahlt mehr!).' },
+      { sym: 'HRS', full: 'Hauptrefinanzierungssatz (Mitte · Wochentender)', desc: 'Klassischer Leitzins für wöchentliche Offenmarktgeschäfte (Mengen- oder Zinstender) der EZB.' },
       { sym: 'EF', full: 'Einlagefazilität (Untergrenze = HRS − 15 BP ab Sept. 2024)', desc: 'Mindestzins: Hier knickt die Nachfrage N waagerecht nach rechts ab — im Überschussliquiditäts-Regime der faktische Leitzins!' },
-      { sym: 'BP', full: 'Basispunkte (100 BP = 1,00 Prozentpunkt)', desc: '+25 BP = +0,25 Prozentpunkte über HRS · −15 BP = −0,15 Prozentpunkte unter HRS (asymmetrischer Korridor seit 09/2024!).' },
+      { sym: 'p = m − y', full: 'Langfristige Geldmengen-Inflations-Regel (aus M·V = P·Y)', desc: 'Wächst die Geldmenge (m) schneller als das reale BIP (y), entsteht langfristig Inflation (p ≈ m − y)!' },
+    ],
+  },
+  'wp-geldschoepfung': {
+    why: 'Wie entsteht eigentlich Geld — und warum gibt es ZWEI völlig verschiedene Geldarten? (1) ZENTRALBANKGELDSCHÖPFUNG: Nur die EZB erschafft echtes Zentralbankgeld (ZBG = Bargeld + Bankguthaben bei der EZB), z. B. wenn sie Wertpapiere/Devisen kauft oder Kredite (Tender) an Geschäftsbanken (GB) vergibt. (2) GIRALGELDSCHÖPFUNG durch Geschäftsbanken: Zahlt ein Kunde Bargeld auf sein Konto ein, ist das nur PASSIVE Giralgeldschöpfung (Bargeld wird Buchgeld — M1 ändert sich noch nicht!). Vergibt die Bank aber einen Kredit, schreibt sie das Geld per Mausklick auf dein Girokonto = AKTIVE Giralgeldschöpfung (Bilanzverlängerung: neues Buchgeld entsteht!). Wie viel Buchgeld insgesamt entstehen kann, begrenzen Mindestreserve (r) und Bargeldabfluss (c) über den Geldschöpfungsmultiplikator m = 1 ÷ [c + r·(1−c)]!',
+    terms: [
+      { sym: 'ZBG', full: 'Zentralbankgeld (Geldbasis B = Bargeld + Bankreserven)', desc: 'Wird ausschließlich von der Zentralbank (EZB) geschaffen. Geschäftsbanken (GB) brauchen ZBG für Bargeldauszahlungen & Mindestreserve.' },
+      { sym: 'Aktive Giralgeldsch.', full: 'Kreditvergabe durch Geschäftsbank (Bilanzverlängerung)', desc: 'Bank vergibt 1.000 € Kredit → Aktiva: Forderung +1.000 €, Passiva: Sichteinlage +1.000 € → echtes NEUES Buchgeld (M1 steigt!).' },
+      { sym: 'Passive Giralgeldsch.', full: 'Bargeldeinzahlung eines Kunden bei der Geschäftsbank', desc: 'Kunde zahlt 1.000 € bar ein → Kasse +1.000 €, Sichteinlage +1.000 € → M1 bleibt zuerst gleich, aber die Bank hat neue Überschussreserve ÜR!' },
+      { sym: 'Mindestreserve (r)', full: 'Mindestreservepflicht (EZB: r = 1 %, unverzinst 0 %)', desc: 'Anteil r der Kundeneinlagen, den jede Geschäftsbank als Pflichtguthaben bei der EZB einfrieren muss → bremst die Geldschöpfung.' },
+      { sym: 'Bargeldquote (c)', full: 'Anteil des Geldes, den Kunden bar abheben', desc: 'Je mehr Kunden bar abheben (höheres c), desto weniger ZBG bleibt bei den Banken → Multiplikator m sinkt!' },
+      { sym: 'ÜR & Multiplikator m', full: 'Überschussreserve & m = 1 ÷ [c + r · (1 − c)]', desc: 'Maximale Geldmengenausweitung ΔM = m × ÜR! Original-Folie S. 341: ÜR=1.500 €, r=25 %, c=1/3 → m = 2 → ΔM = 3.000 €!' },
+      { sym: 'M1 / M2 / M3', full: 'Geldmengenaggregate im Eurosystem (S. 309)', desc: 'M1 = Bargeld + Sichteinlagen · M2 = M1 + Spar (≤3M) & Termin (≤2J) · M3 = M2 + kurzfr. Bankschuldverschreibungen.' },
+    ],
+  },
+  'wp-arbeitslosigkeit-typen': {
+    why: 'Warum gibt es trotz offener Stellen Millionen Arbeitslose — und warum hilft ein Konjunkturpaket NICHT bei jeder Arbeitslosigkeit? Prof. Ruddies unterscheidet 4 Arten von Arbeitslosigkeit: (1) Friktionell (kurze Suchzeit beim Jobwechsel), (2) Saisonal (Winter auf dem Bau), (3) Konjunkturell (Rezession, zu wenig Nachfrage → hier hilft Fiskal-/Geldpolitik!) und (4) STRUKTURELLE ARBEITSLOSIGKEIT (Mismatch!): Die Qualifikationen, Berufe oder Regionen der Arbeitslosen passen nicht zu den offenen Stellen (z. B. Strukturwandel Kohle/Verbrenner → IT/Pflege!). Ein Konjunkturpaket löst keinen Mismatch — hier braucht es Qualifizierung, Bildung, Mobilität, flexible Löhne und Ordnungspolitik statt teurer Erhaltungssubventionen!',
+    terms: [
+      { sym: 'Strukturelle AL', full: 'Mismatch-Arbeitslosigkeit (Qualifikation, Branche, Region)', desc: 'Dauerhafte Arbeitslosigkeit durch Strukturwandel (Digitalisierung, Klimawandel, Globalisierung): offene Stellen und Bewerber passen nicht zusammen!' },
+      { sym: 'Konjunkturelle AL', full: 'Nachfragebedingte Arbeitslosigkeit (Rezession)', desc: 'Entsteht im Abschwung, weil Firmen zu wenig Aufträge haben → kann durch Stabilisierungspolitik (Fiskal/Geld) bekämpft werden.' },
+      { sym: 'Friktionelle AL', full: 'Such- / Fluktuationsarbeitslosigkeit', desc: 'Kurzfristige Lücke zwischen zwei Jobs (völlig normal, Teil der natürlichen Arbeitslosigkeit u*).' },
+      { sym: 'Saisonale AL', full: 'Jahreszeit- / wetterbedingte Arbeitslosigkeit', desc: 'Regelmäßige Schwankungen im Jahresverlauf (Bau, Tourismus, Landwirtschaft).' },
+      { sym: 'Aktive vs. Passive AMP', full: 'Aktive vs. Passive Arbeitsmarktpolitik', desc: 'Passiv = Lohnersatz (ALG I, Bürgergeld → sichert Existenz, senkt aber Suchanreiz bei zu hohem Niveau). Aktiv = Weiterbildung, Vermittlung, Kurzarbeit.' },
+      { sym: 'Insider-Outsider', full: 'Insider-Outsider-Theorie (Tariflöhne)', desc: 'Arbeitsplatzbesitzer (Insider) verhandeln hohe Tariflöhne & starken Kündigungsschutz → erschwert Arbeitslosen (Outsidern) den Wiedereinstieg!' },
+      { sym: 'Anmaßung v. Wissen', full: 'Hayek-Argument gegen Erhaltungssubventionen (Ruddies)', desc: 'Staat weiß nicht besser als der Markt, welche Branchen überleben sollten — Erhaltungssubventionen bremsen Strukturwandel und belasten starke Branchen!' },
     ],
   },
   'wp-phillips': {
@@ -102,6 +127,74 @@ export const GRAPH_GUIDES = {
       { sym: 'S(i) = I(i)', full: 'Kapitalmarktgleichgewicht (Sparen = Investieren)', desc: 'Der flexible Realzins i* sorgt dafür, dass jeder gesparte Euro sofort in Investitionen fließt → keine Nachfragelücke (Say’sches Theorem!).' },
       { sym: 'M·V = P·Y*', full: 'Quantitätsgleichung (Irving Fisher)', desc: 'Da Y* real feststeht und die Umlaufgeschwindigkeit V stabil ist, führt mehr Geldmenge M proportional NUR zu höherem Preisniveau P (Inflation)!' },
       { sym: 'K̄', full: 'Konstanter Kapitalstock (Maschinen/Anlagen)', desc: 'Der Querstrich über K bedeutet: kurzfristig fest gegebener Maschinenbestand, nur die Arbeitsmenge N variiert.' },
+    ],
+  },
+  'wp-ea-45': {
+    why: 'Das Einnahmen-Ausgaben-Modell (Keynesianisches Kreuz mit 45°-Linie) ist der allererste Baustein des Keynesianismus — noch bei konstantem Zins! Auf der 45°-Linie gilt immer Produktion Y = Nachfrage Yᵈ (Gleichgewicht). Die rote Nachfragegerade Yᵈ = C_a + c·Y + I + G startet bei den autonomen Ausgaben (man muss essen, auch bei 0 € Einkommen!) und steigt flacher als 45° (weil die Konsumquote c < 1 ist — ein Teil jedes Euros wird gespart). Gibt der Staat ΔG mehr aus, rutscht Yᵈ parallel nach oben: Weil die Handwerker das Geld wieder ausgeben, steigt das Gesamt-BIP um ein VIELFACHES (Multiplikator 1 ÷ (1 − c))! Und beim Haavelmo-Theorem (ΔG = ΔT, also durch Steuern finanziert) steigt das BIP trotzdem um exakt ΔY = ΔG!',
+    terms: [
+      { sym: '45°-Linie', full: 'Gleichgewichtsbedingung Y = Yᵈ', desc: 'Alle Punkte, bei denen exakt so viel produziert (Y) wie nachgefragt (Yᵈ) wird — nur im Schnittpunkt mit Yᵈ herrscht Gütermarktgleichgewicht!' },
+      { sym: 'Yᵈ', full: 'Gesamtwirtschaftliche Güternachfrage = C_a + c·Y + I + G', desc: 'Summe aus privatem Konsum (C_a + c·Y), Investitionen (I) und Staatsausgaben (G).' },
+      { sym: 'C_a', full: 'Autonomer Konsum (Achsenabschnitt)', desc: 'Mindestkonsum, der unabhängig vom Einkommen Y immer anfällt (z. B. Grundbedarf aus Ersparnissen).' },
+      { sym: 'c', full: 'Marginale Konsumquote (0 < c < 1)', desc: 'Anteil eines zusätzlich verdienten Euros, der verkonsumiert wird (z. B. c = 0,8 → 80 Cent Konsum, 20 Cent Sparen s = 1 − c). Bestimmt die Steigung von Yᵈ!' },
+      { sym: 'ΔY = [1/(1−c)]·ΔG', full: 'Staatsausgaben-Multiplikator', desc: 'Bei c = 0,8 ist der Multiplikator 1 ÷ 0,2 = 5! Jeder 1 € Staatsausgabe erzeugt 5 € BIP (ohne Zins-Crowding-Out).' },
+      { sym: 'ΔY = ΔG', full: 'Haavelmo-Theorem (steuerfinanzierter Multiplikator = 1)', desc: 'Finanziert der Staat ΔG komplett über höhere Steuern ΔT = ΔG, steigt Y trotzdem um exakt ΔY = ΔG (weil der Staat 100 % ausgibt, Private aber einen Teil s gespart hätten!).' },
+    ],
+  },
+  'wp-is-ableitung': {
+    why: 'Woher kommt überhaupt die fallende IS-Kurve? Genau aus diesem 2-stufigen Zusammenhang zwischen Sparen S(Y) und Investieren I(i)! Oben siehst du den Gütermarkt im Gleichgewicht I(i) = S(Y): Wenn der Zins von i₀ auf i₁ SINKT, werden Kredite billiger → Firmen investieren mehr → die waagerechte Investitionslinie I springt hoch von I(i₀) auf I(i₁)! Damit am Ende wieder genau so viel gespart wie investiert wird, muss das Einkommen steigen (von Y₀ auf Y₁). Überträgst du beide Paare (Y₀, i₀) und (Y₁, i₁) ins untere Diagramm (i über Y), entsteht automatisch die FALLENDE IS-Kurve!',
+    terms: [
+      { sym: 'S(Y)', full: 'Sparfunktion (steigend mit Einkommen Y)', desc: 'Je mehr Einkommen Y die Haushalte verdienen, desto mehr sparen sie: S = −C_a + s · Y (mit Sparquote s = 1 − c).' },
+      { sym: 'I(i)', full: 'Investitionsfunktion (fällt bei steigendem Zins i)', desc: 'Sinkt der Zins von i₀ auf i₁, lohnen sich mehr Maschinen/Bauten → I(i₁) liegt höher als I(i₀).' },
+      { sym: 'I = S', full: 'Gütermarktgleichgewicht (Investieren = Sparen)', desc: 'Jeder Schnittpunkt von I(i) und S(Y) oben liefert exakt EINEN Punkt auf der IS-Kurve unten!' },
+      { sym: 'IS-Kurve', full: 'Alle Gleichgewichts-Kombinationen (Y, i) am Gütermarkt', desc: 'Fällt von links oben nach rechts unten: Niedriger Zins i → hohe Investitionen I → hohes Einkommen Y!' },
+    ],
+  },
+  'wp-lm-ableitung': {
+    why: 'Und woher kommt die steigende LM-Kurve — und warum verschiebt sie sich bei Geldpolitik? Links siehst du den Geldmarkt: Steigt das Einkommen von Y₀ auf Y₁, brauchen alle mehr Geld zum Einkaufen (Transaktionskasse!) → die Geldnachfrage L(Y, i) wandert nach rechts! Bei fester realer Geldmenge M/P wird Geld knapp → der Zins steigt von i₀ auf i₁ → rechts entsteht die STEIGENDE LM-Kurve! Wenn die EZB dagegen die Geldmenge ERHÖHT (M ↑), gibt es mehr Geld für jeden Zins → die gesamte LM-Kurve verschiebt sich nach RECHTS/UNTEN (Zins sinkt!). Bei GeldmengenSENKUNG (M ↓) wandert LM nach LINKS/OBEN (Zins steigt!).',
+    terms: [
+      { sym: 'M/P', full: 'Reales Geldangebot (senkrecht, von EZB gesteuert)', desc: 'Nominale Geldmenge M geteilt durch Preisniveau P. M ↑ schiebt M/P nach rechts → LM nach rechts/unten!' },
+      { sym: 'L(Y, i)', full: 'Reale Geldnachfrage (Transaktions- + Spekulationskasse)', desc: 'Steigt mit Einkommen Y (mehr Einkäufe → L nach rechts) und fällt mit Zins i (bei hohen Zinsen legt man lieber an).' },
+      { sym: 'LM rechts (M ↑)', full: 'Expansive Geldpolitik', desc: 'Mehr Geldmenge M ↑ verschiebt LM nach rechts/unten → Zins i sinkt, Investitionen & BIP Y steigen!' },
+      { sym: 'LM links (M ↓)', full: 'Restriktive Geldpolitik (oder P ↑)', desc: 'Weniger Geld M ↓ (oder höhere Preise P ↑ → M/P ↓!) verschiebt LM nach links/oben → Zins i steigt, BIP Y sinkt!' },
+    ],
+  },
+  'wp-islm-quadranten': {
+    why: 'Ein absoluter Klausur-Klassiker bei Prof. Ruddies (Punkte A, B, C, D um Gleichgewicht E): Nur direkt im Schnittpunkt E sind Gütermarkt (I = S) UND Geldmarkt (L = M/P) im Gleichgewicht! In den 4 Quadranten drumherum prüfst du IMMER zwei einfache Fragen: (1) Liegt der Punkt ÜBER/RECHTS der IS-Kurve → Zins/BIP zu hoch → Güterangebotsüberschuss (I < S) → Y fällt (Pfeil links); UNTER/LINKS der IS → Güternachfrageüberschuss (I > S) → Y steigt (Pfeil rechts)! (2) Liegt der Punkt ÜBER/LINKS der LM-Kurve → Zins zu hoch → Geldangebotsüberschuss (L < M/P) → Zins i fällt (Pfeil runter); UNTER/RECHTS der LM → Geldnachfrageüberschuss (L > M/P) → Zins i steigt (Pfeil hoch)!',
+    terms: [
+      { sym: 'E', full: 'Simultanes Gleichgewicht (I = S und L = M/P)', desc: 'Der einzige Punkt, an dem Güter- und Geldmarkt gleichzeitig geräumt sind — keine Anpassungskräfte mehr.' },
+      { sym: 'Quadrant A (oben)', full: 'Über IS & über LM: I < S (Güter-ÜA) & L < M/P (Geld-ÜA)', desc: 'Überangebot auf beiden Märkten → Firmen drosseln Produktion (Y ↓, links) UND Zins sinkt (i ↓, runter)!' },
+      { sym: 'Quadrant B (rechts)', full: 'Über IS & unter LM: I < S (Güter-ÜA) & L > M/P (Geld-ÜN)', desc: 'Güter bleiben liegen (Y ↓, links) UND Geld ist knapp → Zins steigt (i ↑, hoch)!' },
+      { sym: 'Quadrant C (unten)', full: 'Unter IS & unter LM: I > S (Güter-ÜN) & L > M/P (Geld-ÜN)', desc: 'Übernachfrage auf beiden Märkten → Firmen produzieren mehr (Y ↑, rechts) UND Zins steigt (i ↑, hoch)!' },
+      { sym: 'Quadrant D (links)', full: 'Unter IS & über LM: I > S (Güter-ÜN) & L < M/P (Geld-ÜA)', desc: 'Lager leeren sich (Y ↑, rechts) UND zu viel Geld am Markt → Zins sinkt (i ↓, runter)!' },
+    ],
+  },
+  'wp-islm-politik-alle': {
+    why: 'Alle 4 Politik-Richtungen + der klassische Extremfall (senkrechte LM!) auf einen Blick: Fiskalpolitik bewegt IMMER die IS-Kurve (G ↑ / T ↓ = expansiv nach rechts → Y ↑, i ↑; G ↓ / T ↑ = restriktiv nach links → Y ↓, i ↓). Geldpolitik bewegt IMMER die LM-Kurve (M ↑ = expansiv nach rechts → Y ↑, i ↓; M ↓ = restriktiv nach links → Y ↓, i ↑). Und im KLASSISCHEN BEREICH (LM verläuft ganz rechts senkrecht, weil niemand mehr Geld hortet) führt expansive Fiskalpolitik (IS₀ → IS₁) zu 100 % VOLLSTÄNDIGEM CROWDING-OUT: Nur der Zins schießt hoch (i₀ → i₁), das BIP Y bleibt exakt auf der Stelle stehen!',
+    terms: [
+      { sym: 'Exp. Fiskal (G↑/T↓)', full: 'Expansive Fiskalpolitik → IS nach rechts', desc: 'Staat gibt mehr aus oder senkt Steuern → Y ↑ und i ↑ (teilweises Crowding-Out im Normalbereich).' },
+      { sym: 'Restr. Fiskal (G↓/T↑)', full: 'Restriktive Fiskalpolitik → IS nach links', desc: 'Staat spart oder erhöht Steuern → Y ↓ und i ↓ (z. B. zur Inflationsbekämpfung im Boom; Crowding-In!).' },
+      { sym: 'Exp. Geld (M↑)', full: 'Expansive Geldpolitik → LM nach rechts/unten', desc: 'EZB erhöht Geldmenge → i ↓ → Investitionen I ↑ → Y ↑!' },
+      { sym: 'Restr. Geld (M↓)', full: 'Restriktive Geldpolitik → LM nach links/oben', desc: 'EZB verknappt Geldmenge → i ↑ → Investitionen I ↓ → Y ↓!' },
+      { sym: 'Senkrechte LM', full: 'Klassischer Bereich (100 % Crowding-Out bei Fiskalpolitik!)', desc: 'Steht LM senkrecht, verdrängt IS₀ → IS₁ exakt 100 % private Investitionen (Y fix, nur i ↑↑!). Geldpolitik (LM rechts) wirkt hier dagegen MAXIMAL!' },
+    ],
+  },
+  'wp-ad-herleitung': {
+    why: 'Warum fällt die Gesamtnachfragekurve AD im Preis-BIP-Diagramm? Genau das zeigt diese 2-stufige Herleitung aus IS-LM! Oben ist IS-LM (i über Y), direkt darunter AD (P über Y). Steigt das Preisniveau von P₀ auf P₁, kannst du dir für dieselbe Geldmenge M real weniger kaufen → die reale Geldmenge M/P SINKT! Das wirkt exakt wie eine Geldmengenverknappung: Oben rutscht LM nach links von LM(P₀) auf LM(P₁) → der Zins steigt (i₀ → i₁) → Firmen investieren weniger → das BIP schrumpft von Y₀ auf Y₁! Verbindest du unten (Y₀, P₀) und (Y₁, P₁), entsteht die fallende AD-Kurve!',
+    terms: [
+      { sym: 'P₀ → P₁', full: 'Anstieg des Preisniveaus', desc: 'Höhere Preise entwerten die reale Geldmenge M/P (Keynes-Zinseffekt).' },
+      { sym: 'M/P ↓', full: 'Sinkende reale Geldmenge', desc: 'Führt im oberen IS-LM-Diagramm zu einer Linksverschiebung von LM(P₀) auf LM(P₁)!' },
+      { sym: 'i₀ → i₁', full: 'Zinsanstieg (Keynes-Effekt)', desc: 'Höherer Zins bremst private Investitionen I → Gesamtnachfrage Y fällt von Y₀ auf Y₁.' },
+      { sym: 'AD-Kurve', full: 'Aggregate Demand (P über Y)', desc: 'Verbindet alle Preis-Einkommens-Kombinationen aus IS-LM. Fiskal- (G↑) oder Geldpolitik (M↑) verschiebt die GANZE AD-Kurve nach rechts!' },
+    ],
+  },
+  'wp-keynes-gesamtsystem': {
+    why: 'Das sind die großen 4-Quadranten-Koordinatensysteme im Keynesianismus — und sie sind viel logischer als sie aussehen, wenn du sie im Uhrzeigersinn liest! Start (1) IS-LM (oben links): Fiskal- oder Geldpolitik (G↑/M↑) verschiebt IS/LM → Nachfrage Y steigt. (2) AS-AD (oben rechts): AD wandert nach rechts → bei kurzfristig starren Löhnen w̄ steigen Y UND P (über Rückkopplung M/P ↓ wandert LM leicht zurück!). (3) Produktionsfunktion Y(N) (unten rechts): Zeigt, wie viele Beschäftigte N für das neue BIP Y nötig sind! (4) Arbeitsmarkt (unten links): Durch steigende Preise P sinkt der Reallohn w̄/P → Firmen fragen mehr Arbeit N nach, die unfreiwillige Arbeitslosigkeit sinkt!',
+    terms: [
+      { sym: 'Q1: IS-LM', full: 'Güter- & Geldmarkt (i über Y)', desc: 'Startpunkt für Fiskal- (IS) und Geldpolitik (LM). Preisänderungen P wirken über M/P auf LM zurück!' },
+      { sym: 'Q2: AS-AD', full: 'Gesamtangebot & Gesamtnachfrage (P über Y)', desc: 'Bestimmt gemeinsam Preisniveau P und reales BIP Y (kurzfristig AS steigend bei starrem Lohn w̄; langfristig senkrecht bei Y*!).' },
+      { sym: 'Q3: Y(N, K̄)', full: 'Produktionsfunktion (Y über N)', desc: 'Übersetzt das reale BIP Y direkt in die dafür benötigte Beschäftigung N.' },
+      { sym: 'Q4: Arbeitsmarkt', full: 'Reallohn w/p über Beschäftigung N', desc: 'Bei Keynes ist der Nominallohn w̄ nach unten starr → erst steigendes P senkt den Reallohn w̄/P und baut Unterbeschäftigung ab!' },
+      { sym: 'Rückkopplung M/P', full: 'Preisrückkopplung aus AS-AD zurück in IS-LM', desc: 'Weil P steigt, sinkt M/P → LM verschiebt sich etwas nach links zurück (deshalb ist Y₂ im AS-AD kleiner als Y₁ im reinen IS-LM!).' },
     ],
   },
   'wp-islm': {

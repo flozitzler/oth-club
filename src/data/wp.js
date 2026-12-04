@@ -734,14 +734,27 @@ export const wpSubject = {
           caption: 'Nach 2008 gab es kaum Inflation, weil Banken Liquidität bei der EZB parkten (Multiplikator sank!).'
         },
         {
+          badge: 'Kapitel 3.2 (Geldschöpfung)',
+          title: 'Zentralbank-, Aktive/Passive Giralgeldschöpfung & Multiplikator',
+          bullets: [
+            'Zentralbankgeldschöpfung: Nur die EZB schafft Zentralbankgeld (ZBG = Bargeld + Bankreserven bei der EZB) durch Wertpapierkäufe & Tender-Kredite an Geschäftsbanken (GB).',
+            'Passive Giralgeldschöpfung: Kunde zahlt Bargeld auf Girokonto ein → Bargeld wird Buchgeld (M1 erst unverändert, aber Bank erhält neue Überschussreserve ÜR!).',
+            'Aktive Giralgeldschöpfung: GB vergibt Kredit → Bilanzverlängerung (Forderung an Kunden + Sichteinlage auf Girokonto) → echtes NEUES Buchgeld (M1 steigt!).',
+            'Mindestreservepflicht (r = 1 %, seit 09/2023 unverzinst 0 %) & Bargeldquote (c) begrenzen die Schöpfung: m = 1 ÷ [c + r · (1 − c)] · ΔM = m · ÜR (S. 341: ÜR=1.500, r=25 %, c=1/3 → m=2 → ΔM=3.000 €)!'
+          ],
+          highlight: 'Merksatz: Höhere Bargeldquote c ODER höhere Mindestreserve r verkleinern den Geldschöpfungsmultiplikator m!',
+          caption: 'Auch komplett visuell erklärt im Graphen-Masterblatt unter „Zentralbank- & Giralgeldschöpfung“!'
+        },
+        {
           badge: 'Kapitel 3.3',
-          title: 'Tender & Arbeitsmarktpolitik',
+          title: 'Tender, 4 Arten der Arbeitslosigkeit (Strukturelle AL!) & AMP',
           bullets: [
             'Geldmengenaggregate (S. 309): M1 = Bargeld + Sichteinlagen · M2 = M1 + Spar (≤3M) & Termin (≤2J) · M3 = M2 + kurzfr. Bankschuldverschreibungen',
-            'Haupttender (wöchentlich, 1 Woche) vs. Basistender (monatlich, 3 Monate): Mengentender (EZB setzt Zins, Repartierung) vs. Zinstender (Banken bieten Zins + Menge)',
-            'Mindestreserve: 1 % Satz (seit Sept. 2023 mit 0 % verzinst) · Arbeitsmarkt: Rahmenbedingungen (Bildung, Deregulierung) statt Erhaltungssubventionen oder Zöllen!'
+            'Haupttender (wöchentlich, 1 Woche) vs. Basistender (monatlich, 3 Monate): Mengentender (EZB setzt Zins, Repartierung) vs. Zinstender (amerikanisch vs. holländisch)',
+            '4 Arten der Arbeitslosigkeit: Friktionell (Jobwechsel) · Saisonal (Wetter) · Konjunkturell (Rezession → Makropolitik) · STRUKTURELL (Mismatch Qualifikation/Region/Branche → KEIN Konjunkturpaket, sondern Bildung, Umschulung, Mobilität!)',
+            'Aktive AMP (Weiterbildung, Vermittlung) vs. Passive AMP (Lohnersatz) · Insider-Outsider-Effekt · Ordnungspolitik statt Erhaltungssubventionen („Anmaßung von Wissen“ nach Hayek)!'
           ],
-          highlight: 'Keine gezielte Struktur-/Industriepolitik („Anmaßung von Wissen“)!',
+          highlight: 'Klausur-Klassiker: Strukturelle Arbeitslosigkeit (Mismatch) lässt sich NICHT durch Konjunkturpakete lösen!',
           caption: 'Erhaltungssubventionen für schrumpfende Branchen schaden florierenden Branchen und erhöhen langfristig die AL.'
         }
       ],
@@ -839,6 +852,32 @@ export const wpSubject = {
           ],
           answer: 1,
           explanation: 'Ordnungspolitische Kernlinie: Statt Strukturwandel durch Erhaltungssubventionen zu bremsen („Anmaßung von Wissen“), sollte der Staat Rahmenbedingungen verbessern (Bildung, Infrastruktur, flexible Arbeitsmärkte).'
+        },
+        {
+          id: 'wp-6-q8',
+          type: 'mc',
+          question: 'Worin liegt der Unterschied zwischen AKTIVER und PASSIVER Giralgeldschöpfung durch Geschäftsbanken (GB)?',
+          options: [
+            'Beide Begriffe beschreiben den Druck von Euro-Banknoten durch die EZB',
+            'Aktiv = GB vergibt einen Kredit (Bilanzverlängerung: Forderung + Sichteinlage → echtes NEUES Buchgeld, M1 steigt!); Passiv = Kunde zahlt Bargeld auf sein Konto ein (Umwandlung Bargeld → Buchgeld, M1 zunächst gleich, aber ÜR steigt)',
+            'Passiv erhöht M1 sofort; Aktiv senkt die Geldmenge',
+            'Geschäftsbanken können kein Giralgeld schöpfen, sondern nur die EZB'
+          ],
+          answer: 1,
+          explanation: 'Nur die EZB schafft Zentralbankgeld (ZBG), aber Geschäftsbanken schaffen per Kreditvergabe aktiv neues Buchgeld (Giralgeld) — begrenzt durch Mindestreserve r und Bargeldquote c!'
+        },
+        {
+          id: 'wp-6-q9',
+          type: 'mc',
+          question: 'Durch den Strukturwandel fehlen IT- und Pflegekräfte, während Beschäftigte aus schrumpfenden Branchen arbeitslos sind. Welche Art von Arbeitslosigkeit liegt vor und welche Maßnahme passt?',
+          options: [
+            'Konjunkturelle Arbeitslosigkeit → großes schuldenfinanziertes Konjunkturpaket',
+            'Saisonale Arbeitslosigkeit → Abwarten bis zum Sommer',
+            'Strukturelle Arbeitslosigkeit (Mismatch) → aktive Arbeitsmarktpolitik (Weiterbildung, Umschulung, Mobilität) & bessere Bildungs-/Rahmenbedingungen statt Erhaltungssubventionen',
+            'Friktionelle Arbeitslosigkeit → Erhöhung des Mindestreservesatzes'
+          ],
+          answer: 2,
+          explanation: 'Bei struktureller Arbeitslosigkeit (Mismatch zwischen Qualifikation/Region und offenen Stellen) verpuffen Konjunkturpakete in Inflation — hier helfen Bildung, Umschulung, Mobilität und flexible Arbeitsmärkte!'
         }
       ]
     }
