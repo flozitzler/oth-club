@@ -277,6 +277,64 @@ export const GRAPH_GUIDES = {
       { sym: 'AntOn / WINTEC', full: 'Value-Zweitmarken (Krones-Gastvortrag)', desc: 'Industrie-Vorbilder für „Grow into Value Segment“: Jungheinrich „AntOn“ (mit EP Equipment) & ENGEL „WINTEC“.' },
     ],
   },
+  'iuf-ansoff-erfahrung-mckinsey': {
+    why: 'Drei zentrale Werkzeuge aus Leffers Kap. 5.3 nebeneinander: (1) Die Ansoff-Matrix zeigt dir die 4 Wachstumswege nach Risiko (von Marktdurchdringung alt/alt bis zur riskanten Diversifikation neu/neu — Warnung LEGO 2004!). (2) Die 80-%-Erfahrungskurve zeigt, warum hoher Marktanteil billiger macht: Bei jeder Verdopplung der kumulierten Stückzahl fallen reale Stückkosten potenziell um 20 % (100 € → 80 € → 64 € → 51 € — aber nicht automatisch!). (3) Das 9-Felder-McKinsey-Portfolio erweitert die einfache BCG-Matrix auf mehrdimensionale Marktattraktivität × Wettbewerbsstärke (Original-Übung Bayer: Pharma, Crop Science, Consumer Health!).',
+    terms: [
+      { sym: 'Ansoff (4 Felder)', full: 'Marktdurchdringung · Marktentwicklung · Produktentwicklung · Diversifikation', desc: 'Netflix-Lösung (F. 34): Passwort-Ende = Durchdringung · Werbe-Abo/190 Länder = Marktentwicklung · Originals/Sport = Produktentwicklung · Handyspiele = Diversifikation!' },
+      { sym: '80-%-Kurve', full: 'Erfahrungskurve nach Henderson / BCG', desc: 'Jede Mengenverdopplung (1.000 → 2.000 → 4.000) senkt reale Stückkosten potenziell um 20 % durch Lern-, Skalen-, techn. Fortschritt & Rationalisierung.' },
+      { sym: 'McKinsey 9-Felder', full: 'Marktattraktivität × Wettbewerbsstärke (GE/McKinsey)', desc: '3 Zonen: Wachsen (rechts oben), Selektiv (Diagonale), Abschöpfen/Desinvestieren (links unten).' },
+      { sym: 'Bayer-Übung (F. 45)', full: 'Pharmaceuticals · Crop Science · Consumer Health', desc: 'Pharma = Wachsen/Selektiv (Pipeline vs. Patentklippe) · Crop Science = Selektiv/Halten (Marktführer vs. Glyphosat) · Consumer Health = Abschöpfen/Carve-out prüfen.' },
+    ],
+  },
+  'iuf-wertkette-vrio': {
+    why: 'Wo genau entsteht eigentlich ein dauerhafter Wettbewerbsvorteil? (1) Porters Wertkette zerlegt jede Firma in 5 primäre Aktivitäten (von Eingangslogistik bis Kundendienst) und 4 unterstützende Aktivitäten (Infrastruktur, HR, Technik, Beschaffung). Entscheidend ist „Fit“: Bei Ryanair zahlt JEDE Aktivität auf Kostenführerschaft ein (nur B737, 25 Min Boden, alles extra), bei Lufthansa auf Differenzierung! (2) Das VRIO-Modell (Barney) prüft danach in 5 Stufen, ob deine Ressource kopierbar ist — und warnt vor Stufe 4 (O = Nein → ungenutzter Vorteil wie Xerox PARC!).',
+    terms: [
+      { sym: 'Primäre Akt.', full: 'Eingangslogistik · Produktion · Ausgangslogistik · Marketing/Vertrieb · Kundendienst', desc: 'Die 5 direkt wertschöpfenden Stufen in Porters Wertkette (Pfeil von links nach rechts zur Gewinnspanne).' },
+      { sym: 'Unterstützende Akt.', full: 'Infrastruktur · Personalwirtschaft · Technologieentwicklung · Beschaffung', desc: 'Querschnittsfunktionen über der gesamten Wertkette — erzeugen z. B. Skaleneffekte im Einkauf (Ryanair B737-Großbestellung!).' },
+      { sym: 'Fit (Porter 1996)', full: 'Stimmiges Zusammenspiel aller Wertketten-Aktivitäten', desc: 'Ein Vorteil ist schwer kopierbar, wenn alle Aktivitäten sich gegenseitig verstärken (ZARA Hybrid vs. Shein extrem schnelle Kostenführerschaft!).' },
+      { sym: '5 VRIO-Stufen', full: 'Nachteil → Gleichheit → vorübergehend → UNGENUTZT (Xerox!) → dauerhaft', desc: 'V=Valuable, R=Rare, I=Inimitable, O=Organized. Fehlt O, entsteht nur ein ungenutzter Vorteil (Original-Fall Xerox Maus/GUI!).' },
+    ],
+  },
+  'prm-adkar-okr-burndown': {
+    why: 'Drei unverzichtbare Visualisierungen aus den PRM-Topics 4, 5, 8 & 9: (1) Beim Scrum Burndown Chart (Rest-Story-Points über Sprint-Tage) siehst du sofort, ob das Team schneller (unter der Ideallinie) oder langsamer (über der Ideallinie) ist. (2) Beim ADKAR Change-Balkendiagramm gibt es eine eiserne Klausur-Regel: Du greifst IMMER beim ERSTEN Wert ≤ 3 von links (Reihenfolge A→D→K→A→R) ein — niemals beim allerkleinsten Balken weiter rechts! (3) OKRs trennen qualitative Ziele (Objective OHNE Zahl) von messbaren Ergebnissen (Key Results MIT Zahl).',
+    terms: [
+      { sym: 'Burndown Chart', full: 'Restarbeit (Story Points) über Sprint-Tage', desc: 'Praxis-Tool (KEIN offizielles Scrum-Artefakt!). Kurve ÜBER Ideallinie = Team hinkt hinterher; Kurve UNTER Ideallinie = Team ist voraus.' },
+      { sym: 'ADKAR Barrier Point', full: 'Awareness · Desire · Knowledge · Ability · Reinforcement', desc: 'ERSTER Score ≤ 3 von links! Beispiel A=4, D=2, K=2, A=3, R=1 → Barrier Point ist DESIRE (2), NICHT Reinforcement (1)!' },
+      { sym: 'Lewin (3 Phasen)', full: 'Unfreeze → Change → Refreeze (Organisation)', desc: 'Organisationales Change-Modell (Force Field: Driving vs. Restraining Forces); ADKAR dagegen betrachtet das Individuum!' },
+      { sym: 'OKR', full: 'Objectives (qualitativ, OHNE Zahl) & Key Results (messbar, MIT Zahl)', desc: 'Max. 4×4, 3-Monats-Zyklus, ca. 40 % top-down / 60 % bottom-up, 70 % Zielerreichung bei Stretch Goals gilt als Erfolg!' },
+      { sym: 'MTA / DoI', full: 'Meilensteintrendanalyse & Degree of Implementation', desc: 'MTA steigend = Terminverzug! DoI Stufe 4 = Maßnahme umgesetzt, Stufe 5 = wirtschaftliche Wirkung realisiert!' },
+    ],
+  },
+  'prm-portfolio-dt': {
+    why: 'Dieses Bild vereint Topic 13 (Portfolio) & Topic 14 (Design Thinking inkl. Prof. Chows ELO-Fassung 03.12. & Mock Exam #2!): (1) In der Matheson-Portfolio-Matrix sind Pearls (hoch/hoch) klare Gewinner, Oysters (niedrig/hoch) Durchbruchs-Wetten und White Elephants (niedrig/niedrig) sofort zu stoppen! (2) Design Thinking läuft ITERATIV (nicht linear!) in 5 Modi mit Abduktion („logic of what might be“). (3) Und für Mock Exam #2 super wichtig: Eine User Story Card hat ZWEI Elemente — links die User Story (Card: As a [role], I want [goal], so that [benefit]) und rechts die testbaren Acceptance Criteria (Confirmation, NICHT der „so that“-Satz!).',
+    terms: [
+      { sym: 'Matheson Matrix', full: 'Pearl · Oyster · Bread & Butter · White Elephant', desc: 'Technische Machbarkeit × kommerzielles Potenzial → White Elephants (low/low) sofort stoppen, um Ressourcen für Pearls & Oysters freizumachen!' },
+      { sym: '5 DT-Modi (iterativ)', full: 'Empathize → Define (POV ohne Lösung!) → Ideate → Prototype → Test', desc: 'PLUS 5 HP D-School Pillars (Chow 03.12.): Human-centered, Experimentation & prototyping, Bias towards action, Show don’t tell, Power of iteration.' },
+      { sym: 'Abduktion (Martin)', full: 'Abductive Reasoning = „Logic of what might be“', desc: 'Laut Peirce & Dunne/Martin die EINZIGE Logik, die wirklich NEUE Ideen erschafft (Deduktion testet, Induktion verallgemeinert).' },
+      { sym: '3 Cs (Mock #2 Q2)', full: 'Card (User Story) · Conversation · Confirmation (Acceptance Criteria)', desc: 'Links: User Story (INVEST, MIT „so that“-Nutzen!). Rechts: testbare Acceptance Criteria (Given-When-Then) — NICHT „so that“!' },
+      { sym: 'Reinecke (2016)', full: 'Market Research vs. Design Thinking (Chow 03.12.)', desc: 'Market Research = Business POV, große Zahlen-Stichproben vs. DT = End-User POV, kleine fokussierte Stichproben, tiefe emotionale Insights.' },
+    ],
+  },
+  'cc-identity-carroll-culpability': {
+    why: 'This card pulls together three core Corporate Communications exam diagrams in one view: (1) Cornelissen’s chain from Corporate Identity (what the firm sends out) → Corporate Image (immediate snapshot in stakeholders’ minds) → Corporate Reputation (collective value judgement evolving over time — never 100 % controllable!). (2) Carroll’s 4-level CSR Pyramid (Economic base → Legal → Ethical → Philanthropic top). (3) The Crisis Culpability Decision Tree: High culpability requires Bridging (apologize, compensate, fix); low/no culpability opens the 4 Slide-44 response options!',
+    terms: [
+      { sym: 'Identity → Image → Rep.', full: 'Corporate Identity · Corporate Image · Corporate Reputation (Cornelissen)', desc: 'Identity = internal self-presentation (behavior, comm., symbolism) · Image = instant perception · Reputation = long-term collective judgement.' },
+      { sym: 'Carroll CSR Pyramid', full: 'Economic (Required) → Legal (Required) → Ethical (Expected) → Philanthropic (Desired)', desc: 'Economic profitability forms the foundation; legal compliance is mandatory; ethical norms are expected; philanthropy sits at the top.' },
+      { sym: '5 CSR Approaches', full: 'Defensive · Charitable · Promotional (Greenwashing!) · Strategic · Transformational', desc: 'The first three sit in CC only; Strategic & Transformational integrate CSR across the entire business model.' },
+      { sym: 'Culpable Crisis', full: 'High perceived responsibility → Bridging Strategy', desc: 'Accept responsibility, apologize sincerely, compensate victims, and show visible corrective action — NEVER buffer or deny!' },
+      { sym: '4 Slide-44 Options', full: 'Non-culpable crisis responses', desc: '(1) Denial/Refutation with facts, (2) Excuse/lack of control, (3) Scapegoating ONLY if provable, (4) Sympathy & voluntary help without admitting legal guilt.' },
+    ],
+  },
+  'ups-bilanz-vorgang-p1': {
+    why: 'Drei sichere Punktebringer für UPS (Rechnungswesen-Prüfung im Januar + Spielbetrieb): (1) Die Bilanz ist immer im Gleichgewicht (Aktiva = Mittelverwendung, Passiva = Mittelherkunft; Periodenüberschuss PÜ steht IMMER auf der Passivseite im Eigenkapital!). (2) Bei den 5 Bilanzvorgängen trennst du sauber Kasse (Auszahlung) von Eigenkapital/GuV (Aufwand) — Barkauf einer Maschine ist Aktivtausch (Auszahlung JA, Aufwand NEIN!), Abschreibung ist Aufwand JA, Auszahlung NEIN! (3) Und für Spielbetrieb Aufgabe P1 (Image-/Werbevideo) sitzen 60 s (±10 %), max. 2 USPs und >10 % Plenum-Bonus auf einen Blick!',
+    terms: [
+      { sym: 'Aktiva = Passiva', full: 'Mittelverwendung (AV + UV) = Mittelherkunft (EK + FK)', desc: 'Anlagevermögen + Vorräte + Forderungen + Kasse = Gez. Kapital + Rücklagen + PÜ + Rückstellungen + Verbindlichkeiten.' },
+      { sym: 'Aktiv-/Passivtausch', full: 'Bilanzsumme bleibt unverändert', desc: 'Aktivtausch: Maschine bar kaufen (AV +, Kasse − → Auszahlung JA, Aufwand NEIN!). Passivtausch: Umschuldung im FK.' },
+      { sym: 'Verläng./Verkürz.', full: 'Bilanzverlängerung (+,+) vs. Bilanzverkürzung (−,−)', desc: 'Verlängerung: Maschine auf Kredit (AV +, Verb +). Verkürzung: Kredit bar tilgen (Kasse −, Verb −).' },
+      { sym: 'Ø-Lagerbewertung', full: 'Gewichteter Durchschnittssatz = (W_AB + W_Zug) ÷ (M_AB + M_Zug)', desc: 'Bestandsveränderung BV = (Endbestand × Ø-Satz) − Wert Anfangsbestand.' },
+      { sym: 'Aufgabe P1 (ELO)', full: 'Image- & Werbevideo (COPYFIX AG · Spielbetrieb)', desc: '60 s (±10 % = 54–66 s), max. 2 USPs, Zielgruppe B2B (Bürofachhandel/Unternehmen), >10 % Plenum-Votings → Bekanntheits-Bonus Markt 1 (Verstoß = −0,5 Malus!).' },
+    ],
+  },
   'prm-evm': {
     why: 'Earned Value Management (EVM) vergleicht am heutigen Stichtag drei Kurven: Was hätten wir schaffen SOLLEN (PV, blau), was haben wir tatsächlich GESCHAFFT (EV, grün) und was haben wir dafür BEZAHLT (AC, rot)? Im gezeichneten Alarm-Beispiel liegt die rote Kostenkurve AC ganz oben und die grüne Leistungskurve EV ganz unten → wir haben viel bezahlt (AC hoch), aber wenig geliefert (EV niedrig): sowohl über Budget (CV < 0, CPI < 1) als auch im Verzug (SV < 0, SPI < 1)!',
     terms: [

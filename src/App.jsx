@@ -816,15 +816,15 @@ export default function App() {
       {/* Live Immersive Ambient Backdrop */}
       <AmbientBackdrop mode={visualMode} intensity={vibeIntensity} />
 
-      {/* macOS Translucent Sidebar (hidden in Zen Mode) */}
+      {/* macOS Translucent Sidebar (always pinned on the left while scrolling; hidden in Zen Mode & print) */}
       {!tunnelMode && (
-        <aside className="hidden lg:block w-[276px] shrink-0 border-r border-white/[0.08] p-4 sticky top-0 h-screen overflow-y-auto apple-sidebar relative z-10">
+        <aside className="hidden lg:block print:hidden fixed top-0 left-0 bottom-0 w-[276px] border-r border-white/[0.08] p-4 h-screen overflow-y-auto apple-sidebar z-30">
           <NavItems />
         </aside>
       )}
 
       {/* Main Column */}
-      <div className="flex-1 flex flex-col min-w-0 relative z-10 pb-20 lg:pb-0">
+      <div className={`flex-1 flex flex-col min-w-0 relative z-10 pb-20 lg:pb-0 ${!tunnelMode ? 'lg:ml-[276px] print:ml-0' : ''}`}>
         {/* Twitch / Study-With-Me Live Streamer HUD */}
         {streamMode && (
           <div className="px-5 py-2.5 bg-[#1c1c1e]/85 border-b border-[#ff375f]/35 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30 backdrop-blur-2xl">

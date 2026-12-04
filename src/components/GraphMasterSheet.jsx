@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Printer, Layers, AlertTriangle, Calculator, ArrowRight, Filter, BookOpen, HelpCircle, Lightbulb, ChevronDown, ChevronUp } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Printer, Layers, AlertTriangle, Calculator, ArrowRight, Filter, BookOpen, HelpCircle, Lightbulb, ChevronDown, ChevronUp, ZoomIn, ZoomOut, Maximize2, X, RotateCcw } from 'lucide-react';
 import { GRAPH_GUIDES } from '../data/graphGuides';
 
 /**
@@ -1246,6 +1246,105 @@ const GRAPH_CARDS = [
       'Krones TCO = CAPEX + OPEX · TOWS = SO / WO / ST / WT',
     ],
   },
+  {
+    id: 'iuf-ansoff-erfahrung-mckinsey',
+    subject: 'IUF',
+    badge: 'IUF · Kap. 5.3 (Ansoff, Erfahrungskurve & McKinsey Bayer)',
+    title: 'Ansoff-Matrix (Netflix/LEGO) · 80-%-Erfahrungskurve · McKinsey-Portfolio',
+    accent: 'cyan',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        {/* Links: 2x2 Ansoff */}
+        <rect x="10" y="16" width="60" height="36" fill="rgba(52,211,153,0.14)" stroke="#34d399" strokeWidth="1.2" />
+        <text x="14" y="31" fill="#6ee7b7" fontSize="7.2" fontWeight="800">Durchdringung</text>
+        <text x="14" y="43" fill="#cbd5e1" fontSize="6.6">Passwort-Ende</text>
+        <rect x="70" y="16" width="60" height="36" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" strokeWidth="1.2" />
+        <text x="74" y="31" fill="#7dd3fc" fontSize="7.2" fontWeight="800">Produktentw.</text>
+        <text x="74" y="43" fill="#cbd5e1" fontSize="6.6">Originals/Sport</text>
+        <rect x="10" y="52" width="60" height="36" fill="rgba(251,191,36,0.14)" stroke="#fbbf24" strokeWidth="1.2" />
+        <text x="14" y="67" fill="#fde68a" fontSize="7.2" fontWeight="800">Marktentw.</text>
+        <text x="14" y="79" fill="#cbd5e1" fontSize="6.6">Abo / 190 Länd.</text>
+        <rect x="70" y="52" width="60" height="36" fill="rgba(251,113,133,0.16)" stroke="#fb7185" strokeWidth="1.2" />
+        <text x="74" y="67" fill="#fda4af" fontSize="7.2" fontWeight="800">Diversifikation</text>
+        <text x="74" y="79" fill="#cbd5e1" fontSize="6.6">Games (LEGO!)</text>
+        <text x="14" y="11" fill="#94a3b8" fontSize="7.8" fontWeight="800">Ansoff (Netflix/LEGO)</text>
+
+        {/* Rechts oben: 80-%-Erfahrungskurve */}
+        <line x1="154" y1="88" x2="266" y2="88" stroke="#94a3b8" strokeWidth="1.3" />
+        <line x1="154" y1="88" x2="154" y2="18" stroke="#94a3b8" strokeWidth="1.3" />
+        <path d="M 162 24 Q 184 58 260 76" fill="none" stroke="#38bdf8" strokeWidth="2.4" />
+        <circle cx="164" cy="28" r="3" fill="#fbbf24" />
+        <circle cx="190" cy="54" r="3" fill="#34d399" />
+        <circle cx="234" cy="70" r="3" fill="#38bdf8" />
+        <text x="158" y="13" fill="#7dd3fc" fontSize="7.8" fontWeight="800">80-%-Erfahrungskurve</text>
+        <text x="170" y="31" fill="#fde68a" fontSize="7">100 €</text>
+        <text x="195" y="55" fill="#6ee7b7" fontSize="7">80 € → 64 €</text>
+
+        {/* Unten: McKinsey Bayer 9-Felder */}
+        <rect x="10" y="102" width="258" height="60" rx="7" fill="rgba(167,139,250,0.10)" stroke="#a78bfa" strokeWidth="1.4" />
+        <text x="20" y="118" fill="#c4b5fd" fontSize="8.5" fontWeight="800">McKinsey 9-Felder (Übung Bayer Folie 45):</text>
+        <text x="20" y="133" fill="#6ee7b7" fontSize="7.6">• Pharma: Hohe Attraktivität × mittl. Stärke (Patentklippe/Pipeline) → Wachsen/Selektiv</text>
+        <text x="20" y="145" fill="#fde68a" fontSize="7.6">• Crop Science: Gedrückte Attrakt. (Klagen) × Weltmarktführer → Selektiv/Halten</text>
+        <text x="20" y="157" fill="#7dd3fc" fontSize="7.6">• Consumer Health: Niedr. Wachstum × starke Marken → Abschöpfen / Carve-out prüfen</text>
+      </svg>
+    ),
+    chain: [
+      'Ansoff-Matrix (1957): Risiko steigt von Marktdurchdringung (alt/alt) bis Diversifikation (neu/neu — Warnbeispiel LEGO 2004!)',
+      '80-%-Erfahrungskurve: Jede Mengenverdopplung senkt reale Stückkosten potenziell um 20 % (Lern-, Skalen-, techn. Fortschritt, Rationalisierung)',
+      'McKinsey/GE-Portfolio: 9 Felder (Marktattraktivität × Wettbewerbsstärke) → Wachsen / Selektiv / Abschöpfen',
+      'Bayer-Aufspaltungsfrage: Erst operativ sanieren (DSO, Schulden 29,8 Mrd. €, Rechtsfrieden), danach Portfolio neu bewerten!',
+    ],
+    specialCases: [
+      'Erfahrungskurve-Grenzen (F. 38): Sinkt NICHT automatisch; gilt v. a. für Massenprodukte; Technologiesprünge entwerten Erfahrung!',
+      'Netflix Ansoff-Lösung (F. 34): Passwort-Teilen-Ende = Durchdringung · Werbe-Abo/190 Länder = Marktentwicklung · Originals/Sport = Produktentwicklung · Handyspiele = Diversifikation.',
+    ],
+    formulas: [
+      '80-%-Kurve: k(2x) = 0,8 · k(x)  (1.000→100 € · 4.000→64 €)',
+      'Ansoff: 2 Produkte × 2 Märkte = 4 Wachstumsfelder',
+      'McKinsey = Marktattraktivität × Wettbewerbsstärke',
+    ],
+  },
+  {
+    id: 'iuf-wertkette-vrio',
+    subject: 'IUF',
+    badge: 'IUF · Kap. 5.2–5.3 (Porters Wertkette & VRIO-Prüfschema)',
+    title: 'Porters Wertkette („Fit“ Ryanair/Lufthansa) & 5-Stufen-VRIO (Xerox!)',
+    accent: 'violet',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        {/* Oben: Porters Wertkette Pfeil */}
+        <polygon points="14,14 236,14 266,52 236,90 14,90" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" strokeWidth="1.6" />
+        <line x1="14" y1="48" x2="254" y2="48" stroke="#64748b" strokeWidth="1.2" />
+        <text x="22" y="28" fill="#cbd5e1" fontSize="7.4" fontWeight="700">Unterstützend: Infrastruktur · Personal · Technik · Beschaffung</text>
+        <text x="22" y="42" fill="#7dd3fc" fontSize="7.2">→ „Fit“ (Porter 1996): Jede Aktivität zahlt auf Strategie ein!</text>
+        <text x="22" y="66" fill="#6ee7b7" fontSize="7.5" fontWeight="800">Primär: Eingangslog. | Prod. | Ausgangslog. | Mkt/Vertrieb | Service</text>
+        <text x="22" y="82" fill="#fde68a" fontSize="7.2">Ryanair (B737, 25m, extra) vs. Lufthansa · ZARA (Hybrid) vs. Shein</text>
+        <text x="234" y="55" fill="#34d399" fontSize="7.5" fontWeight="900">Marge</text>
+
+        {/* Unten: 5-Stufen VRIO-Kette */}
+        <rect x="14" y="102" width="252" height="62" rx="7" fill="rgba(251,113,133,0.10)" stroke="#fb7185" strokeWidth="1.4" />
+        <text x="22" y="118" fill="#fda4af" fontSize="8.5" fontWeight="800">VRIO-Modell (Barney 1991) — Alle 5 Stufen:</text>
+        <text x="22" y="133" fill="#e2e8f0" fontSize="7.5">V=Nein → Nachteil  |  R=Nein → Gleichheit  |  I=Nein → vorübergehend</text>
+        <text x="22" y="146" fill="#fde68a" fontSize="7.6" fontWeight="800">★ V+R+I = Ja, O = NEIN → UNGENUTZTER Vorteil (Beispiel: XEROX!)</text>
+        <text x="22" y="159" fill="#6ee7b7" fontSize="7.5" fontWeight="700">V + R + I + O = alle Ja → DAUERHAFTER Wettbewerbsvorteil (IKEA Logistik!)</text>
+      </svg>
+    ),
+    chain: [
+      'Wertkette (Porter 1985): Zerlegt das Unternehmen in 5 primäre + 4 unterstützende Aktivitäten → zeigt, wo Kosten- oder Leistungsvorteile entstehen',
+      'Strategischer Fit: Ryanair (nur B737, Sekundärflughäfen, 25 Min Boden) vs. Lufthansa (Hubs FRA/MUC, Lounges + Tochter Eurowings)',
+      'VRIO-Prüfung (Barney 1991): Prüft Ressourcen auf Valuable, Rare, Inimitable und Organized → 5 klare Ergebnisstufen!',
+      'IKEA-Übung (F. 19): Stadtrand/Flachpaket = heute nur Gleichheit · Weltweites Lieferantennetz & Marke/Kultur = dauerhafter Vorteil!',
+    ],
+    specialCases: [
+      'Klausur-Falle Xerox (O = Nein): Xerox PARC erfand Maus & grafische Oberfläche, war aber nicht zur Vermarktung organisiert → Apple & Microsoft profitierten!',
+      'ZARA (Hybrid, nah an Europa, 2×/Woche Filial-Nachschub) vs. Shein (Kostenführer mit extremer Geschwindigkeit, Testauflagen 100–200 Stück).',
+    ],
+    formulas: [
+      'VRIO = Valuable · Rare · Inimitable · Organized',
+      'Wertkette = 5 Primäre + 4 Unterstützende Aktivitäten',
+      'O = Nein ⇒ Ungenutzter Vorteil (Xerox!)',
+    ],
+  },
   // ===================== PRM (Projektmanagement) =====================
   {
     id: 'prm-evm',
@@ -1333,6 +1432,112 @@ const GRAPH_CARDS = [
       'NPV = −I₀ + Σ CF_t ÷ (1 + k)^t  (Invest in t0, erster CF in t1!)',
     ],
   },
+  {
+    id: 'prm-adkar-okr-burndown',
+    subject: 'PRM',
+    badge: 'PRM · Topics 4, 8, 9 & 10 (Burndown · ADKAR · OKR)',
+    title: 'Scrum Burndown Chart · ADKAR Barrier Point · OKR-Regeln',
+    accent: 'indigo',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        {/* Links: Scrum Burndown */}
+        <line x1="20" y1="92" x2="132" y2="92" stroke="#94a3b8" strokeWidth="1.4" />
+        <line x1="20" y1="92" x2="20" y2="20" stroke="#94a3b8" strokeWidth="1.4" />
+        <text x="22" y="15" fill="#7dd3fc" fontSize="8" fontWeight="800">Sprint Burndown (SP)</text>
+        <line x1="20" y1="24" x2="128" y2="92" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 3" />
+        <polyline points="20,24 44,30 68,40 92,46 112,68" fill="none" stroke="#fb7185" strokeWidth="2.3" />
+        <text x="66" y="34" fill="#fda4af" fontSize="7.2" fontWeight="800">Über Ideal = Verzug!</text>
+
+        {/* Rechts: ADKAR Balken mit Barrier Point */}
+        <text x="150" y="15" fill="#fde68a" fontSize="8" fontWeight="800">ADKAR Barrier Point (≤ 3!)</text>
+        <line x1="150" y1="54" x2="266" y2="54" stroke="#fb7185" strokeWidth="1.2" strokeDasharray="3 2" />
+        <text x="246" y="50" fill="#fda4af" fontSize="7" fontWeight="800">≤ 3</text>
+        <rect x="154" y="32" width="16" height="60" fill="#34d399" rx="2" />
+        <rect x="176" y="64" width="16" height="28" fill="#fb7185" rx="2" stroke="#ffffff" strokeWidth="1.2" />
+        <rect x="198" y="64" width="16" height="28" fill="#fbbf24" rx="2" />
+        <rect x="220" y="50" width="16" height="42" fill="#38bdf8" rx="2" />
+        <rect x="242" y="78" width="16" height="14" fill="#64748b" rx="2" />
+        <text x="158" y="103" fill="#e2e8f0" fontSize="7.5" fontWeight="800">A4  D2!  K2  A3  R1</text>
+
+        {/* Unten: OKR + MTA/DoI */}
+        <rect x="14" y="114" width="252" height="50" rx="7" fill="rgba(99,102,241,0.12)" stroke="#818cf8" strokeWidth="1.4" />
+        <text x="22" y="130" fill="#c7d2fe" fontSize="8" fontWeight="800">OKR: Objective (qualitativ, OHNE Zahl!) · Key Results (MIT Zahl, 3–5)</text>
+        <text x="22" y="144" fill="#e2e8f0" fontSize="7.5">3-Monats-Zyklus · 40 % top-down / 60 % bottom-up · 70 % Stretch = Erfolg!</text>
+        <text x="22" y="157" fill="#6ee7b7" fontSize="7.5">MTA steigend = Verzug · DoI 4 = umgesetzt · DoI 5 = Wirkung realisiert!</text>
+      </svg>
+    ),
+    chain: [
+      'Burndown Chart: Zeigt verbleibende Story Points über die Sprint-Tage (Praxis-Tool, KEIN offizielles Scrum-Artefakt!)',
+      'ADKAR-Diagnose (Individuum): Alle Werte ≤ 3 prüfen → IMMER beim ERSTEN Wert ≤ 3 von links (hier Desire = 2!) eingreifen!',
+      'Lewin (Organisation): Unfreeze → Change → Refreeze (Force Field: Driving vs. Restraining Forces)',
+      'OKR: Inspirierendes Objective OHNE Zahl + 3–5 konkret messbare Key Results MIT Zahl (Quarterly, max. 4×4)',
+    ],
+    specialCases: [
+      'ADKAR-Falle: Bei A=4, D=2, K=2, A=3, R=1 ist DESIRE (2) der Barrier Point — niemals bei Reinforcement (1) starten!',
+      'Ampel-Eskalation (Topic 10): Gelb = im Projektteam lösbar · Rot = Eskalation ans Steering Committee nötig!',
+    ],
+    formulas: [
+      'ADKAR: Erster Score ≤ 3 von links = Barrier Point!',
+      'OKR: Objective (qualitativ) + Key Results (quantitativ)',
+      'DoI 4 = umgesetzt · DoI 5 = Wirkung realisiert',
+    ],
+  },
+  {
+    id: 'prm-portfolio-dt',
+    subject: 'PRM',
+    badge: 'PRM · Topics 13–14 (Portfolio, DT Chow 03.12. & Mock #2)',
+    title: 'Matheson Portfolio-Matrix · Design Thinking (5 Modi) & 3 Cs (Mock #2)',
+    accent: 'indigo',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        {/* Links: Matheson 2x2 */}
+        <text x="16" y="13" fill="#7dd3fc" fontSize="8" fontWeight="800">Matheson Portfolio-Matrix</text>
+        <rect x="14" y="18" width="58" height="36" fill="rgba(251,191,36,0.14)" stroke="#fbbf24" strokeWidth="1.2" />
+        <text x="24" y="34" fill="#fde68a" fontSize="7.8" fontWeight="800">Oyster</text>
+        <text x="18" y="45" fill="#cbd5e1" fontSize="6.6">low F / high P</text>
+        <rect x="72" y="18" width="58" height="36" fill="rgba(52,211,153,0.18)" stroke="#34d399" strokeWidth="1.4" />
+        <text x="86" y="34" fill="#6ee7b7" fontSize="7.8" fontWeight="800">Pearl ★</text>
+        <text x="76" y="45" fill="#cbd5e1" fontSize="6.6">high F / high P</text>
+        <rect x="14" y="54" width="58" height="36" fill="rgba(251,113,133,0.18)" stroke="#fb7185" strokeWidth="1.4" />
+        <text x="17" y="70" fill="#fda4af" fontSize="7.2" fontWeight="800">White Eleph.</text>
+        <text x="22" y="81" fill="#ffe4e6" fontSize="6.8" fontWeight="800">→ STOP!</text>
+        <rect x="72" y="54" width="58" height="36" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" strokeWidth="1.2" />
+        <text x="75" y="70" fill="#7dd3fc" fontSize="7.2" fontWeight="800">Bread&amp;Butter</text>
+        <text x="76" y="81" fill="#cbd5e1" fontSize="6.6">high F / low P</text>
+
+        {/* Rechts: Mock #2 Story Card Front & Back */}
+        <text x="144" y="13" fill="#fde68a" fontSize="8" fontWeight="800">Mock #2 Q2: 2 Story-Karten (3 Cs)</text>
+        <rect x="144" y="18" width="124" height="34" rx="5" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.2" />
+        <text x="150" y="31" fill="#7dd3fc" fontSize="7.4" fontWeight="800">Links: User Story (Card)</text>
+        <text x="150" y="44" fill="#e2e8f0" fontSize="6.8">As a [role], I want [goal], so that [val]</text>
+        <rect x="144" y="56" width="124" height="34" rx="5" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.2" />
+        <text x="150" y="69" fill="#6ee7b7" fontSize="7.4" fontWeight="800">Rechts: Acceptance Criteria!</text>
+        <text x="150" y="82" fill="#e2e8f0" fontSize="6.8">Confirmation (Given-When-Then)</text>
+
+        {/* Unten: 5 DT Modi + Chow 03.12. */}
+        <rect x="14" y="102" width="254" height="60" rx="7" fill="rgba(167,139,250,0.10)" stroke="#a78bfa" strokeWidth="1.4" />
+        <text x="22" y="118" fill="#c4b5fd" fontSize="8.2" fontWeight="800">Design Thinking (iterativ!): Empathize → Define (POV!) → Ideate → Proto → Test</text>
+        <text x="22" y="133" fill="#e2e8f0" fontSize="7.5">• Abduktion (Martin): „logic of what might be“ · IDEO DVFR (+ Responsibility!)</text>
+        <text x="22" y="146" fill="#fde68a" fontSize="7.5">• Chow 03.12.: Open-ended „How might we…“ · Interview: „When was the last time…“</text>
+        <text x="22" y="158" fill="#6ee7b7" fontSize="7.5">• Reinecke 2016: DT = End-User POV, kleine Stichprobe, verborgene Insights!</text>
+      </svg>
+    ),
+    chain: [
+      'Portfolio Management = „doing the right projects“ (NPV > 0; Matheson: Pearls & Oysters statt White Elephants!)',
+      'Design Thinking (5 Modi iterativ): Empathize (Stories statt „usually“!) → Define (POV ohne Lösung!) → Ideate (HMW, Abduktion) → Prototype (low-res) → Test',
+      'User Story (Mock #2 Q2, 9 P.): 2 Elemente = User Story (Card, INVEST) + Acceptance Criteria (Confirmation, Given-When-Then — NICHT „so that“!)',
+      'Zertifikate (Topic 15): De-jure = ISO 21500 / DIN 69901 · De-facto = PMBOK, ICB 4.0, PRINCE2 · Studis: CAPM, IPMA D, PSM I!',
+    ],
+    specialCases: [
+      'NPV-Falle (Mock #3): Investition in 2026 = t0, erster Rückfluss 2027 = t1 (−10.000 + 2.000/1,09 + 3.000/1,09² + 6.000/1,09³ = −1.007 € → Reject!).',
+      'Mock #2 Q2 Schreibregel: Immer 1., 2., 3., 4. nummerieren, „Improve“ komplett neu ausformulieren + mit „because…“ begründen!',
+    ],
+    formulas: [
+      'NPV = −I₀ + Σ CF_t ÷ (1 + k)^t  (t0 = Invest!)',
+      '3 Cs: Card · Conversation · Confirmation (AC)',
+      'DVFR = Desirability · Feasibility · Viability · Responsibility',
+    ],
+  },
   // ===================== CC (Corporate Communications · EN) =====================
   {
     id: 'cc-salience-venn',
@@ -1410,6 +1615,58 @@ const GRAPH_CARDS = [
       '4 Issue Strategies: Buffering · Advocacy · Bridging · Thought Leadership',
       'Carroll CSR = Economic + Legal + Ethical + Philanthropic',
       '5 Employee Goals: Motivation · Emotions · Feedback · Awareness · Knowledge',
+    ],
+  },
+  {
+    id: 'cc-identity-carroll-culpability',
+    subject: 'CC',
+    badge: 'CC · Ch. 1, 5 & 8 (EN · Core Frameworks)',
+    title: 'Identity→Image→Reputation · Carroll CSR Pyramid · Crisis Culpability',
+    accent: 'pink',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        {/* Links: Carroll 4-level CSR Pyramid */}
+        <text x="16" y="13" fill="#f9a8d4" fontSize="8" fontWeight="800">Carroll CSR Pyramid</text>
+        <polygon points="74,20 100,46 48,46" fill="rgba(236,72,153,0.22)" stroke="#f472b6" strokeWidth="1.2" />
+        <text x="58" y="42" fill="#fce7f3" fontSize="6.5" fontWeight="800">Philanth.</text>
+        <polygon points="48,46 100,46 112,70 36,70" fill="rgba(167,139,250,0.20)" stroke="#a78bfa" strokeWidth="1.2" />
+        <text x="58" y="61" fill="#e9d5ff" fontSize="7" fontWeight="800">Ethical</text>
+        <polygon points="36,70 112,70 124,94 24,94" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" strokeWidth="1.2" />
+        <text x="61" y="85" fill="#bae6fd" fontSize="7.2" fontWeight="800">Legal</text>
+        <polygon points="24,94 124,94 136,118 12,118" fill="rgba(52,211,153,0.18)" stroke="#34d399" strokeWidth="1.3" />
+        <text x="48" y="109" fill="#a7f3d0" fontSize="7.4" fontWeight="800">Economic Base</text>
+
+        {/* Rechts: Crisis Culpability Decision Tree */}
+        <text x="148" y="13" fill="#fde68a" fontSize="8" fontWeight="800">Crisis Culpability Tree</text>
+        <rect x="148" y="20" width="120" height="44" rx="6" fill="rgba(251,113,133,0.15)" stroke="#fb7185" strokeWidth="1.3" />
+        <text x="155" y="34" fill="#fda4af" fontSize="7.6" fontWeight="800">CULPABLE (Our fault)</text>
+        <text x="155" y="46" fill="#ffe4e6" fontSize="7">→ Bridging: Apologize,</text>
+        <text x="155" y="57" fill="#ffe4e6" fontSize="7">compensate, visible fix!</text>
+        <rect x="148" y="70" width="120" height="48" rx="6" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" strokeWidth="1.3" />
+        <text x="155" y="84" fill="#7dd3fc" fontSize="7.6" fontWeight="800">NOT CULPABLE (Slide 44)</text>
+        <text x="155" y="96" fill="#e2e8f0" fontSize="6.9">1. Denial w/ facts · 2. Excuse</text>
+        <text x="155" y="109" fill="#e2e8f0" fontSize="6.9">3. Scapegoat* · 4. Sympathy</text>
+
+        {/* Unten: Cornelissen Identity -> Image -> Reputation */}
+        <rect x="12" y="128" width="256" height="36" rx="7" fill="rgba(236,72,153,0.12)" stroke="#f472b6" strokeWidth="1.3" />
+        <text x="20" y="143" fill="#fbcfe8" fontSize="8" fontWeight="800">Identity (sent by firm) → Channel (+Noise) → Image (now) → Reputation (time)</text>
+        <text x="20" y="157" fill="#e2e8f0" fontSize="7.2">Receiver decodes in OWN Field of Experience → firms influence, NEVER control!</text>
+      </svg>
+    ),
+    chain: [
+      'Identity (behavior, communication, symbolism) → encoded message → Receiver decodes → Image (snapshot) → Reputation (over time)',
+      'Carroll CSR Pyramid: Economic (required) → Legal (required) → Ethical (expected) → Philanthropic (desired)',
+      'Crisis Response: Always assess perceived culpability FIRST before choosing Bridging vs. the 4 Slide-44 options',
+      'New Media Shift: One-to-many broadcasting → many-to-many crowd-casting (interactive, messy, emergent word-of-mouth!)',
+    ],
+    specialCases: [
+      'Scapegoating (Option 3 on Slide 44) is ONLY viable if responsibility can be clearly proven — otherwise it backfires!',
+      'Reputation can be damaged even by false claims (misinformation/disinformation) because it lives in stakeholders’ minds.',
+    ],
+    formulas: [
+      'Identity (internal) → Image (instant) → Reputation (cumulative)',
+      'Culpable → Bridging (Apologize + Compensate + Correct)',
+      'CSR: Defensive / Charitable / Promotional vs. Strategic / Transformational',
     ],
   },
   // ===================== UPS (Unternehmensplanspiel) =====================
@@ -1503,6 +1760,52 @@ const GRAPH_CARDS = [
       'Rel. DB = (p − k_v) ÷ Engpasszeit',
     ],
   },
+  {
+    id: 'ups-bilanz-vorgang-p1',
+    subject: 'UPS',
+    badge: 'UPS · LU 1, LU 4 & Aufgabe P1 (COPYFIX AG)',
+    title: 'Bilanz (Aktiva = Passiva) · 5 Bilanzvorgänge · Aufgabe P1 Werbevideo',
+    accent: 'amber',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        {/* T-Konto Bilanz */}
+        <line x1="14" y1="24" x2="266" y2="24" stroke="#94a3b8" strokeWidth="1.6" />
+        <line x1="140" y1="24" x2="140" y2="96" stroke="#94a3b8" strokeWidth="1.6" />
+        <text x="48" y="18" fill="#7dd3fc" fontSize="8.8" fontWeight="800">AKTIVA (Verwendung)</text>
+        <text x="166" y="18" fill="#fde68a" fontSize="8.8" fontWeight="800">PASSIVA (Herkunft)</text>
+        <text x="20" y="40" fill="#e2e8f0" fontSize="7.6">• Anlagevermögen (Masch.)</text>
+        <text x="20" y="53" fill="#e2e8f0" fontSize="7.6">• Vorräte (FE / Rohstoffe)</text>
+        <text x="20" y="66" fill="#e2e8f0" fontSize="7.6">• Forderungen</text>
+        <text x="20" y="79" fill="#6ee7b7" fontSize="7.6" fontWeight="700">• Kasse (min. 0,10 MEUR!)</text>
+        <text x="148" y="40" fill="#e2e8f0" fontSize="7.6">• Gez. Kapital + Rücklagen</text>
+        <text x="148" y="53" fill="#6ee7b7" fontSize="7.6" fontWeight="800">• Periodenüberschuss (EK!)</text>
+        <text x="148" y="66" fill="#e2e8f0" fontSize="7.6">• Rückstellungen (FK)</text>
+        <text x="148" y="79" fill="#fda4af" fontSize="7.6">• Verbindl. / Überz.-Kredit</text>
+
+        {/* Unten: 5 Vorgänge + Aufgabe P1 */}
+        <rect x="14" y="102" width="252" height="62" rx="7" fill="rgba(251,191,36,0.10)" stroke="#fbbf24" strokeWidth="1.3" />
+        <text x="22" y="117" fill="#fde68a" fontSize="8" fontWeight="800">5 Bilanzvorgänge (Falle: Auszahlung ≠ Aufwand!):</text>
+        <text x="22" y="130" fill="#e2e8f0" fontSize="7.4">• Barkauf Maschine = Aktivtausch (Auszahlung JA, Aufwand NEIN!)</text>
+        <text x="22" y="142" fill="#e2e8f0" fontSize="7.4">• AfA = Erfolgswirksam (Auszahlung NEIN, Aufwand JA → EK −, CF +!)</text>
+        <text x="22" y="156" fill="#6ee7b7" fontSize="7.5" fontWeight="700">★ Aufgabe P1 (ELO): 60 s (±10 %), max. 2 USPs, B2B, &gt;10 % Plenum = Bonus!</text>
+      </svg>
+    ),
+    chain: [
+      'Bilanzgleichung gilt zu jedem Stichtag: Aktiva (Mittelverwendung) = Passiva (Eigenkapital + Fremdkapital)',
+      'Aktivtausch & Passivtausch lassen Bilanzsumme fix · Bilanzverlängerung (+,+) & -verkürzung (−,−) ändern sie',
+      'Erfolgswirksame Vorgänge ändern das Eigenkapital (Aufwand = EK −, Ertrag = EK + → sichtbar in GuV!)',
+      'Spielbetrieb Aufgabe P1: 60 s (±10 % = 54–66 s), max. 2 USPs, B2B Bürofachhandel, >10 % Plenum-Votings → Bekanntheits-Bonus Markt 1!',
+    ],
+    specialCases: [
+      'Achtung P1-Malus: Zeit- oder Fristverstoß gibt direkt −0,5 Notenmalus (2 Prüfer, Abrundungsregel, +1,0 Bonus möglich)!',
+      'Bilanz-Falle: Periodenüberschuss (PÜ) steht IMMER auf der Passivseite im Eigenkapital, niemals links bei der Kasse!',
+    ],
+    formulas: [
+      'Aktiva = EK + FK   |   EK = Vermögen − Schulden',
+      'Ø-Lager = (W_AB + W_Zug) ÷ (M_AB + M_Zug)',
+      'P1: 54–66 s · max. 2 USPs · >10 % → Markt-1-Bonus',
+    ],
+  },
 ];
 
 const ACCENT_STYLES = {
@@ -1521,8 +1824,33 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
   const [showAllTermsGlobal, setShowAllTermsGlobal] = useState(false);
   const [expandedCards, setExpandedCards] = useState({});
   const [activeTermByCard, setActiveTermByCard] = useState({});
+  const [zoomCard, setZoomCard] = useState(null);
+  const [zoomLevel, setZoomLevel] = useState(1.25);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [dragging, setDragging] = useState(false);
+  const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
+  const [zoomActiveSym, setZoomActiveSym] = useState(null);
   const subjects = ['ALL', 'WP', 'IUF', 'PRM', 'CC', 'UPS'];
   const visible = filter === 'ALL' ? GRAPH_CARDS : GRAPH_CARDS.filter((c) => c.subject === filter);
+
+  const openZoom = (card) => {
+    setZoomCard(card);
+    setZoomLevel(1.25);
+    setPan({ x: 0, y: 0 });
+    setZoomActiveSym(null);
+  };
+
+  useEffect(() => {
+    if (!zoomCard) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setZoomCard(null);
+      if (e.key === '+' || e.key === '=') setZoomLevel((z) => Math.min(3, +(z + 0.25).toFixed(2)));
+      if (e.key === '-') setZoomLevel((z) => Math.max(0.75, +(z - 0.25).toFixed(2)));
+      if (e.key === '0') { setZoomLevel(1); setPan({ x: 0, y: 0 }); }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [zoomCard]);
 
   const toggleCardTerms = (cardId) => {
     setExpandedCards((prev) => ({ ...prev, [cardId]: !prev[cardId] }));
@@ -1626,15 +1954,29 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
               </div>
             </div>
 
-            {/* Whiteboard Graph SVG */}
+            {/* Whiteboard Graph SVG (Click to Zoom!) */}
             <div
-              className="rounded-2xl border border-slate-700/70 p-3 bg-[#090f1d]"
+              onClick={() => openZoom(card)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openZoom(card); } }}
+              title={isEn ? 'Click to zoom graph fullscreen' : 'Klicken zum Vergrößern / Ranzoomen'}
+              className="group relative rounded-2xl border border-slate-700/70 hover:border-sky-400/60 p-3 bg-[#090f1d] cursor-zoom-in transition shadow-inner"
               style={{
                 backgroundImage: 'radial-gradient(rgba(148,163,184,0.16) 1px, transparent 1px)',
                 backgroundSize: '18px 18px',
               }}
             >
-              {card.svg()}
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); openZoom(card); }}
+                className="print:hidden absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-900/90 hover:bg-sky-500 text-sky-200 hover:text-slate-950 border border-sky-400/40 text-[11px] font-extrabold shadow-lg transition cursor-pointer"
+              >
+                <Maximize2 className="w-3 h-3" /> Zoom
+              </button>
+              <div className="[&>svg]:!h-52 sm:[&>svg]:!h-56 transition-transform duration-200 group-hover:scale-[1.01]">
+                {card.svg()}
+              </div>
             </div>
 
             {/* Interactive ?-Begriffs-Chips (Hover & Tap) + Full Spelled-Out Legend */}
@@ -1792,6 +2134,141 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
           );
         })}
       </div>
+
+      {/* Fullscreen Interactive Vector Zoom Lightbox */}
+      {zoomCard && (() => {
+        const zGuide = GRAPH_GUIDES[zoomCard.id];
+        const zIsEn = zoomCard.subject === 'CC';
+        const zTerm = zGuide?.terms?.find((t) => t.sym === zoomActiveSym);
+        return (
+          <div
+            className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xl flex flex-col p-3 sm:p-6"
+            onClick={() => setZoomCard(null)}
+          >
+            <div
+              className="max-w-6xl w-full mx-auto flex-1 flex flex-col rounded-3xl bg-[#0b1222] border border-sky-400/35 shadow-2xl overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Lightbox Toolbar */}
+              <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-white/10 bg-slate-900/80">
+                <div className="min-w-0">
+                  <span className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold border mr-2 ${ACCENT_STYLES[zoomCard.accent]}`}>
+                    {zoomCard.badge}
+                  </span>
+                  <h3 className="text-sm sm:text-base font-extrabold text-white inline">{zoomCard.title}</h3>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setZoomLevel((z) => Math.max(0.75, +(z - 0.25).toFixed(2)))}
+                    className="p-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.16] text-white border border-white/15 cursor-pointer"
+                    title="Rauszoomen (−)"
+                  >
+                    <ZoomOut className="w-4 h-4" />
+                  </button>
+                  <span className="px-2.5 py-1 rounded-xl bg-slate-950 border border-sky-400/35 text-xs font-mono font-extrabold text-sky-200 min-w-[58px] text-center">
+                    {Math.round(zoomLevel * 100)} %
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setZoomLevel((z) => Math.min(3, +(z + 0.25).toFixed(2)))}
+                    className="p-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.16] text-white border border-white/15 cursor-pointer"
+                    title="Ranzoomen (+)"
+                  >
+                    <ZoomIn className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setZoomLevel(1.25); setPan({ x: 0, y: 0 }); }}
+                    className="px-2.5 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.16] text-slate-200 border border-white/15 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+                    title="Zurücksetzen (0)"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" /> Reset
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setZoomCard(null)}
+                    className="p-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-400/40 cursor-pointer ml-1"
+                    title="Schließen (ESC)"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Interactive Pan & Zoom SVG Stage */}
+              <div
+                className={`flex-1 relative overflow-hidden flex items-center justify-center p-6 select-none ${dragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+                style={{
+                  backgroundImage: 'radial-gradient(rgba(148,163,184,0.18) 1px, transparent 1px)',
+                  backgroundSize: '22px 22px',
+                }}
+                onWheel={(e) => {
+                  e.preventDefault();
+                  const delta = e.deltaY < 0 ? 0.15 : -0.15;
+                  setZoomLevel((z) => Math.min(3, Math.max(0.75, +(z + delta).toFixed(2))));
+                }}
+                onMouseDown={(e) => {
+                  setDragging(true);
+                  setDragStart({ x: e.clientX - pan.x, y: e.clientY - pan.y });
+                }}
+                onMouseMove={(e) => {
+                  if (!dragging) return;
+                  setPan({ x: e.clientX - dragStart.x, y: e.clientY - dragStart.y });
+                }}
+                onMouseUp={() => setDragging(false)}
+                onMouseLeave={() => setDragging(false)}
+              >
+                <div
+                  className="w-full max-w-3xl aspect-[280/175] [&>svg]:!w-full [&>svg]:!h-full transition-transform duration-75"
+                  style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoomLevel})` }}
+                >
+                  {zoomCard.svg()}
+                </div>
+                <div className="absolute bottom-3 right-4 text-[11px] text-slate-400 bg-slate-950/80 border border-white/10 px-2.5 py-1 rounded-full pointer-events-none">
+                  {zIsEn ? 'Scroll / Pinch to zoom · Drag to pan · ESC to close' : 'Mausrad / + − zum Zoomen · Ziehen zum Verschieben · ESC zum Schließen'}
+                </div>
+              </div>
+
+              {/* Quick ?-Term Strip inside Zoom Modal */}
+              {zGuide?.terms && (
+                <div className="px-4 sm:px-6 py-3.5 border-t border-white/10 bg-slate-900/90 space-y-2 max-h-48 overflow-y-auto">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] font-extrabold text-violet-300 uppercase tracking-wider mr-1 inline-flex items-center gap-1">
+                      <HelpCircle className="w-3.5 h-3.5" /> {zIsEn ? 'Terms:' : 'Begriffe:'}
+                    </span>
+                    {zGuide.terms.map((t) => (
+                      <button
+                        key={t.sym}
+                        type="button"
+                        onMouseEnter={() => setZoomActiveSym(t.sym)}
+                        onClick={() => setZoomActiveSym((prev) => (prev === t.sym ? null : t.sym))}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11.5px] font-bold border transition cursor-pointer ${
+                          zoomActiveSym === t.sym
+                            ? 'bg-violet-500 text-white border-violet-300'
+                            : 'bg-slate-950 text-violet-100 border-violet-400/35 hover:bg-violet-500/25'
+                        }`}
+                      >
+                        <span className="font-mono">{t.sym}</span>
+                        <span className="text-violet-300 font-black">?</span>
+                      </button>
+                    ))}
+                  </div>
+                  {zTerm ? (
+                    <div className="rounded-xl bg-slate-950 border border-violet-400/40 px-3 py-2 text-xs leading-relaxed">
+                      <span className="font-mono font-extrabold text-violet-300 mr-1.5">{zTerm.sym}</span>
+                      <strong className="text-white">{zTerm.full}:</strong>{' '}
+                      <span className="text-slate-200">{zTerm.desc}</span>
+                    </div>
+                  ) : (
+                    <p className="text-xs text-cyan-100/90 leading-relaxed">{zGuide.why}</p>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }
