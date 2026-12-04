@@ -64,6 +64,106 @@ const GRAPH_CARDS = [
     ],
   },
   {
+    id: 'wp-pigou-pos',
+    subject: 'WP',
+    badge: 'WP · Kap. 1 (Marktversagen · Tafelbild)',
+    title: 'Positiver externer Effekt & Pigou-Subvention',
+    accent: 'emerald',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        <line x1="34" y1="150" x2="262" y2="150" stroke="#94a3b8" strokeWidth="1.8" />
+        <line x1="34" y1="150" x2="34" y2="14" stroke="#94a3b8" strokeWidth="1.8" />
+        <text x="242" y="167" fill="#94a3b8" fontSize="10" fontWeight="700"><title>Menge x (z. B. Impfungen oder Bildung)</title>Menge x</text>
+        <text x="10" y="24" fill="#94a3b8" fontSize="10" fontWeight="700"><title>Preis p / Nutzen</title>p</text>
+        {/* Wohlfahrtsverlust-Dreieck durch Unterproduktion zwischen M(128,95), E*(158,76) und SGN(xM)=(128,58) */}
+        <polygon points="128,95 158,76 128,58" fill="rgba(251,191,36,0.30)" stroke="#fbbf24" strokeWidth="1.2"><title>Wohlfahrtsverlust-Dreieck durch Unterproduktion ohne Subvention</title></polygon>
+        {/* Angebot A = GK */}
+        <line x1="50" y1="138" x2="232" y2="32" stroke="#94a3b8" strokeWidth="2.4" />
+        <text x="224" y="26" fill="#cbd5e1" fontSize="9.5" fontWeight="700"><title>Angebot A = Grenzkosten GK</title>A=GK</text>
+        {/* Privater GN */}
+        <line x1="56" y1="54" x2="220" y2="146" stroke="#38bdf8" strokeWidth="2.4" />
+        <text x="220" y="146" fill="#7dd3fc" fontSize="9.5" fontWeight="700"><title>GN: Privater Grenznutzen (private Nachfrage)</title>GN</text>
+        {/* Sozialer SGN = GN + EGN */}
+        <line x1="56" y1="18" x2="220" y2="110" stroke="#34d399" strokeWidth="2.6" />
+        <text x="222" y="114" fill="#6ee7b7" fontSize="9.5" fontWeight="800"><title>SGN: Sozialer Grenznutzen = GN + EGN</title>SGN</text>
+        {/* Subvention Pfeil s = EGN */}
+        <line x1="128" y1="93" x2="128" y2="60" stroke="#fbbf24" strokeWidth="2" strokeDasharray="3 2" />
+        <text x="86" y="79" fill="#fde68a" fontSize="8.8" fontWeight="800"><title>Pigou-Subvention s = EGN</title>s = EGN</text>
+        {/* Punkte M und E* */}
+        <circle cx="128" cy="95" r="4.5" fill="#38bdf8" stroke="#0f172a" strokeWidth="1.5"><title>M = Marktgleichgewicht (Unterversorgung xM)</title></circle>
+        <text x="115" y="106" fill="#7dd3fc" fontSize="10" fontWeight="800">M</text>
+        <circle cx="158" cy="76" r="4.5" fill="#34d399" stroke="#0f172a" strokeWidth="1.5"><title>E* = Soziales Optimum mit Subvention (x*)</title></circle>
+        <text x="164" y="75" fill="#6ee7b7" fontSize="10" fontWeight="800">E*</text>
+        <line x1="128" y1="95" x2="128" y2="150" stroke="#38bdf8" strokeWidth="1" strokeDasharray="3 3" />
+        <line x1="158" y1="76" x2="158" y2="150" stroke="#34d399" strokeWidth="1" strokeDasharray="3 3" />
+        <text x="121" y="164" fill="#7dd3fc" fontSize="9.5" fontWeight="700">xM</text>
+        <text x="153" y="164" fill="#6ee7b7" fontSize="9.5" fontWeight="700">x*</text>
+      </svg>
+    ),
+    chain: [
+      'Externer Grenznutzen EGN > 0 (z. B. Herdenschutz durch Impfung, Bildung) wird im freien Markt nicht bezahlt',
+      'Privater Nutzen GN liegt unter dem sozialen Nutzen SGN = GN + EGN',
+      'Markt landet bei M (Unterproduktion xM < x*) → gelbes Wohlfahrtsverlust-Dreieck',
+      'Pigou-Subvention s = EGN hebt die Nachfrage auf SGN → Menge steigt auf Optimum x* (E*)',
+    ],
+    specialCases: [
+      'Ruddies-„Aber“: Höhe der EGN ist oft schwer messbar; Gefahr von Mitnahmeeffekten & Steuerfinanzierung (Staatsversagen prüfen!).',
+      'Unterschied zu Negativer Externalität: Hier verschiebt sich die NACHFRAGE (GN → SGN), nicht die Angebotskurve!',
+      'Beispiele: Schutzimpfungen, Grundlagenforschung, Bildung, Bienenhaltung neben Obstplantage.',
+    ],
+    formulas: [
+      'SGN = GN + EGN',
+      'Pigou-Subvention: s* = EGN(x*)',
+      'Unterproduktion: xM < x*',
+    ],
+  },
+  {
+    id: 'wp-am-keyn',
+    subject: 'WP',
+    badge: 'WP · Kap. 2 (S. 149 Tafelbild)',
+    title: 'Keynesianischer Arbeitsmarkt (Güternachfrage-Knick)',
+    accent: 'blue',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        <line x1="34" y1="150" x2="262" y2="150" stroke="#94a3b8" strokeWidth="1.8" />
+        <line x1="34" y1="150" x2="34" y2="14" stroke="#94a3b8" strokeWidth="1.8" />
+        <text x="218" y="167" fill="#94a3b8" fontSize="9.5" fontWeight="700">Besch. N</text>
+        <text x="8" y="24" fill="#94a3b8" fontSize="10" fontWeight="700">w/p</text>
+        {/* Arbeitsangebot N^a steigend, dann senkrecht bei N^max */}
+        <path d="M 52 138 Q 140 120 218 58 L 218 18" fill="none" stroke="#38bdf8" strokeWidth="2.5" />
+        <text x="223" y="28" fill="#7dd3fc" fontSize="9" fontWeight="800">Nᵃ (Nᵐᵃˣ)</text>
+        {/* Klassische Nachfrage N^d gestrichelt weiter */}
+        <line x1="52" y1="30" x2="215" y2="132" stroke="#64748b" strokeWidth="1.6" strokeDasharray="4 3" />
+        {/* Geknickte Arbeitsnachfrage N^d bei N0^UB */}
+        <polyline points="52,30 132,80 132,150" fill="none" stroke="#34d399" strokeWidth="2.7" />
+        <text x="58" y="28" fill="#6ee7b7" fontSize="9.5" fontWeight="800">Nᵈ</text>
+        {/* Noch stärkere Rezession N1^UB nach Lohnsenkung */}
+        <line x1="102" y1="62" x2="102" y2="150" stroke="#fb7185" strokeWidth="2.3" strokeDasharray="4 2" />
+        <circle cx="158" cy="96" r="4" fill="#94a3b8" />
+        <text x="163" y="95" fill="#cbd5e1" fontSize="8.5" fontWeight="700">Nⱽᴮ</text>
+        <text x="122" y="164" fill="#6ee7b7" fontSize="9" fontWeight="800">N₀ᵁᴮ</text>
+        <text x="90" y="164" fill="#fda4af" fontSize="9" fontWeight="800">N₁ᵁᴮ</text>
+        <text x="138" y="138" fill="#fde68a" fontSize="8" fontWeight="700">← Rezession!</text>
+      </svg>
+    ),
+    chain: [
+      'Im freien klassischen Markt räumt ein flexibler Reallohn w/p den Arbeitsmarkt bei Vollbeschäftigung Nⱽᴮ',
+      'Keynes (S. 149): In einer Rezession fehlt effektive Güternachfrage → Nᵈ knickt bei N₀ᵁᴮ senkrecht nach unten ab!',
+      'Lohnsenkungen helfen NICHT, weil Firmen ohne Kunden trotzdem niemanden einstellen',
+      'Gegenteil-Effekt: Niedrigere Löhne schwächen Kaufkraft & Konsum → Senkrechte rutscht nach links auf N₁ᵁᴮ (mehr AL!)',
+    ],
+    specialCases: [
+      'Klausur-Klassiker: „Lohnsenkungen beseitigen Arbeitslosigkeit immer“ = Neoklassik JA, Keynes (in Nachfragerezession) NEIN!',
+      'Unfreiwillige Arbeitslosigkeit = Abstand zwischen N₀ᵁᴮ und Arbeitsangebot Nᵃ beim herrschenden Reallohn.',
+      'Ruddies-„Aber“: Langfristig/angebotsseitig spielen Lohnkosten für internationale Wettbewerbsfähigkeit dennoch eine Rolle.',
+    ],
+    formulas: [
+      'Reallohn = w ÷ p',
+      'Nᵈ knickt bei effektiver Güternachfrage N₀ᵁᴮ ab',
+      'Lohnsenkung → Konsum ↓ → N₁ᵁᴮ (links!)',
+    ],
+  },
+  {
     id: 'wp-phillips',
     subject: 'WP',
     badge: 'WP · Kap. 2',
@@ -167,6 +267,53 @@ const GRAPH_CARDS = [
     ],
   },
   {
+    id: 'wp-traps',
+    subject: 'WP',
+    badge: 'WP · Kap. 2–3 (Sonderfälle IS-LM · Tafelbild)',
+    title: 'Liquiditätsfalle (LM flach) & Investitionsfalle (IS senkrecht)',
+    accent: 'blue',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        {/* Links: Liquiditätsfalle */}
+        <line x1="18" y1="145" x2="132" y2="145" stroke="#94a3b8" strokeWidth="1.5" />
+        <line x1="18" y1="145" x2="18" y2="24" stroke="#94a3b8" strokeWidth="1.5" />
+        <text x="22" y="20" fill="#7dd3fc" fontSize="8.8" fontWeight="800">Liquiditätsfalle</text>
+        <path d="M 22 124 L 84 124 Q 108 122 126 52" fill="none" stroke="#fbbf24" strokeWidth="2.2" />
+        <path d="M 22 124 L 102 124 Q 120 122 132 70" fill="none" stroke="#34d399" strokeWidth="2" strokeDasharray="4 2" />
+        <line x1="26" y1="54" x2="80" y2="142" stroke="#38bdf8" strokeWidth="2.2" />
+        <circle cx="69" cy="124" r="4" fill="#fb7185" />
+        <text x="26" y="138" fill="#fda4af" fontSize="7.5" fontWeight="700">Y₀ bleibt gleich!</text>
+        {/* Rechts: Investitionsfalle */}
+        <line x1="156" y1="145" x2="266" y2="145" stroke="#94a3b8" strokeWidth="1.5" />
+        <line x1="156" y1="145" x2="156" y2="24" stroke="#94a3b8" strokeWidth="1.5" />
+        <text x="160" y="20" fill="#fde68a" fontSize="8.8" fontWeight="800">Investitionsfalle</text>
+        <line x1="208" y1="34" x2="208" y2="145" stroke="#38bdf8" strokeWidth="2.5" />
+        <text x="212" y="42" fill="#7dd3fc" fontSize="8.5" fontWeight="800">IS</text>
+        <line x1="162" y1="124" x2="250" y2="48" stroke="#fbbf24" strokeWidth="2.2" />
+        <line x1="178" y1="140" x2="264" y2="66" stroke="#34d399" strokeWidth="2.2" strokeDasharray="4 2" />
+        <circle cx="208" cy="84" r="3.8" fill="#fbbf24" />
+        <circle cx="208" cy="114" r="3.8" fill="#34d399" />
+        <text x="162" y="138" fill="#fda4af" fontSize="7.5" fontWeight="700">i ↓, aber Y₀ fix!</text>
+      </svg>
+    ),
+    chain: [
+      'Zentralbank betreibt expansive Geldpolitik (M ↑ → LM₀ verschiebt sich nach rechts auf LM₁)',
+      'Liquiditätsfalle (links): Zins ist nahe 0 % (LM flach) → Geld landet in Spekulationskasse → i sinkt nicht, Y bleibt Y₀!',
+      'Investitionsfalle (rechts): IS steht senkrecht (Pessimismus) → i sinkt zwar, aber Firmen investieren nicht → Y bleibt Y₀!',
+      'Lösung in beiden Fällen: Fiskalpolitik (IS₀ → IS₁ nach rechts) wirkt zu 100 % ohne Crowding-Out!',
+    ],
+    specialCases: [
+      'Geldpolitik-Rückkopplung (Normalfall): M ↑ senkt i zuerst stark auf i_tmp, aber steigendes Y erhöht Geldnachfrage L(Y₁) → Endzins i₁ liegt ZWISCHEN i₀ und i_tmp!',
+      'Historisches Beispiel Liquiditätsfalle: Japan seit 1990er Jahren / Eurozone-Nullzinsphase.',
+      'Merksatz: Bei waagerechter LM ODER senkrechter IS ist Geldpolitik wirkungslos, Fiskalpolitik maximal wirksam!',
+    ],
+    formulas: [
+      'Liquiditätsfalle: LM waagerecht (∂L/∂i → −∞)',
+      'Investitionsfalle: IS senkrecht (∂I/∂i = 0)',
+      'Fiskalpolitik hier: 0 % Crowding-Out!',
+    ],
+  },
+  {
     id: 'wp-asad',
     subject: 'WP',
     badge: 'WP · Kap. 2–3 (Güter- & Geldmarkt)',
@@ -253,6 +400,55 @@ const GRAPH_CARDS = [
       'Gini = Fläche A ÷ (Fläche A + B) ∈ [0; 1]',
       'Steueraufkommen: T = t · Bemessungsgrundlage(t)',
       'EU-Kriterien: Defizit ≤ 3 % · Schulden ≤ 60 % BIP',
+    ],
+  },
+  {
+    id: 'wp-ezb-korridor',
+    subject: 'WP',
+    badge: 'WP · Kap. 3.2 (Geldpolitik · Sept. 2024)',
+    title: 'EZB-Interbankenmarkt & Zinskorridor (SRF / HRS / EF)',
+    accent: 'emerald',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        <line x1="34" y1="150" x2="262" y2="150" stroke="#94a3b8" strokeWidth="1.8" />
+        <line x1="34" y1="150" x2="34" y2="14" stroke="#94a3b8" strokeWidth="1.8" />
+        <text x="230" y="167" fill="#94a3b8" fontSize="9.5" fontWeight="700">ZBG</text>
+        <text x="8" y="24" fill="#94a3b8" fontSize="9.5" fontWeight="700">€STR</text>
+        {/* SRF Obergrenze */}
+        <line x1="34" y1="42" x2="254" y2="42" stroke="#fb7185" strokeWidth="1.5" strokeDasharray="4 3" />
+        <text x="150" y="36" fill="#fda4af" fontSize="8.5" fontWeight="800">SRF = HRS + 25 BP</text>
+        {/* HRS Mitte */}
+        <line x1="34" y1="86" x2="254" y2="86" stroke="#fbbf24" strokeWidth="1.4" strokeDasharray="3 3" />
+        <text x="220" y="81" fill="#fde68a" fontSize="8.5" fontWeight="800">HRS</text>
+        {/* EF Untergrenze */}
+        <line x1="34" y1="116" x2="254" y2="116" stroke="#34d399" strokeWidth="1.5" strokeDasharray="4 3" />
+        <text x="152" y="130" fill="#6ee7b7" fontSize="8.5" fontWeight="800">EF = HRS − 15 BP</text>
+        {/* Geknicktes Angebot A: senkrecht bis SRF, dann waagerecht! */}
+        <polyline points="122,150 122,42 254,42" fill="none" stroke="#fb7185" strokeWidth="2.6" />
+        <text x="126" y="64" fill="#fda4af" fontSize="9.5" fontWeight="800">A</text>
+        {/* Geknickte Nachfrage N: fallend bis EF, dann waagerecht! */}
+        <polyline points="58,28 168,116 254,116" fill="none" stroke="#38bdf8" strokeWidth="2.6" />
+        <text x="64" y="34" fill="#7dd3fc" fontSize="9.5" fontWeight="800">N</text>
+        {/* Schnittpunkt €STR */}
+        <circle cx="122" cy="79" r="4.5" fill="#fbbf24" stroke="#0f172a" strokeWidth="1.4" />
+        <text x="129" y="77" fill="#fde68a" fontSize="8.5" fontWeight="800">€STR</text>
+      </svg>
+    ),
+    chain: [
+      'Geschäftsbanken handeln täglich Zentralbankgeld (ZBG) am Interbankenmarkt zum Zinssatz €STR',
+      'Steigt Nachfrage stark → Angebot A knickt an der Obergrenze SRF (HRS + 25 BP) WAAGERECHT nach rechts ab',
+      'Bei Liquiditätsüberschuss → Nachfrage N knickt an der Untergrenze EF (HRS − 15 BP) WAAGERECHT nach rechts ab',
+      'Ergebnis: Der Tagesgeldsatz €STR bleibt zuverlässig im EZB-Zinskorridor [EF ; SRF] gefangen!',
+    ],
+    specialCases: [
+      'Prüfungs-Korrektur (Görgens/Ruckriegel/Seitz): Angebot A und Nachfrage N laufen NICHT gerade durch — beide KNICKEN an SRF bzw. EF waagerecht ab!',
+      'Neues operatives EZB-Rahmenwerk (seit Sept. 2024): Asymmetrischer Korridor mit nur noch 15 BP Abstand zwischen HRS und EF (vorher 50 BP)!',
+      'Im aktuellen Überschussliquiditäts-Regime liegt €STR dauerhaft knapp an der Untergrenze EF (faktischer Leitzins!).',
+    ],
+    formulas: [
+      'Obergrenze SRF = HRS + 25 BP',
+      'Untergrenze EF = HRS − 15 BP (ab 09/2024)',
+      'EF ≤ €STR ≤ SRF (Zinskorridor)',
     ],
   },
   // ===================== IUF (Internationale Unternehmensführung) =====================

@@ -3,7 +3,7 @@
 
 export const GRAPH_GUIDES = {
   'wp-pigou': {
-    why: 'Warum stehen „Negative Externalität“ und „Pigou-Steuer“ in EINEM Graphen? Weil die negative Externalität das PROBLEM ist (Punkt M: eine Fabrik verschmutzt z. B. Luft/Fluss, zahlt dafür aber nichts → sie produziert zu billig und zu viel Menge xM) und die Pigou-Steuer genau die LÖSUNG im selben Bild! Die Steuer t = MEC schlägt den Umweltschaden direkt auf jedes Stück auf. Weil jedes Stück für die Firma teurer wird, wandert ihre Angebotskurve um exakt t nach oben — von den rein privaten Kosten (MPC) hoch auf die echten gesellschaftlichen Kosten (MSC). Dadurch steigt der Preis, die Menge sinkt auf das gesunde Optimum x*, und wir landen im neuen Gleichgewicht E*!',
+    why: 'Wichtig vorab: Der Graph zeigt den GESAMTEN MARKT für ein Produkt bzw. eine Branche (z. B. Benzin, Zigaretten oder Chemie — also alle Produzenten zusammen als Angebotskurve MPC und alle Käufer zusammen als Nachfragekurve D). Warum stehen „Negative Externalität“ und „Pigou-Steuer“ in EINEM Graphen? Weil die negative Externalität das PROBLEM ist (Punkt M: Hersteller zahlen Umweltschäden nicht → das Produkt ist zu billig, es wird zu viel Menge xM produziert & verkauft) und die Pigou-Steuer genau die LÖSUNG im selben Bild! Die Steuer t = MEC schlägt den Umweltschaden direkt auf jedes Stück auf. Weil jedes Stück teurer wird, wandert die Angebotskurve um exakt t nach oben — von den rein privaten Kosten (MPC) hoch auf die echten gesellschaftlichen Kosten (MSC). Dadurch steigt der Marktpreis, die Menge sinkt auf das gesunde Optimum x*, und wir landen im neuen Gleichgewicht E*!',
     terms: [
       { sym: 'p', full: 'Preis (y-Achse)', desc: 'Preis pro Stück auf der senkrechten Achse (auch Kosten bzw. Nutzen pro zusätzlicher Einheit in €).' },
       { sym: 'x', full: 'Menge (x-Achse)', desc: 'Produzierte und verkaufte Stückzahl auf der waagerechten Achse.' },
@@ -15,6 +15,48 @@ export const GRAPH_GUIDES = {
       { sym: 'E*', full: 'Soziales Optimum (mit Pigou-Steuer)', desc: 'Schnittpunkt von Nachfrage D und gesellschaftlichen Kosten MSC. Hier stimmen wahre Kosten und Nutzen überein → ideale Menge x*!' },
       { sym: 't = MEC', full: 'Pigou-Steuer (Steuersatz pro Stück)', desc: 'Der Staat erhebt pro Stück eine Steuer in Höhe des Umweltschadens MEC(x*). Das zwingt die Firma, den Schaden einzupreisen → MPC schiebt sich hoch auf MSC!' },
       { sym: 'xM / x*', full: 'Marktmenge (xM) vs. Optimale Menge (x*)', desc: 'xM ist die überhöhte Menge ohne Staat; x* ist die umweltverträgliche Zielmenge. Zwischen x* und xM liegt das rote Wohlfahrtsverlust-Dreieck (WLV)!' },
+    ],
+  },
+  'wp-pigou-pos': {
+    why: 'Das exakte Spiegelbild zur Pigou-Steuer (z. B. Impfungen, Bildung oder Forschung im gesamten Markt!): Wenn du dich impfen lässt, profitierst nicht nur du selbst (privater Grenznutzen GN), sondern auch alle anderen durch Herdenschutz (externer Grenznutzen EGN). Weil im freien Markt aber jeder nur seinen EIGENEN Nutzen zahlt, wird am Markt zu WENIG nachgefragt (xM < x* = Unterversorgung!). Eine Pigou-Subvention s = EGN hebt die Nachfragekurve nach oben auf den wahren gesellschaftlichen Nutzen (SGN = GN + EGN) — die Menge steigt von xM auf das Optimum x*!',
+    terms: [
+      { sym: 'GN (= N)', full: 'Privater Grenznutzen (= private Nachfrage)', desc: 'Was Käufer allein für ihren persönlichen Nutzen zu zahlen bereit sind (ohne den Bonus für Dritte mitzurechnen).' },
+      { sym: 'EGN', full: 'Externer Grenznutzen (Zusatznutzen für Dritte)', desc: 'Positiver Nebeneffekt für die Gesellschaft pro Einheit (z. B. Herdenschutz bei Impfungen, höheres Produktivitätsniveau durch Bildung).' },
+      { sym: 'SGN', full: 'Sozialer Grenznutzen = GN + EGN', desc: 'Der WAHRE gesellschaftliche Gesamtnutzen pro Stück — liegt um genau EGN parallel ÜBER der privaten Nachfrage GN!' },
+      { sym: 'A (= GK)', full: 'Angebot = Grenzkosten der Herstellung', desc: 'Steigende Angebotskurve der Produzenten auf dem Markt.' },
+      { sym: 'M vs. E*', full: 'Marktgleichgewicht (xM) vs. Soziales Optimum (x*)', desc: 'Ohne Staat wird zu WENIG konsumiert (xM < x*). Die Subvention s = EGN schließt diese Lücke bis E*!' },
+      { sym: 's = EGN', full: 'Pigou-Subvention pro Stück', desc: 'Staatlicher Zuschuss genau in Höhe des externen Nutzens EGN → hebt die Nachfrage auf SGN an.' },
+    ],
+  },
+  'wp-am-keyn': {
+    why: 'Prof. Ruddies’ berühmtes Tafelbild von Seite 149! Im klassischen Arbeitsmarkt würden sinkende Löhne jede Arbeitslosigkeit beseitigen. Keynes zeigt, warum das in einer Rezession NICHT klappt: Firmen stellen nur so viele Leute ein, wie sie Produkte verkaufen können! Wenn die Kunden zu wenig kaufen, knickt die Arbeitsnachfragekurve Nᵈ bei der effektiven Güternachfrage N₀ᵁᴮ einfach senkrecht nach unten ab — selbst wenn Löhne fallen, stellt niemand ein! Schlimmer noch: Sinken die Löhne, haben die Haushalte NOCH weniger Geld zum Kaufen → die Güternachfrage fällt weiter → die senkrechte Wand rutscht nach links auf N₁ᵁᴮ (NOCH mehr Arbeitslosigkeit!).',
+    terms: [
+      { sym: 'w/p', full: 'Reallohn (y-Achse: Nominallohn ÷ Preisniveau)', desc: 'Kaufkraft der Löhne. Auf dem Arbeitsmarkt wird immer der reale Lohn betrachtet.' },
+      { sym: 'N', full: 'Beschäftigung / Arbeitsmenge (x-Achse)', desc: 'Anzahl der beschäftigten Arbeitskräfte bzw. Arbeitsstunden in der Volkswirtschaft.' },
+      { sym: 'Nᵃ', full: 'Arbeitsangebot (Haushalte)', desc: 'Steigt mit höherem Reallohn und wird bei Nᵐᵃˣ (alle Erwerbspersonen arbeiten) senkrecht.' },
+      { sym: 'Nᵈ', full: 'Arbeitsnachfrage (Unternehmen)', desc: 'Fällt normalerweise mit höherem Reallohn — knickt aber bei Keynes durch fehlende Güternachfrage bei N₀ᵁᴮ senkrecht nach unten ab!' },
+      { sym: 'Nⱽᴮ', full: 'Vollbeschäftigungs-Gleichgewicht', desc: 'Theoretischer Schnittpunkt von Nᵃ und Nᵈ bei ausreichend hoher Güternachfrage.' },
+      { sym: 'N₀ᵁᴮ → N₁ᵁᴮ', full: 'Unterbeschäftigung (konjunkturelle Arbeitslosigkeit)', desc: 'Effektive Güternachfrage begrenzt die Jobs auf N₀ᵁᴮ. Lohnsenkungen drücken den Konsum → N₁ᵁᴮ (noch weniger Jobs!).' },
+    ],
+  },
+  'wp-traps': {
+    why: 'Hier siehst du die zwei berühmtesten Sonderfälle aus Prof. Ruddies’ IS-LM-Vorlesung, in denen Geldpolitik (M ↑ → LM nach rechts) komplett WIRKUNGSLOS verpufft: Links die Liquiditätsfalle (Zins ist schon nahe 0 %, LM verläuft unten flach → neues Geld der EZB wird einfach gehortet, der Zins sinkt nicht weiter, Y bleibt stehen!). Rechts die Investitionsfalle (IS verläuft senkrecht → selbst wenn die EZB den Zins senkt, investiert keine Firma wegen tiefer Krisenangst, Y bleibt stehen!). In BEIDEN Fällen hilft nur Fiskalpolitik (Staat schiebt IS nach rechts — und zwar mit 100 % Wirkung ohne Crowding-Out!).',
+    terms: [
+      { sym: 'Liquiditätsfalle', full: 'Waagerechter linker Teil der LM-Kurve (i ≈ 0)', desc: 'Geldnachfrage ist unendlich zinselastisch (wie Japan nach 1990): LM₀ → LM₁ verschiebt den Schnittpunkt mit IS überhaupt nicht!' },
+      { sym: 'Investitionsfalle', full: 'Senkrechte IS-Kurve (I unabhängig vom Zins)', desc: 'Zinselastizität der Investitionen = 0: LM₀ → LM₁ senkt zwar den Zins von i₀ auf i₁, aber BIP bleibt bei Y₀ kleben!' },
+      { sym: 'LM₀ → LM₁', full: 'Expansive Geldpolitik (EZB erhöht M)', desc: 'Schiebt LM nach rechts — verpufft in beiden Fallen wirkungslos („Pushing on a String“).' },
+      { sym: 'IS₀ → IS₁', full: 'Expansive Fiskalpolitik (Staat erhöht G)', desc: 'In beiden Fallen maximal wirksam: Das BIP steigt voll um den Staatsausgaben-Multiplikator ohne Zins-Crowding-Out!' },
+    ],
+  },
+  'wp-ezb-korridor': {
+    why: 'Wichtige Vorlesungsgrafik (Kap. 3.2, aktualisiert auf das neue EZB-Rahmenwerk seit Sept. 2024!): Geschäftsbanken leihen sich am Interbankenmarkt täglich Zentralbankgeld (ZBG) zum Tagesgeldsatz €STR. Warum kann €STR niemals nach oben ausbrechen? Weil jede Bank sich notfalls unbegrenzt Geld bei der EZB zur Obergrenze SRF (HRS + 25 BP) holen kann → das Angebot A knickt dort waagerecht nach rechts ab! Und warum fällt €STR nie unter den Boden? Weil jede Bank überschüssiges Geld sicher zur Untergrenze EF (HRS − 15 BP) bei der EZB parken kann → die Nachfrage N knickt dort waagerecht nach rechts ab!',
+    terms: [
+      { sym: 'ZBG', full: 'Zentralbankgeld (x-Achse)', desc: 'Menge an Liquidität, die Geschäftsbanken untereinander am Interbankenmarkt handeln.' },
+      { sym: '€STR', full: 'Euro Short-Term Rate (y-Achse: Tagesgeldsatz)', desc: 'Tatsächlicher Marktzinssatz für Übernachtkredite zwischen Banken — bleibt sicher im Korridor gefangen!' },
+      { sym: 'SRF', full: 'Spitzenrefinanzierungsfazilität (Obergrenze = HRS + 25 BP)', desc: 'Maximalzins: Hier knickt das Geldangebot A waagerecht nach rechts ab (keine Bank zahlt mehr!).' },
+      { sym: 'HRS', full: 'Hauptrefinanzierungssatz (Mitte)', desc: 'Klassischer Leitzins für wöchentliche Offenmarktgeschäfte (Tender) der EZB.' },
+      { sym: 'EF', full: 'Einlagefazilität (Untergrenze = HRS − 15 BP ab Sept. 2024)', desc: 'Mindestzins: Hier knickt die Nachfrage N waagerecht nach rechts ab — im Überschussliquiditäts-Regime der faktische Leitzins!' },
+      { sym: 'BP', full: 'Basispunkte (100 BP = 1,00 Prozentpunkt)', desc: '+25 BP = +0,25 Prozentpunkte über HRS · −15 BP = −0,15 Prozentpunkte unter HRS (asymmetrischer Korridor seit 09/2024!).' },
     ],
   },
   'wp-phillips': {
