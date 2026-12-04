@@ -1,0 +1,182 @@
+// Ausführliche Begriffserklärungen (? Hover/Tap) & "Einfach erklärt: Warum verschiebt sich das?"
+// für alle 15 Karten im Prüfungs-Masterblatt (WP, IUF, PRM, CC [EN], UPS).
+
+export const GRAPH_GUIDES = {
+  'wp-pigou': {
+    why: 'Warum stehen „Negative Externalität“ und „Pigou-Steuer“ in EINEM Graphen? Weil die negative Externalität das PROBLEM ist (Punkt M: eine Fabrik verschmutzt z. B. Luft/Fluss, zahlt dafür aber nichts → sie produziert zu billig und zu viel Menge xM) und die Pigou-Steuer genau die LÖSUNG im selben Bild! Die Steuer t = MEC schlägt den Umweltschaden direkt auf jedes Stück auf. Weil jedes Stück für die Firma teurer wird, wandert ihre Angebotskurve um exakt t nach oben — von den rein privaten Kosten (MPC) hoch auf die echten gesellschaftlichen Kosten (MSC). Dadurch steigt der Preis, die Menge sinkt auf das gesunde Optimum x*, und wir landen im neuen Gleichgewicht E*!',
+    terms: [
+      { sym: 'p', full: 'Preis (y-Achse)', desc: 'Preis pro Stück auf der senkrechten Achse (auch Kosten bzw. Nutzen pro zusätzlicher Einheit in €).' },
+      { sym: 'x', full: 'Menge (x-Achse)', desc: 'Produzierte und verkaufte Stückzahl auf der waagerechten Achse.' },
+      { sym: 'D = MSB', full: 'Demand = Marginal Social Benefit (Nachfrage = Gesellschaftlicher Grenznutzen)', desc: 'Zeigt, wie viel die Käufer (und die Gesellschaft) für ein zusätzliches Stück maximal zahlen wollen. Je mehr es gibt, desto kleiner der Zusatznutzen → Kurve fällt.' },
+      { sym: 'MPC', full: 'Marginal Private Cost (Private Grenzkosten = normales Angebot)', desc: 'Was es die Firma selbst kostet, 1 weiteres Stück zu produzieren (Material, Lohn, Strom) — OHNE die Umweltschäden mitzurechnen!' },
+      { sym: 'MEC', full: 'Marginal External Cost (Externe Grenzkosten / Umweltschaden)', desc: 'Der Schaden für unbeteiligte Dritte pro zusätzlichem Stück (z. B. Abgase, Lärm, CO₂), den der Hersteller im freien Markt ignoriert.' },
+      { sym: 'MSC', full: 'Marginal Social Cost (Gesellschaftliche Grenzkosten = MPC + MEC)', desc: 'Die WAHREN Gesamtkosten für die Gesellschaft (Firmenkosten + Umweltschaden). Liegt immer um den Schaden MEC über der MPC-Kurve!' },
+      { sym: 'M', full: 'Marktgleichgewicht (ohne Staat)', desc: 'Schnittpunkt von Nachfrage D und privaten Kosten MPC. Hier landet der unregulierte Markt automatisch: zu viel Menge (xM) und zu niedriger Preis!' },
+      { sym: 'E*', full: 'Soziales Optimum (mit Pigou-Steuer)', desc: 'Schnittpunkt von Nachfrage D und gesellschaftlichen Kosten MSC. Hier stimmen wahre Kosten und Nutzen überein → ideale Menge x*!' },
+      { sym: 't = MEC', full: 'Pigou-Steuer (Steuersatz pro Stück)', desc: 'Der Staat erhebt pro Stück eine Steuer in Höhe des Umweltschadens MEC(x*). Das zwingt die Firma, den Schaden einzupreisen → MPC schiebt sich hoch auf MSC!' },
+      { sym: 'xM / x*', full: 'Marktmenge (xM) vs. Optimale Menge (x*)', desc: 'xM ist die überhöhte Menge ohne Staat; x* ist die umweltverträgliche Zielmenge. Zwischen x* und xM liegt das rote Wohlfahrtsverlust-Dreieck (WLV)!' },
+    ],
+  },
+  'wp-phillips': {
+    why: 'Warum wandert man erst AUF der Kurve (A → B) und danach VERSCHIEBT sich die ganze Kurve nach oben (B → C)? Stell dir vor, die EZB druckt plötzlich überraschend Geld → Preise steigen (π₁), aber die Löhne bleiben kurzfristig im Tarifvertrag kleben. Arbeit wird für Firmen real billiger → sie stellen Leute ein, Arbeitslosigkeit sinkt (A → B auf PK₁). Sobald Arbeitnehmer aber im nächsten Jahr merken, dass alles teurer geworden ist, fordern sie höhere Löhne (erwartete Inflation πᵉ steigt!). Dadurch steigen die Firmenkosten wieder, sie bauen die Extra-Jobs ab — die gesamte Kurve rutscht nach oben auf PK₂, und wir landen bei C: gleiche Arbeitslosigkeit u*, aber dauerhaft höhere Inflation!',
+    terms: [
+      { sym: 'π', full: 'Inflationsrate (y-Achse)', desc: 'Prozentualer Anstieg des allgemeinen Preisniveaus pro Jahr.' },
+      { sym: 'πᵉ', full: 'Erwartete Inflationsrate', desc: 'Welche Inflation Arbeitnehmer und Gewerkschaften für das kommende Jahr erwarten (steckt in Lohnforderungen!). Steigt πᵉ, schiebt sich die ganze PK nach oben!' },
+      { sym: 'u / u*', full: 'Arbeitslosenquote (u) & Natürliche Arbeitslosigkeit (u*)', desc: 'u ist die aktuelle Quote; u* (NAIRU) ist das normale strukturelle Niveau, zu dem die Wirtschaft langfristig immer zurückkehrt.' },
+      { sym: 'PK₁ → PK₂', full: 'Kurzfristige Phillips-Kurven', desc: 'Zeigen den kurzfristigen Zielkonflikt zwischen Inflation und Arbeitslosigkeit bei fester Inflationserwartung πᵉ. Steigt πᵉ, verschiebt sich PK₁ nach oben auf PK₂.' },
+      { sym: 'Langfr. PK', full: 'Langfristige Phillips-Kurve (senkrecht bei u*)', desc: 'Langfristig gibt es KEINEN Zielkonflikt mehr: Mehr Inflation erkauft dauerhaft keine niedrigeren Arbeitslosenzahlen — man bleibt bei u*.' },
+      { sym: 'A → B → C', full: 'Anpassungspfad bei expansiver Politik', desc: 'A = Start · A→B = kurzfristige Überraschung (Reallohn sinkt, Jobs steigen) · B→C = Löhne ziehen nach (PK schiebt hoch, Jobs weg, Inflation bleibt hoch!).' },
+      { sym: 'w/p', full: 'Reallohn (Nominallohn ÷ Preisniveau)', desc: 'Kaufkraft des Lohns. Steigen Preise p schneller als Nominallöhne w, sinkt w/p → Firmen stellen kurzfristig mehr ein.' },
+    ],
+  },
+  'wp-islm': {
+    why: 'Hier treffen sich Gütermarkt (IS) und Geldmarkt (LM)! Warum verschiebt sich IS nach rechts, wenn der Staat mehr ausgibt (G ↑)? Weil mehr Staatsaufträge direkt das Einkommen Y ankurbeln → bei jedem Zins i ist das BIP jetzt höher (IS₀ → IS₁). ABER: Wenn alle mehr verdienen, brauchen sie mehr Geld zum Einkaufen (Geldnachfrage steigt) → Geld wird knapper → der Zins i steigt! Höhere Zinsen bremsen wiederum private Firmenkredite (Crowding-Out). Umgekehrt schiebt mehr Geld von der EZB (M ↑) die LM-Kurve nach rechts: Geld wird billiger (Zins i ↓), Firmen investieren mehr → BIP Y steigt!',
+    terms: [
+      { sym: 'Y', full: 'Reales BIP / Volkseinkommen (x-Achse)', desc: 'Gesamte Wirtschaftsleistung (Produktion & Einkommen) einer Volkswirtschaft.' },
+      { sym: 'i', full: 'Zinssatz (y-Achse)', desc: 'Preis für Kredite und Geldanlage. Steigt i, werden Firmen-Investitionen teurer.' },
+      { sym: 'IS', full: 'Investment = Saving (Gütermarkt-Kurve)', desc: 'Alle Kombinationen aus Y und i, bei denen der Gütermarkt im Gleichgewicht ist. Fällt, weil höhere Zinsen Investitionen und damit Y dämpfen. Staat (G ↑ / T ↓) schiebt IS nach rechts!' },
+      { sym: 'LM', full: 'Liquidity = Money (Geldmarkt-Kurve)', desc: 'Alle Kombinationen aus Y und i, bei denen Geldnachfrage = Geldangebot ist. Steigt, weil höheres BIP mehr Transaktionsgeld verlangt → Zins steigt. EZB (M ↑) schiebt LM nach rechts!' },
+      { sym: 'E₀ → E₁', full: 'Altes & Neues Gleichgewicht', desc: 'Schnittpunkt von IS und LM: Zeigt das BIP und den Zins, bei denen beide Märkte gleichzeitig im Gleichgewicht sind.' },
+      { sym: 'Crowding-Out', full: 'Verdrängung privater Investitionen', desc: 'Staatsausgaben treiben den Zins i hoch → private Firmen leihen sich weniger Geld und investieren weniger.' },
+      { sym: 'Liquiditätsfalle', full: 'Flacher linker Bereich der LM-Kurve (i ≈ 0)', desc: 'Bei extrem niedrigen Zinsen horten alle Bargeld statt Anleihen zu kaufen → Geldpolitik verpufft, nur Fiskalpolitik (IS) wirkt maximal!' },
+    ],
+  },
+  'wp-asad': {
+    why: 'Im AS-AD-Modell dürfen sich endlich auch die PREISE (P) ändern! Der gezeichnete Fall ist der gefürchtete negative Angebotsschock (z. B. Energiepreis-Explosion 2022): Strom & Gas werden teurer → jede Firma muss für dieselbe Produktionsmenge höhere Preise verlangen → die gesamte Angebotskurve AS wandert nach links oben (AS₀ → AS₁). Ergebnis bei E₁: Gleichzeitig höhere Preise (Inflation!) UND weniger Produktion (Rezession!) = STAGFLATION! Die EZB steckt im Dilemma, weil sie mit Nachfragepolitik (AD) immer nur eins von beiden retten kann.',
+    terms: [
+      { sym: 'P', full: 'Preisniveau (y-Achse)', desc: 'Durchschnittlicher Preis aller Güter (z. B. Verbraucherpreisindex HVPI).' },
+      { sym: 'Y / Y*', full: 'Reales BIP (Y) & Produktionspotenzial (Y*)', desc: 'Y* ist die Vollbeschäftigungs-Auslastung der Wirtschaft (senkrechte gestrichelte Linie).' },
+      { sym: 'AD', full: 'Aggregate Demand (Gesamtnachfrage)', desc: 'Gesamte Nachfrage (C + I + G + NX). Fällt bei höherem P, weil reale Geldmenge sinkt. Fiskal-/Geldpolitik verschiebt AD.' },
+      { sym: 'AS₀ → AS₁', full: 'Aggregate Supply (Gesamtangebot)', desc: 'Was alle Firmen zusammen produzieren. Steigen Kosten (Öl, Löhne, Steuern), verschiebt sich AS nach links oben → Stagflation!' },
+      { sym: 'Stagflation', full: 'Stagnation + Inflation gleichzeitig', desc: 'Worst Case der Wirtschaftspolitik: BIP schrumpft (Jobs fallen weg) UND Preise steigen zugleich (Punkt E₁).' },
+      { sym: 'M·V = P·Y', full: 'Quantitätsgleichung des Geldes', desc: 'Geldmenge × Umlaufgeschwindigkeit = Preisniveau × reales BIP. Zeigt, warum langfristig bei festem Y* mehr Geld M nur die Preise P treibt.' },
+    ],
+  },
+  'wp-laffer-lorenz': {
+    why: 'Zwei klassische WP-Kurven nebeneinander: Links die Laffer-Kurve (Warum mehr Steuern nicht immer mehr Geld bringen: Bei 0 % zahlt niemand, bei 100 % arbeitet niemand mehr legal → irgendwo bei t* liegt das Maximum; rechts davon im Prohibitivbereich bringt eine SteuerSENKUNG sogar mehr Einnahmen!). Rechts die Lorenz-Kurve (Verteilungsgerechtigkeit: Auf der gestrichelten 45°-Linie verdienen alle exakt gleich viel → Gini = 0. Je tiefer die grüne Kurve nach rechts unten durchhängt, desto größer wird die blaue Bauchfläche A und desto ungleicher ist das Land!).',
+    terms: [
+      { sym: 'T', full: 'Steueraufkommen (Staatseinnahmen)', desc: 'Gesamte Steuereinnahmen des Staates: Steuersatz t × Bemessungsgrundlage.' },
+      { sym: 't*', full: 'Aufkommensmaximaler Steuersatz', desc: 'Gipfel der Laffer-Kurve. Links davon bringen höhere Sätze mehr Geld; rechts davon sinken die Einnahmen!' },
+      { sym: 'Prohibitivbereich', full: 'Rechter abfallender Ast der Laffer-Kurve', desc: 'Steuersatz ist so abschreckend hoch, dass Leistungsanreize einbrechen und Schwarzarbeit/Steuerflucht zunehmen.' },
+      { sym: 'Lorenz-Kurve', full: 'Einkommens-/Vermögensverteilungskurve', desc: 'Zeigt, wie viel % des Gesamteinkommens die ärmsten X % der Bevölkerung erhalten.' },
+      { sym: 'Fläche A / Gini', full: 'Gini-Koeffizient = A ÷ (A + B)', desc: 'Kennzahl für Ungleichheit zwischen 0 (alle haben exakt gleich viel) und 1 (eine Person besitzt alles).' },
+      { sym: 'Schuldenbremse', full: 'Art. 109 / 115 GG (inkl. Reform 2025)', desc: 'Begrenzt reguläre strukturelle Neuverschuldung des Bundes auf 0,35 % BIP (Ausnahmen 2025: Verteidigung >1 % BIP & 500-Mrd.-€-Sondervermögen).' },
+    ],
+  },
+  'iuf-bcg-dupont': {
+    why: 'Die BCG-Matrix sortiert alle Geschäftsbereiche eines Konzerns nach Geld-Bedarf (y-Achse: schnelles Wachstum frisst viel Investitionsgeld!) und Geld-Zufluss (x-Achse: hoher relativer Marktanteil bringt Kostenvorteile über die Erfahrungskurve!). Achtung: Die x-Achse läuft absichtlich von HOCH (links) nach NIEDRIG (rechts) — deshalb stehen die starken Geldbringer (Stars & Cash Cows) immer links und finanzieren die Zukunftswetten rechts oben (Question Marks)!',
+    terms: [
+      { sym: 'Rel. Marktanteil', full: 'Eigener Marktanteil ÷ Marktanteil größter Konkurrent', desc: 'Wert > 1,0 bedeutet: Wir sind Marktführer! Trennlinie liegt bei 1,0 (links = hoch, rechts = niedrig).' },
+      { sym: 'Stars', full: 'Hohes Wachstum + hoher rel. Marktanteil', desc: 'Zukunfts-Champions (z. B. Apple Services) → Normstrategie: Investieren & Position halten!' },
+      { sym: 'Cash Cows', full: 'Niedriges Wachstum + hoher rel. Marktanteil', desc: 'Reife Melkkühe (z. B. iPhone/Mac) → Normstrategie: Abschöpfen, um Question Marks & Stars zu finanzieren!' },
+      { sym: 'Question Marks', full: 'Hohes Wachstum + niedriger rel. Marktanteil', desc: 'Nachwuchs-Wetten (z. B. Apple Vision Pro) → Normstrategie: Selektiv offensiv investieren ODER aussteigen!' },
+      { sym: 'Poor Dogs', full: 'Niedriges Wachstum + niedriger rel. Marktanteil', desc: 'Auslaufmodelle (z. B. iPod) → Normstrategie: Desinvestieren (Achtung Verbundeffekte prüfen!).' },
+      { sym: 'EVA', full: 'Economic Value Added = NOPAT − (NOA × WACC)', desc: 'Echter Wertbeitrag nach Kapitalkosten! Nur wenn die Rendite ROIC höher ist als die Kapitalkosten WACC, entsteht Wert.' },
+      { sym: 'NOPAT / NOA / WACC', full: 'Operativer Gewinn nach Steuern · Betriebsvermögen · Kapitalkostensatz', desc: 'Die 3 Bausteine von EVA: NOPAT = EBIT − Steuern · NOA = gebundenes Kapital · WACC = gewichtete EK- & FK-Kosten.' },
+    ],
+  },
+  'iuf-bleicher-fiedler': {
+    why: 'Bleichers St. Galler Matrix ist wie ein 3-stöckiges Haus: Ganz oben das Dach (Normativ = Warum existieren wir? → Legitimität), in der Mitte das Strategische (Tun wir die richtigen Dinge? → Effektivität), ganz unten das Operative (Tun wir die Dinge richtig? → Effizienz). Wichtig für Bayer DSO: Eine Strukturänderung (50 % weniger Ebenen) funktioniert nur bei horizontaler Integration — also wenn das Verhalten („vom Chef zum Coach“) auf derselben Ebene mitzieht!',
+    terms: [
+      { sym: 'L–E–E', full: 'Legitimität · Effektivität · Effizienz', desc: 'Das Merkwort für die 3 Zielgrößen der 3 Ebenen: Normativ = Legitimität · Strategisch = Effektivität · Operativ = Effizienz.' },
+      { sym: 'DSO', full: 'Dynamic Shared Ownership (Bayer seit 2024)', desc: 'Bayers Radikal-Umbau: 50 % weniger Managementebenen (Strategisch/Strukturen), 90-Tage-Zyklen (Operativ/Strukturen), Werte LIFE (Normativ/Verhalten).' },
+      { sym: 'LPC (Fiedler)', full: 'Least Preferred Coworker Score', desc: 'Fiedlers Wert für den festen (!) Führungsstil: niedrig (≤57) = aufgabenorientiert (siegt in Oktant 1–3 & 8); hoch (≥64) = beziehungsorientiert (siegt in Oktant 4–7).' },
+      { sym: 'Oktant 4', full: 'Bayer KI-Team Fall (Fiedler)', desc: 'Beziehung gut + Aufgabenstruktur niedrig + Positionsmacht schwach = Oktant 4 → Beziehungsorientierte Führung!' },
+      { sym: 'CAPM / k_e', full: 'Capital Asset Pricing Model (Eigenkapitalkosten)', desc: 'k_e = risikofreier Zins r_f + Beta β × Marktrisikoprämie (r_m − r_f).' },
+      { sym: 'DCGK', full: 'Deutscher Corporate Governance Kodex', desc: '3 Stufen: Muss (Gesetz) · Soll („Comply or Explain“ nach § 161 AktG) · Sollte (reine Anregung).' },
+    ],
+  },
+  'iuf-woerz-orga': {
+    why: 'Das ist Prof. Wörz-Hackenbergs roter Faden in einem Bild: Bis ca. 150 Menschen (Dunbar’s Number) klappt Zusammenarbeit durch persönlichen Kontakt und Flurfunk. Sobald eine Firma größer wird (>150), reicht das nicht mehr — sie braucht nach Harari gemeinsame „Fiktionen“ (Vision, Marke, Werte, Regeln), aus denen Unternehmenskultur entsteht! Und je größer/komplexer die Firma wird, desto wichtiger ist die passende Organisationsform (Mintzberg: kein „one fits all“).',
+    terms: [
+      { sym: 'Dunbar (150)', full: 'Dunbar’s Number (~150 stabile Sozialkontakte)', desc: 'Kognitive Grenze des menschlichen Gehirns: Bis ~150 Personen funktionieren Gruppen informell durch Sprache & Vertrauen.' },
+      { sym: 'Harari (Fiktion)', full: 'Yuval Noah Harari („Sapiens / Dr. Fiction“)', desc: 'Erklärt, wie >150 Fremde kooperieren können: durch geteilte vorgestellte Ordnungen (Werte, Marke, Gesetze, Kultur).' },
+      { sym: 'O-S-M-I-K-V-L', full: 'Die 7 Funktionen von Unternehmenskultur', desc: 'Orientierung · Sinnstiftung · Motivation · Integration · Koordination · Vereinfachung · Legitimation.' },
+      { sym: 'Center-Autonomie', full: 'Cost → Revenue → Profit → Investment Center', desc: 'Steigende Eigenverantwortung von Sparten: Erst das Investment Center darf selbst über große Investitionen entscheiden!' },
+      { sym: '5 P (Mintzberg)', full: 'Plan · Ploy · Pattern · Position · Perspective', desc: 'Fünf Blickwinkel auf Strategie (Kap. 5.1): Plan (VW), Spielzug (Ploy), Muster (IKEA), Marktplatz (Aldi), Denkweise (Apple).' },
+      { sym: 'KKV', full: 'Komparativer Konkurrenzvorteil (Backhaus/Voeth)', desc: 'Muss aus Kundensicht (1) wichtig, (2) wahrgenommen und (3) dauerhaft verteidigbar sein.' },
+    ],
+  },
+  'iuf-strategie-kap5': {
+    why: 'Diese Karte fasst alle 54 neuen Folien von Kap. 5 Teil 2 + den Krones-Gastvortrag zusammen: Erst analysierst du außen (PESTEL, Five Forces) & innen (VRIO, Dynamic Capabilities), verbindest beides über TOWS/Gap — und wählst dann deine Wettbewerbsstrategie nach Porter! Wer sich weder für Kosten noch für Differenzierung klar entscheidet, landet tödlich „Stuck in the Middle“ (Galeria). Auswege sind zeitlich gestaffeltes Outpacing (Toyota → Lexus), Blue Ocean ERRC (Cirque du Soleil) oder bei Krones gegen China-Konkurrenz: Premium über TCO stärken oder Zweitmarke!',
+    terms: [
+      { sym: 'VRIO (O=Nein)', full: 'Valuable · Rare · Inimitable · Organized (Barney 1991)', desc: '5 Stufen! Fehlt O („nicht organisiert“), entsteht ein UNGENUTZTER Vorteil (Paradebeispiel Xerox: Maus/GUI erfunden → Apple/Microsoft nutzten es!).' },
+      { sym: 'TOWS', full: 'SO · WO · ST · WT Strategiematrix (Weihrich 1982)', desc: 'Macht aus SWOT konkrete Strategien: SO (Ausbauen), WO (Aufholen), ST (Absichern), WT (Vermeiden) — Beispiel Mercedes 2026.' },
+      { sym: 'Hindsight Bias', full: 'Rückschaufehler (Fischhoff 1975)', desc: 'Im Rückblick wirkt alles klar (Fall Daimler Truck China 2022) → Gegenmittel: Annahmen dokumentieren & Pre-Mortem (Klein 2007)!' },
+      { sym: 'Outpacing', full: 'Hybride Strategie (Gilbert & Strebel 1987)', desc: 'Kombiniert erst Kosten-, dann Leistungsvorteile nacheinander (Toyota → Lexus, BYD → Denza).' },
+      { sym: 'ERRC (Blue Ocean)', full: 'Eliminieren · Reduzieren · Steigern · Neu schaffen', desc: 'Value Innovation (Kim/Mauborgne): Gleichzeitig Nutzen erhöhen UND Kosten senken (Cirque du Soleil). Kritik: Blaue Ozeane werden schnell rot!' },
+      { sym: 'TCO (Krones)', full: 'Total Cost of Ownership = CAPEX + OPEX', desc: 'Anschaffung plus Betriebskosten: Krones’ Hauptwaffe im Feld „Upgrade Premium“ gegen günstigere chinesische Konkurrenz!' },
+      { sym: 'AntOn / WINTEC', full: 'Value-Zweitmarken (Krones-Gastvortrag)', desc: 'Industrie-Vorbilder für „Grow into Value Segment“: Jungheinrich „AntOn“ (mit EP Equipment) & ENGEL „WINTEC“.' },
+    ],
+  },
+  'prm-evm': {
+    why: 'Earned Value Management (EVM) vergleicht am heutigen Stichtag drei Kurven: Was hätten wir schaffen SOLLEN (PV, blau), was haben wir tatsächlich GESCHAFFT (EV, grün) und was haben wir dafür BEZAHLT (AC, rot)? Im gezeichneten Alarm-Beispiel liegt die rote Kostenkurve AC ganz oben und die grüne Leistungskurve EV ganz unten → wir haben viel bezahlt (AC hoch), aber wenig geliefert (EV niedrig): sowohl über Budget (CV < 0, CPI < 1) als auch im Verzug (SV < 0, SPI < 1)!',
+    terms: [
+      { sym: 'EV', full: 'Earned Value (Fertigstellungswert / echte Leistung)', desc: 'Wert der tatsächlich fertiggestellten Arbeit (% fertig × Gesamtbudget BAC). Steht in JEDER Formel immer VORNE!' },
+      { sym: 'PV', full: 'Planned Value (Planwert bis Stichtag)', desc: 'Wie viel Projektwert bis heute laut Zeitplan eigentlich hätte fertig sein sollen.' },
+      { sym: 'AC', full: 'Actual Cost (Ist-Kosten)', desc: 'Wie viel Geld bis zum Stichtag tatsächlich ausgegeben wurde.' },
+      { sym: 'CV / CPI', full: 'Cost Variance (EV − AC) & Cost Performance Index (EV ÷ AC)', desc: 'Kostenstatus: CV < 0 bzw. CPI < 1 heißt ÜBER BUDGET (zu teuer!).' },
+      { sym: 'SV / SPI', full: 'Schedule Variance (EV − PV) & Schedule Performance Index (EV ÷ PV)', desc: 'Zeitstatus: SV < 0 bzw. SPI < 1 heißt IM VERZUG (zu langsam!).' },
+      { sym: 'BAC / EAC', full: 'Budget at Completion & Estimate at Completion (BAC ÷ CPI)', desc: 'BAC = ursprüngliches Gesamtbudget · EAC = hochgerechnete echte Endkosten, wenn es so weiterläuft.' },
+      { sym: 'GP', full: 'Gesamtpuffer (SAZ − FAZ)', desc: 'Zeitreserve im Netzplan. Auf dem kritischen Pfad ist GP = 0 → jeder Tag Verzug verschiebt das Projektende!' },
+    ],
+  },
+  'prm-stacey-agile': {
+    why: 'Die Stacey-Matrix beantwortet die wichtigste PRM-Frage: „Welche Methode passt zu diesem Projekt?“ Du prüfst 2 Achsen: Wissen alle WAS sie wollen (y-Achse: Agreement)? Und wissen wir WIE wir es technisch bauen (x-Achse: Certainty)? Ist beides klar (Simple) → klassisch Wasserfall. Ist beides unsicher (Complex, z. B. neue KI-App) → Agil/Scrum mit kurzen Feedback-Schleifen! Herrscht totales Chaos (Anarchy) → gar keine Methode blind starten, sondern erst Klarheit schaffen!',
+    terms: [
+      { sym: 'What (Agreement)', full: 'Einigkeit über Anforderungen & Ziele (y-Achse)', desc: 'Nah = alle Stakeholder sind sich einig · Fern = widersprüchliche Wünsche, unklarer Nutzen.' },
+      { sym: 'How (Certainty)', full: 'Sicherheit über Technologie & Lösungsweg (x-Achse)', desc: 'Nah = bewährtes Standardverfahren · Fern = völlig neue Technik, man muss empirisch testen.' },
+      { sym: 'PO / Dev / SM', full: 'Product Owner · Developers · Scrum Master (Scrum Guide 2020)', desc: 'PO = Wert, Backlog-Refinement, nimmt ab, einziger Sprint-Abbruch · Developers = „Wie viel“ im Sprint & Daily · SM = Coach & Impediments.' },
+      { sym: '3 Cs (Mock #2)', full: 'Card (User Story) · Conversation · Confirmation (Acceptance Criteria)', desc: 'Rechte Seite der Story-Karte sind die testbaren Acceptance Criteria (Given-When-Then), NICHT der „so that“-Teil!' },
+      { sym: 'WIP-Limit', full: 'Work in Progress Limit (Kanban / Scrumban)', desc: 'Obergrenze paralleler Aufgaben pro Spalte → stoppt Multitasking und beschleunigt den Durchfluss.' },
+      { sym: 'ADKAR', full: 'Awareness · Desire · Knowledge · Ability · Reinforcement', desc: 'Individuelles Change-Modell: Barrier Point ist IMMER der ERSTE Wert ≤ 3 von links nach rechts!' },
+      { sym: 'NPV', full: 'Net Present Value (Kapitalwert)', desc: 'Investition in t0 (negativ!), erster Rückfluss erst in t1! Nur bei NPV > 0 lohnt das Projekt.' },
+    ],
+  },
+  'cc-salience-venn': {
+    why: 'Why is the Stakeholder Salience Model drawn as 3 overlapping circles? Because each stakeholder can possess 1, 2, or all 3 attributes (Power, Legitimacy, Urgency) — and stakeholders MOVE dynamically between zones! Classic exam case: Local residents start in Dependent (Legitimacy + Urgency, NO Power). The moment journalists report their protest, they gain Power and jump straight into the center (Definitive) — forcing immediate executive action!',
+    terms: [
+      { sym: 'Power', full: 'Ability to impose one’s will', desc: 'Capacity to influence or force the company (e.g., regulators, investors, viral media coverage).' },
+      { sym: 'Legitimacy', full: 'Socially accepted / valid claim', desc: 'Perceived appropriateness of a stakeholder’s claim based on law, contract, or moral norms.' },
+      { sym: 'Urgency', full: 'Time sensitivity + criticality', desc: 'The claim calls for immediate attention and is highly important to the stakeholder.' },
+      { sym: 'Latent (1)', full: 'Dormant (P) · Discretionary (L) · Demanding (U)', desc: 'Only 1 attribute → low salience; monitor passively.' },
+      { sym: 'Expectant (2)', full: 'Dominant (P+L) · Dangerous (P+U) · Dependent (L+U)', desc: '2 attributes → moderate salience; watch Dependent stakeholders closely in case they gain Power via media!' },
+      { sym: 'Definitive (3)', full: 'Power + Legitimacy + Urgency', desc: 'All 3 attributes at the center → highest priority, MUST be engaged immediately!' },
+    ],
+  },
+  'cc-crisis-csr-culture': {
+    why: 'The escalation curve shows why proactive Issues Management beats reactive Crisis Management: As an issue moves from Latent → Active → Intense → Crisis, media pressure skyrockets while management’s room for maneuver shrinks! And at the bottom, Culture A ↔ Culture B illustrates why communication breaks down whenever sender and receiver do not share the same channel or cultural context (not just nationality — also shop-floor vs. office, or generational culture!).',
+    terms: [
+      { sym: 'Issue vs. Crisis', full: 'Proactive early detection vs. reactive emergency', desc: 'Issues Management catches topics early (Latent/Active); Crisis Management responds once an event erupts.' },
+      { sym: 'Culpability', full: 'Perceived responsibility for the crisis', desc: 'High culpability → Bridging (apologize, compensate, fix). Not culpable → 4 Slide-44 options (denial, excuse, scapegoating if provable, sympathy).' },
+      { sym: 'Mis- vs. Disinfo', full: 'Unintentional falsehood vs. deliberate deception', desc: 'Exact divider is INTENT! Defenses (social listening, direct communication) must be anchored in SENIOR management.' },
+      { sym: 'Greenhushing', full: 'Doing ESG silently (Hawkins & Cooper, HBR 2025)', desc: '85 % maintain/expand ESG, only 16 % reaffirm publicly to dodge backlash — undermines transparency & reputation.' },
+      { sym: 'M-E-F-A-K', full: '5 Employee Communication Goals', desc: 'Motivation · Emotions · Feedback · Awareness · Knowledge (no universal channel solution!).' },
+      { sym: 'Culture A ↔ B', full: 'Intercultural Communication Model (Ch. 10)', desc: 'Includes corporate, departmental, professional & generational cultures — channels must overlap in BOTH cultures.' },
+    ],
+  },
+  'ups-bep': {
+    why: 'Der Break-Even-Graphen zeigt, ab welcher verkauften Stückzahl deine COPYFIX AG endlich schwarze Zahlen schreibt: Selbst wenn du 0 Kopierer baust, laufen die Fixkosten Kf schon los (Miete, Gehälter, Abschreibungen → rote Linie K(x) startet oben bei Kf!). Die grüne Umsatzlinie U(x) startet bei 0, steigt aber steiler als die Kostenlinie (weil dein Verkaufspreis p höher ist als die variablen Stückkosten kv). Genau dort, wo sich beide Linien schneiden, ist der Break-Even-Point xBEP (Gewinn = 0) — ab dem nächsten Stück rechts davon bist du in der grünen Gewinnzone!',
+    terms: [
+      { sym: 'Kf', full: 'Fixkosten (startet auf y-Achse)', desc: 'Kosten, die unabhängig von der produzierten Menge immer anfallen (Maschinen-AfA, Grundgehälter, Verwaltung).' },
+      { sym: 'kv', full: 'Variable Stückkosten', desc: 'Kosten pro zusätzlichem Stück (Material, Fertigungslohn pro Stück, Transport — beim Großabnehmer 0 € Transport!).' },
+      { sym: 'K(x)', full: 'Gesamtkosten-Kurve = Kf + kv · x', desc: 'Startet bei Kf und steigt mit jeder gebauten Einheit um kv.' },
+      { sym: 'U(x)', full: 'Umsatz-Kurve = Preis p · Menge x', desc: 'Startet im Ursprung (0 € bei 0 Stück) und steigt pro verkauftem Stück um den Preis p.' },
+      { sym: 'db', full: 'Stückdeckungsbeitrag = p − kv', desc: 'Wie viel € jedes verkaufte Stück übrig lässt, um die Fixkosten Kf abzuzahlen.' },
+      { sym: 'xBEP', full: 'Break-Even-Point (Gewinnschwelle) = Kf ÷ db', desc: 'Exakte Stückzahl, ab der Umsatz = Gesamtkosten (Gewinn = 0). Links Verlustzone, rechts Gewinnzone!' },
+      { sym: 'PUG', full: 'Kurzfristige Preisuntergrenze (= kv)', desc: 'Absolutes Preisminimum: Darunter macht jedes zusätzliche Stück direkt Verlust (db < 0)!' },
+    ],
+  },
+  'ups-gkv-cashflow-schema': {
+    why: 'Das ist dein kompletter Rechen-Spickzettel für die allererste Prüfung im Januar (UPS Rechnungswesen): Alle 3 Wege (GKV, UKV und mehrstufige DB-Treppe bis DB V) landen IMMER auf den Cent genau beim selben Betriebsergebnis! Und beim Cash-Flow denk immer ans echte Konto statt ans Papier: Abschreibungen (AfA) kosten kein Bargeld (+ addieren!), während neue Ware im Lager oder offene Kundenrechnungen Bargeld fressen (− abziehen!).',
+    terms: [
+      { sym: 'GKV / UKV', full: 'Gesamtkosten- vs. Umsatzkostenverfahren', desc: 'GKV (Produktion): + Bestandserhöhung · UKV (Absatz): HKU = HK − Bestandserhöhung! Beide liefern exakt dasselbe Betriebsergebnis.' },
+      { sym: 'HK / HKU', full: 'Herstellkosten vs. Herstellkosten des Umsatzes', desc: 'Achtung Nenner-Falle: HK immer durch PRODUZIERTE Stück teilen — HKU, Selbstkosten & DB immer durch ABGESETZTE Stück!' },
+      { sym: 'DB I–V', full: 'Mehrstufige Deckungsbeitragsrechnung', desc: 'I (− var.) → II (− Erzeugnisfix) → III (− Werbung) → IV (− Entwicklung) → Σ DB V = Betriebsergebnis!' },
+      { sym: 'PÜ / EBT', full: 'Periodenüberschuss & Earnings Before Taxes', desc: 'Im TOPSIM-Planspiel immer 40 % Steuer auf positives EBT → PÜ = 60 % × EBT (steht auf der PASSIVSEITE im EK!).' },
+      { sym: 'AfA / Zuschr.', full: 'Abschreibungen (+) & Zuschreibungen (−)', desc: 'Unbar! Im indirekten Cash-Flow (A) wird AfA ADDIERT (+) und Zuschreibung ABGEZOGEN (−).' },
+      { sym: 'Free CF / Δ Kasse', full: 'Free Cash-Flow (A+B) vs. Kassenänderung (A+B+C)', desc: 'A = Operativ · B = Investition → A+B = Free CF (vor Dividenden/Krediten!) · + C (Finanzierung) = Δ Kasse.' },
+      { sym: 'RBW / 0,10 MEUR', full: 'Restbuchwert & TOPSIM-Mindestkasse', desc: 'Desinvestition bringt genau 20 % vom RBW; sinkt Kasse unter 0,10 MEUR, zieht das System automatisch teuren Überziehungskredit!' },
+    ],
+  },
+};

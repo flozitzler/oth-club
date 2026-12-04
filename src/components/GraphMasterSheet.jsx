@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Printer, Layers, AlertTriangle, Calculator, ArrowRight, Filter, BookOpen } from 'lucide-react';
+import { Printer, Layers, AlertTriangle, Calculator, ArrowRight, Filter, BookOpen, HelpCircle, Lightbulb, ChevronDown, ChevronUp } from 'lucide-react';
+import { GRAPH_GUIDES } from '../data/graphGuides';
 
 /**
  * Prüfungs-Master-Blatt: Alle klausurrelevanten Graphen & Modelle nebeneinander
@@ -10,39 +11,39 @@ const GRAPH_CARDS = [
   {
     id: 'wp-pigou',
     subject: 'WP',
-    badge: 'WP · Kap. 1 & 5',
+    badge: 'WP · Kap. 1 (Marktversagen & Umwelt)',
     title: 'Negative Externalität & Pigou-Steuer',
     accent: 'emerald',
     svg: () => (
       <svg viewBox="0 0 280 175" className="w-full h-40">
         <line x1="34" y1="150" x2="262" y2="150" stroke="#94a3b8" strokeWidth="1.8" />
         <line x1="34" y1="150" x2="34" y2="14" stroke="#94a3b8" strokeWidth="1.8" />
-        <text x="242" y="167" fill="#94a3b8" fontSize="10" fontWeight="700">Menge x</text>
-        <text x="10" y="24" fill="#94a3b8" fontSize="10" fontWeight="700">p</text>
+        <text x="242" y="167" fill="#94a3b8" fontSize="10" fontWeight="700"><title>Menge x (produzierte Stückzahl)</title>Menge x</text>
+        <text x="10" y="24" fill="#94a3b8" fontSize="10" fontWeight="700"><title>Preis p (in € pro Stück)</title>p</text>
         {/* Wohlfahrtsverlust-Dreieck exakt zwischen E* (125,77), M (154,95) und MSC(xM) (154,60) */}
-        <polygon points="125,77 154,95 154,60" fill="rgba(251,113,133,0.34)" stroke="#fb7185" strokeWidth="1.2" />
+        <polygon points="125,77 154,95 154,60" fill="rgba(251,113,133,0.34)" stroke="#fb7185" strokeWidth="1.2"><title>Wohlfahrtsverlust-Dreieck (WLV) durch Überproduktion ohne Pigou-Steuer</title></polygon>
         {/* Nachfrage D = MSB */}
         <line x1="50" y1="30" x2="236" y2="146" stroke="#38bdf8" strokeWidth="2.4" />
-        <text x="218" y="135" fill="#7dd3fc" fontSize="9.5" fontWeight="700">D=MSB</text>
+        <text x="218" y="135" fill="#7dd3fc" fontSize="9.5" fontWeight="700"><title>D = MSB: Demand = Marginal Social Benefit (Nachfrage = gesellschaftlicher Grenznutzen)</title>D=MSB</text>
         {/* MPC (privat) */}
         <line x1="50" y1="138" x2="220" y2="68" stroke="#fbbf24" strokeWidth="2.4" />
-        <text x="222" y="72" fill="#fde68a" fontSize="9.5" fontWeight="700">MPC</text>
+        <text x="222" y="72" fill="#fde68a" fontSize="9.5" fontWeight="700"><title>MPC: Marginal Private Cost (private Grenzkosten der Firma ohne Umweltschaden)</title>MPC</text>
         {/* MSC (sozial = MPC + Pigou) */}
         <line x1="50" y1="103" x2="220" y2="33" stroke="#34d399" strokeWidth="2.6" />
-        <text x="222" y="37" fill="#6ee7b7" fontSize="9.5" fontWeight="700">MSC</text>
+        <text x="222" y="37" fill="#6ee7b7" fontSize="9.5" fontWeight="700"><title>MSC: Marginal Social Cost (gesellschaftliche Grenzkosten = MPC + Umweltschaden MEC)</title>MSC</text>
         {/* Pigou Pfeil */}
         <line x1="154" y1="93" x2="154" y2="62" stroke="#fb7185" strokeWidth="2" strokeDasharray="3 2" />
-        <text x="159" y="80" fill="#fda4af" fontSize="9" fontWeight="800">t = MEC</text>
+        <text x="159" y="80" fill="#fda4af" fontSize="9" fontWeight="800"><title>Pigou-Steuer t = MEC (Umweltschaden pro Stück wird auf Preis/Kosten aufgeschlagen)</title>t = MEC</text>
         {/* Punkte M und E* */}
-        <circle cx="154" cy="95" r="4.5" fill="#fbbf24" stroke="#0f172a" strokeWidth="1.5" />
-        <text x="160" y="104" fill="#fde68a" fontSize="10" fontWeight="800">M</text>
-        <circle cx="125" cy="77" r="4.5" fill="#34d399" stroke="#0f172a" strokeWidth="1.5" />
-        <text x="114" y="69" fill="#6ee7b7" fontSize="10" fontWeight="800">E*</text>
+        <circle cx="154" cy="95" r="4.5" fill="#fbbf24" stroke="#0f172a" strokeWidth="1.5"><title>M = Marktgleichgewicht ohne Staat (zu viel Menge xM, zu billig)</title></circle>
+        <text x="160" y="104" fill="#fde68a" fontSize="10" fontWeight="800"><title>M = Marktgleichgewicht ohne Staat</title>M</text>
+        <circle cx="125" cy="77" r="4.5" fill="#34d399" stroke="#0f172a" strokeWidth="1.5"><title>E* = Soziales Optimum mit Pigou-Steuer (ideale Menge x*)</title></circle>
+        <text x="114" y="69" fill="#6ee7b7" fontSize="10" fontWeight="800"><title>E* = Soziales Optimum mit Pigou-Steuer</title>E*</text>
         {/* Projektionen */}
         <line x1="125" y1="77" x2="125" y2="150" stroke="#34d399" strokeWidth="1" strokeDasharray="3 3" />
         <line x1="154" y1="95" x2="154" y2="150" stroke="#fbbf24" strokeWidth="1" strokeDasharray="3 3" />
-        <text x="119" y="164" fill="#6ee7b7" fontSize="9.5" fontWeight="700">x*</text>
-        <text x="148" y="164" fill="#fde68a" fontSize="9.5" fontWeight="700">xM</text>
+        <text x="119" y="164" fill="#6ee7b7" fontSize="9.5" fontWeight="700"><title>x* = gesellschaftlich optimale Menge</title>x*</text>
+        <text x="148" y="164" fill="#fde68a" fontSize="9.5" fontWeight="700"><title>xM = überhöhte Marktmenge ohne Staat</title>xM</text>
       </svg>
     ),
     chain: [
@@ -123,7 +124,7 @@ const GRAPH_CARDS = [
   {
     id: 'wp-islm',
     subject: 'WP',
-    badge: 'WP · Kap. 3 & 4',
+    badge: 'WP · Kap. 2–3 (Güter- & Geldmarkt)',
     title: 'IS-LM-Modell (Fiskal- vs. Geldpolitik)',
     accent: 'blue',
     svg: () => (
@@ -168,7 +169,7 @@ const GRAPH_CARDS = [
   {
     id: 'wp-asad',
     subject: 'WP',
-    badge: 'WP · Kap. 3 & 4',
+    badge: 'WP · Kap. 2–3 (Güter- & Geldmarkt)',
     title: 'AS-AD-Modell (Nachfrage- vs. Angebotsschock)',
     accent: 'violet',
     svg: () => (
@@ -215,7 +216,7 @@ const GRAPH_CARDS = [
   {
     id: 'wp-laffer-lorenz',
     subject: 'WP',
-    badge: 'WP · Kap. 4 & 6',
+    badge: 'WP · Kap. 3 (Fiskal & Verteilung)',
     title: 'Laffer-Kurve & Lorenz-Kurve (Gini)',
     accent: 'amber',
     svg: () => (
@@ -700,8 +701,15 @@ const ACCENT_STYLES = {
 
 export default function GraphMasterSheet({ onOpenGraphTrainer }) {
   const [filter, setFilter] = useState('ALL');
+  const [showAllTermsGlobal, setShowAllTermsGlobal] = useState(false);
+  const [expandedCards, setExpandedCards] = useState({});
+  const [activeTermByCard, setActiveTermByCard] = useState({});
   const subjects = ['ALL', 'WP', 'IUF', 'PRM', 'CC', 'UPS'];
   const visible = filter === 'ALL' ? GRAPH_CARDS : GRAPH_CARDS.filter((c) => c.subject === filter);
+
+  const toggleCardTerms = (cardId) => {
+    setExpandedCards((prev) => ({ ...prev, [cardId]: !prev[cardId] }));
+  };
 
   return (
     <div className="max-w-7xl mx-auto space-y-6 pb-20">
@@ -713,13 +721,25 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
               <Layers className="w-3.5 h-3.5" /> Prüfungs-Master-Blatt · Alle Graphen nebeneinander
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Graphen, Wirkungsketten, Sonderfälle &amp; Formeln
+              Graphen, Begriffserklärungen, Verschiebungen &amp; Formeln
             </h1>
             <p className="text-sm text-slate-300 mt-1 max-w-3xl">
-              Alle klausurrelevanten Kurven &amp; Modelle für <strong>WP, IUF, PRM, CC &amp; UPS</strong> auf einen Blick — perfekt zum Vergleichen vor der Prüfung oder als druckbares DIN-A4-Blatt.
+              Alle klausurrelevanten Kurven &amp; Modelle für <strong>WP, IUF, PRM, CC &amp; UPS</strong> — fahre oder tippe auf jedes <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-violet-500/20 border border-violet-400/35 text-violet-200 font-bold text-xs">? Symbol</span>, um sofort den voll ausgeschriebenen Begriff &amp; die Erklärung zu sehen!
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowAllTermsGlobal((v) => !v)}
+              className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5 ${
+                showAllTermsGlobal
+                  ? 'bg-violet-500 text-white border-violet-400 shadow-lg shadow-violet-500/25'
+                  : 'bg-violet-500/15 hover:bg-violet-500/25 border-violet-400/35 text-violet-200'
+              }`}
+            >
+              <HelpCircle className="w-3.5 h-3.5" />
+              {showAllTermsGlobal ? 'Alle Begriffe einklappen' : 'Alle Begriffe ausschreiben'}
+            </button>
             {onOpenGraphTrainer && (
               <button
                 type="button"
@@ -767,7 +787,14 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
 
       {/* Side-by-Side Grid of all Graphs */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        {visible.map((card) => (
+        {visible.map((card) => {
+          const guide = GRAPH_GUIDES[card.id];
+          const isExpanded = showAllTermsGlobal || !!expandedCards[card.id];
+          const activeSym = activeTermByCard[card.id];
+          const activeTermObj = guide?.terms?.find((t) => t.sym === activeSym);
+          const isEn = card.subject === 'CC';
+
+          return (
           <article
             key={card.id}
             className="rounded-3xl bg-[#0d1424]/95 border border-white/10 p-5 flex flex-col gap-4 shadow-xl break-inside-avoid"
@@ -792,6 +819,109 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
             >
               {card.svg()}
             </div>
+
+            {/* Interactive ?-Begriffs-Chips (Hover & Tap) + Full Spelled-Out Legend */}
+            {guide?.terms && (
+              <div className="rounded-2xl bg-violet-500/[0.07] border border-violet-400/30 p-3.5 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-violet-300 flex items-center gap-1.5">
+                    <HelpCircle className="w-3.5 h-3.5" />
+                    {isEn ? 'Symbols & Terms (Hover / Tap ?)' : 'Begriffe & Abkürzungen (? Hovern / Tippen)'}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => toggleCardTerms(card.id)}
+                    className="text-[11px] font-bold text-violet-200 hover:text-white inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-violet-500/20 hover:bg-violet-500/30 border border-violet-400/30 transition cursor-pointer"
+                  >
+                    {isExpanded ? (
+                      <>
+                        {isEn ? 'Compact' : 'Kompakt'} <ChevronUp className="w-3 h-3" />
+                      </>
+                    ) : (
+                      <>
+                        {isEn ? 'Show all' : 'Alle ausschreiben'} <ChevronDown className="w-3 h-3" />
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {/* Hoverable / Clickable ? Chips */}
+                <div className="flex flex-wrap gap-1.5">
+                  {guide.terms.map((t) => {
+                    const isSelected = activeSym === t.sym;
+                    return (
+                      <button
+                        key={t.sym}
+                        type="button"
+                        onMouseEnter={() => setActiveTermByCard((prev) => ({ ...prev, [card.id]: t.sym }))}
+                        onClick={() =>
+                          setActiveTermByCard((prev) => ({
+                            ...prev,
+                            [card.id]: prev[card.id] === t.sym ? null : t.sym,
+                          }))
+                        }
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11.5px] font-bold border transition cursor-pointer ${
+                          isSelected
+                            ? 'bg-violet-500 text-white border-violet-300 shadow-md shadow-violet-500/30'
+                            : 'bg-slate-900/90 text-violet-100 border-violet-400/30 hover:bg-violet-500/25 hover:border-violet-300/60'
+                        }`}
+                      >
+                        <span className="font-mono">{t.sym}</span>
+                        <span className={`w-4 h-4 rounded-full text-[10px] font-black inline-flex items-center justify-center ${
+                          isSelected ? 'bg-white/25 text-white' : 'bg-violet-500/25 text-violet-300'
+                        }`}>?</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Live Hover/Tap Detail Popout */}
+                {!isExpanded && activeTermObj && (
+                  <div className="rounded-xl bg-slate-950/95 border border-violet-400/45 p-3 shadow-lg">
+                    <div className="flex items-baseline gap-2 flex-wrap">
+                      <span className="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-violet-500/25 text-violet-200 border border-violet-400/40">
+                        {activeTermObj.sym}
+                      </span>
+                      <span className="text-xs font-extrabold text-white">{activeTermObj.full}</span>
+                    </div>
+                    <p className="text-xs text-slate-200 leading-relaxed mt-1.5">{activeTermObj.desc}</p>
+                  </div>
+                )}
+
+                {!isExpanded && !activeTermObj && (
+                  <p className="text-[11px] text-violet-200/75">
+                    {isEn
+                      ? 'Hover or tap any ? chip above to see the full term & plain-English explanation — or click "Show all".'
+                      : 'Fahre mit der Maus über ein ?-Symbol (oder tippe darauf), um die volle Ausschreibung & Erklärung zu sehen — oder klicke auf „Alle ausschreiben“.'}
+                  </p>
+                )}
+
+                {/* Expanded Full Spelled-Out Glossary List (also great for Print!) */}
+                {isExpanded && (
+                  <dl className="grid grid-cols-1 gap-1.5 pt-1">
+                    {guide.terms.map((t) => (
+                      <div key={t.sym} className="rounded-xl bg-slate-950/85 border border-violet-400/25 px-3 py-2 text-xs leading-relaxed">
+                        <dt className="font-bold text-white inline">
+                          <span className="font-mono text-violet-300 mr-1.5">{t.sym}</span>= {t.full}:
+                        </dt>{' '}
+                        <dd className="text-slate-300 inline">{t.desc}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </div>
+            )}
+
+            {/* Einfach erklärt: Warum verschiebt sich das? */}
+            {guide?.why && (
+              <div className="rounded-2xl bg-cyan-500/[0.08] border border-cyan-400/30 p-3.5 space-y-1.5">
+                <div className="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+                  <Lightbulb className="w-3.5 h-3.5" />
+                  {isEn ? 'Plain Explanation: Why does it move?' : 'Einfach erklärt: Warum ist das so & warum verschiebt es sich?'}
+                </div>
+                <p className="text-xs text-cyan-50/95 leading-relaxed">{guide.why}</p>
+              </div>
+            )}
 
             {/* Wirkungskette */}
             <div className="rounded-2xl bg-sky-500/[0.07] border border-sky-400/25 p-3.5 space-y-2">
@@ -842,7 +972,8 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
               </div>
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
