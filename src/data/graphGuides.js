@@ -3,22 +3,41 @@
 
 export const GRAPH_GUIDES = {
   'wp-pigou': {
-    why: 'Wichtig vorab: Der Graph zeigt den GESAMTEN MARKT für ein Produkt bzw. eine Branche (z. B. Benzin, Zigaretten oder Chemie — also alle Produzenten zusammen als Angebotskurve MPC und alle Käufer zusammen als Nachfragekurve D). Warum stehen „Negative Externalität“ und „Pigou-Steuer“ in EINEM Graphen? Weil die negative Externalität das PROBLEM ist (Punkt M: Hersteller zahlen Umweltschäden nicht → das Produkt ist zu billig, es wird zu viel Menge xM produziert & verkauft) und die Pigou-Steuer genau die LÖSUNG im selben Bild! Die Steuer t = MEC schlägt den Umweltschaden direkt auf jedes Stück auf. Weil jedes Stück teurer wird, wandert die Angebotskurve um exakt t nach oben — von den rein privaten Kosten (MPC) hoch auf die echten gesellschaftlichen Kosten (MSC). Dadurch steigt der Marktpreis, die Menge sinkt auf das gesunde Optimum x*, und wir landen im neuen Gleichgewicht E*!',
+    shortChain: 'EGK > 0  ⇒  GK < SGK (= GK + EGK)  ⇒  x_M > x* & p_M < p* (WLV ↑)  ⇒  Pigou-Steuer t = EGK ↑  ⇒  GK schiebt auf SGK  ⇒  p ↑ (p_M → p*) & x ↓ (x_M → x*)  ⇒  E*',
+    calcGuide: {
+      setup: 'Gegeben: Nachfrage N = GN(x) = 100 − x · Angebot A = GK(x) = 20 + x · Externe Grenzkosten EGK = 20',
+      steps: [
+        '1) Marktgleichgewicht M (ohne Staat): GK = GN ⇒ 20 + x = 100 − x ⇒ 2x = 80 ⇒ x_M = 40, p_M = 60 €',
+        '2) Soziale Grenzkosten aufstellen: SGK = GK + EGK = (20 + x) + 20 = 40 + x',
+        '3) Soziales Optimum E* (mit Staat): SGK = GN ⇒ 40 + x = 100 − x ⇒ 2x = 60 ⇒ x* = 30, p* = 70 €',
+        '4) Pigou-Steuer & Steueraufkommen: t* = EGK(x*) = 20 €/Stück · Aufkommen T = t* · x* = 20 · 30 = 600 €',
+        '5) Wohlfahrtsverlust WLV (ohne Steuer): ½ · (x_M − x*) · EGK = ½ · (40 − 30) · 20 = 100 €',
+      ],
+    },
+    why: 'Wichtig vorab: Der Graph zeigt den GESAMTEN MARKT für ein Produkt bzw. eine Branche (z. B. Benzin, Zigaretten oder Chemie — also alle Produzenten zusammen als Angebotskurve A = GK und alle Käufer zusammen als Nachfragekurve N = GN). Warum stehen „Negative Externalität“ und „Pigou-Steuer“ in EINEM Graphen? Weil die negative Externalität das PROBLEM ist (Punkt M: Hersteller zahlen Umweltschäden EGK nicht → das Produkt ist zu billig, es wird zu viel Menge x_M produziert & verkauft) und die Pigou-Steuer genau die LÖSUNG im selben Bild! Die Steuer t = EGK schlägt den Umweltschaden direkt auf jedes Stück auf. Weil jedes Stück teurer wird, wandert die Angebotskurve um exakt t nach oben — von den privaten Grenzkosten (GK) hoch auf die sozialen Grenzkosten (SGK). Dadurch steigt der Marktpreis p ↑, die Menge sinkt x ↓ auf das Optimum x*, und wir landen bei E*!',
     terms: [
-      { sym: 'p', full: 'Preis (y-Achse)', desc: 'Preis pro Stück auf der senkrechten Achse (auch Kosten bzw. Nutzen pro zusätzlicher Einheit in €).' },
-      { sym: 'x', full: 'Menge (x-Achse)', desc: 'Produzierte und verkaufte Stückzahl auf der waagerechten Achse.' },
-      { sym: 'D = MSB', full: 'Demand = Marginal Social Benefit (Nachfrage = Gesellschaftlicher Grenznutzen)', desc: 'Zeigt, wie viel die Käufer (und die Gesellschaft) für ein zusätzliches Stück maximal zahlen wollen. Je mehr es gibt, desto kleiner der Zusatznutzen → Kurve fällt.' },
-      { sym: 'MPC', full: 'Marginal Private Cost (Private Grenzkosten = normales Angebot)', desc: 'Was es die Firma selbst kostet, 1 weiteres Stück zu produzieren (Material, Lohn, Strom) — OHNE die Umweltschäden mitzurechnen!' },
-      { sym: 'MEC', full: 'Marginal External Cost (Externe Grenzkosten / Umweltschaden)', desc: 'Der Schaden für unbeteiligte Dritte pro zusätzlichem Stück (z. B. Abgase, Lärm, CO₂), den der Hersteller im freien Markt ignoriert.' },
-      { sym: 'MSC', full: 'Marginal Social Cost (Gesellschaftliche Grenzkosten = MPC + MEC)', desc: 'Die WAHREN Gesamtkosten für die Gesellschaft (Firmenkosten + Umweltschaden). Liegt immer um den Schaden MEC über der MPC-Kurve!' },
-      { sym: 'M', full: 'Marktgleichgewicht (ohne Staat)', desc: 'Schnittpunkt von Nachfrage D und privaten Kosten MPC. Hier landet der unregulierte Markt automatisch: zu viel Menge (xM) und zu niedriger Preis!' },
-      { sym: 'E*', full: 'Soziales Optimum (mit Pigou-Steuer)', desc: 'Schnittpunkt von Nachfrage D und gesellschaftlichen Kosten MSC. Hier stimmen wahre Kosten und Nutzen überein → ideale Menge x*!' },
-      { sym: 't = MEC', full: 'Pigou-Steuer (Steuersatz pro Stück)', desc: 'Der Staat erhebt pro Stück eine Steuer in Höhe des Umweltschadens MEC(x*). Das zwingt die Firma, den Schaden einzupreisen → MPC schiebt sich hoch auf MSC!' },
-      { sym: 'xM / x*', full: 'Marktmenge (xM) vs. Optimale Menge (x*)', desc: 'xM ist die überhöhte Menge ohne Staat; x* ist die umweltverträgliche Zielmenge. Zwischen x* und xM liegt das rote Wohlfahrtsverlust-Dreieck (WLV)!' },
+      { sym: 'p / x', full: 'Preis p (y-Achse) & Menge x (x-Achse)', desc: 'Marktpreis pro Stück in € (senkrecht) und produzierte/verkaufte Gesamtmenge (waagerecht).' },
+      { sym: 'N = GN (D = MSB)', full: 'Nachfrage = Privater/Gesellschaftlicher Grenznutzen', desc: 'Zeigt die Zahlungsbereitschaft der Käufer für 1 zusätzliches Stück (Vorlesung Ruddies: N = GN; englisch: D = MSB).' },
+      { sym: 'A = GK (MPC)', full: 'Angebot = Private Grenzkosten', desc: 'Produktionskosten der Unternehmen für 1 weiteres Stück (Material, Lohn, Strom) — OHNE Umweltschaden!' },
+      { sym: 'EGK (MEC)', full: 'Externe Grenzkosten (Umweltschaden)', desc: 'Schaden für unbeteiligte Dritte pro zusätzlichem Stück (z. B. CO₂, Abgase, Lärm), den der Verursacher ohne Staat nicht zahlt.' },
+      { sym: 'SGK (MSC)', full: 'Soziale Grenzkosten = GK + EGK', desc: 'Wahre Gesamtkosten für die Gesellschaft (private Kosten + Umweltschaden). Liegt immer um EGK über GK!' },
+      { sym: 'M vs. E*', full: 'Marktgleichgewicht M (x_M, p_M) vs. Soziales Optimum E* (x*, p*)', desc: 'Ohne Staat landet der Markt bei M (Überproduktion x_M > x*, zu billig p_M < p*). Mit Steuer bei E*!' },
+      { sym: 't = EGK', full: 'Pigou-Steuer (pro Stück in Höhe von EGK)', desc: 'Internalisiert den Schaden: GK verschiebt sich um t nach oben auf SGK → p ↑, x ↓, Wohlfahrtsverlust WLV verschwindet!' },
     ],
   },
   'wp-pigou-pos': {
-    why: 'Das exakte Spiegelbild zur Pigou-Steuer (z. B. Impfungen, Bildung oder Forschung im gesamten Markt!): Wenn du dich impfen lässt, profitierst nicht nur du selbst (privater Grenznutzen GN), sondern auch alle anderen durch Herdenschutz (externer Grenznutzen EGN). Weil im freien Markt aber jeder nur seinen EIGENEN Nutzen zahlt, wird am Markt zu WENIG nachgefragt (xM < x* = Unterversorgung!). Eine Pigou-Subvention s = EGN hebt die Nachfragekurve nach oben auf den wahren gesellschaftlichen Nutzen (SGN = GN + EGN) — die Menge steigt von xM auf das Optimum x*!',
+    shortChain: 'EGN > 0  ⇒  GN < SGN (= GN + EGN)  ⇒  x_M < x* & p_M < p* (Unterversorgung, WLV ↑)  ⇒  Subvention s = EGN ↑  ⇒  GN schiebt auf SGN  ⇒  x ↑ (x_M → x*) & p ↑ (p_M → p*)  ⇒  E*',
+    calcGuide: {
+      setup: 'Gegeben: Angebot A = GK(x) = 20 + x · Priv. Nachfrage GN(x) = 80 − x · Externer Grenznutzen EGN = 20',
+      steps: [
+        '1) Marktgleichgewicht M (ohne Staat): GK = GN ⇒ 20 + x = 80 − x ⇒ 2x = 60 ⇒ x_M = 30, p_M = 50 €',
+        '2) Sozialen Grenznutzen aufstellen: SGN = GN + EGN = (80 − x) + 20 = 100 − x',
+        '3) Soziales Optimum E* (mit Subvention): GK = SGN ⇒ 20 + x = 100 − x ⇒ 2x = 80 ⇒ x* = 40, p* = 60 € (Käufer zahlt netto 40 €)',
+        '4) Pigou-Subvention & Staatskosten: s* = EGN(x*) = 20 €/Stück · Kosten S = s* · x* = 20 · 40 = 800 €',
+        '5) Wohlfahrtsverlust WLV (Unterversorgung): ½ · (x* − x_M) · EGN = ½ · (40 − 30) · 20 = 100 €',
+      ],
+    },
+    why: 'Das exakte Spiegelbild zur Pigou-Steuer (z. B. Impfungen, Bildung oder Solaranlagen im gesamten Markt!): Wenn jemand eine Solaranlage baut oder sich impfen lässt, profitiert nicht nur diese Person (privater Grenznutzen GN), sondern auch die Gesellschaft (externer Grenznutzen EGN). Weil im freien Markt aber jeder nur seinen EIGENEN Nutzen zahlt, wird zu WENIG nachgefragt (x_M < x* = Unterversorgung!). Eine Pigou-Subvention s = EGN hebt die Nachfragekurve nach oben auf den sozialen Grenznutzen (SGN = GN + EGN) — die Menge steigt x ↑ von x_M auf das Optimum x*!',
     terms: [
       { sym: 'GN (= N)', full: 'Privater Grenznutzen (= private Nachfrage)', desc: 'Was Käufer allein für ihren persönlichen Nutzen zu zahlen bereit sind (ohne den Bonus für Dritte mitzurechnen).' },
       { sym: 'EGN', full: 'Externer Grenznutzen (Zusatznutzen für Dritte)', desc: 'Positiver Nebeneffekt für die Gesellschaft pro Einheit (z. B. Herdenschutz bei Impfungen, höheres Produktivitätsniveau durch Bildung).' },
@@ -29,6 +48,7 @@ export const GRAPH_GUIDES = {
     ],
   },
   'wp-am-keyn': {
+    shortChain: 'Güternachfrage Yᵈ ↓  ⇒  Nᵈ knickt bei N₀ᵁᴮ senkrecht ab (AL ↑)  ⇒  Lohnsenkung w ↓  ⇒  Kaufkraft/Konsum C ↓  ⇒  Yᵈ ↓↓  ⇒  N₀ᵁᴮ → N₁ᵁᴮ (AL ↑↑!)',
     why: 'Prof. Ruddies’ berühmtes Tafelbild von Seite 149! Im klassischen Arbeitsmarkt würden sinkende Löhne jede Arbeitslosigkeit beseitigen. Keynes zeigt, warum das in einer Rezession NICHT klappt: Firmen stellen nur so viele Leute ein, wie sie Produkte verkaufen können! Wenn die Kunden zu wenig kaufen, knickt die Arbeitsnachfragekurve Nᵈ bei der effektiven Güternachfrage N₀ᵁᴮ einfach senkrecht nach unten ab — selbst wenn Löhne fallen, stellt niemand ein! Schlimmer noch: Sinken die Löhne, haben die Haushalte NOCH weniger Geld zum Kaufen → die Güternachfrage fällt weiter → die senkrechte Wand rutscht nach links auf N₁ᵁᴮ (NOCH mehr Arbeitslosigkeit!).',
     terms: [
       { sym: 'w/p', full: 'Reallohn (y-Achse: Nominallohn ÷ Preisniveau)', desc: 'Kaufkraft der Löhne. Auf dem Arbeitsmarkt wird immer der reale Lohn betrachtet.' },
@@ -40,6 +60,7 @@ export const GRAPH_GUIDES = {
     ],
   },
   'wp-traps': {
+    shortChain: 'M ↑  ⇒  LM rechts  ⇒  [Liq.-Falle: i bleibt fix, Y fix]  ODER  [Inv.-Falle: i ↓, aber I fix ⇒ Y fix]   |   Aber: G ↑ ⇒ IS rechts ⇒ Y ↑↑ (0 % CO!)',
     why: 'Hier siehst du die zwei berühmtesten Sonderfälle aus Prof. Ruddies’ IS-LM-Vorlesung, in denen Geldpolitik (M ↑ → LM nach rechts) komplett WIRKUNGSLOS verpufft: Links die Liquiditätsfalle (Zins ist schon nahe 0 %, LM verläuft unten flach → neues Geld der EZB wird einfach gehortet, der Zins sinkt nicht weiter, Y bleibt stehen!). Rechts die Investitionsfalle (IS verläuft senkrecht → selbst wenn die EZB den Zins senkt, investiert keine Firma wegen tiefer Krisenangst, Y bleibt stehen!). In BEIDEN Fällen hilft nur Fiskalpolitik (Staat schiebt IS nach rechts — und zwar mit 100 % Wirkung ohne Crowding-Out!).',
     terms: [
       { sym: 'Liquiditätsfalle', full: 'Waagerechter linker Teil der LM-Kurve (i ≈ 0)', desc: 'Geldnachfrage ist unendlich zinselastisch (wie Japan nach 1990): LM₀ → LM₁ verschiebt den Schnittpunkt mit IS überhaupt nicht!' },
@@ -49,6 +70,7 @@ export const GRAPH_GUIDES = {
     ],
   },
   'wp-ezb-korridor': {
+    shortChain: 'ZBG-Nachfrage N ↑↑  ⇒  A knickt an SRF (= HRS + 25 BP) waagerecht ab  |  ZBG-Überschuss  ⇒  N knickt an EF (= HRS − 15 BP) waagerecht ab  ⇒  EF ≤ €STR ≤ SRF',
     why: 'Wichtige Vorlesungsgrafik (Kap. 3.2, aktualisiert auf das neue EZB-Rahmenwerk seit Sept. 2024!): Geschäftsbanken leihen sich am Interbankenmarkt täglich Zentralbankgeld (ZBG) zum Tagesgeldsatz €STR. Warum kann €STR niemals nach oben ausbrechen? Weil jede Bank sich notfalls unbegrenzt Geld bei der EZB zur Obergrenze SRF (HRS + 25 BP) holen kann → das Angebot A knickt dort waagerecht nach rechts ab! Und warum fällt €STR nie unter den Boden? Weil jede Bank überschüssiges Geld sicher zur Untergrenze EF (HRS − 15 BP) bei der EZB parken kann → die Nachfrage N knickt dort waagerecht nach rechts ab!',
     terms: [
       { sym: 'ZBG', full: 'Zentralbankgeld (x-Achse: Geldmenge zwischen Banken & EZB)', desc: 'Bargeld + Guthaben der Geschäftsbanken (GB) bei der EZB (Mindestreserve + Überschussreserve). Nur die EZB kann ZBG schaffen!' },
@@ -61,6 +83,7 @@ export const GRAPH_GUIDES = {
     ],
   },
   'wp-geldschoepfung': {
+    shortChain: 'EZB: ZBG ↑  ⇒  GB: ÜR ↑  ⇒  Aktive Kreditvergabe  ⇒  Sichteinlagen ↑ (M1 ↑)  ⇒  ΔM = m · ÜR  mit  m = 1 ÷ [c + r · (1 − c)]  (r ↑ oder c ↑ ⇒ m ↓)',
     why: 'Wie entsteht eigentlich Geld — und warum gibt es ZWEI völlig verschiedene Geldarten? (1) ZENTRALBANKGELDSCHÖPFUNG: Nur die EZB erschafft echtes Zentralbankgeld (ZBG = Bargeld + Bankguthaben bei der EZB), z. B. wenn sie Wertpapiere/Devisen kauft oder Kredite (Tender) an Geschäftsbanken (GB) vergibt. (2) GIRALGELDSCHÖPFUNG durch Geschäftsbanken: Zahlt ein Kunde Bargeld auf sein Konto ein, ist das nur PASSIVE Giralgeldschöpfung (Bargeld wird Buchgeld — M1 ändert sich noch nicht!). Vergibt die Bank aber einen Kredit, schreibt sie das Geld per Mausklick auf dein Girokonto = AKTIVE Giralgeldschöpfung (Bilanzverlängerung: neues Buchgeld entsteht!). Wie viel Buchgeld insgesamt entstehen kann, begrenzen Mindestreserve (r) und Bargeldabfluss (c) über den Geldschöpfungsmultiplikator m = 1 ÷ [c + r·(1−c)]!',
     terms: [
       { sym: 'ZBG', full: 'Zentralbankgeld (Geldbasis B = Bargeld + Bankreserven)', desc: 'Wird ausschließlich von der Zentralbank (EZB) geschaffen. Geschäftsbanken (GB) brauchen ZBG für Bargeldauszahlungen & Mindestreserve.' },
@@ -73,6 +96,7 @@ export const GRAPH_GUIDES = {
     ],
   },
   'wp-arbeitslosigkeit-typen': {
+    shortChain: 'Konjunkturelle AL (Yᵈ ↓) ⇒ G↑/M↑ + Kurzarbeit   |   Strukturelle AL (Mismatch) ⇒ G↑ verpufft in π ↑! Lösung: Bildung · Umschulung · Ordnungspolitik (keine Erhaltungssubvention!)',
     why: 'Warum gibt es trotz offener Stellen Millionen Arbeitslose — und warum hilft ein Konjunkturpaket NICHT bei jeder Arbeitslosigkeit? Prof. Ruddies unterscheidet 4 Arten von Arbeitslosigkeit: (1) Friktionell (kurze Suchzeit beim Jobwechsel), (2) Saisonal (Winter auf dem Bau), (3) Konjunkturell (Rezession, zu wenig Nachfrage → hier hilft Fiskal-/Geldpolitik!) und (4) STRUKTURELLE ARBEITSLOSIGKEIT (Mismatch!): Die Qualifikationen, Berufe oder Regionen der Arbeitslosen passen nicht zu den offenen Stellen (z. B. Strukturwandel Kohle/Verbrenner → IT/Pflege!). Ein Konjunkturpaket löst keinen Mismatch — hier braucht es Qualifizierung, Bildung, Mobilität, flexible Löhne und Ordnungspolitik statt teurer Erhaltungssubventionen!',
     terms: [
       { sym: 'Strukturelle AL', full: 'Mismatch-Arbeitslosigkeit (Qualifikation, Branche, Region)', desc: 'Dauerhafte Arbeitslosigkeit durch Strukturwandel (Digitalisierung, Klimawandel, Globalisierung): offene Stellen und Bewerber passen nicht zusammen!' },
@@ -85,6 +109,7 @@ export const GRAPH_GUIDES = {
     ],
   },
   'wp-phillips': {
+    shortChain: 'M↑/G↑ ⇒ π ↑ (> πᵉ) ⇒ Reallohn w/p ↓ ⇒ u ↓ (A → B auf PK₁) ⇒ Arbeitnehmer: πᵉ ↑ ⇒ w ↑ ⇒ w/p ↑ ⇒ u zurück auf u* (B → C: Shift PK₁ → PK₂, π dauerhaft ↑)',
     why: 'Es gibt 3 Entwicklungsstufen der Phillips-Kurve, die in der WP-Klausur sauber getrennt werden müssen: (1) URSPRÜNGLICHE Phillips-Kurve (Phillips 1958): Zusammenhang zwischen Arbeitslosigkeit u und NOMINALLOHN-Wachstum Δw/w (UK-Daten 1861–1957). (2) MODIFIZIERTE Phillips-Kurve (Samuelson & Solow 1960): ersetzt Lohnwachstum auf der y-Achse durch INFLATION π (höhere Löhne → höhere Preise) → daraus entstand die falsche Hoffnung auf eine dauerhafte „Menükarte“. (3) KURZ- vs. LANGFRISTIGE Phillips-Kurve (Friedman/Phelps mit Inflationserwartungen πᵉ): Kurzfristig (A → B AUF PK₁) senkt überraschende Inflation den Reallohn w/p → Firmen stellen kurz mehr Leute ein. Sobald Arbeitnehmer aber den Kaufkraftverlust merken, fordern sie höhere Löhne (πᵉ steigt!) → die ganze Kurve verschiebt sich nach oben auf PK₂ (B → C) → langfristig senkrechte PK bei u*: gleiche Arbeitslosigkeit, aber dauerhaft höhere Inflation!',
     terms: [
       { sym: 'Urspr. PK (1958)', full: 'Ursprüngliche Phillips-Kurve (A. W. Phillips, 1958)', desc: 'Zeigte historisch für Großbritannien (1861–1957): Niedrigere Arbeitslosigkeit u ↔ höheres NOMINALLOHN-Wachstum Δw/w (y-Achse war noch Lohn, NICHT Inflation!).' },
@@ -97,6 +122,7 @@ export const GRAPH_GUIDES = {
     ],
   },
   'wp-konjunktur': {
+    shortChain: 'Aufschwung (Y ↑) ⇒ Boom (Y > Y*, π ↑) ⇒ Abschwung/Rezession (2 Q. BIP ↓) ⇒ Talsohle (Y < Y*, AL ↑)  |  Indikatoren: Früh (ifo) → Präsenz (BIP) → Spät (AL-Quote)',
     why: 'Wirtschaft wächst nie schnurgerade, sondern in Wellen (Konjunkturzyklen) um einen langfristigen Wachstumstrend (Produktionspotenzial Y*): Im Aufschwung ziehen Aufträge und Produktion an; im Boom laufen Fabriken über 100 % Auslastung (positive Produktionslücke Y > Y*, Inflationsgefahr!); im Abschwung / der Rezession (technisch: 2 aufeinanderfolgende Quartale mit schrumpfendem realem BIP!) bricht die Nachfrage ein; in der Talsohle/Depression herrscht hohe Unterauslastung (Y < Y*). In Deutschland sah man das klassisch 2008/09 (Finanzkrise), 2020 (Corona) und 2022–25 (Energiekrise/Stagnation).',
     terms: [
       { sym: 'Y* (Trend)', full: 'Produktionspotenzial / Wachstumstrend', desc: 'Die normale, nachhaltige Wirtschaftsleistung bei normaler Auslastung von Arbeit & Maschinen (langfristiger Trend).' },
@@ -108,6 +134,7 @@ export const GRAPH_GUIDES = {
     ],
   },
   'wp-neoklassik-keynes': {
+    shortChain: 'Neoklassik: w/p & i flexibel ⇒ Selbstheilung (N*, Y*, Say) · M ↑ ⇒ nur P ↑   ||   Keynes: w starr + Angst ⇒ Yᵈ ↓ ⇒ AL ↑ ⇒ Antizyklisch: G ↑ (Deficit Spending) ⇒ Y ↑',
     why: 'Das ist der Grundkonflikt der gesamten Wirtschaftspolitik (Kap. 2 bei Prof. Ruddies): Die Neoklassik glaubt an einen stabilen Markt mit Selbstheilung — weil Löhne und Preise flexibel sind, räumt sich jeder Markt von selbst (Say’sches Theorem: „Jedes Angebot schafft sich seine Nachfrage“), der Staat soll sich raushalten und nur gute Rahmenbedingungen schaffen! Der Keynesianismus dagegen sagt: In der echten Welt sind Löhne und Preise kurzfristig STARR, Menschen sparen aus Angst → die effektive Güternachfrage bricht ein und der Markt bleibt in Arbeitslosigkeit stecken! Deshalb muss der Staat antizyklisch eingreifen (in der Krise ausgeben / Deficit Spending, im Boom sparen)!',
     terms: [
       { sym: 'Say’sches Theorem', full: '„Jedes Angebot schafft sich seine eigene Nachfrage“ (Neoklassik)', desc: 'Annahme der Neoklassik: Einkommen aus Produktion wird vollständig konsumiert oder über den Zins investiert → keine dauerhafte Überproduktion.' },
@@ -119,6 +146,7 @@ export const GRAPH_GUIDES = {
     ],
   },
   'wp-neoklassik-gleichgewicht': {
+    shortChain: 'Arbeitsmarkt: flexibler w/p ⇒ Nᵃ = Nᵈ = N*  ⇒  Y(N*, K̄) = Y*  ⇒  Kapitalmarkt: i* ⇒ S(i*) = I(i*)  ⇒  Geldmarkt: M·V = P·Y* (M ↑ ⇒ nur P ↑, Y* fix!)',
     why: 'So funktioniert das komplette Gleichgewicht in der Neoklassik (in 3 gekoppelten Schritten von links nach rechts!): (1) Auf dem ARBEITSMARKT sorgt der flexible Reallohn w/p dafür, dass Arbeitsangebot Nᵃ = Arbeitsnachfrage Nᵈ ist → Vollbeschäftigung N*! (2) Über die PRODUKTIONSFUNKTION Y(N, K̄) (y-Achse = Output Y, x-Achse = Arbeit N) legt N* eindeutig das Vollbeschäftigungs-BIP Y* fest. Die Kurve wird nach rechts immer flacher (abnehmender Grenzertrag: der 10. Mitarbeiter an derselben Maschine bringt weniger Extra-Output als der 1.!). (3) Auf dem KAPITALMARKT gleicht der flexible Zins i* Sparen S(i) und Investieren I(i) aus — und die Geldmenge M bestimmt über M·V = P·Y* am Ende NUR das Preisniveau P (Neutralität des Geldes)!',
     terms: [
       { sym: 'Y = Y(N, K̄)', full: 'Neoklassische Produktionsfunktion (Y über N)', desc: 'Zeigt, wie viel reales BIP (Y, y-Achse) bei festem Kapitalstock K̄ und Arbeitseinsatz N (x-Achse) produziert wird. Steigt konkav (abnehmender Grenzertrag!).' },
@@ -130,6 +158,7 @@ export const GRAPH_GUIDES = {
     ],
   },
   'wp-ea-45': {
+    shortChain: 'G ↑ (ΔG) ⇒ Yᵈ = C_a + c·Y + I + G nach oben ⇒ Y ↑ um ΔY = [1 ÷ (1 − c)] · ΔG   |   Haavelmo (ΔG = ΔT): ΔY = ΔG',
     why: 'Das Einnahmen-Ausgaben-Modell (Keynesianisches Kreuz mit 45°-Linie) ist der allererste Baustein des Keynesianismus — noch bei konstantem Zins! Auf der 45°-Linie gilt immer Produktion Y = Nachfrage Yᵈ (Gleichgewicht). Die rote Nachfragegerade Yᵈ = C_a + c·Y + I + G startet bei den autonomen Ausgaben (man muss essen, auch bei 0 € Einkommen!) und steigt flacher als 45° (weil die Konsumquote c < 1 ist — ein Teil jedes Euros wird gespart). Gibt der Staat ΔG mehr aus, rutscht Yᵈ parallel nach oben: Weil die Handwerker das Geld wieder ausgeben, steigt das Gesamt-BIP um ein VIELFACHES (Multiplikator 1 ÷ (1 − c))! Und beim Haavelmo-Theorem (ΔG = ΔT, also durch Steuern finanziert) steigt das BIP trotzdem um exakt ΔY = ΔG!',
     terms: [
       { sym: '45°-Linie', full: 'Gleichgewichtsbedingung Y = Yᵈ', desc: 'Alle Punkte, bei denen exakt so viel produziert (Y) wie nachgefragt (Yᵈ) wird — nur im Schnittpunkt mit Yᵈ herrscht Gütermarktgleichgewicht!' },
@@ -141,6 +170,7 @@ export const GRAPH_GUIDES = {
     ],
   },
   'wp-is-ableitung': {
+    shortChain: 'i ↓ (i₀ → i₁)  ⇒  I(i) ↑  ⇒  I > S  ⇒  Y ↑ (Y₀ → Y₁) bis I = S  ⇒  IS-Kurve fällt!',
     why: 'Woher kommt überhaupt die fallende IS-Kurve? Genau aus diesem 2-stufigen Zusammenhang zwischen Sparen S(Y) und Investieren I(i)! Oben siehst du den Gütermarkt im Gleichgewicht I(i) = S(Y): Wenn der Zins von i₀ auf i₁ SINKT, werden Kredite billiger → Firmen investieren mehr → die waagerechte Investitionslinie I springt hoch von I(i₀) auf I(i₁)! Damit am Ende wieder genau so viel gespart wie investiert wird, muss das Einkommen steigen (von Y₀ auf Y₁). Überträgst du beide Paare (Y₀, i₀) und (Y₁, i₁) ins untere Diagramm (i über Y), entsteht automatisch die FALLENDE IS-Kurve!',
     terms: [
       { sym: 'S(Y)', full: 'Sparfunktion (steigend mit Einkommen Y)', desc: 'Je mehr Einkommen Y die Haushalte verdienen, desto mehr sparen sie: S = −C_a + s · Y (mit Sparquote s = 1 − c).' },
@@ -150,6 +180,7 @@ export const GRAPH_GUIDES = {
     ],
   },
   'wp-lm-ableitung': {
+    shortChain: 'Y ↑ (Y₀ → Y₁) ⇒ L(Y, i) rechts ⇒ bei fixem M/P: i ↑ (i₀ → i₁) ⇒ LM steigt!   |   M ↑ ⇒ LM rechts/unten (i ↓)   |   M ↓ ⇒ LM links/oben (i ↑)',
     why: 'Und woher kommt die steigende LM-Kurve — und warum verschiebt sie sich bei Geldpolitik? Links siehst du den Geldmarkt: Steigt das Einkommen von Y₀ auf Y₁, brauchen alle mehr Geld zum Einkaufen (Transaktionskasse!) → die Geldnachfrage L(Y, i) wandert nach rechts! Bei fester realer Geldmenge M/P wird Geld knapp → der Zins steigt von i₀ auf i₁ → rechts entsteht die STEIGENDE LM-Kurve! Wenn die EZB dagegen die Geldmenge ERHÖHT (M ↑), gibt es mehr Geld für jeden Zins → die gesamte LM-Kurve verschiebt sich nach RECHTS/UNTEN (Zins sinkt!). Bei GeldmengenSENKUNG (M ↓) wandert LM nach LINKS/OBEN (Zins steigt!).',
     terms: [
       { sym: 'M/P', full: 'Reales Geldangebot (senkrecht, von EZB gesteuert)', desc: 'Nominale Geldmenge M geteilt durch Preisniveau P. M ↑ schiebt M/P nach rechts → LM nach rechts/unten!' },
@@ -159,6 +190,7 @@ export const GRAPH_GUIDES = {
     ],
   },
   'wp-islm-quadranten': {
+    shortChain: 'Über IS: I < S ⇒ Y ↓ (←)  |  Unter IS: I > S ⇒ Y ↑ (→)   ||   Über LM: L < M/P ⇒ i ↓ (↓)  |  Unter LM: L > M/P ⇒ i ↑ (↑)  ⇒  Pfeile laufen zu E!',
     why: 'Ein absoluter Klausur-Klassiker bei Prof. Ruddies (Punkte A, B, C, D um Gleichgewicht E): Nur direkt im Schnittpunkt E sind Gütermarkt (I = S) UND Geldmarkt (L = M/P) im Gleichgewicht! In den 4 Quadranten drumherum prüfst du IMMER zwei einfache Fragen: (1) Liegt der Punkt ÜBER/RECHTS der IS-Kurve → Zins/BIP zu hoch → Güterangebotsüberschuss (I < S) → Y fällt (Pfeil links); UNTER/LINKS der IS → Güternachfrageüberschuss (I > S) → Y steigt (Pfeil rechts)! (2) Liegt der Punkt ÜBER/LINKS der LM-Kurve → Zins zu hoch → Geldangebotsüberschuss (L < M/P) → Zins i fällt (Pfeil runter); UNTER/RECHTS der LM → Geldnachfrageüberschuss (L > M/P) → Zins i steigt (Pfeil hoch)!',
     terms: [
       { sym: 'E', full: 'Simultanes Gleichgewicht (I = S und L = M/P)', desc: 'Der einzige Punkt, an dem Güter- und Geldmarkt gleichzeitig geräumt sind — keine Anpassungskräfte mehr.' },
@@ -169,6 +201,7 @@ export const GRAPH_GUIDES = {
     ],
   },
   'wp-islm-politik-alle': {
+    shortChain: 'G↑/T↓ ⇒ IS → (Y↑, i↑) · G↓/T↑ ⇒ IS ← (Y↓, i↓) · M↑ ⇒ LM → (Y↑, i↓) · M↓ ⇒ LM ← (Y↓, i↑)  |  Senkrechte LM: G↑ ⇒ nur i ↑↑ (100 % Crowding-Out, Y fix!)',
     why: 'Alle 4 Politik-Richtungen + der klassische Extremfall (senkrechte LM!) auf einen Blick: Fiskalpolitik bewegt IMMER die IS-Kurve (G ↑ / T ↓ = expansiv nach rechts → Y ↑, i ↑; G ↓ / T ↑ = restriktiv nach links → Y ↓, i ↓). Geldpolitik bewegt IMMER die LM-Kurve (M ↑ = expansiv nach rechts → Y ↑, i ↓; M ↓ = restriktiv nach links → Y ↓, i ↑). Und im KLASSISCHEN BEREICH (LM verläuft ganz rechts senkrecht, weil niemand mehr Geld hortet) führt expansive Fiskalpolitik (IS₀ → IS₁) zu 100 % VOLLSTÄNDIGEM CROWDING-OUT: Nur der Zins schießt hoch (i₀ → i₁), das BIP Y bleibt exakt auf der Stelle stehen!',
     terms: [
       { sym: 'Exp. Fiskal (G↑/T↓)', full: 'Expansive Fiskalpolitik → IS nach rechts', desc: 'Staat gibt mehr aus oder senkt Steuern → Y ↑ und i ↑ (teilweises Crowding-Out im Normalbereich).' },
@@ -179,6 +212,7 @@ export const GRAPH_GUIDES = {
     ],
   },
   'wp-ad-herleitung': {
+    shortChain: 'P ↑ (P₀ → P₁)  ⇒  M/P ↓  ⇒  LM(P₀) → LM(P₁) nach links  ⇒  i ↑  ⇒  I ↓  ⇒  Y ↓ (Y₀ → Y₁)  ⇒  AD-Kurve fällt!',
     why: 'Warum fällt die Gesamtnachfragekurve AD im Preis-BIP-Diagramm? Genau das zeigt diese 2-stufige Herleitung aus IS-LM! Oben ist IS-LM (i über Y), direkt darunter AD (P über Y). Steigt das Preisniveau von P₀ auf P₁, kannst du dir für dieselbe Geldmenge M real weniger kaufen → die reale Geldmenge M/P SINKT! Das wirkt exakt wie eine Geldmengenverknappung: Oben rutscht LM nach links von LM(P₀) auf LM(P₁) → der Zins steigt (i₀ → i₁) → Firmen investieren weniger → das BIP schrumpft von Y₀ auf Y₁! Verbindest du unten (Y₀, P₀) und (Y₁, P₁), entsteht die fallende AD-Kurve!',
     terms: [
       { sym: 'P₀ → P₁', full: 'Anstieg des Preisniveaus', desc: 'Höhere Preise entwerten die reale Geldmenge M/P (Keynes-Zinseffekt).' },
@@ -188,6 +222,7 @@ export const GRAPH_GUIDES = {
     ],
   },
   'wp-keynes-gesamtsystem': {
+    shortChain: 'G↑/M↑ ⇒ IS/LM rechts (Y₁) ⇒ AD rechts ⇒ P ↑ ⇒ w̄/P ↓ ⇒ N ↑ & Y ↑ (Y₂ < Y₁, da P ↑ ⇒ M/P ↓ ⇒ LM leicht links!)',
     why: 'Das sind die großen 4-Quadranten-Koordinatensysteme im Keynesianismus — und sie sind viel logischer als sie aussehen, wenn du sie im Uhrzeigersinn liest! Start (1) IS-LM (oben links): Fiskal- oder Geldpolitik (G↑/M↑) verschiebt IS/LM → Nachfrage Y steigt. (2) AS-AD (oben rechts): AD wandert nach rechts → bei kurzfristig starren Löhnen w̄ steigen Y UND P (über Rückkopplung M/P ↓ wandert LM leicht zurück!). (3) Produktionsfunktion Y(N) (unten rechts): Zeigt, wie viele Beschäftigte N für das neue BIP Y nötig sind! (4) Arbeitsmarkt (unten links): Durch steigende Preise P sinkt der Reallohn w̄/P → Firmen fragen mehr Arbeit N nach, die unfreiwillige Arbeitslosigkeit sinkt!',
     terms: [
       { sym: 'Q1: IS-LM', full: 'Güter- & Geldmarkt (i über Y)', desc: 'Startpunkt für Fiskal- (IS) und Geldpolitik (LM). Preisänderungen P wirken über M/P auf LM zurück!' },
@@ -198,6 +233,7 @@ export const GRAPH_GUIDES = {
     ],
   },
   'wp-islm': {
+    shortChain: 'Fiskal: G ↑ / T ↓ ⇒ IS rechts ⇒ Y ↑ ⇒ L ↑ ⇒ i ↑ ⇒ I ↓ (teilw. Crowding-Out)   |   Geld: M ↑ ⇒ LM rechts ⇒ i ↓ ⇒ I ↑ ⇒ Y ↑',
     why: 'Hier treffen sich Gütermarkt (IS) und Geldmarkt (LM)! Warum verschiebt sich IS nach rechts, wenn der Staat mehr ausgibt (G ↑)? Weil mehr Staatsaufträge direkt das Einkommen Y ankurbeln → bei jedem Zins i ist das BIP jetzt höher (IS₀ → IS₁). ABER: Wenn alle mehr verdienen, brauchen sie mehr Geld zum Einkaufen (Geldnachfrage steigt) → Geld wird knapper → der Zins i steigt! Höhere Zinsen bremsen wiederum private Firmenkredite (Crowding-Out). Umgekehrt schiebt mehr Geld von der EZB (M ↑) die LM-Kurve nach rechts: Geld wird billiger (Zins i ↓), Firmen investieren mehr → BIP Y steigt!',
     terms: [
       { sym: 'Y', full: 'Reales BIP / Volkseinkommen (x-Achse)', desc: 'Gesamte Wirtschaftsleistung (Produktion & Einkommen) einer Volkswirtschaft.' },
@@ -210,6 +246,7 @@ export const GRAPH_GUIDES = {
     ],
   },
   'wp-asad': {
+    shortChain: 'Angebotsschock (Energie/Löhne ↑) ⇒ AS links/oben (AS₀ → AS₁) ⇒ P ↑ & Y ↓ (STAGFLATION!)   |   Nachfrage: G↑/M↑ ⇒ AD rechts ⇒ kurzfr. Y↑, P↑ · langfr. nur P↑↑ (Y = Y*)',
     why: 'Im AS-AD-Modell dürfen sich endlich auch die PREISE (P) ändern! Der gezeichnete Fall ist der gefürchtete negative Angebotsschock (z. B. Energiepreis-Explosion 2022): Strom & Gas werden teurer → jede Firma muss für dieselbe Produktionsmenge höhere Preise verlangen → die gesamte Angebotskurve AS wandert nach links oben (AS₀ → AS₁). Ergebnis bei E₁: Gleichzeitig höhere Preise (Inflation!) UND weniger Produktion (Rezession!) = STAGFLATION! Die EZB steckt im Dilemma, weil sie mit Nachfragepolitik (AD) immer nur eins von beiden retten kann.',
     terms: [
       { sym: 'P', full: 'Preisniveau (y-Achse)', desc: 'Durchschnittlicher Preis aller Güter (z. B. Verbraucherpreisindex HVPI).' },
@@ -221,6 +258,7 @@ export const GRAPH_GUIDES = {
     ],
   },
   'wp-laffer-lorenz': {
+    shortChain: 'Laffer: t < t* ⇒ t ↑ → T ↑  |  t > t* (Prohibitiv) ⇒ t ↑ → Anreiz ↓ → T ↓!   ||   Lorenz: Bauchfläche A ↑ ⇒ Gini = A ÷ (A + B) ↑ ⇒ Ungleichheit ↑',
     why: 'Zwei klassische WP-Kurven nebeneinander: Links die Laffer-Kurve (Warum mehr Steuern nicht immer mehr Geld bringen: Bei 0 % zahlt niemand, bei 100 % arbeitet niemand mehr legal → irgendwo bei t* liegt das Maximum; rechts davon im Prohibitivbereich bringt eine SteuerSENKUNG sogar mehr Einnahmen!). Rechts die Lorenz-Kurve (Verteilungsgerechtigkeit: Auf der gestrichelten 45°-Linie verdienen alle exakt gleich viel → Gini = 0. Je tiefer die grüne Kurve nach rechts unten durchhängt, desto größer wird die blaue Bauchfläche A und desto ungleicher ist das Land!).',
     terms: [
       { sym: 'T', full: 'Steueraufkommen (Staatseinnahmen)', desc: 'Gesamte Steuereinnahmen des Staates: Steuersatz t × Bemessungsgrundlage.' },

@@ -22,20 +22,20 @@ const GRAPH_CARDS = [
         <text x="10" y="24" fill="#94a3b8" fontSize="10" fontWeight="700"><title>Preis p (in € pro Stück)</title>p</text>
         {/* Wohlfahrtsverlust-Dreieck exakt zwischen E* (125,77), M (154,95) und MSC(xM) (154,60) */}
         <polygon points="125,77 154,95 154,60" fill="rgba(251,113,133,0.34)" stroke="#fb7185" strokeWidth="1.2"><title>Wohlfahrtsverlust-Dreieck (WLV) durch Überproduktion ohne Pigou-Steuer</title></polygon>
-        {/* Nachfrage D = MSB */}
+        {/* Nachfrage N = GN */}
         <line x1="50" y1="30" x2="236" y2="146" stroke="#38bdf8" strokeWidth="2.4" />
-        <text x="218" y="135" fill="#7dd3fc" fontSize="9.5" fontWeight="700"><title>D = MSB: Demand = Marginal Social Benefit (Nachfrage = gesellschaftlicher Grenznutzen)</title>D=MSB</text>
-        {/* MPC (privat) */}
+        <text x="218" y="135" fill="#7dd3fc" fontSize="9.5" fontWeight="700"><title>N = GN: Nachfrage = Grenznutzen (engl. D = MSB)</title>N=GN</text>
+        {/* A = GK (privat) */}
         <line x1="50" y1="138" x2="220" y2="68" stroke="#fbbf24" strokeWidth="2.4" />
-        <text x="222" y="72" fill="#fde68a" fontSize="9.5" fontWeight="700"><title>MPC: Marginal Private Cost (private Grenzkosten der Firma ohne Umweltschaden)</title>MPC</text>
-        {/* MSC (sozial = MPC + Pigou) */}
+        <text x="222" y="72" fill="#fde68a" fontSize="9.5" fontWeight="700"><title>A = GK: Angebot = Private Grenzkosten ohne Umweltschaden (engl. MPC)</title>A=GK</text>
+        {/* SGK (sozial = GK + EGK) */}
         <line x1="50" y1="103" x2="220" y2="33" stroke="#34d399" strokeWidth="2.6" />
-        <text x="222" y="37" fill="#6ee7b7" fontSize="9.5" fontWeight="700"><title>MSC: Marginal Social Cost (gesellschaftliche Grenzkosten = MPC + Umweltschaden MEC)</title>MSC</text>
+        <text x="222" y="37" fill="#6ee7b7" fontSize="9.5" fontWeight="700"><title>SGK = GK + EGK: Soziale Grenzkosten inkl. Umweltschaden (engl. MSC)</title>SGK</text>
         {/* Pigou Pfeil */}
         <line x1="154" y1="93" x2="154" y2="62" stroke="#fb7185" strokeWidth="2" strokeDasharray="3 2" />
-        <text x="159" y="80" fill="#fda4af" fontSize="9" fontWeight="800"><title>Pigou-Steuer t = MEC (Umweltschaden pro Stück wird auf Preis/Kosten aufgeschlagen)</title>t = MEC</text>
+        <text x="159" y="80" fill="#fda4af" fontSize="9" fontWeight="800"><title>Pigou-Steuer t = EGK (Umweltschaden pro Stück wird auf GK aufgeschlagen)</title>t = EGK</text>
         {/* Punkte M und E* */}
-        <circle cx="154" cy="95" r="4.5" fill="#fbbf24" stroke="#0f172a" strokeWidth="1.5"><title>M = Marktgleichgewicht ohne Staat (zu viel Menge xM, zu billig)</title></circle>
+        <circle cx="154" cy="95" r="4.5" fill="#fbbf24" stroke="#0f172a" strokeWidth="1.5"><title>M = Marktgleichgewicht ohne Staat (zu viel Menge x_M, zu billig)</title></circle>
         <text x="160" y="104" fill="#fde68a" fontSize="10" fontWeight="800"><title>M = Marktgleichgewicht ohne Staat</title>M</text>
         <circle cx="125" cy="77" r="4.5" fill="#34d399" stroke="#0f172a" strokeWidth="1.5"><title>E* = Soziales Optimum mit Pigou-Steuer (ideale Menge x*)</title></circle>
         <text x="114" y="69" fill="#6ee7b7" fontSize="10" fontWeight="800"><title>E* = Soziales Optimum mit Pigou-Steuer</title>E*</text>
@@ -43,24 +43,24 @@ const GRAPH_CARDS = [
         <line x1="125" y1="77" x2="125" y2="150" stroke="#34d399" strokeWidth="1" strokeDasharray="3 3" />
         <line x1="154" y1="95" x2="154" y2="150" stroke="#fbbf24" strokeWidth="1" strokeDasharray="3 3" />
         <text x="119" y="164" fill="#6ee7b7" fontSize="9.5" fontWeight="700"><title>x* = gesellschaftlich optimale Menge</title>x*</text>
-        <text x="148" y="164" fill="#fde68a" fontSize="9.5" fontWeight="700"><title>xM = überhöhte Marktmenge ohne Staat</title>xM</text>
+        <text x="147" y="164" fill="#fde68a" fontSize="9.5" fontWeight="700"><title>x_M = überhöhte Marktmenge ohne Staat</title>x_M</text>
       </svg>
     ),
     chain: [
-      'Unregulierter Markt produziert bei MPC = D (Punkt M: zu viel Menge xM, zu niedriger Preis)',
-      'Externe Kosten MEC verursachen Wohlfahrtsverlust-Dreieck (WLV)',
-      'Pigou-Steuer t = MEC(x*) hebt Angebotskurve auf MSC an',
-      'Neues Gleichgewicht E*: x sinkt auf x*, Preis steigt auf p*, Externalität internalisiert',
+      'Unregulierter Markt produziert bei GK = GN (Punkt M: Überproduktion x_M > x*, zu niedriger Preis p_M < p*)',
+      'Externe Grenzkosten EGK > 0 erzeugen das rote Wohlfahrtsverlust-Dreieck (WLV)',
+      'Pigou-Steuer t = EGK(x*) verschiebt die Angebotskurve A = GK parallel nach oben auf SGK = GK + EGK',
+      'Neues Gleichgewicht E*: Preis steigt p ↑ (p_M → p*), Menge sinkt x ↓ (x_M → x*), Externalität internalisiert!',
     ],
     specialCases: [
-      'Coase-Theorem: Ohne Transaktionskosten & klare Eigentumsrechte lösen Private das Problem selbst (unabhängig von Erstverteilung!).',
-      'Zertifikatehandel (EU-ETS): Menge x* fix → Preis bildet sich am Markt (ökologisch treffsicherer als Steuer bei unbekannten Kosten!).',
-      'Pigou-Subvention: Bei positiven Externalitäten (Impfung, Bildung) liegt MSB > MPB → Unterproduktion.',
+      'Coase-Theorem (wann es gilt & Effekt auf Pigou): Gilt NUR bei (1) klaren Eigentumsrechten UND (2) null/minimalen Transaktionskosten (wenige Beteiligte, z. B. 1 Fabrik vs. 1 Fischer). Dann lösen Private den Schaden selbst → keine Pigou-Steuer nötig! Bei Millionen Betroffenen (z. B. CO₂) sind Transaktionskosten riesig → Coase scheitert, Pigou-Steuer bleibt völlig erlaubt & nötig!',
+      'Zertifikatehandel / EU-ETS (Alternative zu Pigou): Dreht das Prinzip um! Pigou fixiert den PREIS (t), Menge bleibt unsicher — Zertifikatehandel fixiert die GESAMTMENGE (Cap = x*) und der Markt bestimmt den Preis → ökologisch treffsicherer bei unbekannten Schadenskosten!',
+      'Spiegelbild Pigou-Subvention: Bei positiven Externalitäten (EGN > 0, z. B. Impfung, Bildung) liegt SGN > GN → Unterversorgung (x_M < x*) → siehe nächste Karte!',
     ],
     formulas: [
-      'MSC = MPC + MEC',
-      'Pigou-Steuer: t* = MEC(x*)',
-      'WLV-Dreieck = ½ · (xM − x*) · MEC',
+      'SGK = GK + EGK   (engl. MSC = MPC + MEC)',
+      'Pigou-Steuer: t* = EGK(x*)',
+      'WLV = ½ · (x_M − x*) · EGK',
     ],
   },
   {
@@ -96,25 +96,25 @@ const GRAPH_CARDS = [
         <text x="164" y="75" fill="#6ee7b7" fontSize="10" fontWeight="800">E*</text>
         <line x1="128" y1="95" x2="128" y2="150" stroke="#38bdf8" strokeWidth="1" strokeDasharray="3 3" />
         <line x1="158" y1="76" x2="158" y2="150" stroke="#34d399" strokeWidth="1" strokeDasharray="3 3" />
-        <text x="121" y="164" fill="#7dd3fc" fontSize="9.5" fontWeight="700">xM</text>
+        <text x="120" y="164" fill="#7dd3fc" fontSize="9.5" fontWeight="700">x_M</text>
         <text x="153" y="164" fill="#6ee7b7" fontSize="9.5" fontWeight="700">x*</text>
       </svg>
     ),
     chain: [
       'Externer Grenznutzen EGN > 0 (z. B. Herdenschutz durch Impfung, Bildung) wird im freien Markt nicht bezahlt',
-      'Privater Nutzen GN liegt unter dem sozialen Nutzen SGN = GN + EGN',
-      'Markt landet bei M (Unterproduktion xM < x*) → gelbes Wohlfahrtsverlust-Dreieck',
-      'Pigou-Subvention s = EGN hebt die Nachfrage auf SGN → Menge steigt auf Optimum x* (E*)',
+      'Privater Grenznutzen GN liegt unter dem sozialen Grenznutzen SGN = GN + EGN',
+      'Markt landet bei M (Unterproduktion x_M < x*) → gelbes Wohlfahrtsverlust-Dreieck (WLV)',
+      'Pigou-Subvention s = EGN hebt die Nachfrage auf SGN → Menge steigt x ↑ auf Optimum x* (Punkt E*)',
     ],
     specialCases: [
-      'Ruddies-„Aber“: Höhe der EGN ist oft schwer messbar; Gefahr von Mitnahmeeffekten & Steuerfinanzierung (Staatsversagen prüfen!).',
-      'Unterschied zu Negativer Externalität: Hier verschiebt sich die NACHFRAGE (GN → SGN), nicht die Angebotskurve!',
-      'Beispiele: Schutzimpfungen, Grundlagenforschung, Bildung, Bienenhaltung neben Obstplantage.',
+      'Warum ist EGN schwer messbar & wie prüft man ihn? Dritte handeln ihren Zusatznutzen auf keinem Markt (kein Marktpreis!). Schätzmethoden: (1) Vermeidungskosten (ersparte Klinik-/Folgekosten bei Impfung), (2) Zahlungsbereitschafts-Umfragen (Kontingente Bewertung — Risiko von Falschangaben!), (3) Hedonische Preise (z. B. höhere Immobilienpreise nahe Parks/Schulen) & Kosten-Nutzen-Analysen.',
+      'Ruddies-„Aber“ (Mitnahmeeffekte & Staatsversagen): Wegen der Messprobleme zahlt der Staat oft zu viel oder fördert Käufer, die ohnehin gekauft hätten (Mitnahmeeffekte, z. B. E-Auto/Solar) + Finanzierung über verzerrende Steuern!',
+      'Unterschied zu Negativer Externalität: Hier verschiebt sich die NACHFRAGE (GN → SGN) nach oben, NICHT das Angebot (GK → SGK)!',
     ],
     formulas: [
       'SGN = GN + EGN',
       'Pigou-Subvention: s* = EGN(x*)',
-      'Unterproduktion: xM < x*',
+      'WLV = ½ · (x* − x_M) · EGN',
     ],
   },
   {
@@ -2083,10 +2083,20 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
             )}
 
             {/* Wirkungskette */}
-            <div className="rounded-2xl bg-sky-500/[0.07] border border-sky-400/25 p-3.5 space-y-2">
+            <div className="rounded-2xl bg-sky-500/[0.07] border border-sky-400/25 p-3.5 space-y-2.5">
               <div className="text-[11px] font-extrabold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
                 <ArrowRight className="w-3.5 h-3.5" /> Wirkungskette (Schritt für Schritt)
               </div>
+              {guide?.shortChain && (
+                <div className="rounded-xl bg-slate-950/90 border border-sky-400/40 px-3 py-2 space-y-1">
+                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-sky-400">
+                    Klausur-Pfeilkette (Vorlesungs-Notation ↑ / ↓)
+                  </div>
+                  <div className="font-mono text-[11.5px] font-bold text-sky-100 leading-relaxed break-words">
+                    {guide.shortChain}
+                  </div>
+                </div>
+              )}
               <ol className="space-y-1.5">
                 {card.chain.map((step, idx) => (
                   <li key={idx} className="flex items-start gap-2 text-xs text-slate-200 leading-relaxed">
@@ -2099,10 +2109,10 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
               </ol>
             </div>
 
-            {/* Sonderfälle / Klausur-Fallen */}
+            {/* Sonderfälle, Alternativen & Klausur-Fallen */}
             <div className="rounded-2xl bg-amber-500/[0.08] border border-amber-400/30 p-3.5 space-y-1.5">
               <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
-                <AlertTriangle className="w-3.5 h-3.5" /> Sonderfälle &amp; Klausur-Fallen
+                <AlertTriangle className="w-3.5 h-3.5" /> Sonderfälle, Alternativen &amp; Klausur-Fallen
               </div>
               <ul className="space-y-1.5">
                 {card.specialCases.map((sc, idx) => (
@@ -2114,9 +2124,9 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
               </ul>
             </div>
 
-            {/* Formeln */}
-            <div className="rounded-2xl bg-emerald-500/[0.08] border border-emerald-400/25 p-3.5 mt-auto">
-              <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5 mb-2">
+            {/* Formeln (+ Klausur-Rechenbeispiel falls vorhanden) */}
+            <div className="rounded-2xl bg-emerald-500/[0.08] border border-emerald-400/25 p-3.5 mt-auto space-y-2.5">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
                 <Calculator className="w-3.5 h-3.5" /> Zugehörige Formeln
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -2129,6 +2139,23 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
                   </span>
                 ))}
               </div>
+              {guide?.calcGuide && (
+                <div className="rounded-xl bg-slate-950/90 border border-emerald-400/35 p-3 space-y-1.5">
+                  <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-emerald-300">
+                    Klausur-Rechenbeispiel (Formeln Schritt für Schritt)
+                  </div>
+                  <div className="text-[11px] font-mono font-bold text-emerald-100/95">
+                    {guide.calcGuide.setup}
+                  </div>
+                  <ul className="space-y-1 pt-0.5">
+                    {guide.calcGuide.steps.map((st, idx) => (
+                      <li key={idx} className="text-[11px] font-mono text-slate-200 leading-relaxed">
+                        {st}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           </article>
           );
@@ -2254,6 +2281,12 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
                       </button>
                     ))}
                   </div>
+                  {zGuide?.shortChain && (
+                    <div className="rounded-xl bg-slate-950 border border-sky-400/35 px-3 py-1.5 font-mono text-[11px] font-bold text-sky-100 leading-relaxed">
+                      <span className="text-sky-400 mr-1.5">Pfeilkette:</span>
+                      {zGuide.shortChain}
+                    </div>
+                  )}
                   {zTerm ? (
                     <div className="rounded-xl bg-slate-950 border border-violet-400/40 px-3 py-2 text-xs leading-relaxed">
                       <span className="font-mono font-extrabold text-violet-300 mr-1.5">{zTerm.sym}</span>
