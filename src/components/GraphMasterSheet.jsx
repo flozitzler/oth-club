@@ -166,8 +166,8 @@ const GRAPH_CARDS = [
   {
     id: 'wp-phillips',
     subject: 'WP',
-    badge: 'WP · Kap. 2',
-    title: 'Modifizierte Phillips-Kurve (A → B → C)',
+    badge: 'WP · Kap. 1–2 (Ursprüngliche, Modifizierte, Kurz- & Langfr. PK)',
+    title: 'Phillips-Kurve: Ursprünglich (1958) · Modifiziert · Kurz- vs. Langfristig',
     accent: 'rose',
     svg: () => (
       <svg viewBox="0 0 280 175" className="w-full h-40">
@@ -211,14 +211,176 @@ const GRAPH_CARDS = [
       'C (Ende): Arbeitslosigkeit zurück bei u*, aber Inflation dauerhaft höher (π₁)!',
     ],
     specialCases: [
-      'Rationale Erwartungen (Lucas): Politik wird sofort durchschaut → Löhne steigen sofort → Direktsprung A → C (kein kurzfristiger Jobgewinn!).',
-      'Stagflation: Angebotsschock (Öl/Energie) verschiebt PK nach rechts oben → Inflation ↑ UND Arbeitslosigkeit ↑ gleichzeitig.',
-      'Realwert-Falle: Immer durch (1 + π)ᵗ teilen, niemals einfach % abziehen!',
+      'Ursprüngliche PK (Phillips 1958): y-Achse = Nominallohnänderung Δw/w! Erst die modifizierte PK (Samuelson/Solow 1960) setzt Inflation π auf die y-Achse!',
+      'Kurzfristig (PK₁ fallend) = scheinbarer Zielkonflikt · Langfristig (senkrechte PK bei u*, Friedman/Phelps) = Zielharmonie (kein dauerhafter Jobgewinn!).',
+      'Rationale Erwartungen (Lucas): Politik wird sofort durchschaut → Direktsprung A → C! Stagflation (Angebotsschock) schiebt PK nach rechts oben.',
     ],
     formulas: [
       'π = πᵉ − α · (u − u*)',
       'Realwert = Nominalwert ÷ (1 + π)ᵗ',
       'Abh. AL-Quote = AL ÷ (Eᵃ + AL) [höchste!]',
+    ],
+  },
+  {
+    id: 'wp-konjunktur',
+    subject: 'WP',
+    badge: 'WP · Kap. 1–2 (Konjunkturzyklen & Deutschland)',
+    title: 'Konjunkturzyklus (4 Phasen, Trend Y* & Output Gap)',
+    accent: 'cyan',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        <line x1="30" y1="150" x2="262" y2="150" stroke="#94a3b8" strokeWidth="1.8" />
+        <line x1="30" y1="150" x2="30" y2="14" stroke="#94a3b8" strokeWidth="1.8" />
+        <text x="234" y="167" fill="#94a3b8" fontSize="9.5" fontWeight="700">Zeit t</text>
+        <text x="8" y="24" fill="#94a3b8" fontSize="9.5" fontWeight="700">BIP Y</text>
+        {/* Wachstumstrend Y* */}
+        <line x1="36" y1="126" x2="254" y2="48" stroke="#94a3b8" strokeWidth="1.8" strokeDasharray="5 4" />
+        <text x="206" y="44" fill="#cbd5e1" fontSize="8.5" fontWeight="800">Trend Y*</text>
+        {/* Konjunkturwelle */}
+        <path d="M 38 130 C 66 136, 78 62, 108 56 C 138 50, 148 112, 178 106 C 208 100, 218 28, 250 28" fill="none" stroke="#38bdf8" strokeWidth="2.8" />
+        {/* Phasen-Marker */}
+        <circle cx="106" cy="56" r="4" fill="#34d399" />
+        <text x="90" y="45" fill="#6ee7b7" fontSize="8.5" fontWeight="800">Boom</text>
+        <text x="48" y="88" fill="#7dd3fc" fontSize="8" fontWeight="700">Aufschwung</text>
+        <text x="122" y="88" fill="#fda4af" fontSize="8" fontWeight="700">Abschwung</text>
+        <circle cx="176" cy="106" r="4" fill="#fb7185" />
+        <text x="158" y="122" fill="#fda4af" fontSize="8.5" fontWeight="800">Talsohle</text>
+        {/* Output Gap Klammer */}
+        <line x1="106" y1="56" x2="106" y2="100" stroke="#fbbf24" strokeWidth="1.8" strokeDasharray="3 2" />
+        <text x="110" y="75" fill="#fde68a" fontSize="7.5" fontWeight="800">+Gap</text>
+      </svg>
+    ),
+    chain: [
+      'Aufschwung (Expansion): Auftragseingänge & Investitionen ziehen an → BIP wächst Richtung Trend Y*',
+      'Boom (Hochkonjunktur): Auslastung > 100 % (positives Output Gap Y > Y*) → Engpässe & Inflationsdruck ↑',
+      'Abschwung / Rezession: Nachfrage kühlt ab (techn. Rezession = 2 Quartale BIP ↓) → Auslastung sinkt',
+      'Talsohle (Depression): Negatives Output Gap (Y < Y*), hohe Arbeitslosigkeit → Ausgangspunkt für nächsten Aufschwung',
+    ],
+    specialCases: [
+      'Indikatoren-Falle: Frühindikatoren (ifo-Geschäftsklima, Aufträge) laufen voraus · Präsenz (BIP) zeitgleich · Spätindikatoren (Arbeitslosenquote!) hinken hinterher!',
+      'Konjunktur in Deutschland: Schwere Einbrüche 1974/75 (Ölkrise), 2009 (Finanzkrise −5,7 %), 2020 (Corona), 2023–25 (Energiekrise & Stagnation).',
+      'Wachstum (langfristiger Trend Y*) ≠ Konjunktur (kurzfristige Schwankung um den Trend!).',
+    ],
+    formulas: [
+      'Output Gap = (Y − Y*) ÷ Y*',
+      'Techn. Rezession = 2 Quartale reales BIP ↓',
+      'Früh (ifo) → Präsenz (BIP) → Spät (AL-Quote)',
+    ],
+  },
+  {
+    id: 'wp-neoklassik-keynes',
+    subject: 'WP',
+    badge: 'WP · Kap. 2 (Stabilisierungspolitische Konzeptionen)',
+    title: 'Neoklassik vs. Keynesianismus (Angebots- vs. Nachfrageseite)',
+    accent: 'violet',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        {/* Links: Neoklassik */}
+        <rect x="12" y="16" width="124" height="144" rx="8" fill="rgba(56,189,248,0.10)" stroke="#38bdf8" strokeWidth="1.6" />
+        <text x="22" y="34" fill="#7dd3fc" fontSize="9.5" fontWeight="800">NEOKLASSIK (Angebot)</text>
+        <text x="20" y="52" fill="#e2e8f0" fontSize="7.8">• Stabiler Markt (Selbstheilung)</text>
+        <text x="20" y="68" fill="#e2e8f0" fontSize="7.8">• Say’sches Theorem</text>
+        <text x="20" y="84" fill="#e2e8f0" fontSize="7.8">• Flexible Löhne &amp; Preise</text>
+        <text x="20" y="100" fill="#e2e8f0" fontSize="7.8">• Geld neutral (Dichotomie)</text>
+        <text x="20" y="116" fill="#6ee7b7" fontSize="7.8" fontWeight="700">→ AS senkrecht bei Y*</text>
+        <text x="20" y="134" fill="#fde68a" fontSize="7.8" fontWeight="700">Staat: Ordnungspolitik,</text>
+        <text x="20" y="146" fill="#fde68a" fontSize="7.8" fontWeight="700">kein Aktivismus!</text>
+
+        {/* Rechts: Keynesianismus */}
+        <rect x="144" y="16" width="124" height="144" rx="8" fill="rgba(251,113,133,0.10)" stroke="#fb7185" strokeWidth="1.6" />
+        <text x="152" y="34" fill="#fda4af" fontSize="9.5" fontWeight="800">KEYNES (Nachfrage)</text>
+        <text x="152" y="52" fill="#e2e8f0" fontSize="7.8">• Instabiler privater Sektor</text>
+        <text x="152" y="68" fill="#e2e8f0" fontSize="7.8">• Effektive Nachfrage zählt</text>
+        <text x="152" y="84" fill="#e2e8f0" fontSize="7.8">• Starre Löhne &amp; Preise</text>
+        <text x="152" y="100" fill="#e2e8f0" fontSize="7.8">• Unfreiwillige AL möglich</text>
+        <text x="152" y="116" fill="#6ee7b7" fontSize="7.8" fontWeight="700">→ AS kurzfr. flach/steigend</text>
+        <text x="152" y="134" fill="#fde68a" fontSize="7.8" fontWeight="700">Staat: Antizyklisch,</text>
+        <text x="152" y="146" fill="#fde68a" fontSize="7.8" fontWeight="700">Deficit Spending!</text>
+      </svg>
+    ),
+    chain: [
+      'Neoklassik (Smith, Say, Walras): Flexible Preise & Löhne räumen alle Märkte → Vollbeschäftigung als Normalfall!',
+      'Keynesianismus (J. M. Keynes 1936): Starre Löhne/Preise & Pessimismus → Nachfragelücke → dauerhafte Unterbeschäftigung!',
+      'Politik-Rezept Neoklassik: Deregulierung, Steuern/Bürokratie runter, stabile Geldmenge (Angebotspolitik)',
+      'Politik-Rezept Keynes: Antizyklische Fiskalpolitik (Deficit Spending in Krise → Multiplikator, Sparen im Boom!)',
+    ],
+    specialCases: [
+      'Neoklassische Synthese (AS-AD): Kurzfristig gilt eher Keynes (starre Löhne → Nachfrage wirkt); langfristig gilt Neoklassik (senkrechte AS bei Y*)!',
+      'Keynes-Problem in der Praxis: Time-Lags (prozyklisch!), asymmetrische Politik (im Boom wird nie gespart → Schulden wachsen!) & Crowding-Out.',
+      'Ruddies-Klausurformel: Immer BEIDE Perspektiven abwägen (kurzfristige Nachfrage- vs. langfristige Angebotswirkung)!',
+    ],
+    formulas: [
+      'Multiplikator: ΔY = [1 ÷ (1 − c)] · ΔG',
+      'Say: Angebot → Einkommen → Nachfrage',
+      'Synthese: Kurzfrist = Keynes · Langfrist = Klassik',
+    ],
+  },
+  {
+    id: 'wp-neoklassik-gleichgewicht',
+    subject: 'WP',
+    badge: 'WP · Kap. 2 (Neoklassik · Tafelbild Gleichgewicht)',
+    title: 'Neoklassisches Gleichgewicht: Produktionsfunktion Y(N), Arbeits- & Kapitalmarkt',
+    accent: 'violet',
+    svg: () => (
+      <svg viewBox="0 0 280 175" className="w-full h-40">
+        {/* Oben links: Produktionsfunktion Y über N */}
+        <line x1="26" y1="82" x2="132" y2="82" stroke="#94a3b8" strokeWidth="1.4" />
+        <line x1="26" y1="82" x2="26" y2="14" stroke="#94a3b8" strokeWidth="1.4" />
+        <text x="12" y="22" fill="#7dd3fc" fontSize="9" fontWeight="800">Y</text>
+        <text x="122" y="92" fill="#94a3b8" fontSize="8.5" fontWeight="700">N</text>
+        <path d="M 26 82 Q 56 32 126 22" fill="none" stroke="#34d399" strokeWidth="2.5" />
+        <text x="64" y="22" fill="#6ee7b7" fontSize="8" fontWeight="800">Y = Y(N, K̄)</text>
+        {/* Projektion N* -> Y* */}
+        <line x1="82" y1="34" x2="82" y2="152" stroke="#fbbf24" strokeWidth="1.2" strokeDasharray="3 3" />
+        <line x1="26" y1="34" x2="82" y2="34" stroke="#fbbf24" strokeWidth="1.2" strokeDasharray="3 3" />
+        <circle cx="82" cy="34" r="3.5" fill="#fbbf24" />
+        <text x="8" y="38" fill="#fde68a" fontSize="8.5" fontWeight="800">Y*</text>
+
+        {/* Unten links: Arbeitsmarkt w/p über N */}
+        <line x1="26" y1="156" x2="132" y2="156" stroke="#94a3b8" strokeWidth="1.4" />
+        <line x1="26" y1="156" x2="26" y2="96" stroke="#94a3b8" strokeWidth="1.4" />
+        <text x="6" y="106" fill="#94a3b8" fontSize="8" fontWeight="700">w/p</text>
+        <line x1="36" y1="148" x2="120" y2="104" stroke="#38bdf8" strokeWidth="2.1" />
+        <text x="118" y="106" fill="#7dd3fc" fontSize="7.8" fontWeight="800">Nᵃ</text>
+        <line x1="36" y1="104" x2="120" y2="148" stroke="#fb7185" strokeWidth="2.1" />
+        <text x="118" y="150" fill="#fda4af" fontSize="7.8" fontWeight="800">Nᵈ</text>
+        <circle cx="82" cy="126" r="3.5" fill="#fbbf24" />
+        <text x="76" y="168" fill="#fde68a" fontSize="8.5" fontWeight="800">N*</text>
+
+        {/* Rechts oben: Kapitalmarkt S(i) = I(i) */}
+        <line x1="164" y1="82" x2="264" y2="82" stroke="#94a3b8" strokeWidth="1.4" />
+        <line x1="164" y1="82" x2="164" y2="16" stroke="#94a3b8" strokeWidth="1.4" />
+        <text x="155" y="24" fill="#94a3b8" fontSize="8.5" fontWeight="700">i</text>
+        <text x="242" y="92" fill="#94a3b8" fontSize="8" fontWeight="700">S, I</text>
+        <line x1="174" y1="74" x2="250" y2="24" stroke="#34d399" strokeWidth="2.1" />
+        <text x="246" y="24" fill="#6ee7b7" fontSize="7.8" fontWeight="800">S(i)</text>
+        <line x1="174" y1="24" x2="250" y2="74" stroke="#fb7185" strokeWidth="2.1" />
+        <text x="248" y="75" fill="#fda4af" fontSize="7.8" fontWeight="800">I(i)</text>
+        <circle cx="212" cy="49" r="3.5" fill="#fbbf24" />
+        <text x="218" y="51" fill="#fde68a" fontSize="8" fontWeight="800">i*</text>
+
+        {/* Rechts unten: Quantitätsgleichung */}
+        <rect x="154" y="102" width="116" height="54" rx="7" fill="rgba(167,139,250,0.12)" stroke="#a78bfa" strokeWidth="1.4" />
+        <text x="162" y="119" fill="#c4b5fd" fontSize="8.5" fontWeight="800">Geldmarkt (Fisher)</text>
+        <text x="162" y="135" fill="#ffffff" fontSize="9.5" fontWeight="800">M · V = P · Y*</text>
+        <text x="162" y="149" fill="#6ee7b7" fontSize="7.6">M ↑ → nur P ↑ (Y* fix!)</text>
+      </svg>
+    ),
+    chain: [
+      'Arbeitsmarkt (unten links): Flexibler Reallohn w/p räumt den Markt → Vollbeschäftigung N* (Nᵃ = Nᵈ, keine unfreiwillige AL!)',
+      'Produktionsfunktion Y(N, K̄) (oben links): N* bestimmt eindeutig das Vollbeschäftigungs-BIP Y* (konkav = abnehmender Grenzertrag!)',
+      'Kapitalmarkt (oben rechts): Flexibler Realzins i* gleicht Sparen S(i) und Investieren I(i) exakt aus (Say’sches Theorem)',
+      'Geldmarkt (unten rechts): Über M · V = P · Y* bestimmt die Geldmenge M ausschließlich das Preisniveau P (Neutralität des Geldes!)',
+    ],
+    specialCases: [
+      'Gewinnmaximierung der Firmen: Eingestellt wird genau bis Grenzproduktivität = Reallohn (∂Y/∂N = w/p)!',
+      'Produktionsfunktion Y über N: Steigt nach rechts immer flacher (∂Y/∂N > 0, ∂²Y/∂N² < 0) — mehr Kapital K̄ oder techn. Fortschritt schiebt die ganze Kurve nach oben!',
+      'Klassische Dichotomie: Realwirtschaft (N*, Y*, i*, w/p) und Geldwirtschaft (M → P) sind komplett voneinander getrennt.',
+    ],
+    formulas: [
+      'Y = Y(N, K̄)  mit  ∂Y/∂N = w/p',
+      'S(i*) = I(i*)  (Kapitalmarkt)',
+      'M · V = P · Y*  ⇒  P = (M · V) ÷ Y*',
     ],
   },
   {
