@@ -590,7 +590,7 @@ export default function ChainFormulaTrainer({ onAwardXp }) {
             {/* Fokus-Ansicht: GENAU EIN SCHRITT erklärt */}
             {!showAllChainSteps ? (
               <div className="space-y-5">
-                <div className="rounded-2xl bg-sky-500/[0.08] border border-sky-400/35 p-6 space-y-3">
+                <div className="rounded-2xl bg-sky-500/[0.08] border border-sky-400/35 p-6 space-y-4">
                   <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-sky-300">
                     <span>Schritt {chainStep + 1} von {activeChain.steps.length}</span>
                     <span className="font-mono px-2.5 py-0.5 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-100">
@@ -603,6 +603,26 @@ export default function ChainFormulaTrainer({ onAwardXp }) {
                   <p className="text-base text-slate-200 leading-relaxed">
                     {curChainStepObj.text}
                   </p>
+                  {curChainStepObj.parts?.length > 0 && (
+                    <div className="pt-3 border-t border-sky-400/20 space-y-2">
+                      <div className="text-[11px] font-extrabold uppercase tracking-wider text-violet-300">
+                        Was bedeuten die Abkürzungen in diesem Schritt?
+                      </div>
+                      <div className="grid grid-cols-1 gap-1.5">
+                        {curChainStepObj.parts.map((pt, pi) => (
+                          <div
+                            key={pi}
+                            className="rounded-xl bg-slate-950/80 border border-violet-400/25 px-3 py-2 flex items-baseline gap-2.5 text-sm"
+                          >
+                            <span className="shrink-0 font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-violet-500/20 text-violet-200 border border-violet-400/35">
+                              {pt.s}
+                            </span>
+                            <span className="text-slate-200 leading-snug">{pt.m}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
 
                 {/* Große, ruhige Weiter / Zurück Buttons */}
@@ -668,6 +688,16 @@ export default function ChainFormulaTrainer({ onAwardXp }) {
                         <span className="text-sm font-extrabold text-white">{st.title}</span>
                       </div>
                       <p className="text-sm text-slate-300 leading-relaxed">{st.text}</p>
+                      {st.parts?.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5 pt-1.5">
+                          {st.parts.map((pt, pi) => (
+                            <span key={pi} className="inline-flex items-baseline gap-1.5 rounded-lg bg-slate-950/80 border border-violet-400/25 px-2 py-1 text-xs">
+                              <span className="font-mono font-extrabold text-violet-300">{pt.s}</span>
+                              <span className="text-slate-300">= {pt.m}</span>
+                            </span>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
                 ))}
