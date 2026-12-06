@@ -1,59 +1,17 @@
 import React, { useMemo, useState } from 'react';
 import {
-  Link2, Calculator, Shuffle, RotateCcw, Check, X, Eye, ArrowRight,
-  Trophy, Flame, Layers, Filter, HelpCircle, Lightbulb, AlertTriangle,
-  Printer, ChevronDown, ChevronUp, Play
+  Link2, Calculator, Shuffle, RotateCcw, Check, X, Eye, ArrowRight, ArrowLeft,
+  Trophy, Flame, AlertTriangle, Play, List, ChevronLeft, ChevronRight
 } from 'lucide-react';
-import { GRAPH_GUIDES } from '../data/graphGuides';
+import { STEP_BY_STEP_CHAINS } from '../data/stepByStepChains';
 import { FORMULAS } from '../data/glossary';
 
 /**
- * Wirkungsketten- & Formel-Master-Blatt + Interaktiver Trainer
- *  - Standardansicht: 1:1 im Design des Graphen-Master-Blatts (2-spaltiges Grid,
- *    Whiteboard-Box mit Pfeilkette / Formel, interaktive ?-Begriffs-Chips,
- *    „Einfach erklärt“, Rechenbeispiele, Klausur-Fallen, Fach-Filter & DIN-A4 Druck).
- *  - Trainingsmodus: Ketten ordnen, Lücke füllen, Rechenaufgaben mit Zufallszahlen & Selbsttest.
+ * Wirkungsketten- & Formel-Trainer (Ruhiges Schritt-für-Schritt-Design)
+ *  - Kein Durcheinander, keine Textwände: Immer genau EINE Kette oder EINE Formel auf dem Bildschirm.
+ *  - Jeder einzelne Schritt wird separat in 1–2 einfachen Sätzen erklärt.
+ *  - Per Klick auf „Weiter“ gehst du Schritt für Schritt durch (oder schaltest auf „Alle Schritte“ um).
  */
-
-const SUBJECT_ACCENT = {
-  WP: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
-  IUF: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30',
-  PRM: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
-  CC: 'bg-violet-500/15 text-violet-300 border-violet-400/30',
-  UPS: 'bg-sky-500/15 text-sky-300 border-sky-400/30',
-};
-
-const PART_STYLES = {
-  result: 'bg-emerald-500/20 border-emerald-400/45 text-emerald-200',
-  accent: 'bg-sky-500/20 border-sky-400/45 text-sky-200',
-  highlight: 'bg-amber-500/20 border-amber-400/45 text-amber-200',
-  var: 'bg-slate-800/90 border-white/15 text-slate-100',
-  op: 'bg-transparent border-transparent text-slate-400 px-1',
-};
-
-const CHAIN_TITLES = {
-  'wp-pigou': 'Negative Externalität & Pigou-Steuer',
-  'wp-pigou-pos': 'Positiver externer Effekt & Pigou-Subvention',
-  'wp-am-keyn': 'Keynesianischer Arbeitsmarkt (Güternachfrage-Knick)',
-  'wp-traps': 'Liquiditäts- & Investitionsfalle',
-  'wp-ezb-korridor': 'EZB-Interbankenmarkt & Zinskorridor',
-  'wp-geldschoepfung': 'Geldschöpfung, Mindestreserve & Multiplikator',
-  'wp-phillips': 'Phillips-Kurve (Kurz- vs. Langfristig)',
-  'wp-islm': 'IS-LM-Modell (Fiskal- vs. Geldpolitik)',
-  'wp-asad': 'AS-AD-Modell (Angebotsschock & Stagflation)',
-  'wp-ea-45': 'Einnahmen-Ausgaben-Modell (45°-Linie & Haavelmo)',
-  'wp-is-ableitung': 'Ableitung der IS-Kurve',
-  'wp-lm-ableitung': 'Ableitung der LM-Kurve',
-  'wp-ad-herleitung': 'Herleitung der AD-Kurve aus IS-LM',
-  'wp-keynes-gesamtsystem': '4-Quadranten-Gesamtsystem (Keynes)',
-  'wp-konjunktur': 'Konjunkturzyklus & Indikatoren',
-  'wp-neoklassik-keynes': 'Neoklassik vs. Keynesianismus',
-  'wp-neoklassik-gleichgewicht': 'Neoklassisches Gleichgewicht (3 Märkte)',
-  'wp-islm-quadranten': 'IS-LM Ungleichgewichte (4 Quadranten)',
-  'wp-islm-politik-alle': 'IS-LM: Alle 4 Politik-Shifts & 100 % Crowding-Out',
-  'wp-laffer-lorenz': 'Laffer-Kurve & Lorenz-Kurve (Gini)',
-  'wp-arbeitslosigkeit-typen': '4 Arten der Arbeitslosigkeit & Politik-Mix',
-};
 
 const shuffle = (arr) => {
   const a = [...arr];
@@ -66,71 +24,7 @@ const shuffle = (arr) => {
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const fmt = (n, d = 2) => Number(n).toLocaleString('de-DE', { minimumFractionDigits: 0, maximumFractionDigits: d });
 
-// ---------- Ketten aus graphGuides.shortChain parsen ----------
-function buildChains() {
-  const out = [];
-  for (const [id, g] of Object.entries(GRAPH_GUIDES)) {
-    if (!g.shortChain) continue;
-    const branches = g.shortChain.split(/\s+\|\|?\s+/);
-    branches.forEach((br, bi) => {
-      const steps = br.split('⇒').map((s) => s.trim()).filter(Boolean);
-      if (steps.length >= 3) {
-        out.push({
-          key: `${id}#${bi}`,
-          cardId: id,
-          title: CHAIN_TITLES[id] || id,
-          steps,
-        });
-      }
-    });
-  }
-  return out;
-}
-
-// ---------- Master-Blatt Karten (Ketten + Formeln) ----------
-function buildMasterCards() {
-  const chainCards = Object.entries(GRAPH_GUIDES)
-    .filter(([, g]) => !!g.shortChain)
-    .map(([id, g]) => {
-      const branches = g.shortChain
-        .split(/\s+\|\|?\s+/)
-        .map((br) => br.split('⇒').map((s) => s.trim()).filter(Boolean))
-        .filter((st) => st.length > 0);
-      return {
-        uid: `chain-${id}`,
-        kind: 'chain',
-        sourceId: id,
-        subject: 'WP',
-        badge: 'WP · Wirkungskette',
-        title: CHAIN_TITLES[id] || id,
-        shortChain: g.shortChain,
-        branches,
-        terms: g.terms || [],
-        why: g.why || '',
-        calcGuide: g.calcGuide || null,
-      };
-    });
-
-  const formulaCards = FORMULAS.filter((f) => f.equation).map((f) => ({
-    uid: `formula-${f.id}`,
-    kind: 'formula',
-    sourceId: f.id,
-    subject: f.subject || 'WP',
-    badge: `${f.subject || 'WP'} · Formel`,
-    title: f.title,
-    equation: f.equation,
-    parts: f.parts || [],
-    terms: (f.variables || []).map((v) => ({ sym: v.sym, full: v.name, desc: v.desc })),
-    why: f.purpose || '',
-    example: f.example || '',
-    trap: f.trap || '',
-    rawFormula: f,
-  }));
-
-  return [...chainCards, ...formulaCards];
-}
-
-// ---------- Rechenaufgaben ----------
+// ---------- Rechenaufgaben mit Zufallszahlen ----------
 function genTask() {
   const kind = pick(['pigou', 'pigou', 'pigoupos', 'mult', 'real', 'geld', 'infl', 'evm', 'npv', 'alq', 'eva', 'pue']);
 
@@ -141,17 +35,17 @@ function genTask() {
     const xM = (a - c) / 2;
     const xS = (a - c - e) / 2;
     const ask = pick(['xs', 't', 'T', 'wlv']);
-    const base = `Negative Externalität: Nachfrage GN = ${a} − x · private Grenzkosten GK = ${c} + x · externe Grenzkosten EGK = ${e}.`;
+    const base = `Negative Externalität: Nachfrage GN = ${a} − x · private Kosten GK = ${c} + x · Umweltschaden EGK = ${e}.`;
     const steps = [
-      `Marktgleichgewicht: GK = GN ⇒ ${c} + x = ${a} − x ⇒ x_M = ${xM}`,
-      `SGK = GK + EGK = ${c + e} + x`,
-      `Optimum: SGK = GN ⇒ ${c + e} + x = ${a} − x ⇒ x* = ${xS}`,
-      `Pigou-Steuer t* = EGK = ${e} €/Stück`,
-      `Aufkommen T = t* · x* = ${e} · ${xS} = ${e * xS} · WLV = ½ · (${xM} − ${xS}) · ${e} = ${((xM - xS) * e) / 2}`,
+      `1. Markt ohne Staat: GK = GN ⇒ ${c} + x = ${a} − x ⇒ x_M = ${xM}`,
+      `2. Soziale Kosten: SGK = GK + EGK = ${c + e} + x`,
+      `3. Optimum: SGK = GN ⇒ ${c + e} + x = ${a} − x ⇒ x* = ${xS}`,
+      `4. Pigou-Steuer: t* = EGK = ${e} €/Stück`,
+      `5. Steueraufkommen T = ${e} · ${xS} = ${e * xS} € · WLV = ½ · (${xM} − ${xS}) · ${e} = ${((xM - xS) * e) / 2} €`,
     ];
     if (ask === 'xs') return { title: 'Pigou-Steuer', q: `${base} Wie hoch ist die optimale Menge x*?`, answer: xS, tol: 0.01, unit: 'Stück', steps };
-    if (ask === 't') return { title: 'Pigou-Steuer', q: `${base} Wie hoch ist die optimale Pigou-Steuer t* pro Stück?`, answer: e, tol: 0.01, unit: '€', steps };
-    if (ask === 'T') return { title: 'Pigou-Steuer', q: `${base} Wie hoch ist das Steueraufkommen T = t*·x*?`, answer: e * xS, tol: 0.01, unit: '€', steps };
+    if (ask === 't') return { title: 'Pigou-Steuer', q: `${base} Wie hoch ist die Pigou-Steuer t* pro Stück?`, answer: e, tol: 0.01, unit: '€', steps };
+    if (ask === 'T') return { title: 'Pigou-Steuer', q: `${base} Wie hoch ist das Steueraufkommen T = t* · x*?`, answer: e * xS, tol: 0.01, unit: '€', steps };
     return { title: 'Pigou-Steuer', q: `${base} Wie groß ist der Wohlfahrtsverlust WLV ohne Steuer?`, answer: ((xM - xS) * e) / 2, tol: 0.01, unit: '€', steps };
   }
 
@@ -162,16 +56,16 @@ function genTask() {
     const xM = (a - c) / 2;
     const xS = (a - c + e) / 2;
     const ask = pick(['xs', 'S', 'wlv']);
-    const base = `Positiver externer Effekt: private Nachfrage GN = ${a} − x · Angebot GK = ${c} + x · externer Grenznutzen EGN = ${e}.`;
+    const base = `Positiver Effekt: private Nachfrage GN = ${a} − x · Angebot GK = ${c} + x · externer Nutzen EGN = ${e}.`;
     const steps = [
-      `Marktgleichgewicht: GK = GN ⇒ ${c} + x = ${a} − x ⇒ x_M = ${xM}`,
-      `SGN = GN + EGN = ${a + e} − x`,
-      `Optimum: GK = SGN ⇒ ${c} + x = ${a + e} − x ⇒ x* = ${xS}`,
-      `Subvention s* = EGN = ${e} €/Stück`,
-      `Kosten S = s* · x* = ${e} · ${xS} = ${e * xS} · WLV = ½ · (${xS} − ${xM}) · ${e} = ${((xS - xM) * e) / 2}`,
+      `1. Markt ohne Staat: GK = GN ⇒ ${c} + x = ${a} − x ⇒ x_M = ${xM}`,
+      `2. Sozialer Nutzen: SGN = GN + EGN = ${a + e} − x`,
+      `3. Optimum: GK = SGN ⇒ ${c} + x = ${a + e} − x ⇒ x* = ${xS}`,
+      `4. Subvention: s* = EGN = ${e} €/Stück`,
+      `5. Kosten S = ${e} · ${xS} = ${e * xS} € · WLV = ½ · (${xS} − ${xM}) · ${e} = ${((xS - xM) * e) / 2} €`,
     ];
     if (ask === 'xs') return { title: 'Pigou-Subvention', q: `${base} Wie hoch ist die optimale Menge x*?`, answer: xS, tol: 0.01, unit: 'Stück', steps };
-    if (ask === 'S') return { title: 'Pigou-Subvention', q: `${base} Wie hoch sind die Subventionskosten S = s*·x*?`, answer: e * xS, tol: 0.01, unit: '€', steps };
+    if (ask === 'S') return { title: 'Pigou-Subvention', q: `${base} Wie hoch sind die Subventionskosten S = s* · x*?`, answer: e * xS, tol: 0.01, unit: '€', steps };
     return { title: 'Pigou-Subvention', q: `${base} Wie groß ist der Wohlfahrtsverlust WLV ohne Subvention?`, answer: ((xS - xM) * e) / 2, tol: 0.01, unit: '€', steps };
   }
 
@@ -183,17 +77,17 @@ function genTask() {
       const ans = (-c / (1 - c)) * dG;
       return {
         title: 'Steuermultiplikator',
-        q: `Konsumquote c = ${fmt(c)}. Der Staat erhöht die Steuern um ΔT = ${dG} Mrd. €. Um wie viel ändert sich Y (in Mrd. €)?`,
+        q: `Konsumquote c = ${fmt(c)}. Steuern steigen um ΔT = ${dG} Mrd. €. Um wie viel ändert sich Y?`,
         answer: ans, tol: 0.05, unit: 'Mrd. €',
-        steps: [`Steuermultiplikator = −c ÷ (1 − c) = −${fmt(c)} ÷ ${fmt(1 - c)} = ${fmt(-c / (1 - c))}`, `ΔY = ${fmt(-c / (1 - c))} · ${dG} = ${fmt(ans)} Mrd. €`],
+        steps: [`1. Steuermultiplikator = −c ÷ (1 − c) = −${fmt(c)} ÷ ${fmt(1 - c)} = ${fmt(-c / (1 - c))}`, `2. ΔY = ${fmt(-c / (1 - c))} · ${dG} = ${fmt(ans)} Mrd. €`],
       };
     }
     const ans = dG / (1 - c);
     return {
       title: 'Staatsausgaben-Multiplikator',
-      q: `Konsumquote c = ${fmt(c)}. Der Staat erhöht seine Ausgaben um ΔG = ${dG} Mrd. €. Um wie viel steigt Y (in Mrd. €)?`,
+      q: `Konsumquote c = ${fmt(c)}. Staatsausgaben steigen um ΔG = ${dG} Mrd. €. Um wie viel steigt Y?`,
       answer: ans, tol: 0.05, unit: 'Mrd. €',
-      steps: [`Multiplikator = 1 ÷ (1 − c) = 1 ÷ ${fmt(1 - c)} = ${fmt(1 / (1 - c))}`, `ΔY = ${fmt(1 / (1 - c))} · ${dG} = ${fmt(ans)} Mrd. €`],
+      steps: [`1. Multiplikator = 1 ÷ (1 − c) = 1 ÷ ${fmt(1 - c)} = ${fmt(1 / (1 - c))}`, `2. ΔY = ${fmt(1 / (1 - c))} · ${dG} = ${fmt(ans)} Mrd. €`],
     };
   }
 
@@ -204,9 +98,9 @@ function genTask() {
     const ans = nom / Math.pow(1 + pi / 100, t);
     return {
       title: 'Realwert',
-      q: `Du erhältst in ${t} Jahren nominal ${nom} €. Die Inflation beträgt jährlich ${pi} %. Wie hoch ist der Realwert (auf 1 € genau)?`,
+      q: `In ${t} Jahren bekommst du ${nom} €. Inflation = ${pi} % pro Jahr. Wie hoch ist der Realwert (auf 1 € genau)?`,
       answer: ans, tol: 1, unit: '€',
-      steps: [`Realwert = Nominalwert ÷ (1 + π)^t`, `= ${nom} ÷ ${fmt(1 + pi / 100, 4)}^${t} = ${nom} ÷ ${fmt(Math.pow(1 + pi / 100, t), 4)} = ${fmt(ans)} €`],
+      steps: [`1. Formel: Realwert = Nominalwert ÷ (1 + π)^t`, `2. Einsetzen: ${nom} ÷ ${fmt(1 + pi / 100, 4)}^${t} = ${fmt(ans)} €`],
     };
   }
 
@@ -216,20 +110,19 @@ function genTask() {
     const den = c + r * (1 - c);
     const m = 1 / den;
     const ur = pick([1000, 1500, 2000]);
-    const askDm = Math.random() < 0.5;
-    if (askDm) {
+    if (Math.random() < 0.5) {
       return {
         title: 'Geldschöpfungsmultiplikator',
-        q: `Bargeldquote c = ${fmt(c)}, Mindestreservesatz r = ${fmt(r)}. Wie hoch ist der Multiplikator m (2 Nachkommastellen)?`,
+        q: `Bargeldquote c = ${fmt(c)}, Mindestreserve r = ${fmt(r)}. Wie hoch ist m (2 Nachkommastellen)?`,
         answer: m, tol: 0.02, unit: '',
-        steps: [`m = 1 ÷ [c + r · (1 − c)]`, `= 1 ÷ [${fmt(c)} + ${fmt(r)} · ${fmt(1 - c)}] = 1 ÷ ${fmt(den, 4)} = ${fmt(m)}`],
+        steps: [`1. Formel: m = 1 ÷ [c + r · (1 − c)]`, `2. Einsetzen: 1 ÷ [${fmt(c)} + ${fmt(r)} · ${fmt(1 - c)}] = ${fmt(m)}`],
       };
     }
     return {
       title: 'Geldmengenausweitung',
-      q: `Überschussreserve ÜR = ${ur} €, c = ${fmt(c)}, r = ${fmt(r)}. Um wie viel kann die Geldmenge maximal wachsen (ΔM = m · ÜR, auf 10 € genau)?`,
+      q: `Überschussreserve ÜR = ${ur} €, c = ${fmt(c)}, r = ${fmt(r)}. Wie groß ist ΔM = m · ÜR (auf 10 € genau)?`,
       answer: m * ur, tol: 10, unit: '€',
-      steps: [`m = 1 ÷ [${fmt(c)} + ${fmt(r)} · ${fmt(1 - c)}] = ${fmt(m)}`, `ΔM = m · ÜR = ${fmt(m)} · ${ur} = ${fmt(m * ur, 0)} €`],
+      steps: [`1. m = 1 ÷ [${fmt(c)} + ${fmt(r)} · ${fmt(1 - c)}] = ${fmt(m)}`, `2. ΔM = ${fmt(m)} · ${ur} = ${fmt(m * ur, 0)} €`],
     };
   }
 
@@ -241,7 +134,7 @@ function genTask() {
       title: 'Inflationsrate',
       q: `Preisindex Vorjahr P₀ = ${p0}, aktuell P₁ = ${fmt(p1)}. Wie hoch ist die Inflationsrate π in %?`,
       answer: pct, tol: 0.05, unit: '%',
-      steps: [`π = (P₁ − P₀) ÷ P₀ = (${fmt(p1)} − ${p0}) ÷ ${p0} = ${fmt(pct / 100, 3)} = ${pct} %`, 'Immer durch den ALTEN Wert P₀ teilen!'],
+      steps: [`1. Formel: π = (P₁ − P₀) ÷ P₀`, `2. Einsetzen: (${fmt(p1)} − ${p0}) ÷ ${p0} = ${pct} %`],
     };
   }
 
@@ -256,9 +149,9 @@ function genTask() {
     const base = `BAC = ${bac}k €, PV = ${pv}k €, EV = ${ev}k €, AC = ${ac}k €.`;
     const cpi = ev / ac;
     const spi = ev / pv;
-    if (ask === 'cpi') return { title: 'EVM', q: `${base} Wie hoch ist der CPI (2 Nachkommastellen)?`, answer: cpi, tol: 0.01, unit: '', steps: [`CPI = EV ÷ AC = ${ev} ÷ ${ac} = ${fmt(cpi)}`, 'CPI < 1 ⇒ zu teuer'] };
-    if (ask === 'spi') return { title: 'EVM', q: `${base} Wie hoch ist der SPI (2 Nachkommastellen)?`, answer: spi, tol: 0.01, unit: '', steps: [`SPI = EV ÷ PV = ${ev} ÷ ${pv} = ${fmt(spi)}`, 'SPI < 1 ⇒ im Verzug'] };
-    return { title: 'EVM', q: `${base} Wie hoch sind die erwarteten Endkosten EAC (in k €, auf 1 genau)?`, answer: bac / cpi, tol: 1, unit: 'k €', steps: [`CPI = EV ÷ AC = ${fmt(cpi)}`, `EAC = BAC ÷ CPI = ${bac} ÷ ${fmt(cpi)} = ${fmt(bac / cpi)} k €`] };
+    if (ask === 'cpi') return { title: 'EVM (CPI)', q: `${base} Wie hoch ist der CPI?`, answer: cpi, tol: 0.01, unit: '', steps: [`CPI = EV ÷ AC = ${ev} ÷ ${ac} = ${fmt(cpi)} (< 1 ⇒ zu teuer)`] };
+    if (ask === 'spi') return { title: 'EVM (SPI)', q: `${base} Wie hoch ist der SPI?`, answer: spi, tol: 0.01, unit: '', steps: [`SPI = EV ÷ PV = ${ev} ÷ ${pv} = ${fmt(spi)} (< 1 ⇒ im Verzug)`] };
+    return { title: 'EVM (EAC)', q: `${base} Wie hoch sind die erwarteten Endkosten EAC (in k €)?`, answer: bac / cpi, tol: 1, unit: 'k €', steps: [`1. CPI = ${ev} ÷ ${ac} = ${fmt(cpi)}`, `2. EAC = BAC ÷ CPI = ${bac} ÷ ${fmt(cpi)} = ${fmt(bac / cpi)} k €`] };
   }
 
   if (kind === 'npv') {
@@ -268,9 +161,9 @@ function genTask() {
     const cf2 = +(B * 1.21).toFixed(2);
     return {
       title: 'NPV (Kapitalwert)',
-      q: `Investition I₀ = 100 (in t=0), Rückflüsse CF₁ = ${fmt(cf1)} und CF₂ = ${fmt(cf2)}, Zinssatz i = 10 %. Wie hoch ist der NPV (in k €, auf 0,1 genau)?`,
+      q: `Investition I₀ = 100 (t=0), Rückflüsse CF₁ = ${fmt(cf1)} und CF₂ = ${fmt(cf2)}, Zins i = 10 %. Wie hoch ist der NPV?`,
       answer: -100 + A + B, tol: 0.15, unit: 'k €',
-      steps: [`NPV = −I₀ + CF₁ ÷ 1,1 + CF₂ ÷ 1,1²`, `= −100 + ${A} + ${B} = ${-100 + A + B}`, 'Investitionsjahr = t₀ (nicht abzinsen!)'],
+      steps: [`1. NPV = −I₀ + CF₁ ÷ 1,1 + CF₂ ÷ 1,1²`, `2. = −100 + ${A} + ${B} = ${-100 + A + B}`],
     };
   }
 
@@ -279,9 +172,9 @@ function genTask() {
     const e = pick([40, 42, 44]);
     return {
       title: 'Arbeitslosenquote',
-      q: `${al} Mio. Arbeitslose, ${e} Mio. zivile Erwerbstätige. Wie hoch ist die Arbeitslosenquote in % (auf 0,1 genau)?`,
+      q: `${al} Mio. Arbeitslose, ${e} Mio. Erwerbstätige. Wie hoch ist die Arbeitslosenquote in %?`,
       answer: (al / (e + al)) * 100, tol: 0.1, unit: '%',
-      steps: [`ALQ = AL ÷ (Erwerbstätige + AL) = ${al} ÷ ${e + al} = ${fmt((al / (e + al)) * 100)} %`, 'Nenner = Erwerbspersonen (Erwerbstätige PLUS Arbeitslose)!'],
+      steps: [`1. ALQ = AL ÷ (Erwerbstätige + AL)`, `2. = ${al} ÷ ${e + al} = ${fmt((al / (e + al)) * 100)} %`],
     };
   }
 
@@ -292,37 +185,24 @@ function genTask() {
     const ans = nopat - (wacc / 100) * noa;
     return {
       title: 'EVA',
-      q: `NOPAT = ${nopat} Mio. €, NOA = ${noa} Mio. €, WACC = ${wacc} %. Wie hoch ist der EVA (in Mio. €)?`,
+      q: `NOPAT = ${nopat} Mio. €, NOA = ${noa} Mio. €, WACC = ${wacc} %. Wie hoch ist der EVA?`,
       answer: ans, tol: 0.05, unit: 'Mio. €',
-      steps: [`EVA = NOPAT − WACC · NOA = ${nopat} − ${wacc / 100} · ${noa} = ${fmt(ans)} Mio. €`, ans < 0 ? 'EVA < 0 ⇒ Wertvernichtung trotz Gewinn!' : 'EVA > 0 ⇒ Wert geschaffen'],
+      steps: [`EVA = NOPAT − WACC · NOA = ${nopat} − ${wacc / 100} · ${noa} = ${fmt(ans)} Mio. €`],
     };
   }
 
   const ebt = pick([20, 30, 50]);
   return {
     title: 'TOPSIM-Steuer',
-    q: `EBT = ${ebt} MEUR, Steuer 40 %. Wie hoch ist der Periodenüberschuss PÜ (in MEUR)?`,
+    q: `EBT = ${ebt} MEUR, Steuer 40 %. Wie hoch ist der Periodenüberschuss PÜ?`,
     answer: ebt * 0.6, tol: 0.05, unit: 'MEUR',
-    steps: [`Steuer = 0,4 · ${ebt} = ${fmt(ebt * 0.4)} · PÜ = ${ebt} − ${fmt(ebt * 0.4)} = ${fmt(ebt * 0.6)}`, 'PÜ steht auf der PASSIVSEITE im Eigenkapital!'],
+    steps: [`PÜ = 60 % × EBT = 0,6 · ${ebt} = ${fmt(ebt * 0.6)} MEUR`],
   };
 }
 
-// ---------- Trainings-Bausteine ----------
-function ScoreBar({ right, total, streak }) {
-  return (
-    <div className="flex items-center gap-2 text-xs">
-      <span className="px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 font-bold inline-flex items-center gap-1">
-        <Trophy className="w-3.5 h-3.5" /> {right} / {total}
-      </span>
-      <span className="px-2.5 py-1 rounded-xl bg-orange-500/15 border border-orange-400/30 text-orange-200 font-bold inline-flex items-center gap-1">
-        <Flame className="w-3.5 h-3.5" /> Serie {streak}
-      </span>
-    </div>
-  );
-}
-
+// ---------- Trainings-Komponenten ----------
 function ChainOrder({ chain, onResult }) {
-  const [pool, setPool] = useState(() => shuffle(chain.steps.map((s, i) => ({ s, i }))));
+  const [pool, setPool] = useState(() => shuffle(chain.steps.map((s, i) => ({ sym: s.sym, title: s.title, i }))));
   const [picked, setPicked] = useState([]);
   const [wrong, setWrong] = useState(0);
   const [flash, setFlash] = useState(null);
@@ -343,41 +223,45 @@ function ChainOrder({ chain, onResult }) {
   };
 
   return (
-    <div className="space-y-4">
-      <p className="text-sm text-slate-300">
-        Bringe die Pfeilkette <strong className="text-white">„{chain.title}“</strong> in die richtige Reihenfolge. Tippe immer das nächste Glied an.
-      </p>
-      <div className="rounded-2xl bg-[#090f1d] border border-sky-400/30 p-3.5 min-h-[68px] flex flex-wrap items-center gap-2 font-mono text-[12.5px]">
-        {picked.length === 0 && <span className="text-slate-500">Hier entsteht deine Kette …</span>}
+    <div className="space-y-5">
+      <div>
+        <div className="text-xs font-bold uppercase tracking-wider text-sky-400 mb-1">Kette ordnen</div>
+        <h3 className="text-lg font-extrabold text-white">{chain.title}</h3>
+        <p className="text-sm text-slate-400 mt-0.5">Tippe immer den nächsten Schritt an.</p>
+      </div>
+      <div className="rounded-2xl bg-[#090f1d] border border-sky-400/25 p-4 min-h-[76px] flex flex-wrap items-center gap-2">
+        {picked.length === 0 && <span className="text-sm text-slate-500">Tippe unten auf Schritt 1 …</span>}
         {picked.map((p, k) => (
           <React.Fragment key={p.i}>
-            <span className="px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-100 font-bold">{p.s}</span>
+            <span className="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-100 font-mono text-xs font-bold">
+              {k + 1}. {p.sym}
+            </span>
             {k < chain.steps.length - 1 && <ArrowRight className="w-4 h-4 text-sky-400" />}
           </React.Fragment>
         ))}
       </div>
       {!done && (
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           {pool.map((p) => (
             <button
               key={p.i}
               type="button"
               onClick={() => choose(p)}
-              className={`px-3 py-1.5 rounded-xl border text-[12.5px] font-mono font-bold cursor-pointer transition ${
+              className={`text-left px-3.5 py-2.5 rounded-xl border cursor-pointer transition ${
                 flash === p.i
-                  ? 'bg-rose-500/30 border-rose-400 text-rose-100 animate-pulse'
-                  : 'bg-slate-900/80 border-white/15 text-slate-100 hover:bg-sky-500/20 hover:border-sky-400/60'
+                  ? 'bg-rose-500/25 border-rose-400 text-rose-100'
+                  : 'bg-slate-900/90 border-white/15 hover:bg-sky-500/15 hover:border-sky-400/60'
               }`}
             >
-              {p.s}
+              <div className="font-mono text-xs font-extrabold text-white">{p.sym}</div>
+              <div className="text-xs text-slate-400 mt-0.5">{p.title}</div>
             </button>
           ))}
         </div>
       )}
-      <div className="text-xs text-slate-400">Fehlversuche: {wrong}</div>
       {done && (
-        <div className={`rounded-xl p-3 text-sm font-bold ${wrong === 0 ? 'bg-emerald-500/15 text-emerald-200 border border-emerald-400/30' : 'bg-amber-500/15 text-amber-200 border border-amber-400/30'}`}>
-          {wrong === 0 ? 'Perfekt, ohne Fehler!' : `Geschafft mit ${wrong} Fehlversuch(en). Beim nächsten Mal ohne!`}
+        <div className={`rounded-xl p-3.5 text-sm font-bold ${wrong === 0 ? 'bg-emerald-500/15 text-emerald-200 border border-emerald-400/30' : 'bg-amber-500/15 text-amber-200 border border-amber-400/30'}`}>
+          {wrong === 0 ? 'Perfekt – alle Schritte ohne Fehler!' : `Geschafft mit ${wrong} Fehlversuch(en).`}
         </div>
       )}
     </div>
@@ -388,7 +272,7 @@ function ChainGap({ chain, allChains, onResult }) {
   const [state] = useState(() => {
     const gapIdx = 1 + Math.floor(Math.random() * (chain.steps.length - 1));
     const correct = chain.steps[gapIdx];
-    const others = shuffle(allChains.filter((c) => c.key !== chain.key).flatMap((c) => c.steps).filter((s) => s !== correct));
+    const others = shuffle(allChains.filter((c) => c.id !== chain.id).flatMap((c) => c.steps).filter((s) => s.sym !== correct.sym));
     const opts = shuffle([correct, ...others.slice(0, 3)]);
     return { gapIdx, correct, opts };
   });
@@ -396,46 +280,48 @@ function ChainGap({ chain, allChains, onResult }) {
 
   const choose = (o) => {
     if (sel !== null) return;
-    setSel(o);
-    onResult(o === state.correct);
+    setSel(o.sym);
+    onResult(o.sym === state.correct.sym);
   };
 
   return (
-    <div className="space-y-4">
-      <p className="text-sm text-slate-300">
-        Welches Glied fehlt in <strong className="text-white">„{chain.title}“</strong>?
-      </p>
-      <div className="rounded-2xl bg-[#090f1d] border border-sky-400/30 p-3.5 flex flex-wrap items-center gap-2 font-mono text-[12.5px]">
+    <div className="space-y-5">
+      <div>
+        <div className="text-xs font-bold uppercase tracking-wider text-sky-400 mb-1">Lücke füllen</div>
+        <h3 className="text-lg font-extrabold text-white">{chain.title}</h3>
+      </div>
+      <div className="rounded-2xl bg-[#090f1d] border border-sky-400/25 p-4 flex flex-wrap items-center gap-2 font-mono text-xs">
         {chain.steps.map((s, k) => (
           <React.Fragment key={k}>
             {k === state.gapIdx ? (
-              <span className={`px-2.5 py-1 rounded-xl border-2 border-dashed font-bold ${sel === null ? 'border-amber-400/70 text-amber-300' : sel === state.correct ? 'border-emerald-400 bg-emerald-500/20 text-emerald-100' : 'border-rose-400 bg-rose-500/15 text-rose-100'}`}>
-                {sel === null ? ' ??? ' : state.correct}
+              <span className={`px-3 py-1.5 rounded-xl border-2 border-dashed font-bold ${sel === null ? 'border-amber-400 text-amber-300' : sel === state.correct.sym ? 'border-emerald-400 bg-emerald-500/20 text-emerald-100' : 'border-rose-400 bg-rose-500/20 text-rose-100'}`}>
+                {sel === null ? '???' : state.correct.sym}
               </span>
             ) : (
-              <span className="px-2.5 py-1 rounded-xl bg-slate-900/90 border border-white/15 text-slate-100 font-bold">{s}</span>
+              <span className="px-3 py-1.5 rounded-xl bg-slate-900 border border-white/15 text-slate-100 font-bold">{s.sym}</span>
             )}
             {k < chain.steps.length - 1 && <ArrowRight className="w-4 h-4 text-sky-400" />}
           </React.Fragment>
         ))}
       </div>
-      <div className="grid gap-2">
+      <div className="grid gap-2.5">
         {state.opts.map((o) => {
-          const isRight = sel !== null && o === state.correct;
-          const isWrong = sel === o && o !== state.correct;
+          const isRight = sel !== null && o.sym === state.correct.sym;
+          const isWrong = sel === o.sym && o.sym !== state.correct.sym;
           return (
             <button
-              key={o}
+              key={o.sym}
               type="button"
               onClick={() => choose(o)}
               disabled={sel !== null}
-              className={`text-left px-3 py-2 rounded-xl border text-[12.5px] font-mono font-bold cursor-pointer transition ${
+              className={`text-left px-3.5 py-2.5 rounded-xl border cursor-pointer transition ${
                 isRight ? 'bg-emerald-500/25 border-emerald-400 text-emerald-100'
                 : isWrong ? 'bg-rose-500/25 border-rose-400 text-rose-100'
-                : 'bg-slate-900/80 border-white/15 text-slate-100 hover:bg-sky-500/20 hover:border-sky-400/60'
+                : 'bg-slate-900/90 border-white/15 text-slate-100 hover:bg-sky-500/15 hover:border-sky-400/60'
               }`}
             >
-              {o}
+              <div className="font-mono text-xs font-extrabold">{o.sym}</div>
+              <div className="text-xs opacity-75 mt-0.5">{o.title}</div>
             </button>
           );
         })}
@@ -460,38 +346,40 @@ function CalcTask({ task, onResult }) {
   };
 
   return (
-    <div className="space-y-4">
-      <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">{task.title}</div>
-      <p className="text-sm text-slate-100 leading-relaxed">{task.q}</p>
-      <div className="flex flex-wrap items-center gap-2">
+    <div className="space-y-5">
+      <div>
+        <div className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">{task.title}</div>
+        <p className="text-base text-white leading-relaxed">{task.q}</p>
+      </div>
+      <div className="flex flex-wrap items-center gap-2.5">
         <input
           value={val}
           onChange={(e) => setVal(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter' && res === null) check(); }}
           disabled={res !== null}
           inputMode="decimal"
-          placeholder="Deine Antwort"
-          className="w-44 px-3 py-2 rounded-xl bg-slate-950 border border-white/20 text-white font-mono text-sm outline-none focus:border-sky-400"
+          placeholder="Zahl eingeben"
+          className="w-44 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-white/20 text-white font-mono text-sm outline-none focus:border-sky-400"
         />
         {task.unit && <span className="text-sm text-slate-400">{task.unit}</span>}
         {res === null && (
-          <button type="button" onClick={check} className="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm cursor-pointer">
+          <button type="button" onClick={check} className="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm cursor-pointer">
             Prüfen
           </button>
         )}
         {res === null && (
-          <button type="button" onClick={() => setShowSteps((s) => !s)} className="px-3 py-2 rounded-xl bg-white/[0.07] border border-white/15 text-slate-200 text-xs font-bold inline-flex items-center gap-1 cursor-pointer">
+          <button type="button" onClick={() => setShowSteps((s) => !s)} className="px-3.5 py-2.5 rounded-xl bg-white/[0.07] border border-white/15 text-slate-200 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
             <Eye className="w-3.5 h-3.5" /> Lösungsweg
           </button>
         )}
       </div>
       {res && (
-        <div className={`rounded-xl p-3 text-sm font-bold ${res === 'ok' ? 'bg-emerald-500/15 text-emerald-200 border border-emerald-400/30' : 'bg-rose-500/15 text-rose-200 border border-rose-400/30'}`}>
-          {res === 'ok' ? 'Richtig!' : `Nicht ganz. Richtig wäre: ${fmt(task.answer)} ${task.unit || ''}`}
+        <div className={`rounded-xl p-3.5 text-sm font-bold ${res === 'ok' ? 'bg-emerald-500/15 text-emerald-200 border border-emerald-400/30' : 'bg-rose-500/15 text-rose-200 border border-rose-400/30'}`}>
+          {res === 'ok' ? 'Richtig!' : `Nicht ganz – richtig wäre: ${fmt(task.answer)} ${task.unit || ''}`}
         </div>
       )}
       {showSteps && (
-        <ol className="rounded-xl bg-slate-950/80 border border-emerald-400/30 p-3 space-y-1 text-[12px] font-mono text-slate-200">
+        <ol className="rounded-2xl bg-[#090f1d] border border-emerald-400/30 p-4 space-y-2 text-xs font-mono text-slate-200">
           {task.steps.map((s, i) => <li key={i}>{s}</li>)}
         </ol>
       )}
@@ -499,520 +387,536 @@ function CalcTask({ task, onResult }) {
   );
 }
 
-function FormulaSelf({ formula, onResult }) {
-  const [shown, setShown] = useState(false);
-  const [answered, setAnswered] = useState(false);
-  const rate = (ok) => { setAnswered(true); onResult(ok); };
-
-  return (
-    <div className="space-y-4">
-      <div className="text-[11px] font-extrabold uppercase tracking-wider text-violet-300">{formula.subject} · Selbsttest</div>
-      <p className="text-sm text-slate-100">
-        Schreib die Formel zu <strong className="text-white">„{formula.title}“</strong> aus dem Kopf auf Papier. Dann aufdecken und ehrlich bewerten.
-      </p>
-      {!shown ? (
-        <button type="button" onClick={() => setShown(true)} className="px-4 py-2 rounded-xl bg-violet-500 hover:bg-violet-400 text-white font-extrabold text-sm inline-flex items-center gap-1.5 cursor-pointer">
-          <Eye className="w-4 h-4" /> Formel aufdecken
-        </button>
-      ) : (
-        <div className="space-y-3">
-          <div className="rounded-xl bg-slate-950/90 border border-violet-400/40 p-3 font-mono text-[13px] font-bold text-violet-100 break-words">{formula.equation}</div>
-          {formula.variables && (
-            <ul className="text-[12px] text-slate-300 space-y-1">
-              {formula.variables.map((v) => (
-                <li key={v.sym}><span className="font-mono text-violet-300 mr-1.5">{v.sym}</span>= {v.name}</li>
-              ))}
-            </ul>
-          )}
-          {formula.trap && <div className="rounded-xl bg-amber-500/10 border border-amber-400/30 p-2.5 text-[12px] text-amber-100">Klausur-Falle: {formula.trap}</div>}
-          {!answered && (
-            <div className="flex gap-2">
-              <button type="button" onClick={() => rate(true)} className="px-4 py-2 rounded-xl bg-emerald-500/25 border border-emerald-400/50 text-emerald-100 font-extrabold text-sm inline-flex items-center gap-1 cursor-pointer"><Check className="w-4 h-4" /> Gewusst</button>
-              <button type="button" onClick={() => rate(false)} className="px-4 py-2 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-100 font-extrabold text-sm inline-flex items-center gap-1 cursor-pointer"><X className="w-4 h-4" /> Nochmal üben</button>
-            </div>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
-
-// ---------- Hauptkomponente (Master-Blatt + Trainer) ----------
+// ---------- Hauptkomponente (Ruhiges 1-Schritt-nach-dem-anderen Design) ----------
 export default function ChainFormulaTrainer({ onAwardXp }) {
-  const masterCards = useMemo(buildMasterCards, []);
-  const chains = useMemo(buildChains, []);
+  // 3 klare Haupt-Tabs — niemals durcheinander!
+  const [section, setSection] = useState('chains'); // chains | formulas | practice
 
-  // Ansicht: 'master' (Standard, exakt wie Graphen-Master-Blatt!) | 'train'
-  const [viewMode, setViewMode] = useState('master');
-  const [kindFilter, setKindFilter] = useState('ALL'); // ALL | chain | formula
-  const [subjectFilter, setSubjectFilter] = useState('ALL'); // ALL | WP | IUF | PRM | UPS
-  const [showAllTermsGlobal, setShowAllTermsGlobal] = useState(false);
-  const [expandedCards, setExpandedCards] = useState({});
-  const [activeTermByCard, setActiveTermByCard] = useState({});
+  // Tab 1: Wirkungsketten Schritt für Schritt
+  const [chainGroup, setChainGroup] = useState('Alle');
+  const [chainIdx, setChainIdx] = useState(0);
+  const [chainStep, setChainStep] = useState(0);
+  const [showAllChainSteps, setShowAllChainSteps] = useState(false);
 
-  // Trainer-State
-  const [trainTab, setTrainTab] = useState('chain'); // chain | formula
-  const [trainMode, setTrainMode] = useState('order'); // order | gap | calc | self
-  const [trainSubject, setTrainSubject] = useState('ALL');
+  // Tab 2: Formeln Schritt für Schritt
+  const [formulaSub, setFormulaSub] = useState('ALL');
+  const [formulaIdx, setFormulaIdx] = useState(0);
+  const [formulaStep, setFormulaStep] = useState(0); // 0: Wofür, 1: Buchstaben, 2: Beispiel, 3: Falle
+  const [showAllFormulaSteps, setShowAllFormulaSteps] = useState(false);
+
+  // Tab 3: Üben
+  const [practiceMode, setPracticeMode] = useState('order'); // order | gap | calc
   const [pinnedChain, setPinnedChain] = useState(null);
-  const [pinnedFormula, setPinnedFormula] = useState(null);
   const [round, setRound] = useState(0);
-  const [score, setScore] = useState({ right: 0, total: 0, streak: 0 });
   const [answered, setAnswered] = useState(false);
+  const [score, setScore] = useState({ right: 0, total: 0, streak: 0 });
 
-  const visibleCards = useMemo(
-    () =>
-      masterCards.filter(
-        (c) =>
-          (kindFilter === 'ALL' || c.kind === kindFilter) &&
-          (subjectFilter === 'ALL' || c.subject === subjectFilter)
-      ),
-    [masterCards, kindFilter, subjectFilter]
+  const chainGroups = ['Alle', 'Marktversagen', 'Konjunktur & Inflation', 'Keynes vs. Neoklassik', 'IS-LM & Multiplikator', 'AS-AD & Geldpolitik'];
+  const filteredChains = useMemo(
+    () => (chainGroup === 'Alle' ? STEP_BY_STEP_CHAINS : STEP_BY_STEP_CHAINS.filter((c) => c.group === chainGroup)),
+    [chainGroup]
   );
+  const activeChain = filteredChains[Math.min(chainIdx, filteredChains.length - 1)] || STEP_BY_STEP_CHAINS[0];
+  const curChainStepObj = activeChain.steps[Math.min(chainStep, activeChain.steps.length - 1)];
 
-  const formulaPool = useMemo(
-    () => FORMULAS.filter((f) => f.equation && (trainSubject === 'ALL' || f.subject === trainSubject)),
-    [trainSubject]
+  const filteredFormulas = useMemo(
+    () => FORMULAS.filter((f) => f.equation && (formulaSub === 'ALL' || f.subject === formulaSub)),
+    [formulaSub]
   );
+  const activeFormula = filteredFormulas[Math.min(formulaIdx, filteredFormulas.length - 1)] || FORMULAS[0];
 
-  const trainItem = useMemo(() => {
-    if (trainTab === 'chain') {
-      if (pinnedChain) return pinnedChain;
-      return pick(chains);
-    }
-    if (trainMode === 'calc') return genTask();
-    if (pinnedFormula) return pinnedFormula;
-    return pick(formulaPool.length ? formulaPool : FORMULAS);
+  const practiceItem = useMemo(() => {
+    if (practiceMode === 'calc') return genTask();
+    return pinnedChain || pick(STEP_BY_STEP_CHAINS);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [trainTab, trainMode, round, chains, formulaPool, pinnedChain, pinnedFormula]);
+  }, [practiceMode, round, pinnedChain]);
 
-  const handleResult = (ok) => {
+  const selectChain = (nextIdx) => {
+    const wrapped = (nextIdx + filteredChains.length) % filteredChains.length;
+    setChainIdx(wrapped);
+    setChainStep(0);
+  };
+
+  const selectFormula = (nextIdx) => {
+    const wrapped = (nextIdx + filteredFormulas.length) % filteredFormulas.length;
+    setFormulaIdx(wrapped);
+    setFormulaStep(0);
+  };
+
+  const handlePracticeResult = (ok) => {
     setAnswered(true);
     setScore((s) => ({ right: s.right + (ok ? 1 : 0), total: s.total + 1, streak: ok ? s.streak + 1 : 0 }));
     if (ok && onAwardXp) onAwardXp(10);
   };
 
-  const nextTrain = () => {
-    setPinnedChain(null);
-    setPinnedFormula(null);
+  const startPracticeForChain = (chain) => {
+    setPinnedChain(chain);
+    setPracticeMode('order');
     setAnswered(false);
     setRound((r) => r + 1);
+    setSection('practice');
   };
 
-  const launchCardPractice = (card) => {
-    setAnswered(false);
-    setViewMode('train');
-    if (card.kind === 'chain') {
-      const match = chains.find((c) => c.cardId === card.sourceId) || null;
-      setTrainTab('chain');
-      setTrainMode('order');
-      setPinnedChain(match);
-      setPinnedFormula(null);
-    } else {
-      setTrainTab('formula');
-      setTrainMode('self');
-      setPinnedFormula(card.rawFormula || null);
-      setPinnedChain(null);
-    }
-    setRound((r) => r + 1);
-  };
-
-  const toggleCardTerms = (uid) => {
-    setExpandedCards((prev) => ({ ...prev, [uid]: !prev[uid] }));
-  };
-
-  const subjects = ['ALL', 'WP', 'IUF', 'PRM', 'UPS'];
-  const pill = (active) =>
-    `px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-      active ? 'bg-sky-500 text-slate-950 shadow-sm' : 'bg-white/[0.06] text-slate-300 hover:bg-white/[0.12] hover:text-white'
+  const tabBtn = (active) =>
+    `flex-1 sm:flex-none px-4 py-2.5 rounded-2xl text-sm font-extrabold transition cursor-pointer inline-flex items-center justify-center gap-2 ${
+      active ? 'bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/25' : 'bg-white/[0.06] text-slate-300 hover:bg-white/[0.12] hover:text-white'
     }`;
 
   return (
-    <div className="max-w-7xl mx-auto space-y-6 pb-20">
-      {/* Hero Header — 1:1 im Stil des Graphen-Master-Blatts */}
-      <div className="rounded-3xl bg-gradient-to-br from-[#0f172a] via-[#131c31] to-[#111827] border border-sky-400/25 p-5 sm:p-6 shadow-2xl">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-wider mb-2">
-              <Link2 className="w-3.5 h-3.5" /> Prüfungs-Master-Blatt · Alle Wirkungsketten &amp; Formeln nebeneinander
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Wirkungsketten, Formeln, Rechenwege &amp; Trainer
-            </h1>
-            <p className="text-sm text-slate-300 mt-1 max-w-3xl">
-              Alle klausurrelevanten <strong>Pfeilketten (↑ ↓ ⇒)</strong> &amp; <strong>Formeln</strong> für <strong>WP, IUF, PRM &amp; UPS</strong> auf einen Blick — fahre oder tippe auf jedes{' '}
-              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-violet-500/20 border border-violet-400/35 text-violet-200 font-bold text-xs">
-                ? Symbol
-              </span>
-              , oder starte direkt den interaktiven Trainer!
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 print:hidden">
-            {viewMode === 'master' && (
-              <button
-                type="button"
-                onClick={() => setShowAllTermsGlobal((v) => !v)}
-                className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition cursor-pointer inline-flex items-center gap-1.5 ${
-                  showAllTermsGlobal
-                    ? 'bg-violet-500 text-white border-violet-400 shadow-lg shadow-violet-500/25'
-                    : 'bg-violet-500/15 hover:bg-violet-500/25 border-violet-400/35 text-violet-200'
-                }`}
-              >
-                <HelpCircle className="w-3.5 h-3.5" />
-                {showAllTermsGlobal ? 'Alle Begriffe einklappen' : 'Alle Begriffe ausschreiben'}
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => setViewMode((m) => (m === 'master' ? 'train' : 'master'))}
-              className={`px-3.5 py-2 rounded-xl border text-xs font-extrabold transition cursor-pointer inline-flex items-center gap-1.5 ${
-                viewMode === 'train'
-                  ? 'bg-emerald-500 text-slate-950 border-emerald-300 shadow-lg shadow-emerald-500/25'
-                  : 'bg-emerald-500/15 hover:bg-emerald-500/25 border-emerald-400/35 text-emerald-200'
-              }`}
-            >
-              {viewMode === 'train' ? (
-                <>
-                  <Layers className="w-3.5 h-3.5" /> Zur Master-Übersicht ({masterCards.length})
-                </>
-              ) : (
-                <>
-                  <Play className="w-3.5 h-3.5" /> Interaktiv trainieren
-                </>
-              )}
-            </button>
-            {viewMode === 'master' && (
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold transition cursor-pointer inline-flex items-center gap-1.5 shadow-lg shadow-sky-500/25"
-              >
-                <Printer className="w-4 h-4" /> Als DIN-A4 drucken / PDF
-              </button>
-            )}
-          </div>
+    <div className="max-w-4xl mx-auto space-y-6 pb-24">
+      {/* Ruhiger, klarer Header */}
+      <div className="space-y-4">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            Ketten- &amp; Formel-Trainer
+          </h1>
+          <p className="text-sm text-slate-400 mt-1">
+            Immer nur <strong className="text-slate-200">ein Thema</strong> und <strong className="text-slate-200">ein Schritt</strong> auf einmal – ganz ohne Textwand.
+          </p>
         </div>
 
-        {/* Filter Bar (Master-Blatt Modus) */}
-        {viewMode === 'master' && (
-          <div className="flex flex-wrap items-center justify-between gap-3 mt-4 pt-4 border-t border-white/10">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold text-slate-400 inline-flex items-center gap-1 mr-1">
-                <Filter className="w-3.5 h-3.5" /> Typ:
-              </span>
-              {[
-                { id: 'ALL', label: `Alle (${masterCards.length})` },
-                { id: 'chain', label: `Wirkungsketten (${masterCards.filter((c) => c.kind === 'chain').length})` },
-                { id: 'formula', label: `Formeln (${masterCards.filter((c) => c.kind === 'formula').length})` },
-              ].map((t) => (
-                <button key={t.id} type="button" onClick={() => setKindFilter(t.id)} className={pill(kindFilter === t.id)}>
-                  {t.label}
-                </button>
+        {/* 3 klare Haupt-Tabs */}
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => setSection('chains')} className={tabBtn(section === 'chains')}>
+            <Link2 className="w-4 h-4" /> 1. Wirkungsketten ({STEP_BY_STEP_CHAINS.length})
+          </button>
+          <button type="button" onClick={() => setSection('formulas')} className={tabBtn(section === 'formulas')}>
+            <Calculator className="w-4 h-4" /> 2. Formeln ({FORMULAS.filter((f) => f.equation).length})
+          </button>
+          <button type="button" onClick={() => { setPinnedChain(null); setSection('practice'); }} className={tabBtn(section === 'practice')}>
+            <Play className="w-4 h-4" /> 3. Üben &amp; Rechnen
+          </button>
+        </div>
+      </div>
+
+      {/* ===================== TAB 1: WIRKUNGSKETTEN (SCHRITT FÜR SCHRITT) ===================== */}
+      {section === 'chains' && (
+        <div className="space-y-5">
+          {/* Themen-Filter (kompakt) */}
+          <div className="flex flex-wrap gap-1.5">
+            {chainGroups.map((g) => (
+              <button
+                key={g}
+                type="button"
+                onClick={() => { setChainGroup(g); setChainIdx(0); setChainStep(0); }}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                  chainGroup === g ? 'bg-sky-500/25 text-sky-200 border border-sky-400/50' : 'bg-white/[0.04] text-slate-400 border border-white/10 hover:text-white'
+                }`}
+              >
+                {g}
+              </button>
+            ))}
+          </div>
+
+          {/* Ruhige Themen-Auswahl (Vor / Dropdown / Weiter) */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => selectChain(chainIdx - 1)}
+              className="p-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-200 cursor-pointer"
+              title="Vorherige Kette"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <select
+              value={Math.min(chainIdx, filteredChains.length - 1)}
+              onChange={(e) => selectChain(Number(e.target.value))}
+              className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#0d1424] border border-white/15 text-sm font-bold text-white outline-none focus:border-sky-400 cursor-pointer"
+            >
+              {filteredChains.map((c, idx) => (
+                <option key={c.id} value={idx}>
+                  {idx + 1} / {filteredChains.length} — {c.title}
+                </option>
               ))}
+            </select>
+            <button
+              type="button"
+              onClick={() => selectChain(chainIdx + 1)}
+              className="p-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-200 cursor-pointer"
+              title="Nächste Kette"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* EINE große, ruhige Fokus-Karte */}
+          <section className="rounded-3xl bg-[#0d1424] border border-white/10 p-6 sm:p-7 shadow-2xl space-y-6">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 mb-2">
+                  WP · {activeChain.group}
+                </span>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-white">{activeChain.title}</h2>
+                <p className="text-sm text-slate-400 mt-1">{activeChain.subtitle}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowAllChainSteps((v) => !v)}
+                className="px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <List className="w-3.5 h-3.5" />
+                {showAllChainSteps ? 'Einzeln (Schritt für Schritt)' : 'Alle Schritte zeigen'}
+              </button>
             </div>
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-xs font-semibold text-slate-400 mr-1">Fach:</span>
-              {subjects.map((sub) => {
-                const count = masterCards.filter(
-                  (c) => (kindFilter === 'ALL' || c.kind === kindFilter) && (sub === 'ALL' || c.subject === sub)
-                ).length;
-                if (sub !== 'ALL' && count === 0) return null;
+
+            {/* Kompakte Pfeilkette oben als Fortschrittsleiste */}
+            <div className="rounded-2xl bg-[#090f1d] border border-slate-700/70 p-4 flex flex-wrap items-center gap-2">
+              {activeChain.steps.map((st, idx) => {
+                const isCurrent = !showAllChainSteps && idx === chainStep;
+                const isPast = showAllChainSteps || idx < chainStep;
                 return (
-                  <button key={sub} type="button" onClick={() => setSubjectFilter(sub)} className={pill(subjectFilter === sub)}>
-                    {sub === 'ALL' ? `Alle (${count})` : `${sub} (${count})`}
-                  </button>
+                  <React.Fragment key={idx}>
+                    <button
+                      type="button"
+                      onClick={() => { setShowAllChainSteps(false); setChainStep(idx); }}
+                      className={`px-3 py-1.5 rounded-xl font-mono text-xs font-bold border transition cursor-pointer ${
+                        isCurrent
+                          ? 'bg-sky-500 text-slate-950 border-sky-300 shadow-md shadow-sky-500/30 scale-[1.03]'
+                          : isPast
+                          ? 'bg-emerald-500/15 text-emerald-200 border-emerald-400/35 hover:bg-emerald-500/25'
+                          : 'bg-slate-900/70 text-slate-500 border-white/10 hover:text-slate-300'
+                      }`}
+                    >
+                      {idx + 1}. {st.sym}
+                    </button>
+                    {idx < activeChain.steps.length - 1 && (
+                      <ArrowRight className={`w-3.5 h-3.5 shrink-0 ${isPast ? 'text-emerald-400' : 'text-slate-600'}`} />
+                    )}
+                  </React.Fragment>
                 );
               })}
             </div>
-          </div>
-        )}
-      </div>
 
-      {/* ===================== ANSICHT 1: MASTER-BLATT (2-spaltig wie Graphen-Master-Blatt) ===================== */}
-      {viewMode === 'master' && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          {visibleCards.map((card) => {
-            const isExpanded = showAllTermsGlobal || !!expandedCards[card.uid];
-            const activeSym = activeTermByCard[card.uid];
-            const activeTermObj = card.terms?.find((t) => t.sym === activeSym);
-
-            return (
-              <article
-                key={card.uid}
-                className="rounded-3xl bg-[#0d1424]/95 border border-white/10 p-5 flex flex-col gap-4 shadow-xl break-inside-avoid"
-              >
-                {/* Card Header */}
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <span
-                      className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border mb-1.5 ${
-                        SUBJECT_ACCENT[card.subject] || SUBJECT_ACCENT.WP
-                      }`}
-                    >
-                      {card.badge}
+            {/* Fokus-Ansicht: GENAU EIN SCHRITT erklärt */}
+            {!showAllChainSteps ? (
+              <div className="space-y-5">
+                <div className="rounded-2xl bg-sky-500/[0.08] border border-sky-400/35 p-6 space-y-3">
+                  <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-sky-300">
+                    <span>Schritt {chainStep + 1} von {activeChain.steps.length}</span>
+                    <span className="font-mono px-2.5 py-0.5 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-100">
+                      {curChainStepObj.sym}
                     </span>
-                    <h2 className="text-lg font-extrabold text-white leading-snug">{card.title}</h2>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => launchCardPractice(card)}
-                    className="print:hidden shrink-0 px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 hover:text-slate-950 border border-emerald-400/35 text-emerald-200 text-[11px] font-extrabold inline-flex items-center gap-1 transition cursor-pointer"
-                  >
-                    <Play className="w-3 h-3" /> Üben
-                  </button>
+                  <h3 className="text-xl font-extrabold text-white leading-snug">
+                    {curChainStepObj.title}
+                  </h3>
+                  <p className="text-base text-slate-200 leading-relaxed">
+                    {curChainStepObj.text}
+                  </p>
                 </div>
 
-                {/* Whiteboard Hero Box (wie die SVG-Box im Graphen-Master-Blatt!) */}
-                <div
-                  className="rounded-2xl border border-slate-700/70 p-4 bg-[#090f1d] shadow-inner space-y-2.5"
-                  style={{
-                    backgroundImage: 'radial-gradient(rgba(148,163,184,0.16) 1px, transparent 1px)',
-                    backgroundSize: '18px 18px',
-                  }}
-                >
-                  {card.kind === 'chain' ? (
-                    <div className="space-y-2.5">
-                      {card.branches.map((steps, bi) => (
-                        <div key={bi} className="flex flex-wrap items-center gap-1.5 font-mono text-[12px]">
-                          {steps.map((st, si) => (
-                            <React.Fragment key={si}>
-                              <span
-                                className={`px-2.5 py-1 rounded-xl border font-bold leading-snug ${
-                                  si === 0
-                                    ? 'bg-sky-500/20 border-sky-400/45 text-sky-100'
-                                    : si === steps.length - 1
-                                    ? 'bg-emerald-500/20 border-emerald-400/45 text-emerald-100'
-                                    : 'bg-slate-900/95 border-white/15 text-slate-100'
-                                }`}
-                              >
-                                {st}
-                              </span>
-                              {si < steps.length - 1 && <ArrowRight className="w-3.5 h-3.5 text-sky-400 shrink-0" />}
-                            </React.Fragment>
-                          ))}
-                        </div>
-                      ))}
-                    </div>
+                {/* Große, ruhige Weiter / Zurück Buttons */}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setChainStep((s) => Math.max(0, s - 1))}
+                    disabled={chainStep === 0}
+                    className="px-4 py-2.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] disabled:opacity-35 border border-white/15 text-sm font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed"
+                  >
+                    <ArrowLeft className="w-4 h-4" /> Schritt zurück
+                  </button>
+
+                  {chainStep < activeChain.steps.length - 1 ? (
+                    <button
+                      type="button"
+                      onClick={() => setChainStep((s) => s + 1)}
+                      className="px-6 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-extrabold inline-flex items-center gap-2 shadow-lg shadow-sky-500/25 cursor-pointer"
+                    >
+                      Nächster Schritt ({chainStep + 2}/{activeChain.steps.length}) <ArrowRight className="w-4 h-4" />
+                    </button>
                   ) : (
-                    <div className="space-y-2.5">
-                      <div className="font-mono text-sm sm:text-[15px] font-extrabold text-emerald-200 break-words leading-relaxed">
-                        {card.equation}
-                      </div>
-                      {card.parts?.length > 0 && (
-                        <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                          {card.parts.map((p, pi) => (
-                            <span
-                              key={pi}
-                              className={`inline-flex flex-col px-2 py-1 rounded-xl border text-[11px] font-mono font-bold ${
-                                PART_STYLES[p.role] || PART_STYLES.var
-                              }`}
-                            >
-                              <span>{p.text}</span>
-                              {p.label && <span className="text-[9.5px] font-sans font-semibold opacity-75">{p.label}</span>}
-                            </span>
-                          ))}
-                        </div>
-                      )}
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => startPracticeForChain(activeChain)}
+                        className="px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <Play className="w-4 h-4" /> Diese Kette jetzt üben
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => selectChain(chainIdx + 1)}
+                        className="px-4 py-2.5 rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-sm font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
+                      >
+                        Nächste Kette <ArrowRight className="w-4 h-4" />
+                      </button>
                     </div>
                   )}
                 </div>
 
-                {/* Interaktive ?-Begriffs-Chips (1:1 wie im Graphen-Master-Blatt) */}
-                {card.terms?.length > 0 && (
-                  <div className="rounded-2xl bg-violet-500/[0.07] border border-violet-400/30 p-3.5 space-y-2.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="text-[11px] font-extrabold uppercase tracking-wider text-violet-300 flex items-center gap-1.5">
-                        <HelpCircle className="w-3.5 h-3.5" /> Begriffe &amp; Symbole (? Hovern / Tippen)
+                {/* Merksatz erst am Ende (kein Ballast während der Schritte!) */}
+                {chainStep === activeChain.steps.length - 1 && activeChain.trap && (
+                  <div className="rounded-2xl bg-amber-500/[0.08] border border-amber-400/30 p-4 flex items-start gap-2.5 text-sm text-amber-100 leading-relaxed">
+                    <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                    <span><strong className="text-amber-300">Merksatz:</strong> {activeChain.trap}</span>
+                  </div>
+                )}
+              </div>
+            ) : (
+              /* Übersicht: Alle Schritte sauber untereinander */
+              <div className="space-y-3">
+                {activeChain.steps.map((st, idx) => (
+                  <div key={idx} className="rounded-2xl bg-white/[0.03] border border-white/10 p-4 flex items-start gap-3.5">
+                    <span className="shrink-0 w-7 h-7 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200 font-extrabold text-xs flex items-center justify-center mt-0.5">
+                      {idx + 1}
+                    </span>
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-slate-950 border border-sky-400/35 text-sky-200">
+                          {st.sym}
+                        </span>
+                        <span className="text-sm font-extrabold text-white">{st.title}</span>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => toggleCardTerms(card.uid)}
-                        className="text-[11px] font-bold text-violet-200 hover:text-white inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-violet-500/20 hover:bg-violet-500/30 border border-violet-400/30 transition cursor-pointer"
-                      >
-                        {isExpanded ? (
-                          <>Kompakt <ChevronUp className="w-3 h-3" /></>
-                        ) : (
-                          <>Alle ausschreiben <ChevronDown className="w-3 h-3" /></>
-                        )}
-                      </button>
+                      <p className="text-sm text-slate-300 leading-relaxed">{st.text}</p>
                     </div>
-
-                    <div className="flex flex-wrap gap-1.5">
-                      {card.terms.map((t) => {
-                        const isSelected = activeSym === t.sym;
-                        return (
-                          <button
-                            key={t.sym}
-                            type="button"
-                            onMouseEnter={() => setActiveTermByCard((prev) => ({ ...prev, [card.uid]: t.sym }))}
-                            onClick={() =>
-                              setActiveTermByCard((prev) => ({
-                                ...prev,
-                                [card.uid]: prev[card.uid] === t.sym ? null : t.sym,
-                              }))
-                            }
-                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11.5px] font-bold border transition cursor-pointer ${
-                              isSelected
-                                ? 'bg-violet-500 text-white border-violet-300 shadow-md shadow-violet-500/30'
-                                : 'bg-slate-900/90 text-violet-100 border-violet-400/30 hover:bg-violet-500/25 hover:border-violet-300/60'
-                            }`}
-                          >
-                            <span className="font-mono">{t.sym}</span>
-                            <span
-                              className={`w-4 h-4 rounded-full text-[10px] font-black inline-flex items-center justify-center ${
-                                isSelected ? 'bg-white/25 text-white' : 'bg-violet-500/25 text-violet-300'
-                              }`}
-                            >
-                              ?
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    {!isExpanded && activeTermObj && (
-                      <div className="rounded-xl bg-slate-950/95 border border-violet-400/45 p-3 shadow-lg">
-                        <div className="flex items-baseline gap-2 flex-wrap">
-                          <span className="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-violet-500/25 text-violet-200 border border-violet-400/40">
-                            {activeTermObj.sym}
-                          </span>
-                          <span className="text-xs font-extrabold text-white">{activeTermObj.full}</span>
-                        </div>
-                        <p className="text-xs text-slate-200 leading-relaxed mt-1.5">{activeTermObj.desc}</p>
-                      </div>
-                    )}
-
-                    {isExpanded && (
-                      <dl className="grid grid-cols-1 gap-1.5 pt-1">
-                        {card.terms.map((t) => (
-                          <div key={t.sym} className="rounded-xl bg-slate-950/85 border border-violet-400/25 px-3 py-2 text-xs leading-relaxed">
-                            <dt className="font-bold text-white inline">
-                              <span className="font-mono text-violet-300 mr-1.5">{t.sym}</span>= {t.full}:
-                            </dt>{' '}
-                            <dd className="text-slate-300 inline">{t.desc}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                    )}
+                  </div>
+                ))}
+                {activeChain.trap && (
+                  <div className="rounded-2xl bg-amber-500/[0.08] border border-amber-400/30 p-4 flex items-start gap-2.5 text-sm text-amber-100">
+                    <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                    <span><strong className="text-amber-300">Merksatz:</strong> {activeChain.trap}</span>
                   </div>
                 )}
-
-                {/* Einfach erklärt */}
-                {card.why && (
-                  <div className="rounded-2xl bg-cyan-500/[0.08] border border-cyan-400/30 p-3.5 space-y-1.5">
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
-                      <Lightbulb className="w-3.5 h-3.5" />
-                      {card.kind === 'chain' ? 'Einfach erklärt: Warum läuft diese Kette so?' : 'Wofür brauchst du diese Formel?'}
-                    </div>
-                    <p className="text-xs text-cyan-50/95 leading-relaxed">{card.why}</p>
-                  </div>
-                )}
-
-                {/* Rechenbeispiel (Formeln oder Ketten mit calcGuide) */}
-                {card.example && (
-                  <div className="rounded-2xl bg-sky-500/[0.07] border border-sky-400/25 p-3.5 space-y-1.5">
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
-                      <Calculator className="w-3.5 h-3.5" /> Klausur-Beispiel
-                    </div>
-                    <p className="text-xs text-slate-200 leading-relaxed">{card.example}</p>
-                  </div>
-                )}
-
-                {card.calcGuide && (
-                  <div className="rounded-2xl bg-emerald-500/[0.08] border border-emerald-400/25 p-3.5 space-y-1.5">
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
-                      <Calculator className="w-3.5 h-3.5" /> Klausur-Rechenbeispiel (Schritt für Schritt)
-                    </div>
-                    <div className="text-[11px] font-mono font-bold text-emerald-100/95">{card.calcGuide.setup}</div>
-                    <ul className="space-y-1 pt-0.5">
-                      {card.calcGuide.steps.map((st, idx) => (
-                        <li key={idx} className="text-[11px] font-mono text-slate-200 leading-relaxed">
-                          {st}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {/* Klausur-Falle */}
-                {card.trap && (
-                  <div className="rounded-2xl bg-amber-500/[0.08] border border-amber-400/30 p-3.5 mt-auto space-y-1">
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
-                      <AlertTriangle className="w-3.5 h-3.5" /> Klausur-Falle
-                    </div>
-                    <p className="text-xs text-amber-50/90 leading-relaxed">{card.trap}</p>
-                  </div>
-                )}
-              </article>
-            );
-          })}
+              </div>
+            )}
+          </section>
         </div>
       )}
 
-      {/* ===================== ANSICHT 2: INTERAKTIVER TRAINER ===================== */}
-      {viewMode === 'train' && (
-        <div className="max-w-3xl mx-auto space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex gap-2">
+      {/* ===================== TAB 2: FORMELN (SCHRITT FÜR SCHRITT) ===================== */}
+      {section === 'formulas' && (
+        <div className="space-y-5">
+          {/* Fach-Filter */}
+          <div className="flex flex-wrap gap-1.5">
+            {['ALL', 'WP', 'IUF', 'PRM', 'UPS'].map((sub) => (
               <button
+                key={sub}
                 type="button"
-                className={pill(trainTab === 'chain')}
-                onClick={() => { setTrainTab('chain'); setTrainMode('order'); setPinnedChain(null); setAnswered(false); setRound((r) => r + 1); }}
+                onClick={() => { setFormulaSub(sub); setFormulaIdx(0); setFormulaStep(0); }}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                  formulaSub === sub ? 'bg-sky-500/25 text-sky-200 border border-sky-400/50' : 'bg-white/[0.04] text-slate-400 border border-white/10 hover:text-white'
+                }`}
               >
-                <Link2 className="w-3.5 h-3.5 inline mr-1" /> Wirkungsketten
+                {sub === 'ALL' ? 'Alle Fächer' : sub}
               </button>
+            ))}
+          </div>
+
+          {/* Ruhige Formel-Auswahl */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => selectFormula(formulaIdx - 1)}
+              className="p-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-200 cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <select
+              value={Math.min(formulaIdx, filteredFormulas.length - 1)}
+              onChange={(e) => selectFormula(Number(e.target.value))}
+              className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#0d1424] border border-white/15 text-sm font-bold text-white outline-none focus:border-sky-400 cursor-pointer"
+            >
+              {filteredFormulas.map((f, idx) => (
+                <option key={f.id} value={idx}>
+                  {idx + 1} / {filteredFormulas.length} — [{f.subject}] {f.title}
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              onClick={() => selectFormula(formulaIdx + 1)}
+              className="p-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-200 cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* EINE große, ruhige Formel-Karte */}
+          <section className="rounded-3xl bg-[#0d1424] border border-white/10 p-6 sm:p-7 shadow-2xl space-y-6">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 mb-2">
+                  {activeFormula.subject} · Formel
+                </span>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-white">{activeFormula.title}</h2>
+              </div>
               <button
                 type="button"
-                className={pill(trainTab === 'formula')}
-                onClick={() => { setTrainTab('formula'); setTrainMode('calc'); setPinnedFormula(null); setAnswered(false); setRound((r) => r + 1); }}
+                onClick={() => setShowAllFormulaSteps((v) => !v)}
+                className="px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <Calculator className="w-3.5 h-3.5 inline mr-1" /> Formeln
+                <List className="w-3.5 h-3.5" />
+                {showAllFormulaSteps ? 'Einzeln (4 Schritte)' : 'Alle 4 Schritte zeigen'}
               </button>
             </div>
-            <ScoreBar {...score} />
-          </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            {trainTab === 'chain' ? (
-              <>
-                <button type="button" className={pill(trainMode === 'order')} onClick={() => { setTrainMode('order'); setAnswered(false); setRound((r) => r + 1); }}>Ordnen</button>
-                <button type="button" className={pill(trainMode === 'gap')} onClick={() => { setTrainMode('gap'); setAnswered(false); setRound((r) => r + 1); }}>Lücke füllen</button>
-              </>
-            ) : (
-              <>
-                <button type="button" className={pill(trainMode === 'calc')} onClick={() => { setTrainMode('calc'); setPinnedFormula(null); setAnswered(false); setRound((r) => r + 1); }}>Rechnen</button>
-                <button type="button" className={pill(trainMode === 'self')} onClick={() => { setTrainMode('self'); setAnswered(false); setRound((r) => r + 1); }}>Selbsttest</button>
-                {trainMode === 'self' && (
-                  <select
-                    value={trainSubject}
-                    onChange={(e) => { setTrainSubject(e.target.value); setPinnedFormula(null); setRound((r) => r + 1); }}
-                    className="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-white/15 text-xs text-slate-200"
-                  >
-                    {['ALL', 'WP', 'IUF', 'PRM', 'UPS'].map((s) => (
-                      <option key={s} value={s}>{s === 'ALL' ? 'Alle Fächer' : s}</option>
-                    ))}
-                  </select>
+            {/* Formel groß & glasklar */}
+            <div className="rounded-2xl bg-[#090f1d] border border-emerald-400/30 p-5 text-center">
+              <div className="font-mono text-base sm:text-lg font-extrabold text-emerald-200 break-words leading-relaxed">
+                {activeFormula.equation}
+              </div>
+            </div>
+
+            {/* 4-Schritt-Leiste */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {['1. Wofür?', '2. Buchstaben', '3. Beispiel', '4. Klausur-Falle'].map((label, idx) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => { setShowAllFormulaSteps(false); setFormulaStep(idx); }}
+                  className={`px-3 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                    !showAllFormulaSteps && formulaStep === idx
+                      ? 'bg-sky-500 text-slate-950 border-sky-300'
+                      : 'bg-white/[0.04] text-slate-300 border-white/10 hover:bg-white/[0.09]'
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            {/* Schritt-Inhalt */}
+            {!showAllFormulaSteps ? (
+              <div className="space-y-5">
+                {formulaStep === 0 && (
+                  <div className="rounded-2xl bg-sky-500/[0.08] border border-sky-400/30 p-6 space-y-2">
+                    <div className="text-xs font-extrabold uppercase tracking-wider text-sky-300">Schritt 1 — Wofür brauchst du sie?</div>
+                    <p className="text-base text-slate-100 leading-relaxed">{activeFormula.purpose}</p>
+                  </div>
                 )}
-              </>
+
+                {formulaStep === 1 && (
+                  <div className="rounded-2xl bg-violet-500/[0.08] border border-violet-400/30 p-6 space-y-3">
+                    <div className="text-xs font-extrabold uppercase tracking-wider text-violet-300">Schritt 2 — Jeder Buchstabe einzeln</div>
+                    <div className="space-y-2.5">
+                      {(activeFormula.variables || []).map((v) => (
+                        <div key={v.sym} className="rounded-xl bg-slate-950/80 border border-violet-400/25 p-3">
+                          <span className="font-mono text-sm font-extrabold text-violet-300 mr-2">{v.sym}</span>
+                          <span className="text-sm font-bold text-white">{v.name}</span>
+                          <p className="text-sm text-slate-300 mt-1">{v.desc}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {formulaStep === 2 && (
+                  <div className="rounded-2xl bg-emerald-500/[0.08] border border-emerald-400/30 p-6 space-y-2">
+                    <div className="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Schritt 3 — Rechenbeispiel mit Zahlen</div>
+                    <p className="text-base text-slate-100 leading-relaxed">{activeFormula.example}</p>
+                  </div>
+                )}
+
+                {formulaStep === 3 && (
+                  <div className="rounded-2xl bg-amber-500/[0.08] border border-amber-400/30 p-6 space-y-2">
+                    <div className="text-xs font-extrabold uppercase tracking-wider text-amber-300">Schritt 4 — Häufigste Klausur-Falle</div>
+                    <p className="text-base text-amber-50 leading-relaxed">{activeFormula.trap}</p>
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setFormulaStep((s) => Math.max(0, s - 1))}
+                    disabled={formulaStep === 0}
+                    className="px-4 py-2.5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] disabled:opacity-35 border border-white/15 text-sm font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed"
+                  >
+                    <ArrowLeft className="w-4 h-4" /> Zurück
+                  </button>
+                  {formulaStep < 3 ? (
+                    <button
+                      type="button"
+                      onClick={() => setFormulaStep((s) => s + 1)}
+                      className="px-6 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer"
+                    >
+                      Nächster Schritt ({formulaStep + 2}/4) <ArrowRight className="w-4 h-4" />
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => selectFormula(formulaIdx + 1)}
+                      className="px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      Nächste Formel <ArrowRight className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-3 text-sm">
+                <div className="rounded-2xl bg-sky-500/[0.07] border border-sky-400/25 p-4">
+                  <div className="text-xs font-extrabold text-sky-300 mb-1">1. Wofür?</div>
+                  <p className="text-slate-200 leading-relaxed">{activeFormula.purpose}</p>
+                </div>
+                <div className="rounded-2xl bg-violet-500/[0.07] border border-violet-400/25 p-4 space-y-1.5">
+                  <div className="text-xs font-extrabold text-violet-300 mb-1">2. Buchstaben</div>
+                  {(activeFormula.variables || []).map((v) => (
+                    <div key={v.sym} className="text-slate-200">
+                      <span className="font-mono font-bold text-violet-300 mr-1.5">{v.sym}</span>= <strong>{v.name}:</strong> {v.desc}
+                    </div>
+                  ))}
+                </div>
+                <div className="rounded-2xl bg-emerald-500/[0.07] border border-emerald-400/25 p-4">
+                  <div className="text-xs font-extrabold text-emerald-300 mb-1">3. Beispiel</div>
+                  <p className="text-slate-200 leading-relaxed">{activeFormula.example}</p>
+                </div>
+                <div className="rounded-2xl bg-amber-500/[0.07] border border-amber-400/25 p-4">
+                  <div className="text-xs font-extrabold text-amber-300 mb-1">4. Klausur-Falle</div>
+                  <p className="text-amber-100 leading-relaxed">{activeFormula.trap}</p>
+                </div>
+              </div>
             )}
+          </section>
+        </div>
+      )}
+
+      {/* ===================== TAB 3: ÜBEN & RECHNEN ===================== */}
+      {section === 'practice' && (
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-2">
+              {[
+                { id: 'order', label: 'Kette ordnen' },
+                { id: 'gap', label: 'Lücke füllen' },
+                { id: 'calc', label: 'Rechenaufgabe' },
+              ].map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => { setPracticeMode(m.id); setPinnedChain(null); setAnswered(false); setRound((r) => r + 1); }}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${
+                    practiceMode === m.id ? 'bg-sky-500 text-slate-950 border-sky-300' : 'bg-white/[0.05] text-slate-300 border-white/15 hover:bg-white/[0.12]'
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex items-center gap-2 text-xs">
+              <span className="px-2.5 py-1 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-200 font-bold inline-flex items-center gap-1">
+                <Trophy className="w-3.5 h-3.5" /> {score.right} / {score.total}
+              </span>
+              <span className="px-2.5 py-1 rounded-xl bg-orange-500/15 border border-orange-400/30 text-orange-200 font-bold inline-flex items-center gap-1">
+                <Flame className="w-3.5 h-3.5" /> Serie {score.streak}
+              </span>
+            </div>
           </div>
 
-          <section className="rounded-3xl bg-[#0d1424]/95 border border-white/10 p-5 shadow-xl" key={`${trainTab}-${trainMode}-${round}`}>
-            {trainTab === 'chain' && trainMode === 'order' && <ChainOrder chain={trainItem} onResult={handleResult} />}
-            {trainTab === 'chain' && trainMode === 'gap' && <ChainGap chain={trainItem} allChains={chains} onResult={handleResult} />}
-            {trainTab === 'formula' && trainMode === 'calc' && <CalcTask task={trainItem} onResult={handleResult} />}
-            {trainTab === 'formula' && trainMode === 'self' && <FormulaSelf formula={trainItem} onResult={handleResult} />}
+          <section className="rounded-3xl bg-[#0d1424] border border-white/10 p-6 shadow-2xl" key={`${practiceMode}-${round}`}>
+            {practiceMode === 'order' && <ChainOrder chain={practiceItem} onResult={handlePracticeResult} />}
+            {practiceMode === 'gap' && <ChainGap chain={practiceItem} allChains={STEP_BY_STEP_CHAINS} onResult={handlePracticeResult} />}
+            {practiceMode === 'calc' && <CalcTask task={practiceItem} onResult={handlePracticeResult} />}
           </section>
 
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={nextTrain}
+              onClick={() => { setPinnedChain(null); setAnswered(false); setRound((r) => r + 1); }}
               className={`px-5 py-2.5 rounded-2xl font-extrabold text-sm inline-flex items-center gap-1.5 cursor-pointer ${
                 answered ? 'bg-sky-500 text-slate-950 hover:bg-sky-400' : 'bg-white/[0.07] text-slate-200 border border-white/15 hover:bg-white/[0.12]'
               }`}
             >
-              {answered ? <>Weiter <ArrowRight className="w-4 h-4" /></> : <><Shuffle className="w-4 h-4" /> Nächste Zufallsaufgabe</>}
+              {answered ? <>Nächste Aufgabe <ArrowRight className="w-4 h-4" /></> : <><Shuffle className="w-4 h-4" /> Überspringen</>}
             </button>
             <button
               type="button"
