@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Home, Headphones, Zap, GraduationCap, Menu, X, Pencil, Layers, Flame,
   Volume2, VolumeX, Check, Shield, FileCheck2, Waves, Eye, ArrowLeft,
-  Maximize2, Minimize2, Radio, BookOpen, User, Brain, Sparkles, SlidersHorizontal, ChevronDown
+  Maximize2, Minimize2, Radio, BookOpen, User, Brain, Sparkles, SlidersHorizontal, ChevronDown, Link2
 } from 'lucide-react';
 import { StudyFlowWordmark, StudyFlowGlobalBackdrop } from './components/StudyFlowLogo';
 import { SUBJECTS, SUBJECT_MAP } from './data';
@@ -15,6 +15,7 @@ import GraphTrainer from './components/GraphTrainer';
 import GraphMasterSheet from './components/GraphMasterSheet';
 import SwipeCards from './components/SwipeCards';
 import ExamBlitz from './components/ExamBlitz';
+import ChainFormulaTrainer from './components/ChainFormulaTrainer';
 import ExamSimulator from './components/ExamSimulator';
 import PomodoroWidget from './components/PomodoroWidget';
 import AdminPanel from './components/AdminPanel';
@@ -367,6 +368,7 @@ export default function App() {
   const openGraphMaster = () => navigateTo({ type: 'graph-master' });
   const openSwipe = () => navigateTo({ type: 'swipe' });
   const openBlitz = () => navigateTo({ type: 'blitz' });
+  const openChainTrainer = () => navigateTo({ type: 'chain-trainer' });
   const openExams = () => navigateTo({ type: 'exams' });
   const openGlossary = () => navigateTo({ type: 'glossary' });
   const openMethods = () => navigateTo({ type: 'methods' });
@@ -488,6 +490,7 @@ export default function App() {
                 { id: 'graph-master', label: 'Graphen-Master-Blatt', icon: Sparkles, badge: 'Neu', onClick: openGraphMaster },
                 { id: 'exams', label: 'Altklausuren', icon: FileCheck2, badge: '5', onClick: openExams },
                 { id: 'wp-draw', label: 'WP Zeichen-Trainer', icon: Pencil, badge: '9', onClick: openGraphTrainer },
+                { id: 'chain-trainer', label: 'Ketten- & Formel-Trainer', icon: Link2, badge: 'Neu', onClick: openChainTrainer },
                 { id: 'blitz', label: 'Klausur-Sprint', icon: Flame, badge: '3 ❤️', onClick: openBlitz },
               ],
             },
@@ -1052,6 +1055,8 @@ export default function App() {
           )}
 
           {view.type === 'wp-draw' && <GraphTrainer onAwardXp={handleAwardXp} />}
+
+          {view.type === 'chain-trainer' && <ChainFormulaTrainer onAwardXp={handleAwardXp} />}
 
           {view.type === 'graph-master' && <GraphMasterSheet onOpenGraphTrainer={openGraphTrainer} />}
 
