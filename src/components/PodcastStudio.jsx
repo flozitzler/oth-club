@@ -3,7 +3,10 @@ import { Headphones, Play, Pause, RotateCcw, RotateCw, Download, FileText, Chevr
 
 export default function PodcastStudio({ initialPodcastId = null, onListenXp }) {
   const [podcasts, setPodcasts] = useState([]);
-  const [activeId, setActiveId] = useState(initialPodcastId || 'ups-cashflow-special');
+  const [activeId, setActiveId] = useState(initialPodcastId || 'drive-wp-1');
+  const [groupFilter, setGroupFilter] = useState('all'); // all | drive | podcast
+  const [subjectFilter, setSubjectFilter] = useState('all');
+  const [autoNext, setAutoNext] = useState(true);
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -18,7 +21,11 @@ export default function PodcastStudio({ initialPodcastId = null, onListenXp }) {
       .then((r) => r.json())
       .then((data) => {
         setPodcasts(data);
-        if (initialPodcastId) setActiveId(initialPodcastId);
+        if (initialPodcastId && data.some((p) => p.id === initialPodcastId)) {
+          setActiveId(initialPodcastId);
+        } else if (data.length > 0) {
+          setActiveId(data[0].id);
+        }
       })
       .catch(() => {});
   }, [initialPodcastId]);
@@ -27,15 +34,25 @@ export default function PodcastStudio({ initialPodcastId = null, onListenXp }) {
     if (audioRef.current) audioRef.current.playbackRate = speed;
   }, [speed]);
 
-  const active = podcasts.find((p) => p.id === activeId) || podcasts[0];
+  const filteredPodcasts = podcasts.filter(
+    (p) =>
+      (groupFilter === 'all' || (p.group || 'podcast') === groupFilter) &&
+      (subjectFilter === 'all' || p.subjectId === subjectFilter)
+  );
+  const active = podcasts.find((p) => p.id === activeId) || filteredPodcasts[0] || podcasts[0];
 
-  const selectPodcast = (id) => {
+  const selectPodcast = (id, autoPlayNow = false) => {
     setActiveId(id);
-    setPlaying(false);
+    setPlaying(autoPlayNow);
     setCurrentTime(0);
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
+    }
+    if (autoPlayNow) {
+      setTimeout(() => {
+        audioRef.current?.play().catch(() => {});
+      }, 150);
     }
   };
 
@@ -78,23 +95,71 @@ export default function PodcastStudio({ initialPodcastId = null, onListenXp }) {
             <Car className="w-4 h-4" /> StudyFlow · Lern-Podcasts für die Fahrt
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">
-            Alle 5 Fächer im 2-Moderatoren-Podcast
+            Lern-Audio für die Fahrt (Neue Stimmen · {totalMin} Min)
           </h1>
           <p className="text-sm text-slate-400 mt-1">
-            Max &amp; Lena gehen den gesamten Prüfungsstoff locker, mit Eselsbrücken, Klausurfallen und Mini-Checks für unterwegs durch ({totalMin} Min gesamt).
+            Max &amp; Lea gehen alle 5 Fächer in kompakten Abschnitten durch — ideal fürs Auto mit automatischem Weiterhören.
           </p>
         </div>
-        <div className="px-3.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300">
-          ✅ Alle {podcasts.length} Folgen direkt im Browser streamen oder als <strong>MP3 fürs Handy</strong> laden!
+        <button
+          type="button"
+          onClick={() => setAutoNext((v) => !v)}
+          className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition cursor-pointer ${
+            autoNext
+              ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200'
+              : 'bg-white/[0.06] border-white/15 text-slate-300'
+          }`}
+        >
+          {autoNext ? 'Auto-Weiter im Auto: AN' : 'Auto-Weiter im Auto: AUS'}
+        </button>
+      </div>
+
+      {/* Section & Subject Filter Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-1.5">
+          {[
+            { id: 'all', label: `Alle (${podcasts.length})` },
+            { id: 'drive', label: `Fahrt-Module (${podcasts.filter((p) => p.group === 'drive').length})` },
+            { id: 'podcast', label: `Vertiefungs-Podcasts (${podcasts.filter((p) => (p.group || 'podcast') === 'podcast').length})` },
+          ].map((g) => (
+            <button
+              key={g.id}
+              type="button"
+              onClick={() => setGroupFilter(g.id)}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                groupFilter === g.id
+                  ? 'bg-sky-500 text-slate-950'
+                  : 'bg-white/[0.06] text-slate-300 hover:bg-white/[0.12]'
+              }`}
+            >
+              {g.label}
+            </button>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {['all', 'wp', 'iuf', 'prm', 'cc', 'ups'].map((sub) => (
+            <button
+              key={sub}
+              type="button"
+              onClick={() => setSubjectFilter(sub)}
+              className={`px-2.5 py-1.5 rounded-xl text-xs font-bold uppercase transition cursor-pointer ${
+                subjectFilter === sub
+                  ? 'bg-white text-slate-950'
+                  : 'bg-white/[0.05] text-slate-400 hover:text-white'
+              }`}
+            >
+              {sub === 'all' ? 'Alle Fächer' : sub}
+            </button>
+          ))}
         </div>
       </div>
 
       {/* Episode Picker */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-        {podcasts.map((p, idx) => {
+        {filteredPodcasts.map((p, idx) => {
           const isSel = active?.id === p.id;
+          const isDrive = p.group === 'drive';
           const isSpecial = p.id.endsWith('-special');
-          const isArchiveSpecial = p.id === 'ups-db-special';
           return (
             <button
               key={p.id}
@@ -102,8 +167,8 @@ export default function PodcastStudio({ initialPodcastId = null, onListenXp }) {
               className={`p-3.5 rounded-[20px] border text-left transition cursor-pointer flex flex-col justify-between gap-2 ${
                 isSel
                   ? 'bg-[#2c2c2e]/90 border-[#0a84ff]/60 shadow-lg scale-[1.01]'
-                  : isSpecial
-                  ? 'bg-[#0a84ff]/12 border-[#0a84ff]/45 hover:border-[#64d2ff]'
+                  : isDrive
+                  ? 'bg-emerald-500/[0.07] border-emerald-400/25 hover:border-emerald-300/60'
                   : 'apple-glass hover:border-white/20'
               }`}
             >
@@ -112,7 +177,7 @@ export default function PodcastStudio({ initialPodcastId = null, onListenXp }) {
                   className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full text-black"
                   style={{ backgroundColor: p.color }}
                 >
-                  {isSpecial ? '🔥 CASH-FLOW-SPEZIAL' : isArchiveSpecial ? 'Vertiefung DB' : `Folge ${idx}`}
+                  {isDrive ? `Fahrt ${idx + 1} · ${(p.subjectId || '').toUpperCase()}` : isSpecial ? 'Spezial' : `Podcast · ${(p.subjectId || '').toUpperCase()}`}
                 </span>
                 <span className="text-xs tabular-nums text-[#8e8e93]">{fmt(p.durationSec)}</span>
               </div>
@@ -137,6 +202,13 @@ export default function PodcastStudio({ initialPodcastId = null, onListenXp }) {
             onEnded={() => {
               setPlaying(false);
               if (onListenXp) onListenXp(active.id);
+              if (autoNext) {
+                const list = filteredPodcasts.length ? filteredPodcasts : podcasts;
+                const idx = list.findIndex((p) => p.id === active.id);
+                if (idx >= 0 && idx + 1 < list.length) {
+                  selectPodcast(list[idx + 1].id, true);
+                }
+              }
             }}
           />
 
