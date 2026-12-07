@@ -41,6 +41,40 @@ export default function PodcastStudio({ initialPodcastId = null, onListenXp }) {
   );
   const active = podcasts.find((p) => p.id === activeId) || filteredPodcasts[0] || podcasts[0];
 
+  // Lockscreen & CarPlay MediaSession controls in PodcastStudio too!
+  useEffect(() => {
+    if (!('mediaSession' in navigator) || !active) return;
+    const artUrl = new URL(`${import.meta.env.BASE_URL}icons/icon-512.png`, window.location.href).href;
+    const list = filteredPodcasts.length ? filteredPodcasts : podcasts;
+    const curIdx = list.findIndex((p) => p.id === active.id);
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: active.title,
+        artist: 'StudyFlow · Max & Lea',
+        album: 'StudyFlow Lern-Audio',
+        artwork: [{ src: artUrl, sizes: '512x512', type: 'image/png' }],
+      });
+      navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
+      navigator.mediaSession.setActionHandler('play', () => {
+        audioRef.current?.play().then(() => setPlaying(true)).catch(() => {});
+      });
+      navigator.mediaSession.setActionHandler('pause', () => {
+        audioRef.current?.pause();
+        setPlaying(false);
+      });
+      navigator.mediaSession.setActionHandler('previoustrack', () => {
+        if (list.length) selectPodcast(list[(curIdx - 1 + list.length) % list.length].id, true);
+      });
+      navigator.mediaSession.setActionHandler('nexttrack', () => {
+        if (list.length) selectPodcast(list[(curIdx + 1) % list.length].id, true);
+      });
+      navigator.mediaSession.setActionHandler('seekbackward', () => seekTo(currentTime - 15));
+      navigator.mediaSession.setActionHandler('seekforward', () => seekTo(currentTime + 15));
+    } catch {
+      // ignore
+    }
+  }, [active, playing, filteredPodcasts.length]);
+
   const selectPodcast = (id, autoPlayNow = false) => {
     setActiveId(id);
     setPlaying(autoPlayNow);
@@ -120,7 +154,8 @@ export default function PodcastStudio({ initialPodcastId = null, onListenXp }) {
           {[
             { id: 'all', label: `Alle (${podcasts.length})` },
             { id: 'drive', label: `Fahrt-Module (${podcasts.filter((p) => p.group === 'drive').length})` },
-            { id: 'podcast', label: `Vertiefungs-Podcasts (${podcasts.filter((p) => (p.group || 'podcast') === 'podcast').length})` },
+            { id: 'quiz', label: `Hör-Quiz (${podcasts.filter((p) => p.group === 'quiz').length})` },
+            { id: 'podcast', label: `Vertiefung (${podcasts.filter((p) => (p.group || 'podcast') === 'podcast').length})` },
           ].map((g) => (
             <button
               key={g.id}
@@ -195,7 +230,7 @@ export default function PodcastStudio({ initialPodcastId = null, onListenXp }) {
         <div className="rounded-[28px] apple-glass overflow-hidden">
           <audio
             ref={audioRef}
-            key={active.url}
+            playsInline
             src={assetUrl(active.url)}
             onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || active.durationSec)}
             onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}

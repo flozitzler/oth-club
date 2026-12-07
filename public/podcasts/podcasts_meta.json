@@ -1352,6 +1352,808 @@
     ]
   },
   {
+    "id": "quiz-wp",
+    "subjectId": "wp",
+    "group": "quiz",
+    "filename": "19_QUIZ_WP_Auto_Hoerquiz.mp3",
+    "url": "/podcasts/19_QUIZ_WP_Auto_Hoerquiz.mp3",
+    "title": "Auto-Hör-Quiz (WP): 10 Klausurfragen mit Denkpause",
+    "subtitle": "Frage → 4,5 Sek. Denkpause → Antwort: Pigou, Coase, Phillips, IS-LM, Fallen, EZB & Formeln",
+    "description": "Interaktives Hör-Quiz für Wirtschaftspolitik im Auto: Max stellt 10 typische Prüfungsfragen, du hast jeweils 4,5 Sekunden zum Mitdenken, und Lea löst klar & kompakt auf.",
+    "color": "#10b981",
+    "durationSec": 365.3,
+    "chapters": [
+      {
+        "title": "0. Start",
+        "startSec": 0.0
+      },
+      {
+        "title": "Frage 1: Pigou-Steuer vs. Subvention",
+        "startSec": 18.1
+      },
+      {
+        "title": "Frage 2: x_M und x*",
+        "startSec": 55.5
+      },
+      {
+        "title": "Frage 3: Coase & Zertifikate",
+        "startSec": 90.5
+      },
+      {
+        "title": "Frage 4: Phillips-Kurve",
+        "startSec": 125.9
+      },
+      {
+        "title": "Frage 5: Neoklassik vs. Keynes",
+        "startSec": 162.3
+      },
+      {
+        "title": "Frage 6: Multiplikator & Haavelmo",
+        "startSec": 196.5
+      },
+      {
+        "title": "Frage 7: IS-LM & Crowding-Out",
+        "startSec": 233.5
+      },
+      {
+        "title": "Frage 8: Liquiditäts- & Investitionsfalle",
+        "startSec": 267.3
+      },
+      {
+        "title": "Frage 9: Stagflation im AS-AD",
+        "startSec": 297.2
+      },
+      {
+        "title": "Frage 10: EZB-Korridor & Giralgeld",
+        "startSec": 327.9
+      }
+    ],
+    "transcript": [
+      {
+        "chapter": "0. Start",
+        "speaker": "Max",
+        "text": "Willkommen zum interaktiven Wirtschaftspolitik-Hör-Quiz fürs Auto! Ich stelle dir zehn echte Klausurfragen. Nach jeder Frage lassen wir dir kurz Zeit zum Mitdenken – sag die Antwort einfach laut im Auto – und dann löst Lea direkt auf. Los geht’s!",
+        "startSec": 0.0
+      },
+      {
+        "chapter": "Frage 1: Pigou-Steuer vs. Subvention",
+        "speaker": "Max",
+        "text": "Frage 1: Pigou-Steuer vs. Subvention. Welche Kurve verschiebt sich bei einer negativen Externalität durch die Pigou-Steuer – und welche bei einer positiven Externalität durch die Pigou-Subvention?",
+        "startSec": 18.1
+      },
+      {
+        "chapter": "Frage 1: Pigou-Steuer vs. Subvention",
+        "speaker": "Lea",
+        "text": "Bei der negativen Externalität verschiebt die Pigou-Steuer die Angebotskurve G K nach oben auf die sozialen Grenzkosten S G K. Bei der positiven Externalität verschiebt die Pigou-Subvention die Nachfragekurve G N nach oben auf den sozialen Grenznutzen S G N!",
+        "startSec": 36.0
+      },
+      {
+        "chapter": "Frage 2: x_M und x*",
+        "speaker": "Max",
+        "text": "Frage 2: x_M und x*. Was bedeuten die Abkürzungen x M und x Stern – und warum ist bei einer negativen Externalität x M größer als x Stern?",
+        "startSec": 55.5
+      },
+      {
+        "chapter": "Frage 2: x_M und x*",
+        "speaker": "Lea",
+        "text": "x M ist die tatsächliche Marktmenge ohne Staat, x Stern ist die gesellschaftlich optimale Menge. Weil der Umweltschaden ohne Staat nicht im Preis steckt, ist das Produkt zu billig und es wird zu viel produziert – also x M größer als x Stern.",
+        "startSec": 72.2
+      },
+      {
+        "chapter": "Frage 3: Coase & Zertifikate",
+        "speaker": "Max",
+        "text": "Frage 3: Coase & Zertifikate. Wann gilt das Coase-Theorem – und was macht der Zertifikatehandel anders als die Pigou-Steuer?",
+        "startSec": 90.5
+      },
+      {
+        "chapter": "Frage 3: Coase & Zertifikate",
+        "speaker": "Lea",
+        "text": "Coase gilt nur bei klaren Eigentumsrechten und null Transaktionskosten. Und der Zertifikatehandel dreht Pigou um: Pigou fixiert den Preis t, während der Zertifikatehandel die Gesamtmenge x Stern fixiert und der Markt den Preis bildet – dadurch ist er ökologisch treffsicherer!",
+        "startSec": 104.9
+      },
+      {
+        "chapter": "Frage 4: Phillips-Kurve",
+        "speaker": "Max",
+        "text": "Frage 4: Phillips-Kurve. Warum senken Staatsausgaben die Arbeitslosigkeit auf der Phillips-Kurve nur kurzfristig – und wie verläuft sie langfristig?",
+        "startSec": 125.9
+      },
+      {
+        "chapter": "Frage 4: Phillips-Kurve",
+        "speaker": "Lea",
+        "text": "Kurzfristig drückt überraschende Inflation bei starren Löhnen den Reallohn – Firmen stellen ein. Langfristig fordern Arbeitnehmer höhere Löhne, die Kurve schiebt nach oben, Arbeitslosigkeit springt zurück auf u Stern und nur die Inflation bleibt höher. Langfristig ist sie senkrecht!",
+        "startSec": 141.1
+      },
+      {
+        "chapter": "Frage 5: Neoklassik vs. Keynes",
+        "speaker": "Max",
+        "text": "Frage 5: Neoklassik vs. Keynes. Warum braucht die Neoklassik keinen eigenen Gütermarkt-Graphen – und was sagt Keynes zu Lohnsenkungen in der Rezession?",
+        "startSec": 162.3
+      },
+      {
+        "chapter": "Frage 5: Neoklassik vs. Keynes",
+        "speaker": "Lea",
+        "text": "In der Neoklassik sorgt der flexible Zins für Sparen gleich Investieren, also Say’sches Theorem – alles wird gekauft. Keynes sagt dagegen: Lohnsenkungen in einer Rezession schwächen die Kaufkraft noch weiter und vergrößern die Arbeitslosigkeit!",
+        "startSec": 178.0
+      },
+      {
+        "chapter": "Frage 6: Multiplikator & Haavelmo",
+        "speaker": "Max",
+        "text": "Frage 6: Multiplikator & Haavelmo. Die Konsumquote c liegt bei null Komma acht. Wie hoch ist der Staatsausgaben-Multiplikator – und wie hoch ist er beim Haavelmo-Theorem?",
+        "startSec": 196.5
+      },
+      {
+        "chapter": "Frage 6: Multiplikator & Haavelmo",
+        "speaker": "Lea",
+        "text": "Der normale Multiplikator ist eins geteilt durch eins minus null Komma acht, also eins durch null Komma zwei gleich fünf! Beim Haavelmo-Theorem – also komplett über Steuern finanziert – ist der Multiplikator exakt eins: Delta Y gleich Delta G.",
+        "startSec": 214.2
+      },
+      {
+        "chapter": "Frage 7: IS-LM & Crowding-Out",
+        "speaker": "Max",
+        "text": "Frage 7: IS-LM & Crowding-Out. Welche Kurve verschiebt expansive Fiskalpolitik im I S L M Modell – und warum entsteht dabei Crowding-Out?",
+        "startSec": 233.5
+      },
+      {
+        "chapter": "Frage 7: IS-LM & Crowding-Out",
+        "speaker": "Lea",
+        "text": "Merkwort I S gleich Staat: Expansive Fiskalpolitik schiebt die I S Kurve nach rechts. Das B I P steigt, dadurch steigt die Geldnachfrage und der Zins i klettert hoch – höhere Zinsen verdrängen private Investitionen, das ist Crowding-Out!",
+        "startSec": 248.8
+      },
+      {
+        "chapter": "Frage 8: Liquiditäts- & Investitionsfalle",
+        "speaker": "Max",
+        "text": "Frage 8: Liquiditäts- & Investitionsfalle. Was haben Liquiditätsfalle und Investitionsfalle gemeinsam – und welche Politik hilft dort?",
+        "startSec": 267.3
+      },
+      {
+        "chapter": "Frage 8: Liquiditäts- & Investitionsfalle",
+        "speaker": "Lea",
+        "text": "In beiden Fallen hat Geldpolitik der E Z B null Prozent Wirkung auf das B I P. Nur Fiskalpolitik des Staates wirkt – und zwar mit hundert Prozent Wirkung und null Crowding-Out!",
+        "startSec": 282.6
+      },
+      {
+        "chapter": "Frage 9: Stagflation im AS-AD",
+        "speaker": "Max",
+        "text": "Frage 9: Stagflation im AS-AD. Was passiert im A S A D Modell bei einem negativen Angebotsschock wie stark steigenden Energiepreisen?",
+        "startSec": 297.2
+      },
+      {
+        "chapter": "Frage 9: Stagflation im AS-AD",
+        "speaker": "Lea",
+        "text": "Die Angebotskurve A S verschiebt sich nach links oben. Dadurch steigen die Preise P – Inflation – und gleichzeitig sinkt das reale B I P Y – Rezession. Das ist Stagflation!",
+        "startSec": 312.1
+      },
+      {
+        "chapter": "Frage 10: EZB-Korridor & Giralgeld",
+        "speaker": "Max",
+        "text": "Frage 10: EZB-Korridor & Giralgeld. Wie heißen Ober- und Untergrenze des E Z B Zinskorridors – und was ist der Unterschied zwischen aktiver und passiver Giralgeldschöpfung?",
+        "startSec": 327.9
+      },
+      {
+        "chapter": "Frage 10: EZB-Korridor & Giralgeld",
+        "speaker": "Lea",
+        "text": "Obergrenze ist die Spitzenrefinanzierungsfazilität S R F, Untergrenze die Einlagefazilität E F. Bargeld einzahlen ist passive Giralgeldschöpfung – M eins bleibt gleich. Kredit vergeben ist aktive Giralgeldschöpfung – neues Buchgeld entsteht, M eins steigt!",
+        "startSec": 345.3
+      }
+    ]
+  },
+  {
+    "id": "quiz-iuf",
+    "subjectId": "iuf",
+    "group": "quiz",
+    "filename": "20_QUIZ_IUF_Auto_Hoerquiz.mp3",
+    "url": "/podcasts/20_QUIZ_IUF_Auto_Hoerquiz.mp3",
+    "title": "Auto-Hör-Quiz (IUF): 8 Klausurfragen mit Denkpause",
+    "subtitle": "Frage → Denkpause → Antwort: Bleicher/Bayer, Fiedler, EVA, Dunbar/Harari, VRIO, Porter & Krones",
+    "description": "Interaktives Hör-Quiz für Internationale Unternehmensführung im Auto: 8 gezielte Fragen zu Leffers & Wörz-Hackenberg mit 4,5 Sekunden Denkpause und direkter Auflösung.",
+    "color": "#06b6d4",
+    "durationSec": 242.3,
+    "chapters": [
+      {
+        "title": "0. Start",
+        "startSec": 0.0
+      },
+      {
+        "title": "Frage 1: Bleicher L-E-E",
+        "startSec": 10.3
+      },
+      {
+        "title": "Frage 2: Bayer DSO Falle",
+        "startSec": 35.1
+      },
+      {
+        "title": "Frage 3: Fiedler Oktant 4",
+        "startSec": 62.1
+      },
+      {
+        "title": "Frage 4: EVA vs. Gewinn",
+        "startSec": 88.0
+      },
+      {
+        "title": "Frage 5: Dunbar & Harari",
+        "startSec": 120.2
+      },
+      {
+        "title": "Frage 6: Einlinie & Center",
+        "startSec": 149.2
+      },
+      {
+        "title": "Frage 7: VRIO Xerox-Falle",
+        "startSec": 178.2
+      },
+      {
+        "title": "Frage 8: Porter & Krones",
+        "startSec": 210.3
+      }
+    ],
+    "transcript": [
+      {
+        "chapter": "0. Start",
+        "speaker": "Max",
+        "text": "Weiter geht’s mit dem interaktiven I U F Hör-Quiz fürs Auto! Acht echte Prüfungsfragen mit kurzer Denkpause zum lauten Mitantworten.",
+        "startSec": 0.0
+      },
+      {
+        "chapter": "Frage 1: Bleicher L-E-E",
+        "speaker": "Max",
+        "text": "Frage 1: Bleicher L-E-E. Wie heißen die drei Management-Ebenen nach Bleicher und ihre drei Zielgrößen im Kürzel L E E?",
+        "startSec": 10.3
+      },
+      {
+        "chapter": "Frage 1: Bleicher L-E-E",
+        "speaker": "Lea",
+        "text": "Normativ mit Zielgröße Legitimität, Strategisch mit Zielgröße Effektivität, und Operativ mit Zielgröße Effizienz!",
+        "startSec": 24.3
+      },
+      {
+        "chapter": "Frage 2: Bayer DSO Falle",
+        "speaker": "Max",
+        "text": "Frage 2: Bayer DSO Falle. Wo ordnest du bei Bayers D S O die Neunzig-Tage-Zyklen ein – und ist Health for all, Hunger for none Vision oder Mission?",
+        "startSec": 35.1
+      },
+      {
+        "chapter": "Frage 2: Bayer DSO Falle",
+        "speaker": "Lea",
+        "text": "Neunzig-Tage-Zyklen gehören zu Operativ und Strukturen – nicht strategisch! Und Health for all, Hunger for none ist Bayers Vision.",
+        "startSec": 50.7
+      },
+      {
+        "chapter": "Frage 3: Fiedler Oktant 4",
+        "speaker": "Max",
+        "text": "Frage 3: Fiedler Oktant 4. In welchem Oktanten landet das neue Bayer K I Team mit guter Beziehung, niedriger Aufgabenstruktur und schwacher Positionsmacht – und welcher Stil passt?",
+        "startSec": 62.1
+      },
+      {
+        "chapter": "Frage 3: Fiedler Oktant 4",
+        "speaker": "Lea",
+        "text": "Das ist Oktant vier – und in den Oktanten vier bis sieben gewinnt der beziehungsorientierte Führungsstil!",
+        "startSec": 79.7
+      },
+      {
+        "chapter": "Frage 4: EVA vs. Gewinn",
+        "speaker": "Max",
+        "text": "Frage 4: EVA vs. Gewinn. Wie lautet die E V A Formel – und kann eine Firma trotz positivem Bilanzgewinn einen negativen E V A haben?",
+        "startSec": 88.0
+      },
+      {
+        "chapter": "Frage 4: EVA vs. Gewinn",
+        "speaker": "Lea",
+        "text": "E V A gleich N O P A T minus W A C C mal N O A. Und ja: Sobald die Rendite unter den Kapitalkosten W A C C liegt, ist der E V A negativ – trotz Buchgewinn wird Wert vernichtet!",
+        "startSec": 103.0
+      },
+      {
+        "chapter": "Frage 5: Dunbar & Harari",
+        "speaker": "Max",
+        "text": "Frage 5: Dunbar & Harari. Was passiert laut Dunbar und Harari, wenn ein Unternehmen über hundertfünfzig Mitarbeiter hinauswächst?",
+        "startSec": 120.2
+      },
+      {
+        "chapter": "Frage 5: Dunbar & Harari",
+        "speaker": "Lea",
+        "text": "Bis etwa hundertfünfzig Menschen reicht persönlicher Kontakt. Darüber braucht es nach Harari gemeinsame Fiktionen wie Vision, Werte und Marke – daraus entsteht Unternehmenskultur!",
+        "startSec": 134.9
+      },
+      {
+        "chapter": "Frage 6: Einlinie & Center",
+        "speaker": "Max",
+        "text": "Frage 6: Einlinie & Center. Ist eine divisionale Spartenorganisation Einlinie oder Mehrlinie – und ab welcher Center-Stufe darf man über Investitionen entscheiden?",
+        "startSec": 149.2
+      },
+      {
+        "chapter": "Frage 6: Einlinie & Center",
+        "speaker": "Lea",
+        "text": "Divisionale Organisation ist klassische Einlinie! Und erst ab dem Investment Center darf eine Sparte selbst über große Investitionen entscheiden.",
+        "startSec": 165.9
+      },
+      {
+        "chapter": "Frage 7: VRIO Xerox-Falle",
+        "speaker": "Max",
+        "text": "Frage 7: VRIO Xerox-Falle. Was passiert im V R I O Modell nach Barney, wenn eine Ressource wertvoll, selten und schwer imitierbar ist, aber das O für Organized fehlt?",
+        "startSec": 178.2
+      },
+      {
+        "chapter": "Frage 7: VRIO Xerox-Falle",
+        "speaker": "Lea",
+        "text": "Es entsteht nur ein ungenutzter Wettbewerbsvorteil! Paradebeispiel Xerox: Sie erfanden Maus und grafische Oberfläche, aber Apple und Microsoft machten das Geschäft.",
+        "startSec": 195.7
+      },
+      {
+        "chapter": "Frage 8: Porter & Krones",
+        "speaker": "Max",
+        "text": "Frage 8: Porter & Krones. Welches Unternehmen ist das Warnbeispiel für Stuck in the Middle – und welche zwei Hauptoptionen hat Krones gegen chinesische Konkurrenz?",
+        "startSec": 210.3
+      },
+      {
+        "chapter": "Frage 8: Porter & Krones",
+        "speaker": "Lea",
+        "text": "Galeria mit drei Insolvenzen steht für Stuck in the Middle. Und Krones kann erstens Premium über Total Cost of Ownership stärken oder zweitens eine Value-Zweitmarke wie Jungheinrich AntOn oder Engel Wintec aufbauen!",
+        "startSec": 226.5
+      }
+    ]
+  },
+  {
+    "id": "quiz-prm",
+    "subjectId": "prm",
+    "group": "quiz",
+    "filename": "21_QUIZ_PRM_Auto_Hoerquiz.mp3",
+    "url": "/podcasts/21_QUIZ_PRM_Auto_Hoerquiz.mp3",
+    "title": "Auto-Hör-Quiz (PRM): 8 Klausurfragen mit Denkpause",
+    "subtitle": "Frage → Denkpause → Antwort: Stacey, Scrum, 3 Cs (Mock #2), EVM, NPV, ADKAR & Design Thinking",
+    "description": "Interaktives Hör-Quiz für Project Management im Auto: 8 typische Klausur- & Mock-Exam-Fragen mit 4,5 Sekunden Denkpause.",
+    "color": "#f59e0b",
+    "durationSec": 221.7,
+    "chapters": [
+      {
+        "title": "0. Start",
+        "startSec": 0.0
+      },
+      {
+        "title": "Frage 1: Stacey-Matrix",
+        "startSec": 10.3
+      },
+      {
+        "title": "Frage 2: Scrum Rollen & Artefakte",
+        "startSec": 36.0
+      },
+      {
+        "title": "Frage 3: Mock Exam #2 — 3 Cs",
+        "startSec": 63.4
+      },
+      {
+        "title": "Frage 4: EVM Eselsbrücke",
+        "startSec": 87.4
+      },
+      {
+        "title": "Frage 5: NPV t0-Falle",
+        "startSec": 115.9
+      },
+      {
+        "title": "Frage 6: ADKAR Barrier Point",
+        "startSec": 143.7
+      },
+      {
+        "title": "Frage 7: OKR Regel",
+        "startSec": 172.3
+      },
+      {
+        "title": "Frage 8: Design Thinking Abduktion",
+        "startSec": 201.7
+      }
+    ],
+    "transcript": [
+      {
+        "chapter": "0. Start",
+        "speaker": "Max",
+        "text": "Jetzt das interaktive Project Management Hör-Quiz fürs Auto! Acht typische Klausur- und Mock-Exam-Fragen mit kurzer Denkpause.",
+        "startSec": 0.0
+      },
+      {
+        "chapter": "Frage 1: Stacey-Matrix",
+        "speaker": "Max",
+        "text": "Frage 1: Stacey-Matrix. Welche Methode wählst du in der Stacey-Matrix im Bereich Simple – und welche im Bereich Complex?",
+        "startSec": 10.3
+      },
+      {
+        "chapter": "Frage 1: Stacey-Matrix",
+        "speaker": "Lea",
+        "text": "Bei Simple – klare Anforderungen und klare Technik – wählst du klassisch Wasserfall. Bei Complex – beides unsicher – wählst du Agil und Scrum!",
+        "startSec": 24.3
+      },
+      {
+        "chapter": "Frage 2: Scrum Rollen & Artefakte",
+        "speaker": "Max",
+        "text": "Frage 2: Scrum Rollen & Artefakte. Wer allein darf einen laufenden Sprint abbrechen – und ist das Burndown Chart ein offizielles Scrum-Artefakt?",
+        "startSec": 36.0
+      },
+      {
+        "chapter": "Frage 2: Scrum Rollen & Artefakte",
+        "speaker": "Lea",
+        "text": "Nur der Product Owner darf einen Sprint abbrechen! Und nein: Das Burndown Chart ist ein Praxis-Tool, aber kein offizielles Scrum-Artefakt.",
+        "startSec": 51.2
+      },
+      {
+        "chapter": "Frage 3: Mock Exam #2 — 3 Cs",
+        "speaker": "Max",
+        "text": "Frage 3: Mock Exam #2 — 3 Cs. Was steht auf der rechten Seite einer User Story Card – bei Confirmation?",
+        "startSec": 63.4
+      },
+      {
+        "chapter": "Frage 3: Mock Exam #2 — 3 Cs",
+        "speaker": "Lea",
+        "text": "Auf der rechten Seite stehen die testbaren Acceptance Criteria, zum Beispiel im Format Given-When-Then – niemals der So-that-Satz!",
+        "startSec": 77.1
+      },
+      {
+        "chapter": "Frage 4: EVM Eselsbrücke",
+        "speaker": "Max",
+        "text": "Frage 4: EVM Eselsbrücke. Welche Größe steht in allen E V M Formeln immer vorn – und was bedeutet ein C P I von null Komma acht?",
+        "startSec": 87.4
+      },
+      {
+        "chapter": "Frage 4: EVM Eselsbrücke",
+        "speaker": "Lea",
+        "text": "Earned Value E V steht immer vorn! C P I gleich E V geteilt durch A C gleich null Komma acht bedeutet kleiner eins – also über Budget, wir sind zu teuer!",
+        "startSec": 102.5
+      },
+      {
+        "chapter": "Frage 5: NPV t0-Falle",
+        "speaker": "Max",
+        "text": "Frage 5: NPV t0-Falle. Mit welchem Exponenten wird die Anfangsinvestition minus I null im Kapitalwert N P V abgezinst?",
+        "startSec": 115.9
+      },
+      {
+        "chapter": "Frage 5: NPV t0-Falle",
+        "speaker": "Lea",
+        "text": "Mit gar keinem – sie fließt heute in t gleich null ab und wird nicht abgezinst! Erst der erste Rückfluss in Jahr eins wird durch eins plus i hoch eins geteilt.",
+        "startSec": 131.2
+      },
+      {
+        "chapter": "Frage 6: ADKAR Barrier Point",
+        "speaker": "Max",
+        "text": "Frage 6: ADKAR Barrier Point. Ein Team hat die A D K A R Werte A vier, D zwei, K zwei, A drei, R eins. Wo genau liegt der Barrier Point?",
+        "startSec": 143.7
+      },
+      {
+        "chapter": "Frage 6: ADKAR Barrier Point",
+        "speaker": "Lea",
+        "text": "Der Barrier Point ist immer der allererste Wert kleiner oder gleich drei von links nach rechts – also Desire mit zwei, nicht Reinforcement mit eins!",
+        "startSec": 161.0
+      },
+      {
+        "chapter": "Frage 7: OKR Regel",
+        "speaker": "Max",
+        "text": "Frage 7: OKR Regel. Wo gehört eine messbare Zahl hin – ins Objective oder in die Key Results – und ab wie viel Prozent gilt ein Stretch Goal als Erfolg?",
+        "startSec": 172.3
+      },
+      {
+        "chapter": "Frage 7: OKR Regel",
+        "speaker": "Lea",
+        "text": "Das Objective ist qualitativ ohne Zahl, die Key Results haben messbare Zahlen! Und siebzig Prozent Zielerreichung gelten bei Stretch Goals schon als voller Erfolg.",
+        "startSec": 188.3
+      },
+      {
+        "chapter": "Frage 8: Design Thinking Abduktion",
+        "speaker": "Max",
+        "text": "Frage 8: Design Thinking Abduktion. Welche der drei Denklogiken – Deduktion, Induktion oder Abduktion – erschafft laut Roger Martin wirklich neue Ideen?",
+        "startSec": 201.7
+      },
+      {
+        "chapter": "Frage 8: Design Thinking Abduktion",
+        "speaker": "Lea",
+        "text": "Ausschließlich Abduktion – die Logic of what might be!",
+        "startSec": 217.5
+      }
+    ]
+  },
+  {
+    "id": "quiz-cc",
+    "subjectId": "cc",
+    "group": "quiz",
+    "filename": "22_QUIZ_CC_Auto_Hoerquiz_EN.mp3",
+    "url": "/podcasts/22_QUIZ_CC_Auto_Hoerquiz_EN.mp3",
+    "title": "Car Audio Quiz (CC · EN): 8 Exam Questions with Pause",
+    "subtitle": "Question → 4.5s Pause → Answer: Cornelissen, Salience, Carroll, Culpability & Culture",
+    "description": "Interactive English audio quiz for Corporate Communications while driving: 8 high-yield exam questions with a 4.5-second thinking pause and instant spoken answers.",
+    "color": "#8b5cf6",
+    "durationSec": 216.5,
+    "chapters": [
+      {
+        "title": "0. Start",
+        "startSec": 0.0
+      },
+      {
+        "title": "Question 1: Identity vs. Reputation",
+        "startSec": 12.6
+      },
+      {
+        "title": "Question 2: Salience Dynamism",
+        "startSec": 43.6
+      },
+      {
+        "title": "Question 3: Carroll's CSR Pyramid",
+        "startSec": 72.2
+      },
+      {
+        "title": "Question 4: Greenhushing",
+        "startSec": 95.5
+      },
+      {
+        "title": "Question 5: Culpable Crisis",
+        "startSec": 120.2
+      },
+      {
+        "title": "Question 6: Non-Culpable Slide 44",
+        "startSec": 145.1
+      },
+      {
+        "title": "Question 7: Mis- vs. Disinformation",
+        "startSec": 173.4
+      },
+      {
+        "title": "Question 8: M-E-F-A-K & Culture",
+        "startSec": 194.5
+      }
+    ],
+    "transcript": [
+      {
+        "chapter": "0. Start",
+        "speaker": "Max",
+        "text": "Welcome to your interactive Corporate Communications Car Audio Quiz in English! Eight core exam questions with a short thinking pause after each one. Ready? Let's go!",
+        "startSec": 0.0
+      },
+      {
+        "chapter": "Question 1: Identity vs. Reputation",
+        "speaker": "Max",
+        "text": "Question 1: Identity vs. Reputation. According to Cornelissen, what is the difference between Corporate Identity and Corporate Reputation – and can reputation be fully controlled?",
+        "startSec": 12.6
+      },
+      {
+        "chapter": "Question 1: Identity vs. Reputation",
+        "speaker": "Lea",
+        "text": "Corporate Identity is internal self-presentation controlled by the company. Corporate Reputation is the long-term collective judgement across stakeholders – it can be influenced, but never one hundred percent controlled!",
+        "startSec": 29.3
+      },
+      {
+        "chapter": "Question 2: Salience Dynamism",
+        "speaker": "Max",
+        "text": "Question 2: Salience Dynamism. Local residents have Legitimacy and Urgency, but no Power. Which salience group are they in – and what happens once journalists report their protest?",
+        "startSec": 43.6
+      },
+      {
+        "chapter": "Question 2: Salience Dynamism",
+        "speaker": "Lea",
+        "text": "They start as Dependent stakeholders. Once media attention gives them Power, they hold all three attributes and jump straight into the Definitive group!",
+        "startSec": 61.2
+      },
+      {
+        "chapter": "Question 3: Carroll's CSR Pyramid",
+        "speaker": "Max",
+        "text": "Question 3: Carroll's CSR Pyramid. Name the four levels of Carroll's C S R Pyramid from bottom to top.",
+        "startSec": 72.2
+      },
+      {
+        "chapter": "Question 3: Carroll's CSR Pyramid",
+        "speaker": "Lea",
+        "text": "Bottom to top: Economic – required; Legal – required; Ethical – expected; and Philanthropic – desired.",
+        "startSec": 85.3
+      },
+      {
+        "chapter": "Question 4: Greenhushing",
+        "speaker": "Max",
+        "text": "Question 4: Greenhushing. What is Greenhushing according to Hawkins and Cooper in H B R twenty-twenty-five?",
+        "startSec": 95.5
+      },
+      {
+        "chapter": "Question 4: Greenhushing",
+        "speaker": "Lea",
+        "text": "Companies keep or expand their E S G activities – eighty-five percent do – but stay quiet about them publicly to avoid backlash, which undermines transparency and trust.",
+        "startSec": 107.5
+      },
+      {
+        "chapter": "Question 5: Culpable Crisis",
+        "speaker": "Max",
+        "text": "Question 5: Culpable Crisis. If a company IS culpable for a crisis, which response strategy must it use?",
+        "startSec": 120.2
+      },
+      {
+        "chapter": "Question 5: Culpable Crisis",
+        "speaker": "Lea",
+        "text": "A Bridging strategy: accept responsibility, apologize sincerely, compensate victims, and show visible corrective action – never deny or buffer!",
+        "startSec": 133.3
+      },
+      {
+        "chapter": "Question 6: Non-Culpable Slide 44",
+        "speaker": "Max",
+        "text": "Question 6: Non-Culpable Slide 44. Name at least three of the four Slide forty-four response options when a company is NOT culpable.",
+        "startSec": 145.1
+      },
+      {
+        "chapter": "Question 6: Non-Culpable Slide 44",
+        "speaker": "Lea",
+        "text": "Fact-based denial or refutation, excuse showing lack of control, scapegoating only if provable, and expressing sympathy or voluntary help without admitting legal guilt.",
+        "startSec": 160.2
+      },
+      {
+        "chapter": "Question 7: Mis- vs. Disinformation",
+        "speaker": "Max",
+        "text": "Question 7: Mis- vs. Disinformation. What is the exact dividing line between Misinformation and Disinformation?",
+        "startSec": 173.4
+      },
+      {
+        "chapter": "Question 7: Mis- vs. Disinformation",
+        "speaker": "Lea",
+        "text": "Intent! Misinformation is unintentional falsehood, whereas Disinformation is deliberate deception.",
+        "startSec": 186.0
+      },
+      {
+        "chapter": "Question 8: M-E-F-A-K & Culture",
+        "speaker": "Max",
+        "text": "Question 8: M-E-F-A-K & Culture. What do the five letters M E F A K stand for in employee communication?",
+        "startSec": 194.5
+      },
+      {
+        "chapter": "Question 8: M-E-F-A-K & Culture",
+        "speaker": "Lea",
+        "text": "Motivation, Emotions, Feedback, Awareness, and Knowledge – and remember, there is no single universal channel!",
+        "startSec": 209.1
+      }
+    ]
+  },
+  {
+    "id": "quiz-ups",
+    "subjectId": "ups",
+    "group": "quiz",
+    "filename": "23_QUIZ_UPS_Auto_Hoerquiz.mp3",
+    "url": "/podcasts/23_QUIZ_UPS_Auto_Hoerquiz.mp3",
+    "title": "Auto-Hör-Quiz (UPS): 8 Klausurfragen mit Denkpause",
+    "subtitle": "Frage → Denkpause → Antwort: Bilanz, Aktivtausch, GKV/UKV, Mengen-Regel, BEP & Cash-Flow",
+    "description": "Interaktives Hör-Quiz für Unternehmensplanspiel (COPYFIX AG) im Auto: 8 typische Prüfungsfragen für Januar mit 4,5 Sekunden Denkpause.",
+    "color": "#0ea5e9",
+    "durationSec": 241.8,
+    "chapters": [
+      {
+        "title": "0. Start",
+        "startSec": 0.0
+      },
+      {
+        "title": "Frage 1: Periodenüberschuss & Steuer",
+        "startSec": 10.3
+      },
+      {
+        "title": "Frage 2: Barkauf Maschine",
+        "startSec": 40.0
+      },
+      {
+        "title": "Frage 3: Abschreibung (AfA)",
+        "startSec": 67.6
+      },
+      {
+        "title": "Frage 4: GKV vs. UKV",
+        "startSec": 94.6
+      },
+      {
+        "title": "Frage 5: Mengen-Regel (Nenner)",
+        "startSec": 127.8
+      },
+      {
+        "title": "Frage 6: Break-Even-Point",
+        "startSec": 156.2
+      },
+      {
+        "title": "Frage 7: Free Cash-Flow & Mindestkasse",
+        "startSec": 182.7
+      },
+      {
+        "title": "Frage 8: Aufgabe P1 Video",
+        "startSec": 212.5
+      }
+    ],
+    "transcript": [
+      {
+        "chapter": "0. Start",
+        "speaker": "Max",
+        "text": "Und jetzt dein interaktives Unternehmensplanspiel-Hör-Quiz für die erste Prüfung im Januar! Acht schnelle Fragen mit kurzer Denkpause.",
+        "startSec": 0.0
+      },
+      {
+        "chapter": "Frage 1: Periodenüberschuss & Steuer",
+        "speaker": "Max",
+        "text": "Frage 1: Periodenüberschuss & Steuer. Auf welcher Bilanzseite steht der Periodenüberschuss P Ü – und wie viel Prozent vom positiven E B T bleiben nach TOPSIM-Steuern übrig?",
+        "startSec": 10.3
+      },
+      {
+        "chapter": "Frage 1: Periodenüberschuss & Steuer",
+        "speaker": "Lea",
+        "text": "Der Periodenüberschuss steht immer auf der Passivseite im Eigenkapital! Und nach vierzig Prozent Steuern bleiben exakt sechzig Prozent als P Ü übrig.",
+        "startSec": 27.3
+      },
+      {
+        "chapter": "Frage 2: Barkauf Maschine",
+        "speaker": "Max",
+        "text": "Frage 2: Barkauf Maschine. Du kaufst eine Maschine bar. Welcher Bilanzvorgang ist das – und ist es Auszahlung, Aufwand oder beides?",
+        "startSec": 40.0
+      },
+      {
+        "chapter": "Frage 2: Barkauf Maschine",
+        "speaker": "Lea",
+        "text": "Das ist ein Aktivtausch: Kasse sinkt, Anlagevermögen steigt, Bilanzsumme bleibt gleich. Also Auszahlung ja, Aufwand nein!",
+        "startSec": 55.8
+      },
+      {
+        "chapter": "Frage 3: Abschreibung (AfA)",
+        "speaker": "Max",
+        "text": "Frage 3: Abschreibung (AfA). Ist eine Abschreibung Auszahlung, Aufwand oder beides – und mit welchem Vorzeichen steht sie im indirekten Cash-Flow?",
+        "startSec": 67.6
+      },
+      {
+        "chapter": "Frage 3: Abschreibung (AfA)",
+        "speaker": "Lea",
+        "text": "Abschreibung ist Aufwand ja, Auszahlung nein! Und weil kein Bargeld abfließt, wird sie im indirekten Cash-Flow mit PLUS addiert.",
+        "startSec": 83.1
+      },
+      {
+        "chapter": "Frage 4: GKV vs. UKV",
+        "speaker": "Max",
+        "text": "Frage 4: GKV vs. UKV. Liefern Gesamtkostenverfahren, Umsatzkostenverfahren und Deckungsbeitrag fünf dasselbe Betriebsergebnis – und wo wird die Bestandsveränderung im U K V eingetragen?",
+        "startSec": 94.6
+      },
+      {
+        "chapter": "Frage 4: GKV vs. UKV",
+        "speaker": "Lea",
+        "text": "Alle drei liefern auf den Cent genau dasselbe Betriebsergebnis! Und im U K V wird die Bestandsveränderung niemals nochmal extra abgezogen, weil sie schon in den Umsatzkosten steckt.",
+        "startSec": 113.2
+      },
+      {
+        "chapter": "Frage 5: Mengen-Regel (Nenner)",
+        "speaker": "Max",
+        "text": "Frage 5: Mengen-Regel (Nenner). Durch welche Stückzahl teilst du Herstellkosten pro Stück – und durch welche teilst du Selbstkosten und Deckungsbeitrag pro Stück?",
+        "startSec": 127.8
+      },
+      {
+        "chapter": "Frage 5: Mengen-Regel (Nenner)",
+        "speaker": "Lea",
+        "text": "Herstellkosten immer durch die PRODUZIERTE Stückzahl! Herstellkosten des Umsatzes, Selbstkosten und Deckungsbeitrag immer durch die ABGESETZTE Stückzahl!",
+        "startSec": 143.5
+      },
+      {
+        "chapter": "Frage 6: Break-Even-Point",
+        "speaker": "Max",
+        "text": "Frage 6: Break-Even-Point. Wie berechnest du die Break-Even-Menge x B E P aus Fixkosten K f, Preis p und variablen Stückkosten k v?",
+        "startSec": 156.2
+      },
+      {
+        "chapter": "Frage 6: Break-Even-Point",
+        "speaker": "Lea",
+        "text": "Zuerst Stückdeckungsbeitrag d b gleich Preis p minus variable Stückkosten k v. Dann Fixkosten K f geteilt durch d b!",
+        "startSec": 171.5
+      },
+      {
+        "chapter": "Frage 7: Free Cash-Flow & Mindestkasse",
+        "speaker": "Max",
+        "text": "Frage 7: Free Cash-Flow & Mindestkasse. Welche Cash-Flow-Blöcke ergeben den Free Cash-Flow – und ab welcher Kasse greift der automatische Überziehungskredit?",
+        "startSec": 182.7
+      },
+      {
+        "chapter": "Frage 7: Free Cash-Flow & Mindestkasse",
+        "speaker": "Lea",
+        "text": "Block A operativ plus Block B Investitionen ergeben den Free Cash-Flow – vor Dividenden und Krediten! Und unter null Komma zehn Millionen Euro Kasse greift der Überziehungskredit.",
+        "startSec": 198.4
+      },
+      {
+        "chapter": "Frage 8: Aufgabe P1 Video",
+        "speaker": "Max",
+        "text": "Frage 8: Aufgabe P1 Video. Wie lang darf das Image- und Werbevideo in Aufgabe P eins sein, wie viele U S P s maximal und wann gibt es den Bekanntheits-Bonus?",
+        "startSec": 212.5
+      },
+      {
+        "chapter": "Frage 8: Aufgabe P1 Video",
+        "speaker": "Lea",
+        "text": "Sechzig Sekunden plus minus zehn Prozent, maximal zwei U S P s für B zwei B Kunden, und über zehn Prozent der Plenum-Votings bringen den Bonus in Markt eins!",
+        "startSec": 229.4
+      }
+    ]
+  },
+  {
     "id": "iuf-kap5-special",
     "subjectId": "iuf",
     "filename": "08_SPECIAL_IUF_Kap5_Strategie_Krones_Podcast.mp3",

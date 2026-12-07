@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Home, Headphones, Zap, GraduationCap, Menu, X, Pencil, Layers, Flame,
   Volume2, VolumeX, Check, Shield, FileCheck2, Waves, Eye, ArrowLeft,
-  Maximize2, Minimize2, Radio, BookOpen, User, Brain, Sparkles, SlidersHorizontal, ChevronDown, Link2
+  Maximize2, Minimize2, Radio, BookOpen, User, Brain, Sparkles, SlidersHorizontal, ChevronDown, Link2, Car
 } from 'lucide-react';
 import { StudyFlowWordmark, StudyFlowGlobalBackdrop } from './components/StudyFlowLogo';
 import { SUBJECTS, SUBJECT_MAP } from './data';
@@ -16,6 +16,7 @@ import GraphMasterSheet from './components/GraphMasterSheet';
 import SwipeCards from './components/SwipeCards';
 import ExamBlitz from './components/ExamBlitz';
 import ChainFormulaTrainer from './components/ChainFormulaTrainer';
+import CarMode from './components/CarMode';
 import ExamSimulator from './components/ExamSimulator';
 import PomodoroWidget from './components/PomodoroWidget';
 import AdminPanel from './components/AdminPanel';
@@ -369,6 +370,7 @@ export default function App() {
   const openSwipe = () => navigateTo({ type: 'swipe' });
   const openBlitz = () => navigateTo({ type: 'blitz' });
   const openChainTrainer = () => navigateTo({ type: 'chain-trainer' });
+  const openCarMode = () => navigateTo({ type: 'car-mode' });
   const openExams = () => navigateTo({ type: 'exams' });
   const openGlossary = () => navigateTo({ type: 'glossary' });
   const openMethods = () => navigateTo({ type: 'methods' });
@@ -497,7 +499,8 @@ export default function App() {
             {
               group: 'Audio & Suche',
               items: [
-                { id: 'podcasts', label: 'Podcasts (Fahrt)', icon: Headphones, badge: '8', onClick: () => openPodcast('iuf-kap5-special') },
+                { id: 'car-mode', label: 'Auto-Modus (CarPlay)', icon: Car, badge: 'Neu', onClick: openCarMode },
+                { id: 'podcasts', label: 'Podcasts & Audio', icon: Headphones, badge: '23', onClick: () => openPodcast('drive-wp-1') },
                 { id: 'trainer', label: 'Fehler & PRM-Suche', icon: Zap, badge: state.wrongIds.length > 0 ? String(state.wrongIds.length) : null, onClick: openTrainer },
               ],
             },
@@ -1058,6 +1061,8 @@ export default function App() {
 
           {view.type === 'chain-trainer' && <ChainFormulaTrainer onAwardXp={handleAwardXp} />}
 
+          {view.type === 'car-mode' && <CarMode onListenXp={() => handleAwardXp(25)} />}
+
           {view.type === 'graph-master' && <GraphMasterSheet onOpenGraphTrainer={openGraphTrainer} />}
 
           {view.type === 'swipe' && <SwipeCards onAwardXp={handleAwardXp} />}
@@ -1110,7 +1115,7 @@ export default function App() {
             { id: 'graph-master', label: 'Graphen', icon: Sparkles, onClick: openGraphMaster },
             { id: 'exams', label: 'Klausur', icon: FileCheck2, onClick: openExams },
             { id: 'swipe', label: 'Swipe', icon: Layers, onClick: openSwipe },
-            { id: 'podcasts', label: 'Audio', icon: Headphones, onClick: () => openPodcast('ups-cashflow-special') },
+            { id: 'car-mode', label: 'Auto', icon: Car, onClick: openCarMode },
           ].map((t) => {
             const Icon = t.icon;
             const active = view.type === t.id;
