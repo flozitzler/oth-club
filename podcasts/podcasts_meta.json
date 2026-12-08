@@ -1352,6 +1352,596 @@
     ]
   },
   {
+    "id": "drive-wp-5",
+    "subjectId": "wp",
+    "group": "drive",
+    "filename": "24_DRIVE_WP_5_Konjunktur_Laffer_Lorenz_Fiskal.mp3",
+    "url": "/podcasts/24_DRIVE_WP_5_Konjunktur_Laffer_Lorenz_Fiskal.mp3",
+    "title": "Fahrt-Modul 11 (WP): Konjunktur, Laffer, Lorenz & Finanzpolitik",
+    "subtitle": "4 Konjunkturphasen, Früh-/Spätindikatoren, Laffer-Prohibitivbereich, Gini & Schuldenbremse 2025",
+    "description": "Vertiefung für WP im Auto: Konjunkturzyklus & Output Gap, Früh-/Präsenz-/Spätindikatoren, Laffer-Kurve, Lorenz-Kurve & Gini-Koeffizient, Staats-/Steuer-/Abgaben-/Schuldenquote und die Schuldenbremse-Reform 2025.",
+    "color": "#10b981",
+    "durationSec": 266.3,
+    "chapters": [
+      {
+        "title": "1. Konjunkturzyklus, Output Gap & Indikatoren",
+        "startSec": 0.0
+      },
+      {
+        "title": "2. Laffer-Kurve & Leistungsanreize",
+        "startSec": 87.1
+      },
+      {
+        "title": "3. Lorenz-Kurve & Gini-Koeffizient",
+        "startSec": 139.5
+      },
+      {
+        "title": "4. Fiskal-Quoten & Schuldenbremse 2025",
+        "startSec": 179.6
+      }
+    ],
+    "transcript": [
+      {
+        "chapter": "1. Konjunkturzyklus, Output Gap & Indikatoren",
+        "speaker": "Max",
+        "text": "Willkommen zu Fahrt-Modul elf für Wirtschaftspolitik! Hier holen wir uns noch die vier letzten super wichtigen Klausur-Themen ab, die in fast jeder WP-Prüfung Punkte bringen: Konjunkturzyklen, Laffer-Kurve, Lorenz-Kurve und Finanzpolitik.",
+        "startSec": 0.0
+      },
+      {
+        "chapter": "1. Konjunkturzyklus, Output Gap & Indikatoren",
+        "speaker": "Lea",
+        "text": "Starten wir mit dem Konjunkturzyklus. Wirtschaft wächst nicht schnurgerade, sondern schwingt in Wellen um den langfristigen Trend – das Produktionspotenzial Y Stern. Die vier Phasen heißen Aufschwung, Boom, Abschwung oder Rezession, und Talsohle oder Depression.",
+        "startSec": 15.9
+      },
+      {
+        "chapter": "1. Konjunkturzyklus, Output Gap & Indikatoren",
+        "speaker": "Max",
+        "text": "Der Abstand zwischen aktuellem B I P Y und Potenzial Y Stern heißt Produktionslücke oder Output Gap. Im Boom ist sie positiv – Fabriken laufen über hundert Prozent, es droht Inflation! In der Rezession ist sie negativ – Maschinen stehen still, Arbeitslosigkeit steigt.",
+        "startSec": 37.0
+      },
+      {
+        "chapter": "1. Konjunkturzyklus, Output Gap & Indikatoren",
+        "speaker": "Lea",
+        "text": "Und merke dir die drei Arten von Konjunktur-Indikatoren mit je einem Beispiel: Frühindikatoren laufen dem B I P drei bis sechs Monate voraus – wie der ifo-Geschäftsklimaindex oder Auftragseingänge. Präsenzindikatoren zeigen die aktuelle Lage – wie das B I P selbst oder die Kapazitätsauslastung. Und Spätindikatoren reagieren verzögert – allen voran die Arbeitslosenquote wegen Kündigungsfristen!",
+        "startSec": 56.2
+      },
+      {
+        "chapter": "2. Laffer-Kurve & Leistungsanreize",
+        "speaker": "Max",
+        "text": "Weiter zur Laffer-Kurve! Sie zeigt auf der x-Achse den Steuersatz t von null bis hundert Prozent und auf der y-Achse die gesamten Staatseinnahmen T. Die Kurve sieht aus wie ein umgedrehtes U.",
+        "startSec": 87.1
+      },
+      {
+        "chapter": "2. Laffer-Kurve & Leistungsanreize",
+        "speaker": "Lea",
+        "text": "Warum? Bei null Prozent Steuern nimmt der Staat natürlich null Euro ein. Bei hundert Prozent Steuern arbeitet niemand mehr legal – also nimmt der Staat wieder null Euro ein! Dazwischen liegt irgendwo der aufkommensmaximale Steuersatz t Stern.",
+        "startSec": 101.1
+      },
+      {
+        "chapter": "2. Laffer-Kurve & Leistungsanreize",
+        "speaker": "Max",
+        "text": "Und jetzt die klassische Klausur-Falle: Rechts von t Stern liegt der sogenannte Prohibitivbereich. Dort ist die Steuer so erdrückend hoch, dass eine weitere Steuererhöhung die Einnahmen SENKT – und umgekehrt eine Steuersenkung dem Staat sogar MEHR Geld bringt, weil wieder mehr gearbeitet wird!",
+        "startSec": 120.6
+      },
+      {
+        "chapter": "3. Lorenz-Kurve & Gini-Koeffizient",
+        "speaker": "Lea",
+        "text": "Direkt daneben steht die Lorenz-Kurve für Einkommens- und Vermögensverteilung. Stell dir ein Quadrat vor mit einer gestrichelten fünfundvierzig-Grad-Diagonale. Auf dieser Diagonale verdienen alle Menschen exakt gleich viel – perfekte Gleichverteilung, Gini gleich null!",
+        "startSec": 139.5
+      },
+      {
+        "chapter": "3. Lorenz-Kurve & Gini-Koeffizient",
+        "speaker": "Max",
+        "text": "Je ungleicher ein Land ist, desto tiefer hängt die Lorenz-Kurve wie ein Bauch nach rechts unten durch. Die Fläche zwischen Diagonale und Kurve heißt Fläche A, die Fläche darunter heißt Fläche B. Der Gini-Koeffizient ist einfach A geteilt durch A plus B – also immer zwischen null und eins!",
+        "startSec": 159.4
+      },
+      {
+        "chapter": "4. Fiskal-Quoten & Schuldenbremse 2025",
+        "speaker": "Lea",
+        "text": "Zum Schluss noch sauber die vier Finanz-Quoten trennen, alle geteilt durch das nominale B I P: Die Staatsquote sind alle Staatsausgaben durch B I P, in Deutschland rund neunundvierzig Prozent. Die Steuerquote sind nur Steuern durch B I P, rund vierundzwanzig Prozent. Die Abgabenquote zählt Steuern plus Sozialbeiträge, rund vierzig Prozent.",
+        "startSec": 179.6
+      },
+      {
+        "chapter": "4. Fiskal-Quoten & Schuldenbremse 2025",
+        "speaker": "Max",
+        "text": "Und verwechsle niemals Defizitquote und Schuldenquote! Die Defizitquote ist die JÄHRLICHE Neuverschuldung – eine Stromgröße, Maastricht-Grenze drei Prozent. Die Schuldenquote ist der GESAMTE angehäufte Schuldenberg – eine Bestandsgröße, Maastricht-Grenze sechzig Prozent!",
+        "startSec": 206.7
+      },
+      {
+        "chapter": "4. Fiskal-Quoten & Schuldenbremse 2025",
+        "speaker": "Lea",
+        "text": "Und bei der deutschen Schuldenbremse im Grundgesetz denk an die Reform vom März zweitausendfünfundzwanzig: Regulär gilt für den Bund null Komma fünfunddreißig Prozent strukturelles Defizit – konjunkturelle Defizite in der Rezession sind erlaubt! Seit der Reform sind Verteidigungsausgaben über ein Prozent B I P ausgenommen, und es gibt das fünfhundert Milliarden Euro Sondervermögen für Infrastruktur über zwölf Jahre.",
+        "startSec": 225.1
+      },
+      {
+        "chapter": "4. Fiskal-Quoten & Schuldenbremse 2025",
+        "speaker": "Max",
+        "text": "Perfekt! Damit ist Wirtschaftspolitik bis in die letzte Ecke abgedeckt. Im nächsten Modul vertiefen wir die strategischen Werkzeuge aus Internationale Unternehmensführung!",
+        "startSec": 254.1
+      }
+    ]
+  },
+  {
+    "id": "drive-iuf-3",
+    "subjectId": "iuf",
+    "group": "drive",
+    "filename": "25_DRIVE_IUF_3_Ansoff_BCG_McKinsey_Wertkette.mp3",
+    "url": "/podcasts/25_DRIVE_IUF_3_Ansoff_BCG_McKinsey_Wertkette.mp3",
+    "title": "Fahrt-Modul 12 (IUF): Ansoff, Erfahrungskurve, BCG, McKinsey & Wertkette",
+    "subtitle": "Kap. 5.3 Vertiefung: Netflix/LEGO, 80-%-Kurve, Apple BCG, Bayer McKinsey, Ryanair/ZARA/Shein",
+    "description": "Gleichmäßige Vertiefung für IUF Kapitel 5.3: Die 4 Ansoff-Felder, 80-%-Erfahrungskurve, BCG-Matrix & 6 Grenzen, McKinsey 9-Felder-Portfolio am Bayer-Beispiel, Porters Wertkette & Fit sowie Blue Ocean ERRC.",
+    "color": "#06b6d4",
+    "durationSec": 273.2,
+    "chapters": [
+      {
+        "title": "1. Ansoff-Matrix & 80-%-Erfahrungskurve",
+        "startSec": 0.0
+      },
+      {
+        "title": "2. BCG-Matrix (Apple) vs. McKinsey 9-Felder (Bayer)",
+        "startSec": 94.4
+      },
+      {
+        "title": "3. Porters Wertkette, Fit & Blue Ocean ERRC",
+        "startSec": 188.0
+      }
+    ],
+    "transcript": [
+      {
+        "chapter": "1. Ansoff-Matrix & 80-%-Erfahrungskurve",
+        "speaker": "Max",
+        "text": "Willkommen zu Fahrt-Modul zwölf für Internationale Unternehmensführung! Jetzt vertiefen wir die fünf wichtigsten Strategie-Werkzeuge aus Professor Leffers Kapitel fünf Punkt drei, inklusive aller Original-Fallbeispiele aus der Vorlesung.",
+        "startSec": 0.0
+      },
+      {
+        "chapter": "1. Ansoff-Matrix & 80-%-Erfahrungskurve",
+        "speaker": "Lea",
+        "text": "Werkzeug eins ist die Ansoff-Matrix für Wachstum – sie kombiniert bestehende oder neue Produkte mit bestehenden oder neuen Märkten. Das Risiko steigt von Feld eins bis Feld vier stark an!",
+        "startSec": 15.4
+      },
+      {
+        "chapter": "1. Ansoff-Matrix & 80-%-Erfahrungskurve",
+        "speaker": "Max",
+        "text": "Merk dir das Original-Beispiel Netflix durch alle vier Felder: Ende des Passwort-Teilens ist Marktdurchdringung – altes Produkt, alter Markt. Das günstige Werbe-Abo und der Start in hundertneunzig Ländern ist Marktentwicklung. Eigene Netflix Originals und Live-Sport sind Produktentwicklung. Und der Einstieg in Handyspiele ist Diversifikation – neues Produkt, neuer Markt! Und das Warnbeispiel für übertriebene Diversifikation ist L E G O zweitausendvier mit Freizeitparks und Kleidung.",
+        "startSec": 29.8
+      },
+      {
+        "chapter": "1. Ansoff-Matrix & 80-%-Erfahrungskurve",
+        "speaker": "Lea",
+        "text": "Werkzeug zwei ist die achtzig-Prozent-Erfahrungskurve der Boston Consulting Group: Bei jeder Verdopplung der insgesamt produzierten Stückzahl – also von tausend auf zweitausend auf viertausend – können die realen Stückkosten um rund zwanzig Prozent sinken, von hundert Euro auf achtzig auf vierundsechzig auf einundfünfzig Euro! Aber Achtung: Das passiert niemals automatisch, sondern nur durch aktives Management, Lerneffekte und Skaleneffekte.",
+        "startSec": 62.8
+      },
+      {
+        "chapter": "2. BCG-Matrix (Apple) vs. McKinsey 9-Felder (Bayer)",
+        "speaker": "Max",
+        "text": "Werkzeug drei ist die B C G Portfolio-Matrix. Achtung Achsen-Falle: Die x-Achse mit dem relativen Marktanteil läuft klassisch von HOCH links nach NIEDRIG rechts! Trennlinie ist eins Komma null – über eins heißt Marktführer.",
+        "startSec": 94.4
+      },
+      {
+        "chapter": "2. BCG-Matrix (Apple) vs. McKinsey 9-Felder (Bayer)",
+        "speaker": "Lea",
+        "text": "Die vier Felder am Apple-Beispiel: Stars wie Apple Services haben hohes Wachstum und hohen Anteil – investieren! Cash Cows wie iPhone und Mac haben niedriges Wachstum und hohen Anteil – abschöpfen, um die Zukunft zu finanzieren! Question Marks wie Vision Pro – selektiv offensiv oder aussteigen! Poor Dogs wie der alte iPod – desinvestieren.",
+        "startSec": 110.4
+      },
+      {
+        "chapter": "2. BCG-Matrix (Apple) vs. McKinsey 9-Felder (Bayer)",
+        "speaker": "Max",
+        "text": "Aber Professor Leffers fragt fast immer nach den Grenzen der B C G Matrix: Erstens schwierige Marktabgrenzung, zweitens ignoriert sie Verbundeffekte – ohne die Cash Cow iPhone verkauft Apple gar keine Services! – und drittens Gefahr der selbsterfüllenden Prophezeiung, wenn man einen Bereich totspart.",
+        "startSec": 137.4
+      },
+      {
+        "chapter": "2. BCG-Matrix (Apple) vs. McKinsey 9-Felder (Bayer)",
+        "speaker": "Lea",
+        "text": "Deshalb erweitert das McKinsey Neun-Felder-Portfolio die zwei Dimensionen auf mehrdimensionale Marktattraktivität und Wettbewerbsstärke. In der Original-Übung für Bayer ordnest du ein: Pharmaceuticals eher rechts oben Richtung Wachsen und Selektiv wegen starker Pipeline trotz Xarelto-Patentklippe; Crop Science auf die Diagonale Selektiv halten trotz Glyphosat-Risiken; und Consumer Health eher links unten zum Abschöpfen oder Carve-out prüfen!",
+        "startSec": 156.4
+      },
+      {
+        "chapter": "3. Porters Wertkette, Fit & Blue Ocean ERRC",
+        "speaker": "Max",
+        "text": "Werkzeug vier ist Porters Wertkette: fünf primäre Aktivitäten von Eingangslogistik über Produktion und Marketing bis Kundendienst, plus vier unterstützende Aktivitäten wie Infrastruktur, Personal, Technik und Beschaffung.",
+        "startSec": 188.0
+      },
+      {
+        "chapter": "3. Porters Wertkette, Fit & Blue Ocean ERRC",
+        "speaker": "Lea",
+        "text": "Entscheidend für dauerhafte Vorteile ist der strategische Fit aller Aktivitäten: Bei Ryanair zahlt jeder einzelne Baustein auf Kostenführerschaft ein – nur Boeing siebenhundertsiebenunddreißig, fünfundzwanzig Minuten Bodenzeit, Nebenflughäfen, alles kostet extra. Und im Mode-Vergleich ist Z A R A ein starker Hybrid, während Shein extreme Kostenführerschaft mit winzigen Testauflagen von hundert bis zweihundert Stück fährt!",
+        "startSec": 202.9
+      },
+      {
+        "chapter": "3. Porters Wertkette, Fit & Blue Ocean ERRC",
+        "speaker": "Max",
+        "text": "Und Werkzeug fünf ist die Blue Ocean Strategy nach Kim und Mauborgne: Statt im blutroten Wettbewerb um Marktanteile zu kämpfen, schaffst du neue Märkte über das E R R C Raster – Eliminieren, Reduzieren, Steigern, Neu schaffen – wie der Cirque du Soleil, der teure Tiere strich und Theater-Flair hinzufügte! Kritik: Erfolgreiche blaue Ozeane ziehen schnell Nachahmer an und färben sich rot.",
+        "startSec": 233.0
+      },
+      {
+        "chapter": "3. Porters Wertkette, Fit & Blue Ocean ERRC",
+        "speaker": "Lea",
+        "text": "Super! Damit sitzt I U F komplett. Als Nächstes vertiefen wir in Modul dreizehn Project Management – Netzplan, Meilensteintrendanalyse, D o I Stufen und das Design-Thinking-Update!",
+        "startSec": 257.9
+      }
+    ]
+  },
+  {
+    "id": "drive-prm-3",
+    "subjectId": "prm",
+    "group": "drive",
+    "filename": "26_DRIVE_PRM_3_Netzplan_MTA_DoI_Reinecke.mp3",
+    "url": "/podcasts/26_DRIVE_PRM_3_Netzplan_MTA_DoI_Reinecke.mp3",
+    "title": "Fahrt-Modul 13 (PRM): Netzplan, MTA, DoI-Stufen & Reinecke (DT)",
+    "subtitle": "Kritischer Pfad (GP = 0), Meilensteintrendanalyse, Degree of Implementation & 5 D-School Pillars",
+    "description": "Vertiefung für Project Management: Vorwärts- & Rückwärtsrechnung im Netzplan (FAZ/FEZ/SAZ/SEZ/GP/FP), Meilensteintrendanalyse (MTA), Degree of Implementation (DoI 1–5), NPS-Formel und Prof. Chows Design-Thinking-Update.",
+    "color": "#f59e0b",
+    "durationSec": 193.8,
+    "chapters": [
+      {
+        "title": "1. Netzplantechnik: Vorwärts, Rückwärts & Kritischer Pfad",
+        "startSec": 0.0
+      },
+      {
+        "title": "2. MTA, Degree of Implementation (DoI) & NPS",
+        "startSec": 66.1
+      },
+      {
+        "title": "3. Design Thinking Update (Prof. Chow: Reinecke & 5 Pillars)",
+        "startSec": 135.7
+      }
+    ],
+    "transcript": [
+      {
+        "chapter": "1. Netzplantechnik: Vorwärts, Rückwärts & Kritischer Pfad",
+        "speaker": "Max",
+        "text": "Willkommen zu Fahrt-Modul dreizehn für Project Management! Hier sichern wir uns die restlichen Rechen- und Kontroll-Werkzeuge, die in P R M Klausuren immer wieder drankommen: Netzplan, Meilensteintrendanalyse, D o I Stufen, N P S und die neuen Design-Thinking-Folien.",
+        "startSec": 0.0
+      },
+      {
+        "chapter": "1. Netzplantechnik: Vorwärts, Rückwärts & Kritischer Pfad",
+        "speaker": "Lea",
+        "text": "Beim Netzplan rechnest du immer in zwei Richtungen. Erst die Vorwärtsrechnung von links nach rechts für den frühesten Anfang F A Z und das früheste Ende F E Z. Treffen zwei Vorgänge auf einen Nachfolger, nimmst du bei der Vorwärtsrechnung immer das MAXIMUM – weil man erst starten kann, wenn alle Vorgänger fertig sind!",
+        "startSec": 18.4
+      },
+      {
+        "chapter": "1. Netzplantechnik: Vorwärts, Rückwärts & Kritischer Pfad",
+        "speaker": "Max",
+        "text": "Dann die Rückwärtsrechnung von rechts nach links für spätestes Ende S E Z und spätesten Anfang S A Z. Hier nimmst du bei Verzweigungen immer das MINIMUM! Und dann die wichtigste Formel: Gesamtpuffer G P gleich S A Z minus F A Z. Alle Vorgänge mit Gesamtpuffer gleich null bilden den kritischen Pfad – jeder Tag Verzug dort schiebt das gesamte Projekt nach hinten!",
+        "startSec": 40.4
+      },
+      {
+        "chapter": "2. MTA, Degree of Implementation (DoI) & NPS",
+        "speaker": "Lea",
+        "text": "Zweites Kontroll-Tool ist die Meilensteintrendanalyse, kurz M T A! Sie zeigt auf einen Blick, ob Termine rutschen: Läuft die Linie waagerecht, ist der Meilenstein im Plan. Steigt die Linie nach rechts oben an, haben wir Terminverzug! Fällt sie ab, sind wir schneller als geplant.",
+        "startSec": 66.1
+      },
+      {
+        "chapter": "2. MTA, Degree of Implementation (DoI) & NPS",
+        "speaker": "Max",
+        "text": "Drittes Tool ist der Degree of Implementation, kurz D o I, mit fünf klaren Stufen für Maßnahmen: Stufe eins Idee identifiziert, Stufe zwei Maßnahme definiert, Stufe drei in Umsetzung, Stufe vier Maßnahme technisch vollständig umgesetzt – aber erst Stufe fünf bedeutet, dass die wirtschaftliche Wirkung auch wirklich im Ergebnis angekommen ist!",
+        "startSec": 89.3
+      },
+      {
+        "chapter": "2. MTA, Degree of Implementation (DoI) & NPS",
+        "speaker": "Lea",
+        "text": "Viertes Tool ist der Net Promoter Score, kurz N P S: Prozent Promoters mit Bewertung neun bis zehn MINUS Prozent Detractors mit Bewertung null bis sechs. Achtung Klausur-Falle: Die Passives mit sieben oder acht werden nicht addiert und nicht abgezogen, bleiben aber natürlich in der Gesamtzahl aller Befragten im Nenner!",
+        "startSec": 111.6
+      },
+      {
+        "chapter": "3. Design Thinking Update (Prof. Chow: Reinecke & 5 Pillars)",
+        "speaker": "Max",
+        "text": "Zum Abschluss noch das frische E L O Update von Professor Chow zu Design Thinking! Merk dir die fünf H P D-School Pillars: Human-centered, Experimentation and prototyping, Bias towards action, Show don’t tell, und Power of iteration.",
+        "startSec": 135.7
+      },
+      {
+        "chapter": "3. Design Thinking Update (Prof. Chow: Reinecke & 5 Pillars)",
+        "speaker": "Lea",
+        "text": "Und die saubere Abgrenzung nach Reinecke zweitausendsechzehn zwischen klassischer Marktforschung und Design Thinking: Klassische Marktforschung schaut aus der Business-Perspektive mit großen, repräsentativen Zahlen-Stichproben und prüft vorhandene Hypothesen. Design Thinking schaut aus der End-User-Perspektive mit kleinen, tiefen Stichproben, sucht emotionale Insights und nutzt offene How-Might-We-Fragen, um komplett neue Lösungen zu entdecken!",
+        "startSec": 152.3
+      },
+      {
+        "chapter": "3. Design Thinking Update (Prof. Chow: Reinecke & 5 Pillars)",
+        "speaker": "Max",
+        "text": "Stark! Damit sitzt Project Management rundum. In Modul vierzehn wechseln wir wieder ins Englische für den zweiten Teil von Corporate Communications!",
+        "startSec": 182.8
+      }
+    ]
+  },
+  {
+    "id": "drive-cc-2",
+    "subjectId": "cc",
+    "group": "drive",
+    "filename": "27_DRIVE_CC_2_PESO_Media_Change_Reputation_EN.mp3",
+    "url": "/podcasts/27_DRIVE_CC_2_PESO_Media_Change_Reputation_EN.mp3",
+    "title": "Drive Module 14 (CC · EN): PESO Media, Framing, Change & Reputation",
+    "subtitle": "100% English Deep Dive: Paid/Earned/Shared/Owned, Agenda Setting, Internal Change & Trust",
+    "description": "Second English audio module for Corporate Communications: PESO media model, media relations & framing, agenda setting, internal change communication, corporate listening and rebuilding trust after a crisis.",
+    "color": "#8b5cf6",
+    "durationSec": 185.7,
+    "chapters": [
+      {
+        "title": "1. The PESO Media Model",
+        "startSec": 0.0
+      },
+      {
+        "title": "2. Agenda Setting, Framing & Media Relations",
+        "startSec": 68.5
+      },
+      {
+        "title": "3. Change Communication & Corporate Listening",
+        "startSec": 114.6
+      },
+      {
+        "title": "4. Rebuilding Reputation & Key Exam Takeaway",
+        "startSec": 154.6
+      }
+    ],
+    "transcript": [
+      {
+        "chapter": "1. The PESO Media Model",
+        "speaker": "Max",
+        "text": "Welcome to Drive Module fourteen – our second all-English session for Corporate Communications! Today we cover media strategy with the P E S O model, framing and agenda setting, internal change communication, and rebuilding reputation.",
+        "startSec": 0.0
+      },
+      {
+        "chapter": "1. The PESO Media Model",
+        "speaker": "Lea",
+        "text": "Let's start with the P E S O model, which organizes all communication channels into four clean buckets: Paid, Earned, Shared, and Owned media.",
+        "startSec": 18.0
+      },
+      {
+        "chapter": "1. The PESO Media Model",
+        "speaker": "Max",
+        "text": "Paid media is advertising and sponsored content – high message control, lower credibility because everyone knows you paid for it. Owned media is your own website, corporate blog, or newsletter – full control and great for depth.",
+        "startSec": 28.6
+      },
+      {
+        "chapter": "1. The PESO Media Model",
+        "speaker": "Lea",
+        "text": "Earned media is classic journalism and third-party coverage – low control, because journalists decide the angle, yet the highest credibility! And Shared media is social media dialogue where stakeholders amplify, comment, or challenge your story in real time. Strong corporate communication integrates all four instead of relying on just one!",
+        "startSec": 45.1
+      },
+      {
+        "chapter": "2. Agenda Setting, Framing & Media Relations",
+        "speaker": "Max",
+        "text": "In Media Relations, two classic theories explain how journalists shape public perception: Agenda Setting says the media may not tell people what to think, but they are stunningly successful at telling people what to think ABOUT.",
+        "startSec": 68.5
+      },
+      {
+        "chapter": "2. Agenda Setting, Framing & Media Relations",
+        "speaker": "Lea",
+        "text": "Framing goes one step further: it shapes HOW a topic is interpreted by highlighting certain facts, metaphors, or causes – for instance, framing a factory restructuring as future-proofing competitiveness versus framing it as cold job cuts.",
+        "startSec": 83.2
+      },
+      {
+        "chapter": "2. Agenda Setting, Framing & Media Relations",
+        "speaker": "Max",
+        "text": "Therefore, proactive media relations rely on honesty, speed, clear key messages, and never saying No Comment during a crisis – because silence creates an information vacuum that others will immediately fill with rumors!",
+        "startSec": 98.9
+      },
+      {
+        "chapter": "3. Change Communication & Corporate Listening",
+        "speaker": "Lea",
+        "text": "Now let's connect internal communication to organizational change. During mergers, layoffs, or digital transformations, uncertainty triggers rumors and resistance. Employees need transparent, two-way communication early and often – not just a glossy announcement at the end!",
+        "startSec": 114.6
+      },
+      {
+        "chapter": "3. Change Communication & Corporate Listening",
+        "speaker": "Max",
+        "text": "And remember the shift from pure broadcasting to Corporate Listening: modern Corporate Communications does not just send messages out; it systematically monitors stakeholder expectations, employee feedback, and social media early-warning signals so management can act while an issue is still latent!",
+        "startSec": 134.9
+      },
+      {
+        "chapter": "4. Rebuilding Reputation & Key Exam Takeaway",
+        "speaker": "Lea",
+        "text": "Finally, if reputation takes a hit, trust cannot be rebuilt by clever slogans alone. Cornelissen stresses alignment between what a company SAYS, what it DOES, and how stakeholders EXPERIENCE it. Actions always speak louder than press releases!",
+        "startSec": 154.6
+      },
+      {
+        "chapter": "4. Rebuilding Reputation & Key Exam Takeaway",
+        "speaker": "Max",
+        "text": "Awesome! You now have a complete English audio foundation for Corporate Communications. In our fifteenth and final drive module, we jump back to German for a completely balanced deep dive into Unternehmensplanspiel!",
+        "startSec": 171.4
+      }
+    ]
+  },
+  {
+    "id": "drive-ups-2",
+    "subjectId": "ups",
+    "group": "drive",
+    "filename": "28_DRIVE_UPS_2_Planung_Lager_HK_Desinvestition.mp3",
+    "url": "/podcasts/28_DRIVE_UPS_2_Planung_Lager_HK_Desinvestition.mp3",
+    "title": "Fahrt-Modul 15 (UPS): Alle Themen im Überblick — Planung, Lager, HK & Strategie",
+    "subtitle": "Gleichmäßige Abdeckung aller UPS-Themen: Produktion, Personal, Ø-Lager, HK/HKU & Desinvestition",
+    "description": "Gleichmäßiger Rundum-Überblick für Unternehmensplanspiel (COPYFIX AG): Produktions- & Kapazitätsplanung, Personal & Lohnnebenkosten, gewichtete Ø-Lagerbewertung, HK vs. HKU Rechenbeispiel, Desinvestition (20 % RBW) und Preis-/Marktstrategie.",
+    "color": "#0ea5e9",
+    "durationSec": 218.8,
+    "chapters": [
+      {
+        "title": "1. Das große Ganze im Unternehmensplanspiel",
+        "startSec": 0.0
+      },
+      {
+        "title": "2. Produktions-, Kapazitäts- & Personalplanung",
+        "startSec": 45.9
+      },
+      {
+        "title": "3. Lagerbewertung & HK vs. HKU sauber rechnen",
+        "startSec": 95.4
+      },
+      {
+        "title": "4. Kurzfristige Preisuntergrenze, Großabnehmer & Liquidität",
+        "startSec": 156.1
+      }
+    ],
+    "transcript": [
+      {
+        "chapter": "1. Das große Ganze im Unternehmensplanspiel",
+        "speaker": "Max",
+        "text": "Willkommen zum fünfzehnten Fahrt-Modul – unser gleichmäßiger Rundum-Blick über alle Themen im Unternehmensplanspiel! Da deine Einzel-Quizze jetzt alle durch sind, schauen wir hier ganz entspannt auf das komplette Zusammenspiel von Bilanz, Kostenrechnung, Produktion, Personal und Finanzplanung.",
+        "startSec": 0.0
+      },
+      {
+        "chapter": "1. Das große Ganze im Unternehmensplanspiel",
+        "speaker": "Lea",
+        "text": "Der größte Aha-Moment im Planspiel ist: Alle fünf Bereiche greifen wie Zahnräder ineinander! Wenn du im Vertrieb einen Preis festlegst, bestimmt das deine Absatzmenge. Die Absatzmenge bestimmt deine Produktion, die Produktion bestimmt deine Maschinen- und Personalauslastung – und am Ende landen alle Effekte in deiner GuV, deiner Bilanz und deinem Cash-Flow!",
+        "startSec": 19.0
+      },
+      {
+        "chapter": "2. Produktions-, Kapazitäts- & Personalplanung",
+        "speaker": "Max",
+        "text": "Schauen wir zuerst auf Produktion und Maschinen: Jede Fertigungsanlage hat eine feste normale Kapazität pro Periode plus die Möglichkeit zu Überstunden gegen Aufschlag. Und ganz wichtig beim Verkauf alter Anlagen, der Desinvestition: Du bekommst im TOPSIM-Planspiel genau zwanzig Prozent des Restbuchwerts als Einzahlung in die Kasse – die restlichen achtzig Prozent sind ein unbarer Buchverlust in der GuV!",
+        "startSec": 45.9
+      },
+      {
+        "chapter": "2. Produktions-, Kapazitäts- & Personalplanung",
+        "speaker": "Lea",
+        "text": "Bei der Personalplanung gilt: Einstellungen kosten einmalig Einstellungskosten, Entlassungen kosten Abfindungen, und zu hohe Fluktuation oder Überlastung senkt die Produktivität! Deshalb lohnt es sich, Fertigungspersonal und Vertriebsmitarbeiter sauber über die Perioden hinweg zu glätten statt wild hin- und herzuspringen.",
+        "startSec": 71.6
+      },
+      {
+        "chapter": "3. Lagerbewertung & HK vs. HKU sauber rechnen",
+        "speaker": "Max",
+        "text": "Jetzt nochmal das Herzstück der Kostenrechnung für die Januar-Prüfung: die gewichtete Durchschnittsbewertung im Lager und der Unterschied zwischen Herstellkosten und Herstellkosten des Umsatzes!",
+        "startSec": 95.4
+      },
+      {
+        "chapter": "3. Lagerbewertung & HK vs. HKU sauber rechnen",
+        "speaker": "Lea",
+        "text": "Angenommen, du hast im Anfangsbestand tausend Kopierer zu zweitausend Euro Stückkosten – also zwei Millionen Euro Wert – und produzierst dreitausend neue Kopierer zu tausendachthundert Euro – also fünf Komma vier Millionen Euro Wert. Dann addierst du alle Werte, macht sieben Komma vier Millionen Euro, und teilst durch alle viertausend Stück – macht genau tausendachthundertfünfzig Euro gewichteter Durchschnittssatz pro Stück!",
+        "startSec": 107.4
+      },
+      {
+        "chapter": "3. Lagerbewertung & HK vs. HKU sauber rechnen",
+        "speaker": "Max",
+        "text": "Und die Bestandsveränderung ist einfach Endbestand mal Durchschnittssatz minus Wert des Anfangsbestands. Baust du Lager auf, ist die Bestandsveränderung positiv – im Gesamtkostenverfahren wird sie addiert, und bei den Herstellkosten des Umsatzes im Umsatzkostenverfahren wird sie von den Herstellkosten abgezogen!",
+        "startSec": 136.1
+      },
+      {
+        "chapter": "4. Kurzfristige Preisuntergrenze, Großabnehmer & Liquidität",
+        "speaker": "Lea",
+        "text": "Für Zusatzaufträge und den Großabnehmer-Markt gilt eine goldene Entscheidungsregel: Solange deine Maschinen noch freie Kapazität haben, lohnt sich jeder Auftrag, dessen Preis über den variablen Stückkosten k v liegt – das ist die kurzfristige Preisuntergrenze! Und beim Großabnehmer sparst du sogar die Transportkosten!",
+        "startSec": 156.1
+      },
+      {
+        "chapter": "4. Kurzfristige Preisuntergrenze, Großabnehmer & Liquidität",
+        "speaker": "Max",
+        "text": "Zum Schluss immer die eiserne Liquiditätsregel im Kopf behalten: Gewinn auf dem Papier schützt dich nicht vor Zahlungsunfähigkeit! Plane immer den Cash-Flow aus laufendem Geschäft plus Investitionen minus Dividenden und Tilgungen so, dass deine Kasse sicher über null Komma zehn Millionen Euro bleibt – sonst schlägt der teure automatische Überziehungskredit zu!",
+        "startSec": 178.4
+      },
+      {
+        "chapter": "4. Kurzfristige Preisuntergrenze, Großabnehmer & Liquidität",
+        "speaker": "Lea",
+        "text": "Mega! Damit hast du jetzt über drei volle Stunden perfekt strukturiertes, gleichmäßig verteiltes Lern-Audio für alle fünf Fächer – direkt im Auto-Modus von StudyFlow und offline in deinem München-Ordner. Gute Fahrt und viel Erfolg!",
+        "startSec": 200.6
+      }
+    ]
+  },
+  {
+    "id": "drive-all-recap",
+    "subjectId": "wp",
+    "group": "drive",
+    "filename": "29_DRIVE_ALL_5_Faecher_Schnellcheck.mp3",
+    "url": "/podcasts/29_DRIVE_ALL_5_Faecher_Schnellcheck.mp3",
+    "title": "Fahrt-Modul 16 (Alle 5 Fächer): Der große Klausur-Schnellcheck",
+    "subtitle": "Alle 5 Fächer hintereinander im kompakten Abschluss-Check für die letzten Kilometer",
+    "description": "Perfekter Abschluss für die letzten Autobahn-Kilometer: Die wichtigsten Klausur-Merksätze und häufigsten Fallen aus WP, IUF, PRM, CC und UPS in einer einzigen knackigen Folge.",
+    "color": "#a855f7",
+    "durationSec": 240.1,
+    "chapters": [
+      {
+        "title": "1. Schnellcheck Wirtschaftspolitik (WP)",
+        "startSec": 0.0
+      },
+      {
+        "title": "2. Schnellcheck Internationale Unternehmensführung (IUF)",
+        "startSec": 57.0
+      },
+      {
+        "title": "3. Schnellcheck Project Management (PRM)",
+        "startSec": 105.3
+      },
+      {
+        "title": "4. Schnellcheck Corporate Communications (CC)",
+        "startSec": 148.5
+      },
+      {
+        "title": "5. Schnellcheck Unternehmensplanspiel (UPS)",
+        "startSec": 188.3
+      }
+    ],
+    "transcript": [
+      {
+        "chapter": "1. Schnellcheck Wirtschaftspolitik (WP)",
+        "speaker": "Max",
+        "text": "Willkommen zum sechzehnten Fahrt-Modul – dem großen Abschluss-Schnellcheck quer durch alle fünf Fächer für die letzten Kilometer Richtung München oder zurück nach Hause!",
+        "startSec": 0.0
+      },
+      {
+        "chapter": "1. Schnellcheck Wirtschaftspolitik (WP)",
+        "speaker": "Lea",
+        "text": "Fach eins, Wirtschaftspolitik: Negative Externalität heißt E G K größer null, zu viel Menge x M größer x Stern – Pigou-Steuer verschiebt Angebot G K auf S G K! Positive Externalität heißt Unterversorgung – Pigou-Subvention verschiebt Nachfrage G N auf S G N!",
+        "startSec": 10.0
+      },
+      {
+        "chapter": "1. Schnellcheck Wirtschaftspolitik (WP)",
+        "speaker": "Max",
+        "text": "Phillips-Kurve: Kurzfristig fallend durch überraschende Inflation, langfristig senkrecht bei u Stern! I S gleich Staat, L M gleich Money! In Liquiditäts- und Investitionsfalle wirkt Geldpolitik null Prozent, nur Fiskalpolitik wirkt hundert Prozent! Und im A S A D Modell führt ein Angebotsschock zu Stagflation – höhere Preise und schrumpfendes B I P gleichzeitig!",
+        "startSec": 30.8
+      },
+      {
+        "chapter": "2. Schnellcheck Internationale Unternehmensführung (IUF)",
+        "speaker": "Lea",
+        "text": "Fach zwei, Internationale Unternehmensführung: Bleichers St. Galler Modell mit L E E – Normativ Legitimität, Strategisch Effektivität, Operativ Effizienz. Bei Bayer sind Neunzig-Tage-Zyklen Operativ und Strukturen, und das K I Team landet bei Fiedler in Oktant vier, also beziehungsorientiert!",
+        "startSec": 57.0
+      },
+      {
+        "chapter": "2. Schnellcheck Internationale Unternehmensführung (IUF)",
+        "speaker": "Max",
+        "text": "Bei Wörz-Hackenberg merkst du dir Dunbar hundertfünfzig, Hararis gemeinsame Fiktionen, sieben Kulturfunktionen O S M I K V L und divisionale Organisation als Einlinie. Und in Kapitel fünf: V R I O ohne O ergibt Xerox als ungenutzten Vorteil, Galeria steht für Stuck in the Middle, und Krones reagiert auf China mit Premium über T C O oder Zweitmarke!",
+        "startSec": 80.1
+      },
+      {
+        "chapter": "3. Schnellcheck Project Management (PRM)",
+        "speaker": "Lea",
+        "text": "Fach drei, Project Management: Stacey-Matrix trennt Simple gleich Wasserfall von Complex gleich Scrum. Nur der Product Owner darf einen Sprint abbrechen, das Burndown Chart ist kein offizielles Artefakt, und rechts auf der User Story Card stehen testbare Acceptance Criteria – nicht der So-that-Satz!",
+        "startSec": 105.3
+      },
+      {
+        "chapter": "3. Schnellcheck Project Management (PRM)",
+        "speaker": "Max",
+        "text": "Bei E V M steht Earned Value immer vorn, kleiner eins heißt Problem! Bei N P V wird I null in t gleich null nicht abgezinst! Beim A D K A R Barrier Point nimmst du immer den ersten Wert kleiner oder gleich drei von links! Und im Design Thinking erschafft nur Abduktion wirklich neue Ideen!",
+        "startSec": 127.1
+      },
+      {
+        "chapter": "4. Schnellcheck Corporate Communications (CC)",
+        "speaker": "Lea",
+        "text": "Fach vier, Corporate Communications: Identity ist intern kontrollierbar, Image die Momentaufnahme, Reputation das langfristige Gesamturteil. Im Salience Modell springen Dependent Stakeholder durch Medien-Power direkt zu Definitive!",
+        "startSec": 148.5
+      },
+      {
+        "chapter": "4. Schnellcheck Corporate Communications (CC)",
+        "speaker": "Max",
+        "text": "Carrolls C S R Pyramide geht von Economic über Legal und Ethical zu Philanthropic. Culpable Crisis heißt Bridging – niemals leugnen! Misinformation ist unabsichtlich, Disinformation absichtlich. Und Greenhushing heißt: E S G tun, aber aus Angst vor Gegenwind schweigen!",
+        "startSec": 167.0
+      },
+      {
+        "chapter": "5. Schnellcheck Unternehmensplanspiel (UPS)",
+        "speaker": "Lea",
+        "text": "Und Fach fünf, Unternehmensplanspiel für deine erste Prüfung im Januar: Periodenüberschuss steht auf der Passivseite im Eigenkapital, vierzig Prozent Steuer, sechzig Prozent P Ü. Barkauf Maschine ist Aktivtausch, Abschreibung ist Aufwand ohne Auszahlung und wird im Cash-Flow addiert!",
+        "startSec": 188.3
+      },
+      {
+        "chapter": "5. Schnellcheck Unternehmensplanspiel (UPS)",
+        "speaker": "Max",
+        "text": "G K V, U K V und D B fünf liefern immer dasselbe Betriebsergebnis! Herstellkosten teilst du durch produzierte Stück, Herstellkosten des Umsatzes und Selbstkosten durch abgesetzte Stück. Free Cash-Flow ist Block A plus Block B, und unter null Komma zehn Millionen Euro Kasse greift der Überziehungskredit!",
+        "startSec": 208.9
+      },
+      {
+        "chapter": "5. Schnellcheck Unternehmensplanspiel (UPS)",
+        "speaker": "Lea",
+        "text": "Das war der komplette Drei-Stunden-Rundflug durch dein siebtes Semester! Komm sicher an und viel Erfolg in allen fünf Prüfungen!",
+        "startSec": 230.1
+      }
+    ]
+  },
+  {
     "id": "quiz-wp",
     "subjectId": "wp",
     "group": "quiz",
@@ -2321,9 +2911,9 @@
     "group": "podcast",
     "filename": "07_SPECIAL_CashFlow_Quiz_Podcast.mp3",
     "url": "/podcasts/07_SPECIAL_CashFlow_Quiz_Podcast.mp3",
-    "title": "QUIZ-SPEZIAL: Cash-Flow & Liquidität (UPS · nächste Woche)",
-    "subtitle": "Alle 11 Prof-Folien (LU 6): § 297 HGB, Direkt vs. Indirekt, Vorzeichenfallen, Free CF & 5 Planspiel-Hebel",
-    "description": "Dein maßgeschneiderter Turbo-Podcast für das Cash-Flow-Quiz nächste Woche im Unternehmensplanspiel: Alle 11 Folien der OTH-Lernunterlage 6 (Höschl, Jaritz, Philipps), Einordnung externes RW (§ 297 Abs. 1 HGB), direkte vs. indirekte Methode, alle Vorzeichen-Fallen (AfA +, Zuschreibungen −, Vorräte/Forderungen), Free Cash-Flow vs. Δ Kasse, die 5 Liquiditätshebel im TOPSIM-Planspiel und 6 Live-Quizfragen!",
+    "title": "UPS Vertiefung: Indirekter Cash-Flow & Liquiditätsplanung",
+    "subtitle": "Gleichmäßige UPS-Vertiefung: AfA-Korrektur, Working Capital, Free Cash-Flow & Mindestkasse",
+    "description": "Kompakte Vertiefung zur indirekten Cash-Flow-Rechnung, Free Cash-Flow und Liquiditätssteuerung im Unternehmensplanspiel.",
     "color": "#0a84ff",
     "durationSec": 682.5,
     "chapters": [
@@ -2633,9 +3223,9 @@
     "group": "podcast",
     "filename": "06_SPECIAL_Deckungsbeitrag_Quiz_Podcast.mp3",
     "url": "/podcasts/06_SPECIAL_Deckungsbeitrag_Quiz_Podcast.mp3",
-    "title": "Klausur-Vertiefung: Deckungsbeitragsrechnung (UPS & VHB)",
-    "subtitle": "Prüfungsstoff Januar: Einstufig vs. Mehrstufig, DB I–V, Break-Even, PUG, Make-or-Buy & Engpass",
-    "description": "Dein maßgeschneiderter Turbo-Podcast fürs morgige Deckungsbeitrag-Quiz im Unternehmensplanspiel: Alle 12 Folien aus der OTH-Lernunterlage plus alle klassischen VHB-Konzepte (einstufig/mehrstufig, kurz- vs. langfristige Preisuntergrenze, Break-Even, Make-or-Buy, relativer DB bei Engpass) und 5 Live-Quizfragen zum Mitraten!",
+    "title": "UPS Vertiefung: Deckungsbeitrag (DB I–V) & Break-Even",
+    "subtitle": "Gleichmäßige UPS-Vertiefung: Stück-DB, mehrstufige DB-Treppe, Gewinnschwelle & Zusatzaufträge",
+    "description": "Kompakte Vertiefung zur Deckungsbeitragsrechnung und Break-Even-Analyse im Unternehmensplanspiel (COPYFIX AG).",
     "color": "#06b6d4",
     "durationSec": 844.1,
     "chapters": [
