@@ -499,8 +499,8 @@ export default function App() {
             {
               group: 'Audio & Suche',
               items: [
-                { id: 'car-mode', label: 'Auto-Modus (CarPlay)', icon: Car, badge: 'Neu', onClick: openCarMode },
-                { id: 'podcasts', label: 'Podcasts & Audio', icon: Headphones, badge: '23', onClick: () => openPodcast('drive-wp-1') },
+                { id: 'car-mode', label: 'Auto-Modus (CarPlay)', icon: Car, badge: '3 Std.', onClick: openCarMode },
+                { id: 'podcasts', label: 'Podcasts & Audio', icon: Headphones, badge: '29', onClick: () => openPodcast('drive-wp-1') },
                 { id: 'trainer', label: 'Fehler & PRM-Suche', icon: Zap, badge: state.wrongIds.length > 0 ? String(state.wrongIds.length) : null, onClick: openTrainer },
               ],
             },

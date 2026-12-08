@@ -212,7 +212,7 @@ export default function PodcastStudio({ initialPodcastId = null, onListenXp }) {
                   className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full text-black"
                   style={{ backgroundColor: p.color }}
                 >
-                  {isDrive ? `Fahrt ${idx + 1} · ${(p.subjectId || '').toUpperCase()}` : isSpecial ? 'Spezial' : `Podcast · ${(p.subjectId || '').toUpperCase()}`}
+                  {isDrive ? `Fahrt ${idx + 1} · ${(p.subjectId || '').toUpperCase()}` : p.group === 'quiz' ? `Hör-Quiz · ${(p.subjectId || '').toUpperCase()}` : `Vertiefung · ${(p.subjectId || '').toUpperCase()}`}
                 </span>
                 <span className="text-xs tabular-nums text-[#8e8e93]">{fmt(p.durationSec)}</span>
               </div>

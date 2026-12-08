@@ -416,7 +416,7 @@ export default function Dashboard({
               badge: '7 AUDIO',
               icon: Headphones,
               accent: '#75c5b5',
-              onClick: () => onOpenPodcast('ups-cashflow-special'),
+              onClick: () => onOpenPodcast('drive-wp-1'),
             },
             {
               title: 'Fehler-Trainer & PRM-Suche',

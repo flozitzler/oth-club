@@ -39,10 +39,10 @@ export function getAllExercises() {
 export const CATCHUP_PLAN = [
   {
     week: 'Woche 1 (30.11.–06.12.)',
-    tag: 'Cash-Flow-Quiz + Pflichten',
-    focus: 'UPS Cash-Flow-Spezial (Quiz nächste Woche!) + Cash-Flow-Podcast · Reflective Paper CC (So 06.12.) · PRM Workshop (Do) · Start WP 1–2',
-    lessons: ['ups-5', 'wp-1', 'wp-2'],
-    podcast: 'ups-cashflow-special',
+    tag: 'UPS-Grundlagen + Start WP',
+    focus: 'UPS gleichmäßig (Bilanz, GKV/UKV, DB, Cash-Flow) · Reflective Paper CC · PRM Workshop · Start WP 1–2',
+    lessons: ['ups-1', 'ups-2', 'ups-4', 'ups-5', 'wp-1', 'wp-2'],
+    podcast: 'ups',
   },
   {
     week: 'Woche 2 (07.12.–13.12.)',
