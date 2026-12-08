@@ -17,6 +17,7 @@ import SwipeCards from './components/SwipeCards';
 import ExamBlitz from './components/ExamBlitz';
 import ChainFormulaTrainer from './components/ChainFormulaTrainer';
 import CarMode from './components/CarMode';
+import IufModelsSheet from './components/IufModelsSheet';
 import ExamSimulator from './components/ExamSimulator';
 import PomodoroWidget from './components/PomodoroWidget';
 import AdminPanel from './components/AdminPanel';
@@ -371,6 +372,7 @@ export default function App() {
   const openBlitz = () => navigateTo({ type: 'blitz' });
   const openChainTrainer = () => navigateTo({ type: 'chain-trainer' });
   const openCarMode = () => navigateTo({ type: 'car-mode' });
+  const openIufModels = () => navigateTo({ type: 'iuf-models' });
   const openExams = () => navigateTo({ type: 'exams' });
   const openGlossary = () => navigateTo({ type: 'glossary' });
   const openMethods = () => navigateTo({ type: 'methods' });
@@ -489,7 +491,8 @@ export default function App() {
             {
               group: 'Prüfung & Graphen',
               items: [
-                { id: 'graph-master', label: 'Graphen-Master-Blatt', icon: Sparkles, badge: 'Neu', onClick: openGraphMaster },
+                { id: 'graph-master', label: 'Graphen-Master-Blatt', icon: Sparkles, badge: '37', onClick: openGraphMaster },
+                { id: 'iuf-models', label: 'IUF Modelle-Master-Blatt', icon: BookOpen, badge: '22', onClick: openIufModels },
                 { id: 'exams', label: 'Altklausuren', icon: FileCheck2, badge: '5', onClick: openExams },
                 { id: 'wp-draw', label: 'WP Zeichen-Trainer', icon: Pencil, badge: '9', onClick: openGraphTrainer },
                 { id: 'chain-trainer', label: 'Ketten- & Formel-Trainer', icon: Link2, badge: 'Neu', onClick: openChainTrainer },
@@ -1064,6 +1067,8 @@ export default function App() {
           {view.type === 'car-mode' && <CarMode onListenXp={() => handleAwardXp(25)} />}
 
           {view.type === 'graph-master' && <GraphMasterSheet onOpenGraphTrainer={openGraphTrainer} />}
+
+          {view.type === 'iuf-models' && <IufModelsSheet />}
 
           {view.type === 'swipe' && <SwipeCards onAwardXp={handleAwardXp} />}
 
