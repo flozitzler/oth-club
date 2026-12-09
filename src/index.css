@@ -71,6 +71,124 @@
   -webkit-backdrop-filter: blur(28px) saturate(160%);
 }
 
+/* ===================== GLOBAL WHITE MODE (HELL-MODUS) ===================== */
+html.light-mode {
+  color-scheme: light;
+  --apple-bg: #f4f6fa;
+  --apple-elevated: rgba(255, 255, 255, 0.94);
+  --apple-elevated-solid: #ffffff;
+  --apple-surface-2: #eef2f7;
+  --apple-surface-3: #e2e8f0;
+  --apple-border: rgba(15, 23, 42, 0.10);
+  --apple-border-strong: rgba(15, 23, 42, 0.18);
+  --apple-label: #0f172a;
+  --apple-secondary: #475569;
+  --apple-tertiary: #64748b;
+}
+
+html.light-mode body {
+  background-color: #f4f6fa !important;
+  background-image:
+    radial-gradient(ellipse 75% 40% at 50% -10%, rgba(14, 165, 233, 0.08), transparent 65%),
+    radial-gradient(ellipse 45% 32% at 88% 12%, rgba(16, 185, 129, 0.06), transparent 60%) !important;
+  color: #0f172a !important;
+}
+
+html.light-mode .apple-glass {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(15, 23, 42, 0.10) !important;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06) !important;
+}
+
+html.light-mode .apple-glass-hover:hover {
+  background: #ffffff !important;
+  border-color: rgba(14, 165, 233, 0.35) !important;
+}
+
+html.light-mode .apple-sidebar {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-color: rgba(15, 23, 42, 0.10) !important;
+}
+
+/* Crisp light surfaces & legible dark typography across dark-coded Tailwind utility classes */
+html.light-mode [class*="bg-[#0d1424]"],
+html.light-mode [class*="bg-[#0b1222]"],
+html.light-mode [class*="bg-[#141923]"],
+html.light-mode [class*="bg-[#161a22]"],
+html.light-mode [class*="bg-slate-900"],
+html.light-mode [class*="bg-slate-950"],
+html.light-mode [class*="from-[#0f172a]"],
+html.light-mode [class*="from-[#111b33]"] {
+  background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Keep SVG whiteboard boxes cleanly dark-slate so bright colored graph curves stay 100% readable */
+html.light-mode [class*="bg-[#090f1d]"] {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+html.light-mode [class*="text-white"],
+html.light-mode [class*="text-[#f5f5f7]"],
+html.light-mode [class*="text-[#f4f6fa]"] {
+  color: #0f172a !important;
+}
+
+html.light-mode [class*="text-slate-100"],
+html.light-mode [class*="text-slate-200"],
+html.light-mode [class*="text-cyan-50"],
+html.light-mode [class*="text-emerald-50"],
+html.light-mode [class*="text-amber-50"],
+html.light-mode [class*="text-sky-100"],
+html.light-mode [class*="text-violet-100"],
+html.light-mode [class*="text-[#d1d1d6]"] {
+  color: #1e293b !important;
+}
+
+html.light-mode [class*="text-slate-300"],
+html.light-mode [class*="text-slate-400"],
+html.light-mode [class*="text-[#98989d]"],
+html.light-mode [class*="text-[#98a2b3]"] {
+  color: #475569 !important;
+}
+
+html.light-mode [class*="text-sky-300"],
+html.light-mode [class*="text-cyan-300"] {
+  color: #0369a1 !important;
+}
+html.light-mode [class*="text-emerald-300"],
+html.light-mode [class*="text-emerald-200"] {
+  color: #047857 !important;
+}
+html.light-mode [class*="text-amber-300"],
+html.light-mode [class*="text-amber-200"] {
+  color: #b45309 !important;
+}
+html.light-mode [class*="text-violet-300"],
+html.light-mode [class*="text-violet-200"] {
+  color: #6d28d9 !important;
+}
+
+html.light-mode [class*="bg-white/[0.0"],
+html.light-mode [class*="bg-white/[0.1"] {
+  background-color: rgba(15, 23, 42, 0.05) !important;
+}
+html.light-mode [class*="border-white/"] {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Preserve white text on solid colored buttons */
+html.light-mode .bg-sky-500,
+html.light-mode .bg-cyan-500,
+html.light-mode .bg-emerald-500,
+html.light-mode .bg-violet-500 {
+  color: #ffffff !important;
+}
+html.light-mode [class*="bg-[#090f1d]"] * {
+  color: inherit;
+}
+
 /* StudyFlow subtle minimal scrollbar (never purple!) */
 ::-webkit-scrollbar {
   width: 6px;

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Home, Headphones, Zap, GraduationCap, Menu, X, Pencil, Layers, Flame,
   Volume2, VolumeX, Check, Shield, FileCheck2, Waves, Eye, ArrowLeft,
-  Maximize2, Minimize2, Radio, BookOpen, User, Brain, Sparkles, SlidersHorizontal, ChevronDown, Link2, Car
+  Maximize2, Minimize2, Radio, BookOpen, User, Brain, Sparkles, SlidersHorizontal, ChevronDown, Link2, Car, Sun, Moon
 } from 'lucide-react';
 import { StudyFlowWordmark, StudyFlowGlobalBackdrop } from './components/StudyFlowLogo';
 import { SUBJECTS, SUBJECT_MAP } from './data';
@@ -145,6 +145,15 @@ export default function App() {
     if (v.type === 'subject') return `Fach ${(v.subjectId || '').toUpperCase()}`;
     return v.type;
   };
+
+  const [lightMode, setLightMode] = useState(() => {
+    try { return localStorage.getItem('studyflow_theme') === 'light'; } catch { return false; }
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('light-mode', lightMode);
+    try { localStorage.setItem('studyflow_theme', lightMode ? 'light' : 'dark'); } catch {}
+  }, [lightMode]);
 
   useEffect(() => {
     document.title = 'StudyFlow';
@@ -551,6 +560,21 @@ export default function App() {
             </div>
           ))}
         </nav>
+
+        {/* Global White Mode / Dark Mode Toggle */}
+        <button
+          type="button"
+          onClick={() => setLightMode((v) => !v)}
+          className="w-full px-3 py-2.5 rounded-2xl border border-white/[0.10] bg-[#161a22] hover:bg-white/[0.08] text-xs font-bold text-[#f4f6fa] flex items-center justify-between gap-2 transition cursor-pointer"
+        >
+          <span className="inline-flex items-center gap-2">
+            {lightMode ? <Moon className="w-4 h-4 text-indigo-500" /> : <Sun className="w-4 h-4 text-amber-400" />}
+            {lightMode ? 'Dark Mode' : 'White Mode (Hell)'}
+          </span>
+          <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">
+            {lightMode ? 'HELL' : 'DUNKEL'}
+          </span>
+        </button>
 
         {/* StudyFlow Collapsible Fokus- & Design-Studio (Clean sidebar, 100% customization 1 click away!) */}
         <div className="rounded-2xl bg-[#161a22] border border-white/[0.08] overflow-hidden">

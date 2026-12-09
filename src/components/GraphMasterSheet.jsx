@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Printer, Layers, AlertTriangle, Calculator, ArrowRight, Filter, BookOpen, HelpCircle, Lightbulb, ChevronDown, ChevronUp, ZoomIn, ZoomOut, Maximize2, X, RotateCcw } from 'lucide-react';
+import { Printer, Layers, AlertTriangle, Calculator, ArrowRight, Filter, BookOpen, HelpCircle, Lightbulb, ChevronDown, ChevronUp, ZoomIn, ZoomOut, Maximize2, X, RotateCcw, FileText } from 'lucide-react';
 import { GRAPH_GUIDES } from '../data/graphGuides';
 
 /**
@@ -1824,6 +1824,8 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
   const [showAllTermsGlobal, setShowAllTermsGlobal] = useState(false);
   const [expandedCards, setExpandedCards] = useState({});
   const [activeTermByCard, setActiveTermByCard] = useState({});
+  const [visualMode, setVisualMode] = useState('svg'); // svg (Standard erhalten!) | slide (Original-Folie!)
+  const [slideManifest, setSlideManifest] = useState({});
   const [zoomCard, setZoomCard] = useState(null);
   const [zoomLevel, setZoomLevel] = useState(1.25);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -1832,6 +1834,13 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
   const [zoomActiveSym, setZoomActiveSym] = useState(null);
   const subjects = ['ALL', 'WP', 'IUF', 'PRM', 'CC', 'UPS'];
   const visible = filter === 'ALL' ? GRAPH_CARDS : GRAPH_CARDS.filter((c) => c.subject === filter);
+
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}master-slides/manifest.json`)
+      .then((r) => r.json())
+      .then(setSlideManifest)
+      .catch(() => {});
+  }, []);
 
   const openZoom = (card) => {
     setZoomCard(card);
@@ -1873,6 +1882,18 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setVisualMode((v) => (v === 'svg' ? 'slide' : 'svg'))}
+              className={`px-3.5 py-2 rounded-xl border text-xs font-extrabold transition cursor-pointer inline-flex items-center gap-1.5 ${
+                visualMode === 'slide'
+                  ? 'bg-emerald-500 text-slate-950 border-emerald-300 shadow-lg shadow-emerald-500/25'
+                  : 'bg-emerald-500/15 hover:bg-emerald-500/25 border-emerald-400/35 text-emerald-200'
+              }`}
+            >
+              <FileText className="w-3.5 h-3.5" />
+              {visualMode === 'slide' ? 'Original-Folie: AN (Vorlesung)' : 'Original-Folien anzeigen'}
+            </button>
             <button
               type="button"
               onClick={() => setShowAllTermsGlobal((v) => !v)}
@@ -1954,19 +1975,32 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
               </div>
             </div>
 
-            {/* Whiteboard Graph SVG (Click to Zoom!) */}
+            {/* Whiteboard Graph SVG ODER Original-Vorlesungsfolie (Click to Zoom!) */}
             <div
               onClick={() => openZoom(card)}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openZoom(card); } }}
-              title={isEn ? 'Click to zoom graph fullscreen' : 'Klicken zum Vergrößern / Ranzoomen'}
-              className="group relative rounded-2xl border border-slate-700/70 hover:border-sky-400/60 p-3 bg-[#090f1d] cursor-zoom-in transition shadow-inner"
-              style={{
-                backgroundImage: 'radial-gradient(rgba(148,163,184,0.16) 1px, transparent 1px)',
-                backgroundSize: '18px 18px',
-              }}
+              title={isEn ? 'Click to zoom fullscreen' : 'Klicken zum Vergrößern / Ranzoomen'}
+              className={`group relative rounded-2xl border cursor-zoom-in transition shadow-inner overflow-hidden ${
+                visualMode === 'slide' && slideManifest[card.id]
+                  ? 'border-sky-400/45 p-1.5 bg-white'
+                  : 'border-slate-700/70 hover:border-sky-400/60 p-3 bg-[#090f1d]'
+              }`}
+              style={
+                visualMode === 'slide' && slideManifest[card.id]
+                  ? undefined
+                  : {
+                      backgroundImage: 'radial-gradient(rgba(148,163,184,0.16) 1px, transparent 1px)',
+                      backgroundSize: '18px 18px',
+                    }
+              }
             >
+              {visualMode === 'slide' && slideManifest[card.id] && (
+                <div className="print:hidden absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-950/90 text-sky-200 border border-sky-400/40 text-[10.5px] font-bold shadow-lg">
+                  <FileText className="w-3 h-3" /> {slideManifest[card.id].source}
+                </div>
+              )}
               <button
                 type="button"
                 onClick={(e) => { e.stopPropagation(); openZoom(card); }}
@@ -1974,9 +2008,18 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
               >
                 <Maximize2 className="w-3 h-3" /> Zoom
               </button>
-              <div className="[&>svg]:!h-52 sm:[&>svg]:!h-56 transition-transform duration-200 group-hover:scale-[1.01]">
-                {card.svg()}
-              </div>
+              {visualMode === 'slide' && slideManifest[card.id] ? (
+                <img
+                  src={`${import.meta.env.BASE_URL}master-slides/${slideManifest[card.id].file}`}
+                  alt={`Original-Folie: ${card.title}`}
+                  loading="lazy"
+                  className="w-full h-52 sm:h-56 object-contain rounded-xl bg-white"
+                />
+              ) : (
+                <div className="[&>svg]:!h-52 sm:[&>svg]:!h-56 transition-transform duration-200 group-hover:scale-[1.01]">
+                  {card.svg()}
+                </div>
+              )}
             </div>
 
             {/* Interactive ?-Begriffs-Chips (Hover & Tap) + Full Spelled-Out Legend */}
@@ -2247,10 +2290,18 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
                 onMouseLeave={() => setDragging(false)}
               >
                 <div
-                  className="w-full max-w-3xl aspect-[280/175] [&>svg]:!w-full [&>svg]:!h-full transition-transform duration-75"
+                  className="w-full max-w-3xl aspect-[280/175] [&>svg]:!w-full [&>svg]:!h-full transition-transform duration-75 flex items-center justify-center"
                   style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoomLevel})` }}
                 >
-                  {zoomCard.svg()}
+                  {visualMode === 'slide' && slideManifest[zoomCard.id] ? (
+                    <img
+                      src={`${import.meta.env.BASE_URL}master-slides/${slideManifest[zoomCard.id].file}`}
+                      alt={`Original-Folie: ${zoomCard.title}`}
+                      className="max-w-full max-h-full rounded-xl bg-white shadow-2xl pointer-events-none"
+                    />
+                  ) : (
+                    zoomCard.svg()
+                  )}
                 </div>
                 <div className="absolute bottom-3 right-4 text-[11px] text-slate-400 bg-slate-950/80 border border-white/10 px-2.5 py-1 rounded-full pointer-events-none">
                   {zIsEn ? 'Scroll / Pinch to zoom · Drag to pan · ESC to close' : 'Mausrad / + − zum Zoomen · Ziehen zum Verschieben · ESC zum Schließen'}

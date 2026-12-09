@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import {
   ArrowLeft, PlayCircle, BookOpen, CheckSquare, AlertTriangle, Lightbulb,
-  Calculator, Sparkles, ArrowRight, CheckCircle2, Layers, PenTool, Eye, EyeOff, RotateCcw
+  Calculator, Sparkles, ArrowRight, CheckCircle2, Layers, PenTool, Eye, EyeOff, RotateCcw,
+  FileText, ChevronLeft, ChevronRight, Maximize2, X
 } from 'lucide-react';
 import AnimatedExplainer from './AnimatedExplainer';
 import InteractiveDiagrams from './InteractiveDiagrams';
@@ -224,11 +225,20 @@ export default function LessonView({
   onRecordExercise,
   onMarkLessonDone,
 }) {
-  const [step, setStep] = useState('video'); // 'video' | 'summary' | 'quiz'
+  const [step, setStep] = useState('video'); // 'video' | 'slides' | 'summary' | 'quiz'
+  const [slideData, setSlideData] = useState(null);
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [zoomSlide, setZoomSlide] = useState(null);
 
   useEffect(() => {
     setStep('video');
+    setSlideIdx(0);
+    setZoomSlide(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    fetch(`${import.meta.env.BASE_URL}lesson-slides/manifest.json`)
+      .then((r) => r.json())
+      .then((m) => setSlideData(m[lesson.id] || null))
+      .catch(() => setSlideData(null));
   }, [lesson.id]);
 
   const isDone = completedLessons.includes(lesson.id);
@@ -271,12 +281,13 @@ export default function LessonView({
         </p>
       </div>
 
-      {/* Apple Segmented 3-Step Loop Switcher */}
-      <div className="grid grid-cols-3 gap-1.5 p-1.5 rounded-full apple-glass">
+      {/* Apple Segmented 4-Step Loop Switcher (inkl. Original-Folien!) */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-2xl sm:rounded-full apple-glass">
         {[
-          { id: 'video', label: '1. Erklärvideo & Reel', icon: PlayCircle },
-          { id: 'summary', label: '2. Deep-Dive, Formeln & Lab', icon: BookOpen },
-          { id: 'quiz', label: `3. Übungen (${lesson.exercises.length})`, icon: CheckSquare },
+          { id: 'video', label: '1. Erklärvideo', icon: PlayCircle },
+          { id: 'slides', label: '2. Original-Folien', icon: FileText },
+          { id: 'summary', label: '3. Deep-Dive & Formeln', icon: BookOpen },
+          { id: 'quiz', label: `4. Übungen (${lesson.exercises.length})`, icon: CheckSquare },
         ].map((tab) => {
           const Icon = tab.icon;
           const active = step === tab.id;
@@ -284,7 +295,7 @@ export default function LessonView({
             <button
               key={tab.id}
               onClick={() => setStep(tab.id)}
-              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${
+              className={`flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl sm:rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${
                 active ? 'text-black shadow-sm' : 'text-[#98989d] hover:text-white hover:bg-white/[0.06]'
               }`}
               style={active ? { backgroundColor: subject.color } : undefined}
@@ -298,6 +309,122 @@ export default function LessonView({
 
       {/* Always-Accessible Abbreviations Legend for this Lesson */}
       <LessonGlossaryStrip lesson={lesson} subjectShort={subject.short} />
+
+      {/* STEP 2: ORIGINAL-VORLESUNGSFOLIEN (1:1 aus dem Dozenten-PDF!) */}
+      {step === 'slides' && (
+        <div className="rounded-[24px] apple-glass p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div className="text-xs font-extrabold uppercase tracking-wider text-sky-400 inline-flex items-center gap-1.5">
+                <FileText className="w-4 h-4" /> Original-Vorlesungsfolien (1:1 PDF-Ansicht)
+              </div>
+              <h2 className="text-lg font-extrabold text-white mt-0.5">
+                {slideData?.pdfName || lesson.profPdf?.label || lesson.title}
+              </h2>
+            </div>
+            {slideData?.slides?.length > 0 && (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSlideIdx((i) => (i - 1 + slideData.slides.length) % slideData.slides.length)}
+                  className="p-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-slate-200 cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <span className="text-xs font-mono font-bold text-slate-300 px-2">
+                  Folie {slideData.slides[slideIdx]?.page} ({slideIdx + 1}/{slideData.slides.length})
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSlideIdx((i) => (i + 1) % slideData.slides.length)}
+                  className="p-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-slate-200 cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            )}
+          </div>
+
+          {slideData?.slides?.length > 0 ? (
+            <>
+              <div
+                onClick={() => setZoomSlide(slideData.slides[slideIdx])}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setZoomSlide(slideData.slides[slideIdx]); } }}
+                className="relative rounded-2xl bg-white border border-sky-400/40 p-2 cursor-zoom-in shadow-xl overflow-hidden"
+              >
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); setZoomSlide(slideData.slides[slideIdx]); }}
+                  className="absolute top-3 right-3 z-10 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-950/90 hover:bg-sky-500 text-sky-200 hover:text-slate-950 border border-sky-400/40 text-xs font-extrabold cursor-pointer"
+                >
+                  <Maximize2 className="w-3.5 h-3.5" /> Vollbild-Zoom
+                </button>
+                <img
+                  src={`${import.meta.env.BASE_URL}lesson-slides/${slideData.slides[slideIdx].file}`}
+                  alt={`Original-Folie ${slideData.slides[slideIdx].page}`}
+                  className="w-full h-auto rounded-xl bg-white"
+                />
+              </div>
+
+              <div className="grid grid-cols-3 gap-2">
+                {slideData.slides.map((sl, idx) => (
+                  <button
+                    key={sl.file}
+                    type="button"
+                    onClick={() => setSlideIdx(idx)}
+                    className={`rounded-xl overflow-hidden border-2 transition cursor-pointer bg-white p-1 ${
+                      idx === slideIdx ? 'border-sky-400 shadow-lg' : 'border-transparent opacity-70 hover:opacity-100'
+                    }`}
+                  >
+                    <img
+                      src={`${import.meta.env.BASE_URL}lesson-slides/${sl.file}`}
+                      alt={`Folie ${sl.page}`}
+                      className="w-full h-20 object-contain bg-white"
+                    />
+                    <div className="text-[10px] font-bold text-slate-700 text-center py-0.5">Folie {sl.page}</div>
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : (
+            <p className="text-sm text-slate-400">Original-Folien werden geladen…</p>
+          )}
+
+          {zoomSlide && (
+            <div
+              className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xl flex items-center justify-center p-4"
+              onClick={() => setZoomSlide(null)}
+            >
+              <div
+                className="max-w-5xl w-full rounded-3xl bg-[#0b1222] border border-sky-400/40 p-4 space-y-3"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-extrabold text-white">
+                    {slideData?.pdfName} · Folie {zoomSlide.page}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setZoomSlide(null)}
+                    className="p-2 rounded-xl bg-rose-500/20 text-rose-200 border border-rose-400/40 cursor-pointer"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+                <div className="rounded-2xl bg-white p-2 max-h-[80vh] overflow-auto">
+                  <img
+                    src={`${import.meta.env.BASE_URL}lesson-slides/${zoomSlide.file}`}
+                    alt={`Folie ${zoomSlide.page}`}
+                    className="w-full h-auto rounded-xl"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* STEP 1: EXPLAINER VIDEO & CHAPTER REEL */}
       {step === 'video' && (
