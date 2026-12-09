@@ -1,0 +1,629 @@
+{
+  "wp-1": {
+    "label": "Prof-Folien Kap. 1 (ab S. 22)",
+    "pdfName": "1 - Aufgaben der Wirtschaftspolitik.pdf",
+    "totalPages": 101,
+    "slides": [
+      {
+        "file": "wp-1-1.jpg",
+        "page": 22
+      },
+      {
+        "file": "wp-1-2.jpg",
+        "page": 23
+      },
+      {
+        "file": "wp-1-3.jpg",
+        "page": 24
+      }
+    ]
+  },
+  "wp-2": {
+    "label": "Prof-Folien Kap. 1 (ab S. 51)",
+    "pdfName": "1 - Aufgaben der Wirtschaftspolitik.pdf",
+    "totalPages": 101,
+    "slides": [
+      {
+        "file": "wp-2-1.jpg",
+        "page": 51
+      },
+      {
+        "file": "wp-2-2.jpg",
+        "page": 52
+      },
+      {
+        "file": "wp-2-3.jpg",
+        "page": 53
+      }
+    ]
+  },
+  "wp-3": {
+    "label": "Prof-Folien Kap. 2 (ab S. 3)",
+    "pdfName": "2 - Stabilisierungspolitische Konzeptionen.pdf",
+    "totalPages": 101,
+    "slides": [
+      {
+        "file": "wp-3-1.jpg",
+        "page": 3
+      },
+      {
+        "file": "wp-3-2.jpg",
+        "page": 4
+      },
+      {
+        "file": "wp-3-3.jpg",
+        "page": 5
+      }
+    ]
+  },
+  "wp-4": {
+    "label": "Prof-Folien Kap. 2 (IS-LM)",
+    "pdfName": "2 - Stabilisierungspolitische Konzeptionen.pdf",
+    "totalPages": 101,
+    "slides": [
+      {
+        "file": "wp-4-1.jpg",
+        "page": 30
+      },
+      {
+        "file": "wp-4-2.jpg",
+        "page": 31
+      },
+      {
+        "file": "wp-4-3.jpg",
+        "page": 32
+      }
+    ]
+  },
+  "wp-5": {
+    "label": "Prof-Folien Kap. 2 (AS-AD)",
+    "pdfName": "2 - Stabilisierungspolitische Konzeptionen.pdf",
+    "totalPages": 101,
+    "slides": [
+      {
+        "file": "wp-5-1.jpg",
+        "page": 80
+      },
+      {
+        "file": "wp-5-2.jpg",
+        "page": 81
+      },
+      {
+        "file": "wp-5-3.jpg",
+        "page": 82
+      }
+    ]
+  },
+  "wp-6": {
+    "label": "Prof-Folien Kap. 3 (Instrumente)",
+    "pdfName": "3 - Instrumente der Wirtschaftspolitik.pdf",
+    "totalPages": 245,
+    "slides": [
+      {
+        "file": "wp-6-1.jpg",
+        "page": 1
+      },
+      {
+        "file": "wp-6-2.jpg",
+        "page": 2
+      },
+      {
+        "file": "wp-6-3.jpg",
+        "page": 3
+      }
+    ]
+  },
+  "iuf-1": {
+    "label": "Prof. Leffers Kap. 1 (Original-PDF)",
+    "pdfName": "Kap 1 - Einführung - Was heißt Unternehmen führen.pdf",
+    "totalPages": 40,
+    "slides": [
+      {
+        "file": "iuf-1-1.jpg",
+        "page": 21
+      },
+      {
+        "file": "iuf-1-2.jpg",
+        "page": 22
+      },
+      {
+        "file": "iuf-1-3.jpg",
+        "page": 23
+      }
+    ]
+  },
+  "iuf-2": {
+    "label": "Prof. Leffers Kap. 2 (Original-PDF)",
+    "pdfName": "Kap 2 - St. Galler Management-Modell.pdf",
+    "totalPages": 25,
+    "slides": [
+      {
+        "file": "iuf-2-1.jpg",
+        "page": 8
+      },
+      {
+        "file": "iuf-2-2.jpg",
+        "page": 9
+      },
+      {
+        "file": "iuf-2-3.jpg",
+        "page": 10
+      }
+    ]
+  },
+  "iuf-3": {
+    "label": "Prof. Leffers Kap. 3 (Original-PDF)",
+    "pdfName": "Kap 3 - Managementkompetenz und Führung.pdf",
+    "totalPages": 23,
+    "slides": [
+      {
+        "file": "iuf-3-1.jpg",
+        "page": 12
+      },
+      {
+        "file": "iuf-3-2.jpg",
+        "page": 13
+      },
+      {
+        "file": "iuf-3-3.jpg",
+        "page": 14
+      }
+    ]
+  },
+  "iuf-4": {
+    "label": "Prof. Leffers Kap. 4 Teil 1 (PDF)",
+    "pdfName": "Kap 4 - Normatives Management (Teil 1).pdf",
+    "totalPages": 51,
+    "slides": [
+      {
+        "file": "iuf-4-1.jpg",
+        "page": 25
+      },
+      {
+        "file": "iuf-4-2.jpg",
+        "page": 26
+      },
+      {
+        "file": "iuf-4-3.jpg",
+        "page": 27
+      }
+    ]
+  },
+  "iuf-5": {
+    "label": "Prof. Leffers Kap. 4 Teil 2 (PDF)",
+    "pdfName": "Kap 4 - Normatives Management (Teil 2).pdf",
+    "totalPages": 46,
+    "slides": [
+      {
+        "file": "iuf-5-1.jpg",
+        "page": 3
+      },
+      {
+        "file": "iuf-5-2.jpg",
+        "page": 4
+      },
+      {
+        "file": "iuf-5-3.jpg",
+        "page": 5
+      }
+    ]
+  },
+  "iuf-6": {
+    "label": "Prof. Wörz Skript (ab S. 9)",
+    "pdfName": "Skript IUF Organisation WS 2627.pdf",
+    "totalPages": 85,
+    "slides": [
+      {
+        "file": "iuf-6-1.jpg",
+        "page": 9
+      },
+      {
+        "file": "iuf-6-2.jpg",
+        "page": 10
+      },
+      {
+        "file": "iuf-6-3.jpg",
+        "page": 11
+      }
+    ]
+  },
+  "iuf-7": {
+    "label": "Prof. Wörz Skript (ab S. 48)",
+    "pdfName": "Skript IUF Organisation WS 2627.pdf",
+    "totalPages": 85,
+    "slides": [
+      {
+        "file": "iuf-7-1.jpg",
+        "page": 48
+      },
+      {
+        "file": "iuf-7-2.jpg",
+        "page": 49
+      },
+      {
+        "file": "iuf-7-3.jpg",
+        "page": 50
+      }
+    ]
+  },
+  "iuf-8": {
+    "label": "Prof. Leffers Kap. 5 Teil 1 (NEU ELO!)",
+    "pdfName": "Kap 5 - Strategisches Management (Teil 1).pdf",
+    "totalPages": 19,
+    "slides": [
+      {
+        "file": "iuf-8-1.jpg",
+        "page": 1
+      },
+      {
+        "file": "iuf-8-2.jpg",
+        "page": 2
+      },
+      {
+        "file": "iuf-8-3.jpg",
+        "page": 3
+      }
+    ]
+  },
+  "iuf-9": {
+    "label": "Prof. Leffers Kap. 5 Teil 2 (54 Folien, NEU ELO!)",
+    "pdfName": "Kap 5 - Strategisches Management (Teil 2).pdf",
+    "totalPages": 54,
+    "slides": [
+      {
+        "file": "iuf-9-1.jpg",
+        "page": 1
+      },
+      {
+        "file": "iuf-9-2.jpg",
+        "page": 2
+      },
+      {
+        "file": "iuf-9-3.jpg",
+        "page": 3
+      }
+    ]
+  },
+  "iuf-10": {
+    "label": "Prof. Leffers Kap. 5 Teil 2 (ab F. 33) + Gastvortrag Krones",
+    "pdfName": "Kap 5 - Strategisches Management (Teil 2).pdf",
+    "totalPages": 54,
+    "slides": [
+      {
+        "file": "iuf-10-1.jpg",
+        "page": 33
+      },
+      {
+        "file": "iuf-10-2.jpg",
+        "page": 34
+      },
+      {
+        "file": "iuf-10-3.jpg",
+        "page": 35
+      }
+    ]
+  },
+  "prm-1": {
+    "label": "Prof. Jaritz Topic 01–03 (PDF)",
+    "pdfName": "Topic 01-03.pdf",
+    "totalPages": 53,
+    "slides": [
+      {
+        "file": "prm-1-1.jpg",
+        "page": 16
+      },
+      {
+        "file": "prm-1-2.jpg",
+        "page": 17
+      },
+      {
+        "file": "prm-1-3.jpg",
+        "page": 18
+      }
+    ]
+  },
+  "prm-2": {
+    "label": "Prof. Jaritz Topic 03 (PDF)",
+    "pdfName": "Topic 01-03.pdf",
+    "totalPages": 53,
+    "slides": [
+      {
+        "file": "prm-2-1.jpg",
+        "page": 33
+      },
+      {
+        "file": "prm-2-2.jpg",
+        "page": 34
+      },
+      {
+        "file": "prm-2-3.jpg",
+        "page": 35
+      }
+    ]
+  },
+  "prm-3": {
+    "label": "Prof. Jaritz Topic 04c Velocity (NEU ELO!)",
+    "pdfName": "Topic 04c - Scrum Velocity.pdf",
+    "totalPages": 6,
+    "slides": [
+      {
+        "file": "prm-3-1.jpg",
+        "page": 1
+      },
+      {
+        "file": "prm-3-2.jpg",
+        "page": 2
+      },
+      {
+        "file": "prm-3-3.jpg",
+        "page": 3
+      }
+    ]
+  },
+  "prm-4": {
+    "label": "Prof. Jaritz Topic 06–08 (PDF)",
+    "pdfName": "Topic 06-08.pdf",
+    "totalPages": 83,
+    "slides": [
+      {
+        "file": "prm-4-1.jpg",
+        "page": 60
+      },
+      {
+        "file": "prm-4-2.jpg",
+        "page": 61
+      },
+      {
+        "file": "prm-4-3.jpg",
+        "page": 62
+      }
+    ]
+  },
+  "prm-5": {
+    "label": "vhb-Modul 05 Earned Value (PDF)",
+    "pdfName": "05 Earned Value.pdf",
+    "totalPages": 35,
+    "slides": [
+      {
+        "file": "prm-5-1.jpg",
+        "page": 14
+      },
+      {
+        "file": "prm-5-2.jpg",
+        "page": 15
+      },
+      {
+        "file": "prm-5-3.jpg",
+        "page": 16
+      }
+    ]
+  },
+  "prm-6": {
+    "label": "Prof. Chow Design Thinking 03.12. (ELO-Fassung)",
+    "pdfName": "Slides Chow - Design Thinking Workshop 03.12. (ELO-Fassung).pdf",
+    "totalPages": 8,
+    "slides": [
+      {
+        "file": "prm-6-1.jpg",
+        "page": 1
+      },
+      {
+        "file": "prm-6-2.jpg",
+        "page": 2
+      },
+      {
+        "file": "prm-6-3.jpg",
+        "page": 3
+      }
+    ]
+  },
+  "cc-1": {
+    "label": "Prof. Wörz Script (pp. 11–28)",
+    "pdfName": "Skript Corporate Communications WS 2627.pdf",
+    "totalPages": 69,
+    "slides": [
+      {
+        "file": "cc-1-1.jpg",
+        "page": 11
+      },
+      {
+        "file": "cc-1-2.jpg",
+        "page": 12
+      },
+      {
+        "file": "cc-1-3.jpg",
+        "page": 13
+      }
+    ]
+  },
+  "cc-2": {
+    "label": "Prof. Wörz Script (pp. 30–40)",
+    "pdfName": "Skript Corporate Communications WS 2627.pdf",
+    "totalPages": 69,
+    "slides": [
+      {
+        "file": "cc-2-1.jpg",
+        "page": 30
+      },
+      {
+        "file": "cc-2-2.jpg",
+        "page": 31
+      },
+      {
+        "file": "cc-2-3.jpg",
+        "page": 32
+      }
+    ]
+  },
+  "cc-3": {
+    "label": "Prof. Wörz Script (pp. 42–49)",
+    "pdfName": "Skript Corporate Communications WS 2627.pdf",
+    "totalPages": 69,
+    "slides": [
+      {
+        "file": "cc-3-1.jpg",
+        "page": 42
+      },
+      {
+        "file": "cc-3-2.jpg",
+        "page": 43
+      },
+      {
+        "file": "cc-3-3.jpg",
+        "page": 44
+      }
+    ]
+  },
+  "cc-4": {
+    "label": "Prof. Wörz Script (pp. 51–60)",
+    "pdfName": "Skript Corporate Communications WS 2627.pdf",
+    "totalPages": 69,
+    "slides": [
+      {
+        "file": "cc-4-1.jpg",
+        "page": 51
+      },
+      {
+        "file": "cc-4-2.jpg",
+        "page": 52
+      },
+      {
+        "file": "cc-4-3.jpg",
+        "page": 53
+      }
+    ]
+  },
+  "cc-5": {
+    "label": "Prof. Wörz Script (pp. 62–68)",
+    "pdfName": "Skript Corporate Communications WS 2627.pdf",
+    "totalPages": 69,
+    "slides": [
+      {
+        "file": "cc-5-1.jpg",
+        "page": 62
+      },
+      {
+        "file": "cc-5-2.jpg",
+        "page": 63
+      },
+      {
+        "file": "cc-5-3.jpg",
+        "page": 64
+      }
+    ]
+  },
+  "ups-1": {
+    "label": "Prof-LU 1 Bilanz/GuV (PDF)",
+    "pdfName": "1 - Externes Rechnungswesen (Bilanz, GuV).pdf",
+    "totalPages": 14,
+    "slides": [
+      {
+        "file": "ups-1-1.jpg",
+        "page": 1
+      },
+      {
+        "file": "ups-1-2.jpg",
+        "page": 2
+      },
+      {
+        "file": "ups-1-3.jpg",
+        "page": 3
+      }
+    ]
+  },
+  "ups-2": {
+    "label": "Prof-LU 2 GKV & UKV (PDF)",
+    "pdfName": "2 - GKV und UKV.pdf",
+    "totalPages": 5,
+    "slides": [
+      {
+        "file": "ups-2-1.jpg",
+        "page": 1
+      },
+      {
+        "file": "ups-2-2.jpg",
+        "page": 2
+      },
+      {
+        "file": "ups-2-3.jpg",
+        "page": 3
+      }
+    ]
+  },
+  "ups-3": {
+    "label": "Prof-LU 3 Kostenrechnung (PDF)",
+    "pdfName": "3 - Kostenrechnung.pdf",
+    "totalPages": 14,
+    "slides": [
+      {
+        "file": "ups-3-1.jpg",
+        "page": 1
+      },
+      {
+        "file": "ups-3-2.jpg",
+        "page": 2
+      },
+      {
+        "file": "ups-3-3.jpg",
+        "page": 3
+      }
+    ]
+  },
+  "ups-4": {
+    "label": "Prof-LU 5 Deckungsbeitrag (12 Folien PDF!)",
+    "pdfName": "5 - Deckungsbeitragsrechnung.pdf",
+    "totalPages": 12,
+    "slides": [
+      {
+        "file": "ups-4-1.jpg",
+        "page": 1
+      },
+      {
+        "file": "ups-4-2.jpg",
+        "page": 2
+      },
+      {
+        "file": "ups-4-3.jpg",
+        "page": 3
+      }
+    ]
+  },
+  "ups-5": {
+    "label": "Prof-LU 6 Cash-Flow (11 Folien PDF!)",
+    "pdfName": "6 - Cash-Flow.pdf",
+    "totalPages": 11,
+    "slides": [
+      {
+        "file": "ups-5-1.jpg",
+        "page": 1
+      },
+      {
+        "file": "ups-5-2.jpg",
+        "page": 2
+      },
+      {
+        "file": "ups-5-3.jpg",
+        "page": 3
+      }
+    ]
+  },
+  "ups-6": {
+    "label": "Prof. Jaritz Teamrollen (PDF)",
+    "pdfName": "Teamrollen (Vorlesung).pdf",
+    "totalPages": 15,
+    "slides": [
+      {
+        "file": "ups-6-1.jpg",
+        "page": 7
+      },
+      {
+        "file": "ups-6-2.jpg",
+        "page": 8
+      },
+      {
+        "file": "ups-6-3.jpg",
+        "page": 9
+      }
+    ]
+  }
+}
