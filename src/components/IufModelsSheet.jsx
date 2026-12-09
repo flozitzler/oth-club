@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import {
-  BookOpen, User, Lightbulb, AlertTriangle, CheckCircle2, Printer, Filter, Layers
+  BookOpen, User, AlertTriangle, CheckCircle2, Printer, Filter, Layers, Maximize2, X, ChevronLeft, ChevronRight
 } from 'lucide-react';
+import { IufModelSvg } from './IufModelSvgs';
 
 /**
  * IUF Modelle-Master-Blatt (Frau Prof. Leffers & Frau Prof. Wörz-Hackenberg)
@@ -264,9 +265,15 @@ const ACCENT_STYLE = {
 
 export default function IufModelsSheet() {
   const [filter, setFilter] = useState('all'); // all | leffers | woerz
+  const [focusMode, setFocusMode] = useState(true); // Ruhig: 1 Modell auf einmal (Standard) vs. Alle 22
+  const [focusIdx, setFocusIdx] = useState(0);
+  const [zoomModel, setZoomModel] = useState(null);
+
   const visible = filter === 'all' ? IUF_MODELS : IUF_MODELS.filter((m) => m.prof === filter);
   const leffersCount = IUF_MODELS.filter((m) => m.prof === 'leffers').length;
   const woerzCount = IUF_MODELS.filter((m) => m.prof === 'woerz').length;
+  const safeIdx = Math.min(focusIdx, Math.max(0, visible.length - 1));
+  const renderedList = focusMode ? [visible[safeIdx]].filter(Boolean) : visible;
 
   return (
     <div className="max-w-7xl mx-auto space-y-6 pb-20">
@@ -275,22 +282,35 @@ export default function IufModelsSheet() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold uppercase tracking-wider mb-2">
-              <Layers className="w-3.5 h-3.5" /> IUF Prüfungs-Master-Blatt · Alle Modelle, Autoren &amp; Fälle
+              <Layers className="w-3.5 h-3.5" /> IUF Visuelles Modelle-Master-Blatt · 22 Schaubilder
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              IUF Modelle-Master-Blatt (Frau Prof. Leffers &amp; Frau Prof. Wörz-Hackenberg)
+              IUF Modelle visualisiert (Frau Prof. Leffers &amp; Frau Prof. Wörz-Hackenberg)
             </h1>
             <p className="text-sm text-slate-300 mt-1 max-w-3xl">
-              Alle <strong>{IUF_MODELS.length} klausurrelevanten Modelle</strong> mit exaktem <strong>Autor</strong>, Kernaussage, konkretem <strong>Anwendungsbeispiel</strong> (Bayer DSO, Netflix, Xerox, Krones …) und <strong>Grenze / Klausur-Falle</strong> — exakt nach dem 4-Schritte-Schema für die gemeinsame IUF-Klausur!
+              Jedes der <strong>{IUF_MODELS.length} Modelle</strong> mit eigenem <strong>Schaubild zum Ranzoomen</strong>, <strong>Autor</strong>, <strong>Anwendungsbeispiel</strong> &amp; <strong>Grenze</strong>.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => window.print()}
-            className="print:hidden px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition cursor-pointer inline-flex items-center gap-1.5 shadow-lg shadow-cyan-500/25"
-          >
-            <Printer className="w-4 h-4" /> Als DIN-A4 drucken / PDF
-          </button>
+          <div className="print:hidden flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setFocusMode((v) => !v)}
+              className={`px-3.5 py-2 rounded-xl border text-xs font-extrabold transition cursor-pointer ${
+                focusMode
+                  ? 'bg-emerald-500 text-slate-950 border-emerald-300'
+                  : 'bg-white/[0.08] text-slate-200 border-white/15 hover:bg-white/[0.14]'
+              }`}
+            >
+              {focusMode ? 'Alle 22 gleichzeitig zeigen' : 'Ruhig: 1 Modell auf einmal'}
+            </button>
+            <button
+              type="button"
+              onClick={() => { setFocusMode(false); setTimeout(() => window.print(), 100); }}
+              className="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition cursor-pointer inline-flex items-center gap-1.5 shadow-lg shadow-cyan-500/25"
+            >
+              <Printer className="w-4 h-4" /> Als DIN-A4 drucken / PDF
+            </button>
+          </div>
         </div>
 
         {/* Filter Bar: Dozentin */}
@@ -306,7 +326,7 @@ export default function IufModelsSheet() {
             <button
               key={f.id}
               type="button"
-              onClick={() => setFilter(f.id)}
+              onClick={() => { setFilter(f.id); setFocusIdx(0); }}
               className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                 filter === f.id
                   ? 'bg-cyan-500 text-slate-950 shadow-sm'
@@ -319,60 +339,151 @@ export default function IufModelsSheet() {
         </div>
       </div>
 
-      {/* 2-Spalten Master-Blatt Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        {visible.map((m, idx) => (
-          <article
-            key={m.id}
-            className="rounded-3xl bg-[#0d1424]/95 border border-white/10 p-5 flex flex-col gap-3.5 shadow-xl break-inside-avoid"
+      {/* Ruhige 1-Modell-Navigation */}
+      {focusMode && visible.length > 0 && (
+        <div className="max-w-3xl mx-auto flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setFocusIdx((i) => (i - 1 + visible.length) % visible.length)}
+            className="p-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-200 cursor-pointer"
           >
-            {/* Header + Autor */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${ACCENT_STYLE[m.accent]}`}>
-                  {m.badge}
-                </span>
-                <span className="text-[11px] font-mono text-slate-500">#{idx + 1}</span>
-              </div>
-              <h2 className="text-lg font-extrabold text-white leading-snug">{m.title}</h2>
-              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-violet-500/15 border border-violet-400/35 text-xs font-bold text-violet-200">
-                <User className="w-3.5 h-3.5 text-violet-300 shrink-0" />
-                <span>Autor: {m.author}</span>
-              </div>
-            </div>
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <select
+            value={safeIdx}
+            onChange={(e) => setFocusIdx(Number(e.target.value))}
+            className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#0d1424] border border-white/15 text-sm font-bold text-white outline-none focus:border-cyan-400 cursor-pointer"
+          >
+            {visible.map((m, i) => (
+              <option key={m.id} value={i}>
+                {i + 1} / {visible.length} — {m.title}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            onClick={() => setFocusIdx((i) => (i + 1) % visible.length)}
+            className="p-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-slate-200 cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
-            {/* 1. Kernaussage (Whiteboard-Box) */}
+      {/* Karten-Ansicht (1 fokussiert ODER 2-spaltig alle 22) */}
+      <div className={focusMode ? 'max-w-3xl mx-auto' : 'grid grid-cols-1 lg:grid-cols-2 gap-5'}>
+        {renderedList.map((m) => {
+          const num = visible.findIndex((x) => x.id === m.id) + 1;
+          return (
+            <article
+              key={m.id}
+              className="rounded-3xl bg-[#0d1424]/95 border border-white/10 p-5 sm:p-6 flex flex-col gap-4 shadow-xl break-inside-avoid"
+            >
+              {/* Header + Autor */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${ACCENT_STYLE[m.accent]}`}>
+                    {m.badge}
+                  </span>
+                  <span className="text-[11px] font-mono text-slate-500">#{num} / {visible.length}</span>
+                </div>
+                <h2 className="text-xl font-extrabold text-white leading-snug">{m.title}</h2>
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-violet-500/15 border border-violet-400/35 text-xs font-bold text-violet-200">
+                  <User className="w-3.5 h-3.5 text-violet-300 shrink-0" />
+                  <span>Autor: {m.author}</span>
+                </div>
+              </div>
+
+              {/* Visuelles Schaubild (Klick zum Ranzoomen!) */}
+              <div
+                onClick={() => setZoomModel(m)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setZoomModel(m); } }}
+                className="group relative rounded-2xl border border-slate-700/70 hover:border-cyan-400/60 p-3 bg-[#090f1d] cursor-zoom-in transition shadow-inner"
+                style={{
+                  backgroundImage: 'radial-gradient(rgba(148,163,184,0.16) 1px, transparent 1px)',
+                  backgroundSize: '18px 18px',
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={(e) => { e.stopPropagation(); setZoomModel(m); }}
+                  className="print:hidden absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-900/90 hover:bg-cyan-500 text-cyan-200 hover:text-slate-950 border border-cyan-400/40 text-[11px] font-extrabold shadow-lg transition cursor-pointer"
+                >
+                  <Maximize2 className="w-3 h-3" /> Zoom
+                </button>
+                <div className="[&>svg]:!h-48 sm:[&>svg]:!h-52 transition-transform duration-200 group-hover:scale-[1.01]">
+                  <IufModelSvg id={m.id} />
+                </div>
+              </div>
+
+              {/* 1. Kernaussage */}
+              <div className="rounded-2xl bg-sky-500/[0.07] border border-sky-400/25 p-3.5 space-y-1">
+                <div className="text-[11px] font-extrabold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
+                  <BookOpen className="w-3.5 h-3.5" /> Kurz erklärt
+                </div>
+                <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">{m.core}</p>
+              </div>
+
+              {/* 2. Anwendungsbeispiel */}
+              <div className="rounded-2xl bg-emerald-500/[0.08] border border-emerald-400/30 p-3.5 space-y-1">
+                <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5" /> Anwendungsbeispiel (Klausur)
+                </div>
+                <p className="text-xs sm:text-sm text-emerald-50/95 leading-relaxed">{m.example}</p>
+              </div>
+
+              {/* 3. Grenze / Kritik */}
+              <div className="rounded-2xl bg-amber-500/[0.08] border border-amber-400/30 p-3.5 mt-auto space-y-1">
+                <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                  <AlertTriangle className="w-3.5 h-3.5" /> Grenze &amp; Klausur-Kritik
+                </div>
+                <p className="text-xs sm:text-sm text-amber-50/90 leading-relaxed">{m.limit}</p>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      {/* Zoom Lightbox */}
+      {zoomModel && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-xl flex items-center justify-center p-4"
+          onClick={() => setZoomModel(null)}
+        >
+          <div
+            className="max-w-4xl w-full rounded-3xl bg-[#0b1222] border border-cyan-400/40 p-5 sm:p-6 shadow-2xl space-y-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <div className="text-xs font-bold text-cyan-300">{zoomModel.badge} · {zoomModel.author}</div>
+                <h3 className="text-lg font-extrabold text-white">{zoomModel.title}</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setZoomModel(null)}
+                className="p-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-400/40 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
             <div
-              className="rounded-2xl border border-slate-700/70 p-3.5 bg-[#090f1d] space-y-1"
+              className="rounded-2xl bg-[#090f1d] border border-slate-700/70 p-4 [&>svg]:!w-full [&>svg]:!h-auto"
               style={{
-                backgroundImage: 'radial-gradient(rgba(148,163,184,0.12) 1px, transparent 1px)',
-                backgroundSize: '18px 18px',
+                backgroundImage: 'radial-gradient(rgba(148,163,184,0.16) 1px, transparent 1px)',
+                backgroundSize: '20px 20px',
               }}
             >
-              <div className="text-[11px] font-extrabold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
-                <BookOpen className="w-3.5 h-3.5" /> Kernaussage &amp; Aufbau
-              </div>
-              <p className="text-xs text-slate-100 leading-relaxed">{m.core}</p>
+              <IufModelSvg id={zoomModel.id} />
             </div>
-
-            {/* 2. Anwendungsbeispiel */}
-            <div className="rounded-2xl bg-emerald-500/[0.08] border border-emerald-400/30 p-3.5 space-y-1">
-              <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5" /> Anwendungsbeispiel (Klausur-Transfer)
-              </div>
-              <p className="text-xs text-emerald-50/95 leading-relaxed">{m.example}</p>
-            </div>
-
-            {/* 3. Grenze / Kritik */}
-            <div className="rounded-2xl bg-amber-500/[0.08] border border-amber-400/30 p-3.5 mt-auto space-y-1">
-              <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
-                <AlertTriangle className="w-3.5 h-3.5" /> Grenze &amp; Klausur-Kritik
-              </div>
-              <p className="text-xs text-amber-50/90 leading-relaxed">{m.limit}</p>
-            </div>
-          </article>
-        ))}
-      </div>
+            <p className="text-sm text-emerald-100 leading-relaxed">
+              <strong className="text-emerald-300">Beispiel:</strong> {zoomModel.example}
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
