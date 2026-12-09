@@ -1,8 +1,33 @@
 import React, { useState } from 'react';
 import {
-  BookOpen, User, AlertTriangle, CheckCircle2, Printer, Filter, Layers, Maximize2, X, ChevronLeft, ChevronRight
+  BookOpen, User, AlertTriangle, CheckCircle2, Printer, Filter, Layers, Maximize2, X, ChevronLeft, ChevronRight, FileText
 } from 'lucide-react';
 import { IufModelSvg } from './IufModelSvgs';
+
+const SLIDE_SOURCES = {
+  kotter: 'Kap 1 · Einführung · Folie 37',
+  bleicher: 'Kap 2 · St. Galler Modell · Folie 5',
+  fiedler: 'Kap 3 · Führung · Folie 12',
+  'hersey-blanchard': 'Kap 3 · Führung · Folie 13',
+  'transformational-ai': 'Kap 3 · Führung · Folie 15',
+  'eva-dupont-capm': 'Kap 4 Teil 1 · Wertorientierung · Folie 37',
+  'schein-dcgk': 'Kap 4 Teil 2 · Governance & Kultur · Folie 27',
+  'chandler-mintzberg-5p': 'Kap 5 Teil 1 · Strategie · Folie 11',
+  'pestel-fiveforces-bias': 'Kap 5 Teil 2 · Analyse · Folie 11',
+  'vrio-teece': 'Kap 5 Teil 2 · Analyse · Folie 15',
+  'tows-gap': 'Kap 5 Teil 2 · Analyse · Folie 24',
+  'ansoff-erfahrung': 'Kap 5 Teil 2 · Optionen · Folie 31',
+  'bcg-mckinsey': 'Kap 5 Teil 2 · Optionen · Folie 40',
+  'porter-wertkette-outpacing': 'Kap 5 Teil 2 · Optionen · Folie 53',
+  'blue-ocean': 'Kap 5 Teil 2 · Optionen · Folie 54',
+  'krones-china': 'Gastvortrag Krones AG · S. 1',
+  'dunbar-harari': 'Skript Wörz-Hackenberg · Folie 14',
+  'kultur-7': 'Skript Wörz-Hackenberg · Folie 24',
+  'regional-models': 'Skript Wörz-Hackenberg · Folie 26',
+  'orga-center': 'Skript Wörz-Hackenberg · Folie 49',
+  'mintzberg-orga': 'Skript Wörz-Hackenberg · Folie 68',
+  'dei-byrne': 'Skript Wörz-Hackenberg · Folie 82',
+};
 
 /**
  * IUF Modelle-Master-Blatt (Frau Prof. Leffers & Frau Prof. Wörz-Hackenberg)
@@ -265,9 +290,12 @@ const ACCENT_STYLE = {
 
 export default function IufModelsSheet() {
   const [filter, setFilter] = useState('all'); // all | leffers | woerz
+  const [visualMode, setVisualMode] = useState('slide'); // slide (Original-Folie!) | svg (Kompakt-Schaubild)
   const [focusMode, setFocusMode] = useState(true); // Ruhig: 1 Modell auf einmal (Standard) vs. Alle 22
   const [focusIdx, setFocusIdx] = useState(0);
   const [zoomModel, setZoomModel] = useState(null);
+
+  const slideUrl = (id) => `${import.meta.env.BASE_URL}iuf-slides/${id}.jpg`;
 
   const visible = filter === 'all' ? IUF_MODELS : IUF_MODELS.filter((m) => m.prof === filter);
   const leffersCount = IUF_MODELS.filter((m) => m.prof === 'leffers').length;
@@ -292,6 +320,18 @@ export default function IufModelsSheet() {
             </p>
           </div>
           <div className="print:hidden flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setVisualMode((v) => (v === 'slide' ? 'svg' : 'slide'))}
+              className={`px-3.5 py-2 rounded-xl border text-xs font-extrabold transition cursor-pointer inline-flex items-center gap-1.5 ${
+                visualMode === 'slide'
+                  ? 'bg-sky-500 text-slate-950 border-sky-300'
+                  : 'bg-white/[0.08] text-slate-200 border-white/15 hover:bg-white/[0.14]'
+              }`}
+            >
+              <FileText className="w-3.5 h-3.5" />
+              {visualMode === 'slide' ? 'Original-Folie: AN' : 'Auf Original-Folie wechseln'}
+            </button>
             <button
               type="button"
               onClick={() => setFocusMode((v) => !v)}
@@ -394,28 +434,48 @@ export default function IufModelsSheet() {
                 </div>
               </div>
 
-              {/* Visuelles Schaubild (Klick zum Ranzoomen!) */}
+              {/* Original-Vorlesungsfolie ODER Kompakt-Schaubild (Klick zum Ranzoomen!) */}
               <div
                 onClick={() => setZoomModel(m)}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setZoomModel(m); } }}
-                className="group relative rounded-2xl border border-slate-700/70 hover:border-cyan-400/60 p-3 bg-[#090f1d] cursor-zoom-in transition shadow-inner"
-                style={{
-                  backgroundImage: 'radial-gradient(rgba(148,163,184,0.16) 1px, transparent 1px)',
-                  backgroundSize: '18px 18px',
-                }}
+                className={`group relative rounded-2xl border overflow-hidden cursor-zoom-in transition shadow-inner ${
+                  visualMode === 'slide'
+                    ? 'border-sky-400/45 bg-white p-1.5'
+                    : 'border-slate-700/70 hover:border-cyan-400/60 p-3 bg-[#090f1d]'
+                }`}
+                style={
+                  visualMode === 'slide'
+                    ? undefined
+                    : {
+                        backgroundImage: 'radial-gradient(rgba(148,163,184,0.16) 1px, transparent 1px)',
+                        backgroundSize: '18px 18px',
+                      }
+                }
               >
+                <div className="print:hidden absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-950/90 text-sky-200 border border-sky-400/40 text-[10.5px] font-bold shadow-lg">
+                  <FileText className="w-3 h-3" /> {SLIDE_SOURCES[m.id] || m.badge}
+                </div>
                 <button
                   type="button"
                   onClick={(e) => { e.stopPropagation(); setZoomModel(m); }}
-                  className="print:hidden absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-900/90 hover:bg-cyan-500 text-cyan-200 hover:text-slate-950 border border-cyan-400/40 text-[11px] font-extrabold shadow-lg transition cursor-pointer"
+                  className="print:hidden absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-slate-950/90 hover:bg-cyan-500 text-cyan-200 hover:text-slate-950 border border-cyan-400/40 text-[11px] font-extrabold shadow-lg transition cursor-pointer"
                 >
                   <Maximize2 className="w-3 h-3" /> Zoom
                 </button>
-                <div className="[&>svg]:!h-48 sm:[&>svg]:!h-52 transition-transform duration-200 group-hover:scale-[1.01]">
-                  <IufModelSvg id={m.id} />
-                </div>
+                {visualMode === 'slide' ? (
+                  <img
+                    src={slideUrl(m.id)}
+                    alt={`Original-Folie: ${m.title}`}
+                    loading="lazy"
+                    className="w-full h-auto rounded-xl object-contain bg-white"
+                  />
+                ) : (
+                  <div className="[&>svg]:!h-48 sm:[&>svg]:!h-52 transition-transform duration-200 group-hover:scale-[1.01]">
+                    <IufModelSvg id={m.id} />
+                  </div>
+                )}
               </div>
 
               {/* 1. Kernaussage */}
@@ -469,14 +529,18 @@ export default function IufModelsSheet() {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div
-              className="rounded-2xl bg-[#090f1d] border border-slate-700/70 p-4 [&>svg]:!w-full [&>svg]:!h-auto"
-              style={{
-                backgroundImage: 'radial-gradient(rgba(148,163,184,0.16) 1px, transparent 1px)',
-                backgroundSize: '20px 20px',
-              }}
-            >
-              <IufModelSvg id={zoomModel.id} />
+            <div className="rounded-2xl bg-white border border-slate-700/70 p-2 max-h-[72vh] overflow-auto">
+              {visualMode === 'slide' ? (
+                <img
+                  src={slideUrl(zoomModel.id)}
+                  alt={`Original-Folie: ${zoomModel.title}`}
+                  className="w-full h-auto rounded-xl"
+                />
+              ) : (
+                <div className="bg-[#090f1d] p-4 rounded-xl [&>svg]:!w-full [&>svg]:!h-auto">
+                  <IufModelSvg id={zoomModel.id} />
+                </div>
+              )}
             </div>
             <p className="text-sm text-emerald-100 leading-relaxed">
               <strong className="text-emerald-300">Beispiel:</strong> {zoomModel.example}
