@@ -1,8 +1,8 @@
 {
   "wp-1": {
-    "label": "Prof-Folien Kap. 1 (ab S. 22)",
-    "pdfName": "1 - Aufgaben der Wirtschaftspolitik.pdf",
-    "totalPages": 101,
+    "label": "Prof-Folien Kap. 1 (ab S. 22) · ausgefüllt",
+    "pdfName": "1 - Aufgaben der Wirtschaftspolitik (ausgefüllt).pdf",
+    "totalPages": 102,
     "slides": [
       {
         "file": "wp-1-1.jpg",
@@ -19,9 +19,9 @@
     ]
   },
   "wp-2": {
-    "label": "Prof-Folien Kap. 1 (ab S. 51)",
-    "pdfName": "1 - Aufgaben der Wirtschaftspolitik.pdf",
-    "totalPages": 101,
+    "label": "Prof-Folien Kap. 1 (ab S. 51) · ausgefüllt",
+    "pdfName": "1 - Aufgaben der Wirtschaftspolitik (ausgefüllt).pdf",
+    "totalPages": 102,
     "slides": [
       {
         "file": "wp-2-1.jpg",
@@ -38,9 +38,9 @@
     ]
   },
   "wp-3": {
-    "label": "Prof-Folien Kap. 2 (ab S. 3)",
-    "pdfName": "2 - Stabilisierungspolitische Konzeptionen.pdf",
-    "totalPages": 101,
+    "label": "Prof-Folien Kap. 2 (ab S. 3) · ausgefüllt",
+    "pdfName": "2 - Stabilisierungspolitische Konzeptionen (ausgefüllt).pdf",
+    "totalPages": 102,
     "slides": [
       {
         "file": "wp-3-1.jpg",
@@ -57,9 +57,9 @@
     ]
   },
   "wp-4": {
-    "label": "Prof-Folien Kap. 2 (IS-LM)",
-    "pdfName": "2 - Stabilisierungspolitische Konzeptionen.pdf",
-    "totalPages": 101,
+    "label": "Prof-Folien Kap. 2 (IS-LM) · ausgefüllt",
+    "pdfName": "2 - Stabilisierungspolitische Konzeptionen (ausgefüllt).pdf",
+    "totalPages": 102,
     "slides": [
       {
         "file": "wp-4-1.jpg",
@@ -76,9 +76,9 @@
     ]
   },
   "wp-5": {
-    "label": "Prof-Folien Kap. 2 (AS-AD)",
-    "pdfName": "2 - Stabilisierungspolitische Konzeptionen.pdf",
-    "totalPages": 101,
+    "label": "Prof-Folien Kap. 2 (AS-AD) · ausgefüllt",
+    "pdfName": "2 - Stabilisierungspolitische Konzeptionen (ausgefüllt).pdf",
+    "totalPages": 102,
     "slides": [
       {
         "file": "wp-5-1.jpg",
@@ -95,9 +95,9 @@
     ]
   },
   "wp-6": {
-    "label": "Prof-Folien Kap. 3 (Instrumente)",
-    "pdfName": "3 - Instrumente der Wirtschaftspolitik.pdf",
-    "totalPages": 245,
+    "label": "Prof-Folien Kap. 3 (Instrumente) · ausgefüllt",
+    "pdfName": "3 - Instrumente der Wirtschaftspolitik (ausgefüllt).pdf",
+    "totalPages": 246,
     "slides": [
       {
         "file": "wp-6-1.jpg",
@@ -114,8 +114,8 @@
     ]
   },
   "iuf-1": {
-    "label": "Prof. Leffers Kap. 1 (Original-PDF)",
-    "pdfName": "Kap 1 - Einführung - Was heißt Unternehmen führen.pdf",
+    "label": "Prof. Leffers Kap. 1 (Original-PDF) · ausgefüllt",
+    "pdfName": "Kap 1 - Einführung - Was heißt Unternehmen führen (ausgefüllt).pdf",
     "totalPages": 40,
     "slides": [
       {
@@ -133,8 +133,8 @@
     ]
   },
   "iuf-2": {
-    "label": "Prof. Leffers Kap. 2 (Original-PDF)",
-    "pdfName": "Kap 2 - St. Galler Management-Modell.pdf",
+    "label": "Prof. Leffers Kap. 2 (Original-PDF) · ausgefüllt",
+    "pdfName": "Kap 2 - St. Galler Management-Modell (ausgefüllt).pdf",
     "totalPages": 25,
     "slides": [
       {
@@ -152,9 +152,9 @@
     ]
   },
   "iuf-3": {
-    "label": "Prof. Leffers Kap. 3 (Original-PDF)",
-    "pdfName": "Kap 3 - Managementkompetenz und Führung.pdf",
-    "totalPages": 23,
+    "label": "Prof. Leffers Kap. 3 (Original-PDF) · ausgefüllt",
+    "pdfName": "Kap 3 - Managementkompetenz und Führung (ausgefüllt).pdf",
+    "totalPages": 27,
     "slides": [
       {
         "file": "iuf-3-1.jpg",
@@ -171,8 +171,8 @@
     ]
   },
   "iuf-4": {
-    "label": "Prof. Leffers Kap. 4 Teil 1 (PDF)",
-    "pdfName": "Kap 4 - Normatives Management (Teil 1).pdf",
+    "label": "Prof. Leffers Kap. 4 Teil 1 (PDF) · ausgefüllt",
+    "pdfName": "Kap 4 - Normatives Management (Teil 1) (ausgefüllt).pdf",
     "totalPages": 51,
     "slides": [
       {
@@ -190,9 +190,9 @@
     ]
   },
   "iuf-5": {
-    "label": "Prof. Leffers Kap. 4 Teil 2 (PDF)",
-    "pdfName": "Kap 4 - Normatives Management (Teil 2).pdf",
-    "totalPages": 46,
+    "label": "Prof. Leffers Kap. 4 Teil 2 (PDF) · ausgefüllt",
+    "pdfName": "Kap 4 - Normatives Management (Teil 2) (ausgefüllt).pdf",
+    "totalPages": 51,
     "slides": [
       {
         "file": "iuf-5-1.jpg",
@@ -247,9 +247,9 @@
     ]
   },
   "iuf-8": {
-    "label": "Prof. Leffers Kap. 5 Teil 1 (NEU ELO!)",
-    "pdfName": "Kap 5 - Strategisches Management (Teil 1).pdf",
-    "totalPages": 19,
+    "label": "Prof. Leffers Kap. 5 Teil 1 (NEU ELO!) · ausgefüllt",
+    "pdfName": "Kap 5 - Strategisches Management (Teil 1) (ausgefüllt).pdf",
+    "totalPages": 22,
     "slides": [
       {
         "file": "iuf-8-1.jpg",
@@ -266,9 +266,9 @@
     ]
   },
   "iuf-9": {
-    "label": "Prof. Leffers Kap. 5 Teil 2 (54 Folien, NEU ELO!)",
-    "pdfName": "Kap 5 - Strategisches Management (Teil 2).pdf",
-    "totalPages": 54,
+    "label": "Prof. Leffers Kap. 5 Teil 2 (54 Folien, NEU ELO!) · ausgefüllt",
+    "pdfName": "Kap 5 - Strategisches Management (Teil 2) (ausgefüllt).pdf",
+    "totalPages": 62,
     "slides": [
       {
         "file": "iuf-9-1.jpg",
@@ -285,9 +285,9 @@
     ]
   },
   "iuf-10": {
-    "label": "Prof. Leffers Kap. 5 Teil 2 (ab F. 33) + Gastvortrag Krones",
-    "pdfName": "Kap 5 - Strategisches Management (Teil 2).pdf",
-    "totalPages": 54,
+    "label": "Prof. Leffers Kap. 5 Teil 2 (ab F. 33) + Gastvortrag Krones · ausgefüllt",
+    "pdfName": "Kap 5 - Strategisches Management (Teil 2) (ausgefüllt).pdf",
+    "totalPages": 62,
     "slides": [
       {
         "file": "iuf-10-1.jpg",
