@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Printer, Layers, AlertTriangle, Calculator, ArrowRight, Filter, BookOpen, HelpCircle, Lightbulb, ChevronDown, ChevronUp, ZoomIn, ZoomOut, Maximize2, X, RotateCcw, FileText } from 'lucide-react';
+import { Printer, Layers, AlertTriangle, Calculator, ArrowRight, Filter, BookOpen, HelpCircle, Lightbulb, ChevronDown, ChevronUp, ZoomIn, ZoomOut, Maximize2, X, RotateCcw, FileText, CheckCircle2, Circle } from 'lucide-react';
 import { GRAPH_GUIDES } from '../data/graphGuides';
+import { ProgressBar, useProgressList } from '../utils/progressStore';
 
 /**
  * Prüfungs-Master-Blatt: Alle klausurrelevanten Graphen & Modelle nebeneinander
@@ -1826,6 +1827,7 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
   const [activeTermByCard, setActiveTermByCard] = useState({});
   const [visualMode, setVisualMode] = useState('svg'); // svg (Standard erhalten!) | slide (Original-Folie!)
   const [slideManifest, setSlideManifest] = useState({});
+  const { ids: masteredGraphs, toggle: toggleGraphDone } = useProgressList('graph_master_cards');
   const [zoomCard, setZoomCard] = useState(null);
   const [zoomLevel, setZoomLevel] = useState(1.25);
   const [pan, setPan] = useState({ x: 0, y: 0 });
@@ -1949,6 +1951,16 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
             );
           })}
         </div>
+
+        {/* Gespeicherte Progress-Bar */}
+        <div className="mt-4">
+          <ProgressBar
+            done={GRAPH_CARDS.filter((c) => masteredGraphs.includes(c.id)).length}
+            total={GRAPH_CARDS.length}
+            label="Graphen-Master-Blatt Fortschritt (dauerhaft gespeichert)"
+            color="#38bdf8"
+          />
+        </div>
       </div>
 
       {/* Side-by-Side Grid of all Graphs */}
@@ -1973,6 +1985,18 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
                 </span>
                 <h2 className="text-lg font-extrabold text-white leading-snug">{card.title}</h2>
               </div>
+              <button
+                type="button"
+                onClick={() => toggleGraphDone(card.id)}
+                className={`print:hidden shrink-0 px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold border inline-flex items-center gap-1 transition cursor-pointer ${
+                  masteredGraphs.includes(card.id)
+                    ? 'bg-emerald-500 text-slate-950 border-emerald-300'
+                    : 'bg-white/[0.06] text-slate-300 border-white/15 hover:bg-emerald-500/20 hover:text-emerald-200'
+                }`}
+              >
+                {masteredGraphs.includes(card.id) ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Circle className="w-3.5 h-3.5" />}
+                {masteredGraphs.includes(card.id) ? 'Sitzt ✓' : 'Abhaken'}
+              </button>
             </div>
 
             {/* Whiteboard Graph SVG ODER Original-Vorlesungsfolie (Click to Zoom!) */}

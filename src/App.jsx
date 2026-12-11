@@ -18,6 +18,7 @@ import ExamBlitz from './components/ExamBlitz';
 import ChainFormulaTrainer from './components/ChainFormulaTrainer';
 import CarMode from './components/CarMode';
 import IufModelsSheet from './components/IufModelsSheet';
+import SubjectMasterSheets from './components/SubjectMasterSheets';
 import ExamSimulator from './components/ExamSimulator';
 import PomodoroWidget from './components/PomodoroWidget';
 import AdminPanel from './components/AdminPanel';
@@ -382,6 +383,7 @@ export default function App() {
   const openChainTrainer = () => navigateTo({ type: 'chain-trainer' });
   const openCarMode = () => navigateTo({ type: 'car-mode' });
   const openIufModels = () => navigateTo({ type: 'iuf-models' });
+  const openSubjectMasters = (sub = 'wp') => navigateTo({ type: 'subject-masters', subject: sub });
   const openExams = () => navigateTo({ type: 'exams' });
   const openGlossary = () => navigateTo({ type: 'glossary' });
   const openMethods = () => navigateTo({ type: 'methods' });
@@ -501,7 +503,8 @@ export default function App() {
               group: 'Prüfung & Graphen',
               items: [
                 { id: 'graph-master', label: 'Graphen-Master-Blatt', icon: Sparkles, badge: '37', onClick: openGraphMaster },
-                { id: 'iuf-models', label: 'IUF Modelle-Master-Blatt', icon: BookOpen, badge: '22', onClick: openIufModels },
+                { id: 'subject-masters', label: '5 Fach-Masterblätter', icon: Layers, badge: '5', onClick: () => openSubjectMasters('wp') },
+                { id: 'iuf-models', label: 'IUF Modelle (22)', icon: BookOpen, badge: '22', onClick: openIufModels },
                 { id: 'exams', label: 'Altklausuren', icon: FileCheck2, badge: '5', onClick: openExams },
                 { id: 'wp-draw', label: 'WP Zeichen-Trainer', icon: Pencil, badge: '9', onClick: openGraphTrainer },
                 { id: 'chain-trainer', label: 'Ketten- & Formel-Trainer', icon: Link2, badge: 'Neu', onClick: openChainTrainer },
@@ -511,8 +514,8 @@ export default function App() {
             {
               group: 'Audio & Suche',
               items: [
-                { id: 'car-mode', label: 'Auto-Modus (CarPlay)', icon: Car, badge: '3 Std.', onClick: openCarMode },
-                { id: 'podcasts', label: 'Podcasts & Audio', icon: Headphones, badge: '29', onClick: () => openPodcast('drive-wp-1') },
+                { id: 'car-mode', label: 'Auto-Modus (CarPlay)', icon: Car, badge: '3,5 h', onClick: openCarMode },
+                { id: 'podcasts', label: 'Podcasts & Audio', icon: Headphones, badge: '34', onClick: () => openPodcast('drive-wp-1') },
                 { id: 'trainer', label: 'Fehler & PRM-Suche', icon: Zap, badge: state.wrongIds.length > 0 ? String(state.wrongIds.length) : null, onClick: openTrainer },
               ],
             },
@@ -1093,6 +1096,8 @@ export default function App() {
           {view.type === 'graph-master' && <GraphMasterSheet onOpenGraphTrainer={openGraphTrainer} />}
 
           {view.type === 'iuf-models' && <IufModelsSheet />}
+
+          {view.type === 'subject-masters' && <SubjectMasterSheets initialSubject={view.subject || 'wp'} />}
 
           {view.type === 'swipe' && <SwipeCards onAwardXp={handleAwardXp} />}
 

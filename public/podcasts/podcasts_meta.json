@@ -1942,6 +1942,352 @@
     ]
   },
   {
+    "id": "full-wp-ordnung",
+    "subjectId": "wp",
+    "group": "drive",
+    "filename": "30_FULL_WP_Ordnungspolitik_Marktversagen_Komplett.mp3",
+    "url": "/podcasts/30_FULL_WP_Ordnungspolitik_Marktversagen_Komplett.mp3",
+    "title": "Vollabdeckung WP: Öffentliche Güter, Asym. Info, Kartelle & Eucken",
+    "subtitle": "Alle übrigen WP-Kapitel lückenlos: Trittbrettfahrer, Moral Hazard, Adverse Selection, GWB & Eucken",
+    "description": "Schließt die letzten Lücken in Wirtschaftspolitik auf 100 %: Öffentliche Güter (Ausschließbarkeit & Rivalität), asymmetrische Information (Adverse Selection & Moral Hazard), Kartellrecht/GWB, Euckens konstituierende & regulierende Prinzipien.",
+    "color": "#10b981",
+    "durationSec": 164.9,
+    "chapters": [
+      {
+        "title": "1. Öffentliche Güter & Trittbrettfahrer",
+        "startSec": 0.0
+      },
+      {
+        "title": "2. Asymmetrische Information: Adverse Selection & Moral Hazard",
+        "startSec": 67.1
+      },
+      {
+        "title": "3. Wettbewerbspolitik, Kartelle & Euckens Prinzipien",
+        "startSec": 117.7
+      }
+    ],
+    "transcript": [
+      {
+        "chapter": "1. Öffentliche Güter & Trittbrettfahrer",
+        "speaker": "Max",
+        "text": "Willkommen zur Wirtschaftspolitik-Vollabdeckung! Damit wirklich hundert Prozent deiner Vorlesungsfolien sitzen, holen wir jetzt noch die vier wichtigen Marktversagens- und Ordnungspolitik-Themen aus Kapitel eins und drei nach.",
+        "startSec": 0.0
+      },
+      {
+        "chapter": "1. Öffentliche Güter & Trittbrettfahrer",
+        "speaker": "Lea",
+        "text": "Thema eins: Öffentliche Güter! Du prüfst in der Klausur immer zwei Kriterien: Erstens Ausschließbarkeit – kann ich Nichtzahler aussperren? Und zweitens Rivalität im Konsum – bleibt weniger für andere übrig, wenn ich es nutze?",
+        "startSec": 14.6
+      },
+      {
+        "chapter": "1. Öffentliche Güter & Trittbrettfahrer",
+        "speaker": "Max",
+        "text": "Ein reines öffentliches Gut wie Landesverteidigung, Deichschutz oder Straßenbeleuchtung hat WEDER Ausschließbarkeit NOCH Rivalität! Folge: das Trittbrettfahrer-Problem – niemand zahlt freiwillig, weil er es ohnehin bekommt, also stellt der Markt das Gut nicht bereit und der Staat muss es über Steuern finanzieren.",
+        "startSec": 32.5
+      },
+      {
+        "chapter": "1. Öffentliche Güter & Trittbrettfahrer",
+        "speaker": "Lea",
+        "text": "Und denk an Allmendegüter wie Hochseefischerei oder überfüllte Autobahnen: keine Ausschließbarkeit, aber Rivalität! Dort droht Übernutzung, die sogenannte Tragik der Allmende.",
+        "startSec": 52.1
+      },
+      {
+        "chapter": "2. Asymmetrische Information: Adverse Selection & Moral Hazard",
+        "speaker": "Max",
+        "text": "Thema zwei: Asymmetrische Information – eine Marktseite weiß deutlich mehr als die andere! Trenne hier sauber VOR und NACH Vertragsabschluss.",
+        "startSec": 67.1
+      },
+      {
+        "chapter": "2. Asymmetrische Information: Adverse Selection & Moral Hazard",
+        "speaker": "Lea",
+        "text": "VOR dem Vertrag entsteht Adverse Selection, die Negativauslese – berühmtes Beispiel Gebrauchtwagenmarkt nach Akerlof, der Market for Lemons: Weil Käufer gute Autos nicht von Schrottkisten unterscheiden können, zahlen sie nur einen Durchschnittspreis – gute Anbieter ziehen sich zurück! Gegenmittel: Signaling wie Garantien oder Screening wie TÜV-Gutachten.",
+        "startSec": 77.1
+      },
+      {
+        "chapter": "2. Asymmetrische Information: Adverse Selection & Moral Hazard",
+        "speaker": "Max",
+        "text": "NACH dem Vertrag entsteht Moral Hazard, also verändertes Risikoverhalten: Wer eine Vollkaskoversicherung hat, fährt vielleicht unvorsichtiger! Gegenmittel in der Praxis sind Selbstbeteiligung und Schadenfreiheitsrabatte.",
+        "startSec": 102.4
+      },
+      {
+        "chapter": "3. Wettbewerbspolitik, Kartelle & Euckens Prinzipien",
+        "speaker": "Lea",
+        "text": "Thema drei: Wettbewerbspolitik und das Gesetz gegen Wettbewerbsbeschränkungen, kurz G W B! Es ruht auf drei Säulen: Kartellverbot wie Preisabsprachen, Missbrauchsaufsicht über marktbeherrschende Unternehmen und Fusionskontrolle durch das Bundeskartellamt.",
+        "startSec": 117.7
+      },
+      {
+        "chapter": "3. Wettbewerbspolitik, Kartelle & Euckens Prinzipien",
+        "speaker": "Max",
+        "text": "Und Thema vier, Walter Eucken und die Soziale Marktwirtschaft: Konstituierende Prinzipien bauen die Ordnung auf – stabiles Geld, offene Märkte, Privateigentum, Vertragsfreiheit, Haftung und Konstanz der Wirtschaftspolitik! Regulierende Prinzipien greifen gezielt ein, wenn der Markt versagt – also Monopolkontrolle, Sozialpolitik und Internalisierung externer Effekte. Damit ist W P zu hundert Prozent abgedeckt!",
+        "startSec": 137.3
+      }
+    ]
+  },
+  {
+    "id": "full-iuf-governance-esg",
+    "subjectId": "iuf",
+    "group": "drive",
+    "filename": "31_FULL_IUF_Governance_Schein_ESG_EmpCo.mp3",
+    "url": "/podcasts/31_FULL_IUF_Governance_Schein_ESG_EmpCo.mp3",
+    "title": "Vollabdeckung IUF: Governance, Edgar Schein, Boeing, ESG & EmpCo",
+    "subtitle": "Kap. 4.3–4.5 komplett: Dualistisches Board, Mitbestimmung, Schein-Eisberg & Greenwashing-Regeln",
+    "description": "Vervollständigt IUF auf 100 % aller Vorlesungsunterlagen: Dualistisches vs. monistisches System, Mitbestimmung, Edgar Scheins 3 Kulturebenen am Fall Boeing 737 MAX, ESG-Regulierung, CSRD, EmpCo-Richtlinie und KI-Governance.",
+    "color": "#06b6d4",
+    "durationSec": 138.7,
+    "chapters": [
+      {
+        "title": "1. Corporate Governance & Dualistisches System",
+        "startSec": 0.0
+      },
+      {
+        "title": "2. Edgar Schein: 3 Ebenen der Kultur & Fall Boeing",
+        "startSec": 54.5
+      },
+      {
+        "title": "3. ESG, CSRD, EmpCo-Richtlinie & KI-Governance",
+        "startSec": 97.5
+      }
+    ],
+    "transcript": [
+      {
+        "chapter": "1. Corporate Governance & Dualistisches System",
+        "speaker": "Max",
+        "text": "Willkommen zur I U F Vollabdeckung! Hier schließen wir noch die wichtigen Themen aus Kapitel vier Punkt drei bis vier Punkt fünf von Frau Professor Leffers ab, damit kein einziger Themenblock fehlt.",
+        "startSec": 0.0
+      },
+      {
+        "chapter": "1. Corporate Governance & Dualistisches System",
+        "speaker": "Lea",
+        "text": "Starten wir mit der Unternehmensverfassung: Deutschland nutzt das dualistische System mit klarer Trennung zwischen Vorstand für die Leitung und Aufsichtsrat für die Kontrolle. Im angloamerikanischen monistischen System sitzen dagegen Executive und Non-Executive Directors gemeinsam in einem einzigen Board of Directors.",
+        "startSec": 13.1
+      },
+      {
+        "chapter": "1. Corporate Governance & Dualistisches System",
+        "speaker": "Max",
+        "text": "Im deutschen Aufsichtsrat greift die Mitbestimmung: Ab fünfhundert Mitarbeitern ein Drittel Arbeitnehmervertreter nach dem Drittelbeteiligungsgesetz, ab zweitausend Mitarbeitern paritätisch fünfzig zu fünfzig nach dem Mitbestimmungsgesetz – bei Patt entscheidet das Doppelstimmrecht des Aufsichtsratsvorsitzenden von der Kapitalseite!",
+        "startSec": 35.0
+      },
+      {
+        "chapter": "2. Edgar Schein: 3 Ebenen der Kultur & Fall Boeing",
+        "speaker": "Lea",
+        "text": "Nächster Klassiker: Unternehmenskultur nach Edgar Schein mit drei Ebenen wie ein Eisberg! Ganz oben sichtbar: Artefakte wie Büros, Sprache und Dresscode. Darunter: bekundete Werte wie Leitbilder oder Bayers L I F E Werte. Und ganz tief unsichtbar: die Grundannahmen, was wirklich zählt!",
+        "startSec": 54.5
+      },
+      {
+        "chapter": "2. Edgar Schein: 3 Ebenen der Kultur & Fall Boeing",
+        "speaker": "Max",
+        "text": "Das dramatische Klausur-Beispiel dazu ist Boeing siebenhundertsiebenunddreißig M A X: Nach außen stand Sicherheit zuerst auf dem Papier – Ebene zwei –, aber nach der Fusion mit McDonnell Douglas war die tief verankerte Grundannahme auf Ebene drei kurzfristiger Kostendruck und Börsenkurs über alles!",
+        "startSec": 79.1
+      },
+      {
+        "chapter": "3. ESG, CSRD, EmpCo-Richtlinie & KI-Governance",
+        "speaker": "Lea",
+        "text": "Zum Schluss Kapitel vier Punkt fünf, Nachhaltigkeit und Regulierung: E S G steht für Environmental, Social und Governance. Die E U Richtlinie EmpCo verbietet pauschale, unbelegte Umweltaussagen wie klimaneutral ohne Nachweis – direkter Kampf gegen Greenwashing!",
+        "startSec": 97.5
+      },
+      {
+        "chapter": "3. ESG, CSRD, EmpCo-Richtlinie & KI-Governance",
+        "speaker": "Max",
+        "text": "Und denk bei der C S R D Nachhaltigkeitsberichterstattung an das Prinzip der doppelten Wesentlichkeit: Wie wirkt die Umwelt auf das Unternehmen – Outside-In – UND wie wirkt das Unternehmen auf Umwelt und Gesellschaft – Inside-Out! Zusammen mit den K I Governance Regeln des E U A I Act sitzt jetzt hundert Prozent von I U F!",
+        "startSec": 118.7
+      }
+    ]
+  },
+  {
+    "id": "full-prm-classic-risk",
+    "subjectId": "prm",
+    "group": "drive",
+    "filename": "32_FULL_PRM_Klassisch_WBS_Risiko_RACI_Velocity.mp3",
+    "url": "/podcasts/32_FULL_PRM_Klassisch_WBS_Risiko_RACI_Velocity.mp3",
+    "title": "Vollabdeckung PRM: Magisches Dreieck, WBS, RACI, Risiko & Velocity",
+    "subtitle": "Alle übrigen PRM-Topics (01–04c): Projektdefinition, PSP/WBS, Stakeholder, Risiko-Matrix & Scrum Velocity",
+    "description": "Schließt die letzten Lücken in Project Management auf 100 %: Projektmerkmale & Magisches Dreieck, Work Breakdown Structure (WBS/PSP), RACI-Matrix, Stakeholder- & Risikomanagement sowie Topic 04c Scrum Velocity & Story Points.",
+    "color": "#f59e0b",
+    "durationSec": 128.5,
+    "chapters": [
+      {
+        "title": "1. Projektdefinition, Magisches Dreieck & WBS/PSP",
+        "startSec": 0.0
+      },
+      {
+        "title": "2. RACI-Matrix, Stakeholder & Risikomanagement",
+        "startSec": 52.3
+      },
+      {
+        "title": "3. Topic 04c (NEU ELO): Story Points & Scrum Velocity",
+        "startSec": 87.1
+      }
+    ],
+    "transcript": [
+      {
+        "chapter": "1. Projektdefinition, Magisches Dreieck & WBS/PSP",
+        "speaker": "Max",
+        "text": "Willkommen zur Project-Management-Vollabdeckung! Jetzt decken wir noch die klassischen Grundlagen aus Topic eins bis vier c ab, die in der Klausur super schnelle Punkte bringen.",
+        "startSec": 0.0
+      },
+      {
+        "chapter": "1. Projektdefinition, Magisches Dreieck & WBS/PSP",
+        "speaker": "Lea",
+        "text": "Ein Projekt unterscheidet sich vom Tagesgeschäft durch Einmaligkeit, klares Ziel, zeitliche Befristung, begrenzte Ressourcen und Komplexität. Und das Magische Dreieck verknüpft Zeit, Kosten und Leistung beziehungsweise Qualität – änderst du eine Ecke, geraten die anderen beiden unter Druck!",
+        "startSec": 11.8
+      },
+      {
+        "chapter": "1. Projektdefinition, Magisches Dreieck & WBS/PSP",
+        "speaker": "Max",
+        "text": "Das wichtigste Planungs-Rückgrat im klassischen P M ist der Projektstrukturplan, englisch Work Breakdown Structure oder W B S: Er zerlegt das Gesamtprojekt hierarchisch in überschaubare Arbeitspakete. Goldene Regel: Was nicht im W B S steht, gehört nicht zum Projektumfang!",
+        "startSec": 33.1
+      },
+      {
+        "chapter": "2. RACI-Matrix, Stakeholder & Risikomanagement",
+        "speaker": "Lea",
+        "text": "Für klare Rollen sorgt die R A C I Matrix: Responsible führt die Aufgabe aus, Accountable trägt die alleinige Gesamtverantwortung – es darf immer genau EIN A pro Aufgabe geben! –, Consulted liefert Input vorab, und Informed wird über das Ergebnis informiert.",
+        "startSec": 52.3
+      },
+      {
+        "chapter": "2. RACI-Matrix, Stakeholder & Risikomanagement",
+        "speaker": "Max",
+        "text": "Im Risikomanagement bewertest du jedes Risiko nach Eintrittswahrscheinlichkeit mal Schadensausmaß und wählst eine von vier Strategien: Vermeiden, Vermindern, Übertragen wie durch Versicherungen, oder bewusst Akzeptieren mit Puffer.",
+        "startSec": 72.0
+      },
+      {
+        "chapter": "3. Topic 04c (NEU ELO): Story Points & Scrum Velocity",
+        "speaker": "Lea",
+        "text": "Und zum Abschluss noch Topic vier c aus E L O: Scrum Velocity und Story Points! Story Points messen den relativen Aufwand inklusive Komplexität und Unsicherheit – oft über Planning Poker mit der Fibonacci-Reihe eins, zwei, drei, fünf, acht, dreizehn –, niemals direkt in Stunden!",
+        "startSec": 87.1
+      },
+      {
+        "chapter": "3. Topic 04c (NEU ELO): Story Points & Scrum Velocity",
+        "speaker": "Max",
+        "text": "Die Velocity ist die Summe der wirklich fertiggestellten Story Points pro Sprint – sie hilft dem Team bei der eigenen Release-Planung, darf aber laut Scrum Guide niemals als Leistungsdruck genutzt werden, um verschiedene Teams miteinander zu vergleichen! Damit ist hundert Prozent von P R M im Ohr!",
+        "startSec": 110.3
+      }
+    ]
+  },
+  {
+    "id": "full-cc-special-areas",
+    "subjectId": "cc",
+    "group": "drive",
+    "filename": "33_FULL_CC_Investor_PublicAffairs_Evaluation_EN.mp3",
+    "url": "/podcasts/33_FULL_CC_Investor_PublicAffairs_Evaluation_EN.mp3",
+    "title": "Full Coverage CC (EN): Investor Relations, Public Affairs & Evaluation",
+    "subtitle": "100% English Coverage: Financial Comms, Lobbying, Issues Lifecycle & Communication Controlling",
+    "description": "Completes 100% syllabus coverage for Corporate Communications in English: Investor Relations & Financial Communication, Public Affairs & Lobbying, Issues Lifecycle stages and Communication Evaluation (Output vs. Outgrowth vs. Outcome).",
+    "color": "#8b5cf6",
+    "durationSec": 111.7,
+    "chapters": [
+      {
+        "title": "1. Investor Relations & Financial Communication",
+        "startSec": 0.0
+      },
+      {
+        "title": "2. Public Affairs & Lobbying",
+        "startSec": 41.8
+      },
+      {
+        "title": "3. Communication Controlling: Output vs. Outcome",
+        "startSec": 70.6
+      }
+    ],
+    "transcript": [
+      {
+        "chapter": "1. Investor Relations & Financial Communication",
+        "speaker": "Max",
+        "text": "Welcome to our final Corporate Communications module in English – closing every remaining topic from the script so you have full one-hundred-percent coverage!",
+        "startSec": 0.0
+      },
+      {
+        "chapter": "1. Investor Relations & Financial Communication",
+        "speaker": "Lea",
+        "text": "First up: Investor Relations and Financial Communication. Its core mission is providing transparent, timely, and accurate financial and strategic information to shareholders, analysts, and regulators – reducing uncertainty and supporting a fair valuation.",
+        "startSec": 9.8
+      },
+      {
+        "chapter": "1. Investor Relations & Financial Communication",
+        "speaker": "Max",
+        "text": "Remember the strict legal rules here: ad-hoc disclosure requires listed companies to immediately publish price-sensitive insider information to everyone at the same time – never selectively!",
+        "startSec": 27.7
+      },
+      {
+        "chapter": "2. Public Affairs & Lobbying",
+        "speaker": "Lea",
+        "text": "Second: Public Affairs and Lobbying. Public Affairs manages the relationship between the company and political, regulatory, and societal stakeholders – monitoring upcoming laws like the E U A I Act or sustainability rules before they hit.",
+        "startSec": 41.8
+      },
+      {
+        "chapter": "2. Public Affairs & Lobbying",
+        "speaker": "Max",
+        "text": "Modern, ethical lobbying is not backroom bribery; it is transparent expertise sharing, coalition building, and constructive dialogue in public hearings and industry associations.",
+        "startSec": 57.4
+      },
+      {
+        "chapter": "3. Communication Controlling: Output vs. Outcome",
+        "speaker": "Lea",
+        "text": "Third and super exam-relevant: How do you measure whether corporate communication actually worked? Distinguish three levels cleanly: Output is what you produced – like press releases sent or media clippings collected.",
+        "startSec": 70.6
+      },
+      {
+        "chapter": "3. Communication Controlling: Output vs. Outcome",
+        "speaker": "Max",
+        "text": "Outtake or Outgrowth is what actually reached and changed stakeholders' minds – awareness, recall, and attitude shifts. And Outcome or Outflow is real behavioral and business impact – like higher trust, stronger reputation, or retained customers! Never confuse pure media clippings with real reputation impact. That completes one hundred percent of Corporate Communications!",
+        "startSec": 85.1
+      }
+    ]
+  },
+  {
+    "id": "full-ups-team-strategy",
+    "subjectId": "ups",
+    "group": "drive",
+    "filename": "34_FULL_UPS_Teamrollen_Belbin_TOPSIM_Strategie.mp3",
+    "url": "/podcasts/34_FULL_UPS_Teamrollen_Belbin_TOPSIM_Strategie.mp3",
+    "title": "Vollabdeckung UPS: Teamrollen (Belbin), Marketing-Mix & TOPSIM-Runden",
+    "subtitle": "Prof. Jaritz Teamrollen + komplette TOPSIM-Entscheidungslogik (F&E, Werbung, Preis & Vertrieb)",
+    "description": "Schließt die letzten Lücken in Unternehmensplanspiel auf 100 %: Teamrollen nach Belbin (Handlungs-, Kommunikations- & Wissensorientiert), Tuckman-Teamphasen sowie das Zusammenspiel von Preis, Werbung, F&E-Technologie/Ökologie und Vertrieb in TOPSIM.",
+    "color": "#0ea5e9",
+    "durationSec": 98.7,
+    "chapters": [
+      {
+        "title": "1. Teamrollen nach Belbin & Teamphasen (Prof. Jaritz)",
+        "startSec": 0.0
+      },
+      {
+        "title": "2. TOPSIM Marketing-Mix, F&E & Markt-Logik",
+        "startSec": 56.5
+      }
+    ],
+    "transcript": [
+      {
+        "chapter": "1. Teamrollen nach Belbin & Teamphasen (Prof. Jaritz)",
+        "speaker": "Max",
+        "text": "Willkommen zur Vollabdeckung für Unternehmensplanspiel! Neben Rechnungswesen gibt es in U P S noch den wichtigen Baustein Teamrollen von Professorin Jaritz sowie die strategische Entscheidungslogik in den TOPSIM-Runden.",
+        "startSec": 0.0
+      },
+      {
+        "chapter": "1. Teamrollen nach Belbin & Teamphasen (Prof. Jaritz)",
+        "speaker": "Lea",
+        "text": "Meredith Belbin unterscheidet neun Teamrollen in drei Gruppen: erstens handlungsorientierte Rollen wie Macher, Umsetzer und Perfektionist; zweitens kommunikationsorientierte Rollen wie Koordinator, Teamarbeiter und Wegbereiter; und drittens wissensorientierte Rollen wie Erfinder, Beobachter und Spezialist.",
+        "startSec": 14.4
+      },
+      {
+        "chapter": "1. Teamrollen nach Belbin & Teamphasen (Prof. Jaritz)",
+        "speaker": "Max",
+        "text": "Wichtiger Merksatz: Ein Top-Team braucht keine neun Klon-Genies, sondern eine ausgewogene Mischung aller drei Gruppen! Und nach Bruce Tuckman durchläuft jedes Team fünf Phasen: Forming, Storming, Norming, Performing und Adjourning – Konflikte in der Storming-Phase sind völlig normal und nötig!",
+        "startSec": 36.6
+      },
+      {
+        "chapter": "2. TOPSIM Marketing-Mix, F&E & Markt-Logik",
+        "speaker": "Lea",
+        "text": "Und im Planspiel mit eurer Copyfix A G greifen vier Markthebel ineinander: erstens der Verkaufspreis mit starker Preiselastizität, zweitens Werbung und Corporate Identity für den Bekanntheitsgrad, drittens Vertriebsmitarbeiter für die Marktabdeckung, und viertens F und E für Technologie- und Ökologie-Index.",
+        "startSec": 56.5
+      },
+      {
+        "chapter": "2. TOPSIM Marketing-Mix, F&E & Markt-Logik",
+        "speaker": "Max",
+        "text": "Achtung bei F und E: Investitionen in Forschung und Entwicklung wirken zeitverzögert erst in den Folgeperioden – wer sie zu spät startet, verliert dauerhaft Marktanteile! Und damit sind jetzt alle fünf Fächer und alle dreiunddreißig Lektionen in StudyFlow zu hundert Prozent als professionelles Audio abgedeckt!",
+        "startSec": 79.0
+      }
+    ]
+  },
+  {
     "id": "quiz-wp",
     "subjectId": "wp",
     "group": "quiz",

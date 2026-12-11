@@ -13,6 +13,7 @@ import FormulaVisualizer from './FormulaVisualizer';
 import DeepDivePanel from './DeepDivePanel';
 import { DEEP_DIVE } from '../data/deepDive';
 import { StudyFlowLogo } from './StudyFlowLogo';
+import { ProgressBar, useProgressList } from '../utils/progressStore';
 
 function KlausurTransferTrainer({ lesson, subject, onAwardXp }) {
   const sections = DEEP_DIVE[lesson.id] || [];
@@ -229,6 +230,11 @@ export default function LessonView({
   const [slideData, setSlideData] = useState(null);
   const [slideIdx, setSlideIdx] = useState(0);
   const [zoomSlide, setZoomSlide] = useState(null);
+  const { ids: visitedSteps, markDone: markStepDone } = useProgressList(`lesson_steps_${lesson.id}`);
+
+  useEffect(() => {
+    markStepDone(step);
+  }, [step, markStepDone]);
 
   useEffect(() => {
     setStep('video');
@@ -280,6 +286,14 @@ export default function LessonView({
           <GlossaryText text={lesson.subtitle} subjectShort={subject.short} />
         </p>
       </div>
+
+      {/* Gespeicherte Lektions-Progress-Bar (4 Schritte) */}
+      <ProgressBar
+        done={isDone ? 4 : visitedSteps.length}
+        total={4}
+        label="Lektions-Fortschritt (Video · Original-Folien · Deep-Dive · Übungen)"
+        color={subject.color}
+      />
 
       {/* Apple Segmented 4-Step Loop Switcher (inkl. Original-Folien!) */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-2xl sm:rounded-full apple-glass">
@@ -505,6 +519,37 @@ export default function LessonView({
           {/* STEP 2: VISUAL FORMULAS + FULL SLIDE DEEP-DIVE + SUMMARY + INTERACTIVE LAB */}
       {step === 'summary' && (
         <div className="space-y-4 animate-slide-up">
+          {/* Eingebettete Original-Vorlesungsfolie direkt im Deep-Dive */}
+          {slideData?.slides?.length > 0 && (
+            <div className="rounded-[24px] apple-glass p-4 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-extrabold uppercase tracking-wider text-sky-400 inline-flex items-center gap-1.5">
+                  <FileText className="w-3.5 h-3.5" /> Original-Folie ({slideData.pdfName} · S. {slideData.slides[0].page})
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setStep('slides')}
+                  className="text-xs font-bold text-sky-300 hover:underline cursor-pointer"
+                >
+                  Alle {slideData.slides.length} Folien öffnen →
+                </button>
+              </div>
+              <div
+                onClick={() => setZoomSlide(slideData.slides[0])}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setZoomSlide(slideData.slides[0]); } }}
+                className="rounded-xl bg-white p-1.5 border border-sky-400/35 cursor-zoom-in"
+              >
+                <img
+                  src={`${import.meta.env.BASE_URL}lesson-slides/${slideData.slides[0].file}`}
+                  alt={`Original-Folie ${slideData.slides[0].page}`}
+                  loading="lazy"
+                  className="w-full max-h-64 object-contain rounded-lg bg-white"
+                />
+              </div>
+            </div>
+          )}
           {/* Complete Slide-Level Deep Dive (100% of Prof Slides, Tables & Exam Phrases) */}
           <DeepDivePanel lessonId={lesson.id} subjectShort={subject.short} onAwardXp={onAwardXp} />
 

@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { STEP_BY_STEP_CHAINS } from '../data/stepByStepChains';
 import { FORMULAS } from '../data/glossary';
+import { ProgressBar, useProgressList } from '../utils/progressStore';
 
 /**
  * Wirkungsketten- & Formel-Trainer (Ruhiges Schritt-für-Schritt-Design)
@@ -397,6 +398,8 @@ export default function ChainFormulaTrainer({ onAwardXp }) {
   const [chainIdx, setChainIdx] = useState(0);
   const [chainStep, setChainStep] = useState(0);
   const [showAllChainSteps, setShowAllChainSteps] = useState(false);
+  const { ids: doneChains, toggle: toggleChainDone } = useProgressList('trainer_chains_done');
+  const { ids: doneFormulas, toggle: toggleFormulaDone } = useProgressList('trainer_formulas_done');
 
   // Tab 2: Formeln Schritt für Schritt
   const [formulaSub, setFormulaSub] = useState('ALL');
@@ -487,6 +490,14 @@ export default function ChainFormulaTrainer({ onAwardXp }) {
             <Play className="w-4 h-4" /> 3. Üben &amp; Rechnen
           </button>
         </div>
+
+        {/* Gespeicherte Progress-Bar */}
+        <ProgressBar
+          done={doneChains.length + doneFormulas.length}
+          total={STEP_BY_STEP_CHAINS.length + FORMULAS.filter((f) => f.equation).length}
+          label="Ketten- & Formel-Fortschritt (dauerhaft gespeichert)"
+          color="#38bdf8"
+        />
       </div>
 
       {/* ===================== TAB 1: WIRKUNGSKETTEN (SCHRITT FÜR SCHRITT) ===================== */}
@@ -549,14 +560,28 @@ export default function ChainFormulaTrainer({ onAwardXp }) {
                 <h2 className="text-xl sm:text-2xl font-extrabold text-white">{activeChain.title}</h2>
                 <p className="text-sm text-slate-400 mt-1">{activeChain.subtitle}</p>
               </div>
-              <button
-                type="button"
-                onClick={() => setShowAllChainSteps((v) => !v)}
-                className="px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                <List className="w-3.5 h-3.5" />
-                {showAllChainSteps ? 'Einzeln (Schritt für Schritt)' : 'Alle Schritte zeigen'}
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => toggleChainDone(activeChain.id)}
+                  className={`px-3 py-1.5 rounded-xl border text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer ${
+                    doneChains.includes(activeChain.id)
+                      ? 'bg-emerald-500 text-slate-950 border-emerald-300'
+                      : 'bg-white/[0.06] hover:bg-emerald-500/20 border-white/15 text-slate-200'
+                  }`}
+                >
+                  <Check className="w-3.5 h-3.5" />
+                  {doneChains.includes(activeChain.id) ? 'Sitzt ✓' : 'Als verstanden abhaken'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowAllChainSteps((v) => !v)}
+                  className="px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <List className="w-3.5 h-3.5" />
+                  {showAllChainSteps ? 'Einzeln (Schritt für Schritt)' : 'Alle Schritte zeigen'}
+                </button>
+              </div>
             </div>
 
             {/* Kompakte Pfeilkette oben als Fortschrittsleiste */}
@@ -770,14 +795,28 @@ export default function ChainFormulaTrainer({ onAwardXp }) {
                 </span>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-white">{activeFormula.title}</h2>
               </div>
-              <button
-                type="button"
-                onClick={() => setShowAllFormulaSteps((v) => !v)}
-                className="px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                <List className="w-3.5 h-3.5" />
-                {showAllFormulaSteps ? 'Einzeln (4 Schritte)' : 'Alle 4 Schritte zeigen'}
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => toggleFormulaDone(activeFormula.id)}
+                  className={`px-3 py-1.5 rounded-xl border text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer ${
+                    doneFormulas.includes(activeFormula.id)
+                      ? 'bg-emerald-500 text-slate-950 border-emerald-300'
+                      : 'bg-white/[0.06] hover:bg-emerald-500/20 border-white/15 text-slate-200'
+                  }`}
+                >
+                  <Check className="w-3.5 h-3.5" />
+                  {doneFormulas.includes(activeFormula.id) ? 'Sitzt ✓' : 'Als verstanden abhaken'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowAllFormulaSteps((v) => !v)}
+                  className="px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs font-bold text-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <List className="w-3.5 h-3.5" />
+                  {showAllFormulaSteps ? 'Einzeln (4 Schritte)' : 'Alle 4 Schritte zeigen'}
+                </button>
+              </div>
             </div>
 
             {/* Formel groß & glasklar */}

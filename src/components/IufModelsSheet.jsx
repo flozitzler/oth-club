@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import {
-  BookOpen, User, AlertTriangle, CheckCircle2, Printer, Filter, Layers, Maximize2, X, ChevronLeft, ChevronRight, FileText
+  BookOpen, User, AlertTriangle, CheckCircle2, Circle, Printer, Filter, Layers, Maximize2, X, ChevronLeft, ChevronRight, FileText
 } from 'lucide-react';
 import { IufModelSvg } from './IufModelSvgs';
+import { ProgressBar, useProgressList } from '../utils/progressStore';
 
 const SLIDE_SOURCES = {
   kotter: 'Kap 1 · Einführung · Folie 37',
@@ -294,6 +295,7 @@ export default function IufModelsSheet() {
   const [focusMode, setFocusMode] = useState(true); // Ruhig: 1 Modell auf einmal (Standard) vs. Alle 22
   const [focusIdx, setFocusIdx] = useState(0);
   const [zoomModel, setZoomModel] = useState(null);
+  const { ids: doneIds, toggle: toggleDone } = useProgressList('iuf_models_master');
 
   const slideUrl = (id) => `${import.meta.env.BASE_URL}iuf-slides/${id}.jpg`;
 
@@ -377,6 +379,16 @@ export default function IufModelsSheet() {
             </button>
           ))}
         </div>
+
+        {/* Dauerhaft gespeicherte Progress-Bar */}
+        <div className="mt-4">
+          <ProgressBar
+            done={IUF_MODELS.filter((m) => doneIds.includes(m.id)).length}
+            total={IUF_MODELS.length}
+            label="IUF Modelle-Fortschritt (dauerhaft gespeichert)"
+            color="#06b6d4"
+          />
+        </div>
       </div>
 
       {/* Ruhige 1-Modell-Navigation */}
@@ -425,7 +437,21 @@ export default function IufModelsSheet() {
                   <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${ACCENT_STYLE[m.accent]}`}>
                     {m.badge}
                   </span>
-                  <span className="text-[11px] font-mono text-slate-500">#{num} / {visible.length}</span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[11px] font-mono text-slate-500">#{num} / {visible.length}</span>
+                    <button
+                      type="button"
+                      onClick={() => toggleDone(m.id)}
+                      className={`print:hidden px-2.5 py-1 rounded-xl text-[11px] font-extrabold border inline-flex items-center gap-1 transition cursor-pointer ${
+                        doneIds.includes(m.id)
+                          ? 'bg-emerald-500 text-slate-950 border-emerald-300'
+                          : 'bg-white/[0.06] text-slate-300 border-white/15 hover:bg-emerald-500/20 hover:text-emerald-200'
+                      }`}
+                    >
+                      {doneIds.includes(m.id) ? <CheckCircle2 className="w-3 h-3" /> : <Circle className="w-3 h-3" />}
+                      {doneIds.includes(m.id) ? 'Sitzt ✓' : 'Abhaken'}
+                    </button>
+                  </div>
                 </div>
                 <h2 className="text-xl font-extrabold text-white leading-snug">{m.title}</h2>
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-violet-500/15 border border-violet-400/35 text-xs font-bold text-violet-200">

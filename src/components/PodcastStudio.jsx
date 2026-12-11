@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Headphones, Play, Pause, RotateCcw, RotateCw, Download, FileText, ChevronDown, ChevronUp, Car } from 'lucide-react';
+import { Headphones, Play, Pause, RotateCcw, RotateCw, Download, FileText, ChevronDown, ChevronUp, Car, CheckCircle2 } from 'lucide-react';
+import { ProgressBar, useProgressList } from '../utils/progressStore';
 
 export default function PodcastStudio({ initialPodcastId = null, onListenXp }) {
   const [podcasts, setPodcasts] = useState([]);
@@ -12,6 +13,7 @@ export default function PodcastStudio({ initialPodcastId = null, onListenXp }) {
   const [duration, setDuration] = useState(0);
   const [speed, setSpeed] = useState(1);
   const [showScript, setShowScript] = useState(false);
+  const { ids: completedAudio, markDone: markAudioDone } = useProgressList('audio_completed');
   const audioRef = useRef(null);
 
   const assetUrl = (u) => (u ? `${import.meta.env.BASE_URL}${u.replace(/^\//, '')}` : '');
@@ -148,6 +150,14 @@ export default function PodcastStudio({ initialPodcastId = null, onListenXp }) {
         </button>
       </div>
 
+      {/* Gespeicherte Audio-Progress-Bar */}
+      <ProgressBar
+        done={podcasts.filter((p) => completedAudio.includes(p.id)).length}
+        total={podcasts.length || 34}
+        label="Audio-Fortschritt (100 % Unterrichtsstoff · dauerhaft gespeichert)"
+        color="#6366f1"
+      />
+
       {/* Section & Subject Filter Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap gap-1.5">
@@ -236,6 +246,7 @@ export default function PodcastStudio({ initialPodcastId = null, onListenXp }) {
             onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
             onEnded={() => {
               setPlaying(false);
+              if (active) markAudioDone(active.id);
               if (onListenXp) onListenXp(active.id);
               if (autoNext) {
                 const list = filteredPodcasts.length ? filteredPodcasts : podcasts;

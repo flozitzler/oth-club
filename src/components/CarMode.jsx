@@ -3,6 +3,7 @@ import {
   Car, Play, Pause, SkipBack, SkipForward, RotateCcw, RotateCw,
   Headphones, HelpCircle, Layers, Volume2, Download, CheckCircle2
 } from 'lucide-react';
+import { ProgressBar, useProgressList, useProgressMap } from '../utils/progressStore';
 
 /**
  * StudyFlow Auto-Modus (CarPlay & iOS Sperrbildschirm-ready!)
@@ -21,9 +22,11 @@ export default function CarMode({ onListenXp }) {
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [speed, setSpeed] = useState(1);
-  const [completedIds, setCompletedIds] = useState([]);
+  const { ids: completedIds, markDone: markAudioDone } = useProgressList('audio_completed');
+  const { map: savedPositions, setEntry: savePosition } = useProgressMap('audio_positions');
   const audioRef = useRef(null);
   const wantPlayRef = useRef(false);
+  const lastSavedSecRef = useRef(0);
 
   const assetUrl = (u) => (u ? `${import.meta.env.BASE_URL}${u.replace(/^\//, '')}` : '');
 
@@ -54,7 +57,10 @@ export default function CarMode({ onListenXp }) {
       el.src = nextSrc;
       el.load();
       el.playbackRate = speed;
-      setCurrentTime(0);
+      const resumeSec = savedPositions[active.id] || 0;
+      const safeResume = resumeSec > 5 && resumeSec < (active.durationSec || 600) - 8 ? resumeSec : 0;
+      el.currentTime = safeResume;
+      setCurrentTime(safeResume);
       setDuration(active.durationSec || 0);
       if (wantPlayRef.current) {
         el.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
@@ -176,10 +182,18 @@ export default function CarMode({ onListenXp }) {
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || active?.durationSec || 0)}
-        onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+        onTimeUpdate={(e) => {
+          const t = e.currentTarget.currentTime;
+          setCurrentTime(t);
+          if (active && Math.abs(t - lastSavedSecRef.current) >= 4) {
+            lastSavedSecRef.current = t;
+            savePosition(active.id, Math.floor(t));
+          }
+        }}
         onEnded={() => {
           if (active) {
-            setCompletedIds((prev) => (prev.includes(active.id) ? prev : [...prev, active.id]));
+            markAudioDone(active.id);
+            savePosition(active.id, 0);
             if (onListenXp) onListenXp(active.id);
           }
           if (activeIdx + 1 < queue.length) {
@@ -205,6 +219,14 @@ export default function CarMode({ onListenXp }) {
           <Volume2 className="w-3.5 h-3.5" /> Auto-Weiter AN · Lockscreen-Steuerung
         </div>
       </div>
+
+      {/* Gespeicherte Audio-Progress-Bar */}
+      <ProgressBar
+        done={episodes.filter((e) => completedIds.includes(e.id)).length}
+        total={episodes.length || 34}
+        label="Audio-Gesamtfortschritt (Position & Gehört dauerhaft gespeichert)"
+        color="#10b981"
+      />
 
       {/* 4 Clean Playlists */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
