@@ -166,6 +166,24 @@ export default function App() {
     if (account) saveAccountLocalSnapshot(account, state);
   }, [state, view, account]);
 
+  // Auto-sync alle Fortschrittsbalken (Masterblätter, Graphen, Audio, Ketten, Lektionen) in den eingeloggten Account
+  useEffect(() => {
+    if (!account) return;
+    let timer = null;
+    const onProgressUpdate = (e) => {
+      if (e?.detail?.source === 'sync') return;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() => {
+        saveAccountLocalSnapshot(account, state);
+      }, 600);
+    };
+    window.addEventListener('studyflow-progress-updated', onProgressUpdate);
+    return () => {
+      if (timer) clearTimeout(timer);
+      window.removeEventListener('studyflow-progress-updated', onProgressUpdate);
+    };
+  }, [account, state]);
+
   // Auto-import Magic Sync Link (?sync=OTH2-...) when opened on Handy / Laptop / Tablet
   useEffect(() => {
     try {

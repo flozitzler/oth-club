@@ -20,7 +20,68 @@ export function loadProgress(key, fallback) {
 export function saveProgress(key, value) {
   try {
     localStorage.setItem(PREFIX + key, JSON.stringify(value));
-    window.dispatchEvent(new CustomEvent('studyflow-progress-updated', { detail: { key } }));
+    window.dispatchEvent(new CustomEvent('studyflow-progress-updated', { detail: { key, source: 'local' } }));
+  } catch {
+    // ignore quota errors
+  }
+}
+
+/**
+ * Exportiert alle gespeicherten StudyFlow-Fortschrittsbalken (Masterblätter,
+ * Graphen, IUF-Modelle, Ketten-Trainer, Lektionen, Audio-Positionen & -Status)
+ * für Account-Snapshot, Cloud-Sync & Magic Sync-Link.
+ */
+export function exportAllProgress() {
+  const out = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const fullKey = localStorage.key(i);
+      if (!fullKey || !fullKey.startsWith(PREFIX)) continue;
+      const shortKey = fullKey.slice(PREFIX.length);
+      try {
+        out[shortKey] = JSON.parse(localStorage.getItem(fullKey));
+      } catch {
+        // ignore malformed entry
+      }
+    }
+  } catch {
+    // ignore storage access errors
+  }
+  return out;
+}
+
+/**
+ * Führt importierte Fortschrittsbalken verlustfrei mit lokalem Fortschritt zusammen
+ * (Arrays als Vereinigungsmenge, Maps wie Audio-Positionen mit Maximum/Neuestem).
+ */
+export function mergeAndImportAllProgress(remoteProgress) {
+  if (!remoteProgress || typeof remoteProgress !== 'object') return;
+  let changed = false;
+  try {
+    for (const [k, remoteVal] of Object.entries(remoteProgress)) {
+      if (remoteVal === undefined || remoteVal === null) continue;
+      const localVal = loadProgress(k, null);
+      let merged = remoteVal;
+      if (Array.isArray(remoteVal)) {
+        const localArr = Array.isArray(localVal) ? localVal : [];
+        merged = Array.from(new Set([...localArr, ...remoteVal]));
+      } else if (typeof remoteVal === 'object') {
+        const localObj = localVal && typeof localVal === 'object' && !Array.isArray(localVal) ? localVal : {};
+        merged = { ...localObj };
+        for (const [entryKey, entryVal] of Object.entries(remoteVal)) {
+          if (typeof entryVal === 'number' && typeof merged[entryKey] === 'number') {
+            merged[entryKey] = Math.max(merged[entryKey], entryVal);
+          } else {
+            merged[entryKey] = entryVal;
+          }
+        }
+      }
+      localStorage.setItem(PREFIX + k, JSON.stringify(merged));
+      changed = true;
+    }
+    if (changed) {
+      window.dispatchEvent(new CustomEvent('studyflow-progress-updated', { detail: { key: null, source: 'sync' } }));
+    }
   } catch {
     // ignore quota errors
   }
@@ -78,6 +139,16 @@ export function useProgressList(key) {
  */
 export function useProgressMap(key) {
   const [map, setMap] = useState(() => loadProgress(key, {}));
+
+  useEffect(() => {
+    const onSync = (e) => {
+      if (!e.detail?.key || e.detail.key === key) {
+        setMap(loadProgress(key, {}));
+      }
+    };
+    window.addEventListener('studyflow-progress-updated', onSync);
+    return () => window.removeEventListener('studyflow-progress-updated', onSync);
+  }, [key]);
 
   const setEntry = useCallback(
     (id, val) => {

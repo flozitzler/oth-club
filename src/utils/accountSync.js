@@ -2,6 +2,7 @@
 // & Zero-Config Magic Sync-Link / Sync-Code (Handy <-> Laptop <-> PC <-> Tablet)
 
 import { getCloudConfig, saveCloudConfig, sha256Hex, verifyAdminCredentials, isAdminUsername } from './analyticsDb';
+import { exportAllProgress, mergeAndImportAllProgress } from './progressStore.jsx';
 
 const ACCOUNTS_KEY = 'oth_club_accounts_v1';
 const ACTIVE_ACCOUNT_KEY = 'oth_club_active_account_v1';
@@ -93,12 +94,14 @@ export async function pushAccountToCloud(account, state) {
   try {
     const mastered = JSON.parse(localStorage.getItem('oth_club_mastered_cards_v1') || '[]');
     const blitz = JSON.parse(localStorage.getItem('oth_club_blitz_highscores_v1') || '{}');
+    const progressBars = exportAllProgress();
     const payload = {
       accountId: account.accountId,
       username: account.username,
       state,
       mastered,
       blitz,
+      progressBars,
       updatedAt: new Date().toISOString(),
     };
     const keyParam = cfg.apiKey ? `?key=${encodeURIComponent(cfg.apiKey)}` : '';
@@ -205,6 +208,9 @@ export async function loginOrRegisterAccount(username, password, currentState, m
   if (localAcc?.state) {
     mergedState = mergeProgressStates(mergedState, localAcc.state);
   }
+  if (localAcc?.progressBars) {
+    mergeAndImportAllProgress(localAcc.progressBars);
+  }
   if (cloudRes.ok && cloudRes.data?.state) {
     mergedState = mergeProgressStates(mergedState, cloudRes.data.state);
     if (Array.isArray(cloudRes.data.mastered)) {
@@ -214,11 +220,15 @@ export async function loginOrRegisterAccount(username, password, currentState, m
         localStorage.setItem('oth_club_mastered_cards_v1', JSON.stringify(nextM));
       } catch {}
     }
+    if (cloudRes.data.progressBars) {
+      mergeAndImportAllProgress(cloudRes.data.progressBars);
+    }
   }
 
   accounts[accountId] = {
     ...accountMeta,
     state: mergedState,
+    progressBars: exportAllProgress(),
     updatedAt: new Date().toISOString(),
   };
   saveAccountsMap(accounts);
@@ -241,6 +251,7 @@ export function saveAccountLocalSnapshot(account, state) {
   accounts[account.accountId] = {
     ...account,
     state,
+    progressBars: exportAllProgress(),
     updatedAt: new Date().toISOString(),
   };
   saveAccountsMap(accounts);
@@ -255,6 +266,7 @@ export function encodeSyncBundle(state, account = null) {
     mastered = JSON.parse(localStorage.getItem('oth_club_mastered_cards_v1') || '[]');
     blitz = JSON.parse(localStorage.getItem('oth_club_blitz_highscores_v1') || '{}');
   } catch {}
+  const progressBars = exportAllProgress();
 
   const compact = {
     v: 2,
@@ -269,6 +281,7 @@ export function encodeSyncBundle(state, account = null) {
     p: state.listenedPodcasts || [],
     m: mastered,
     b: blitz,
+    pb: progressBars,
   };
   const json = JSON.stringify(compact);
   const bytes = new TextEncoder().encode(json);
@@ -305,6 +318,7 @@ export function decodeSyncBundle(code) {
       },
       mastered: Array.isArray(obj.m) ? obj.m : [],
       blitz: obj.b && typeof obj.b === 'object' ? obj.b : {},
+      progressBars: obj.pb && typeof obj.pb === 'object' ? obj.pb : {},
     };
   } catch {
     return null;
@@ -331,6 +345,9 @@ export function applyDecodedSync(decoded, currentState) {
         nextB[k] = Math.max(Number(nextB[k]) || 0, Number(v) || 0);
       }
       localStorage.setItem('oth_club_blitz_highscores_v1', JSON.stringify(nextB));
+    }
+    if (decoded.progressBars && Object.keys(decoded.progressBars).length) {
+      mergeAndImportAllProgress(decoded.progressBars);
     }
   } catch {}
   return merged;
