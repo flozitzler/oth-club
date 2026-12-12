@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Home, Headphones, Zap, GraduationCap, Menu, X, Pencil, Layers, Flame,
   Volume2, VolumeX, Check, Shield, FileCheck2, Waves, Eye, ArrowLeft,
-  Maximize2, Minimize2, Radio, BookOpen, User, Brain, Sparkles, SlidersHorizontal, ChevronDown, Link2, Car, Sun, Moon
+  Maximize2, Minimize2, Radio, BookOpen, User, Brain, Sparkles, SlidersHorizontal, ChevronDown, Link2, Car, Sun, Moon, Bot, Highlighter, Search
 } from 'lucide-react';
 import { StudyFlowWordmark, StudyFlowGlobalBackdrop } from './components/StudyFlowLogo';
 import { SUBJECTS, SUBJECT_MAP } from './data';
@@ -19,6 +19,9 @@ import ChainFormulaTrainer from './components/ChainFormulaTrainer';
 import CarMode from './components/CarMode';
 import IufModelsSheet from './components/IufModelsSheet';
 import SubjectMasterSheets from './components/SubjectMasterSheets';
+import CommandPalette from './components/CommandPalette';
+import AgentSwarmHub from './components/AgentSwarmHub';
+import HandwrittenSummaries from './components/HandwrittenSummaries';
 import ExamSimulator from './components/ExamSimulator';
 import PomodoroWidget from './components/PomodoroWidget';
 import AdminPanel from './components/AdminPanel';
@@ -94,8 +97,21 @@ export default function App() {
   const [soundOn, setSoundOn] = useState(isSoundEnabled);
   const [sharedToast, setSharedToast] = useState(false);
   const [accountModalOpen, setAccountModalOpen] = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
   const [syncBanner, setSyncBanner] = useState('');
   const [studioOpen, setStudioOpen] = useState(false);
+
+  // Global ⌘K / Ctrl+K Spotlight Search Shortcut
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen((o) => !o);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   // ADHD Focus, Soundscapes, Visual Ambience & Twitch Stream HUD
   const [bionicMode, setBionicMode] = useState(() => {
@@ -402,6 +418,8 @@ export default function App() {
   const openCarMode = () => navigateTo({ type: 'car-mode' });
   const openIufModels = () => navigateTo({ type: 'iuf-models' });
   const openSubjectMasters = (sub = 'wp') => navigateTo({ type: 'subject-masters', subject: sub });
+  const openSwarm = () => navigateTo({ type: 'swarm' });
+  const openPaperNotes = (sub = 'wp') => navigateTo({ type: 'paper-notes', subject: sub });
   const openExams = () => navigateTo({ type: 'exams' });
   const openGlossary = () => navigateTo({ type: 'glossary' });
   const openMethods = () => navigateTo({ type: 'methods' });
@@ -505,6 +523,21 @@ export default function App() {
           </div>
         </div>
 
+        {/* ⌘K Spotlight Quick-Search Trigger */}
+        <button
+          type="button"
+          onClick={() => setCmdOpen(true)}
+          className="w-full px-3 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.10] border border-white/[0.09] text-xs text-[#98a2b3] hover:text-white flex items-center justify-between gap-2 transition cursor-pointer active:scale-[0.98]"
+        >
+          <span className="inline-flex items-center gap-2 truncate">
+            <Search className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+            <span>Schnellsuche…</span>
+          </span>
+          <kbd className="px-1.5 py-0.5 rounded-md bg-white/[0.08] text-[10px] font-mono text-[#d0d5dd] shrink-0">
+            ⌘K
+          </kbd>
+        </button>
+
         {/* Grouped, Ultra-Findable StudyFlow Navigation */}
         <nav className="space-y-3.5 text-[13px]">
           {[
@@ -512,6 +545,8 @@ export default function App() {
               group: 'Lernen',
               items: [
                 { id: 'dashboard', label: 'Home & Fächer', icon: Home, onClick: openDashboard },
+                { id: 'paper-notes', label: 'Textmarker-Blätter', icon: Highlighter, badge: 'Papier', onClick: () => openPaperNotes('wp') },
+                { id: 'swarm', label: 'AI-Lern-Swarm', icon: Bot, badge: '4 AI', onClick: openSwarm },
                 { id: 'methods', label: 'Lernmethoden', icon: Brain, badge: '5', onClick: openMethods },
                 { id: 'glossary', label: 'Formeln & Labs', icon: BookOpen, badge: '13', onClick: openGlossary },
                 { id: 'swipe', label: 'Swipe-Karten', icon: Layers, badge: '85+', onClick: openSwipe },
@@ -1033,6 +1068,10 @@ export default function App() {
 
         {/* Main Content */}
         <main className="flex-1 p-5 sm:p-7 lg:p-9 overflow-y-auto">
+          <div
+            key={`${view.type}-${view.subjectId || view.lessonId || view.subject || view.podcastId || ''}`}
+            className="sf-view-enter"
+          >
           {view.type === 'dashboard' && (
             <Dashboard
               userName={state.userName}
@@ -1117,6 +1156,25 @@ export default function App() {
 
           {view.type === 'subject-masters' && <SubjectMasterSheets initialSubject={view.subject || 'wp'} />}
 
+          {view.type === 'paper-notes' && (
+            <HandwrittenSummaries initialSubject={view.subject || 'wp'} onAwardXp={handleAwardXp} />
+          )}
+
+          {view.type === 'swarm' && (
+            <AgentSwarmHub
+              completedLessons={state.completedLessons}
+              wrongIds={state.wrongIds}
+              onAwardXp={handleAwardXp}
+              onOpenSubject={openSubject}
+              onOpenSubjectMasters={openSubjectMasters}
+              onOpenGraphMaster={openGraphMaster}
+              onOpenChainTrainer={openChainTrainer}
+              onOpenCarMode={openCarMode}
+              onOpenPodcast={openPodcast}
+              onOpenIufModels={openIufModels}
+            />
+          )}
+
           {view.type === 'swipe' && <SwipeCards onAwardXp={handleAwardXp} />}
 
           {view.type === 'blitz' && (
@@ -1146,7 +1204,19 @@ export default function App() {
           )}
 
           {view.type === 'admin' && account?.isAdmin && <AdminPanel account={account} />}
+          </div>
         </main>
+
+        <CommandPalette
+          open={cmdOpen}
+          onClose={() => setCmdOpen(false)}
+          onOpenSubject={openSubject}
+          onOpenLesson={openLesson}
+          onOpenPodcast={openPodcast}
+          onOpenView={navigateTo}
+          lightMode={lightMode}
+          onToggleLightMode={() => setLightMode((v) => !v)}
+        />
 
         <AccountModal
           open={accountModalOpen}

@@ -226,6 +226,84 @@ html.light-mode [class*="bg-[#090f1d]"] * {
   45% { transform: scale(1.22); opacity: 0.26; }
 }
 
+/* Smooth View Transition & Micro-Interactions */
+@keyframes sfViewEnter {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.sf-view-enter {
+  animation: sfViewEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Authentic Handwritten Collegeblock / GoodNotes Paper Sheets */
+.sf-paper-sheet {
+  background-color: #fffdf7 !important;
+  color: #1f2937 !important;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28), 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.sf-paper-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.19) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.19) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.sf-paper-lined {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    rgba(148, 163, 184, 0.28) 28px
+  );
+}
+.sf-paper-blank {
+  background-image: none;
+}
+.sf-hand-title {
+  font-family: 'Caveat', 'Marker Felt', 'Comic Sans MS', cursive;
+  letter-spacing: 0.01em;
+}
+.sf-hand-body {
+  font-family: 'Patrick Hand', 'Chalkboard SE', 'Segoe Print', cursive, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* Stabilo Boss Pastel Highlighter Strokes */
+.sf-hl-yellow {
+  background: linear-gradient(104deg, rgba(254, 240, 138, 0.15) 0.9%, rgba(254, 240, 138, 0.95) 2.4%, rgba(254, 240, 138, 0.72) 96%, rgba(254, 240, 138, 0.25) 99%);
+  padding: 0.05em 0.3em;
+  border-radius: 6px 3px 8px 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.sf-hl-pink {
+  background: linear-gradient(104deg, rgba(251, 207, 232, 0.15) 0.9%, rgba(251, 207, 232, 0.95) 2.4%, rgba(251, 207, 232, 0.75) 96%, rgba(251, 207, 232, 0.25) 99%);
+  padding: 0.05em 0.3em;
+  border-radius: 6px 3px 8px 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.sf-hl-green {
+  background: linear-gradient(104deg, rgba(187, 247, 208, 0.15) 0.9%, rgba(187, 247, 208, 0.95) 2.4%, rgba(187, 247, 208, 0.75) 96%, rgba(187, 247, 208, 0.25) 99%);
+  padding: 0.05em 0.3em;
+  border-radius: 6px 3px 8px 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.sf-hl-blue {
+  background: linear-gradient(104deg, rgba(186, 230, 253, 0.15) 0.9%, rgba(186, 230, 253, 0.95) 2.4%, rgba(186, 230, 253, 0.75) 96%, rgba(186, 230, 253, 0.25) 99%);
+  padding: 0.05em 0.3em;
+  border-radius: 6px 3px 8px 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.sf-hl-purple {
+  background: linear-gradient(104deg, rgba(233, 213, 255, 0.15) 0.9%, rgba(233, 213, 255, 0.95) 2.4%, rgba(233, 213, 255, 0.75) 96%, rgba(233, 213, 255, 0.25) 99%);
+  padding: 0.05em 0.3em;
+  border-radius: 6px 3px 8px 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
 /* Official DIN-A4 Print / PDF styling for OTH Altklausuren */
 @media print {
   body {
