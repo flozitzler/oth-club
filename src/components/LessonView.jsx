@@ -276,7 +276,7 @@ export default function LessonView({
 
       {/* Lesson Title */}
       <div>
-        <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: subject.color }}>
+        <div className="sf-ink text-xs font-semibold uppercase tracking-wider" style={{ '--sf-ink': subject.color }}>
           {subject.short} · {subject.prof}
         </div>
         <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[#f5f5f7] mt-0.5">

@@ -11,7 +11,7 @@ function SliderRow({ label, valueLabel, value, min, max, step = 1, onChange, acc
     <label className="space-y-1 block">
       <div className="flex items-center justify-between text-[11px]">
         <span className="text-[#98989d] font-medium">{label}</span>
-        <span className="font-mono font-bold tabular-nums" style={{ color: accent }}>
+        <span className="sf-ink font-mono font-bold tabular-nums" style={{ '--sf-ink': accent }}>
           {valueLabel}
         </span>
       </div>
@@ -225,7 +225,7 @@ function MultiplikatorLab() {
           <span className="font-mono font-bold text-[#30d158] tabular-nums">+{fmtNum(dY, 1)} Mrd. €</span>
         </div>
         <div className="h-5 rounded-full bg-white/[0.06] overflow-hidden flex text-[9px] font-bold text-black">
-          <div style={{ width: `${(r1 / dY) * 100}%` }} className="bg-[#0a84ff] flex items-center justify-center truncate">R1</div>
+          <div style={{ width: `${(r1 / dY) * 100}%` }} className="bg-[#0071e3] flex items-center justify-center truncate">R1</div>
           <div style={{ width: `${(r2 / dY) * 100}%` }} className="bg-[#5e5ce6] flex items-center justify-center truncate text-white">R2</div>
           <div style={{ width: `${(r3 / dY) * 100}%` }} className="bg-[#30d158] flex items-center justify-center truncate">R3</div>
           <div style={{ width: `${(rest / dY) * 100}%` }} className="bg-[#30d158]/45 flex items-center justify-center truncate text-white">Folgerunden</div>

@@ -61,7 +61,7 @@ export default function FormulaGlossaryHub() {
             <button
               onClick={() => setTab('formulas')}
               className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full font-semibold transition cursor-pointer ${
-                tab === 'formulas' ? 'bg-[#0a84ff] text-white shadow-sm' : 'text-[#98989d] hover:text-white'
+                tab === 'formulas' ? 'bg-[#0071e3] text-white shadow-sm' : 'text-[#98989d] hover:text-white'
               }`}
             >
               <Calculator className="w-3.5 h-3.5" /> Visuelle Formeln ({filteredFormulas.length})
@@ -69,7 +69,7 @@ export default function FormulaGlossaryHub() {
             <button
               onClick={() => setTab('abbr')}
               className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full font-semibold transition cursor-pointer ${
-                tab === 'abbr' ? 'bg-[#0a84ff] text-white shadow-sm' : 'text-[#98989d] hover:text-white'
+                tab === 'abbr' ? 'bg-[#0071e3] text-white shadow-sm' : 'text-[#98989d] hover:text-white'
               }`}
             >
               <BookOpen className="w-3.5 h-3.5" /> Abkürzungen ({filteredAbbrs.length})

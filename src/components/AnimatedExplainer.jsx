@@ -197,16 +197,17 @@ export default function AnimatedExplainer({
     if (b.includes('→')) {
       const parts = b.split('→').map((p) => p.trim());
       return (
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
           {parts.map((part, idx) => (
-            <React.Fragment key={idx}>
+            // Arrow is glued to the following step so it never dangles alone at a line end
+            <span key={idx} className="inline-flex items-baseline gap-1.5 min-w-0">
+              {idx > 0 && (
+                <span aria-hidden="true" className={`font-extrabold text-sm shrink-0 ${slideStyle ? 'text-sky-700' : 'text-[#e5d84e]'}`}>→</span>
+              )}
               <span className={`${slideStyle ? 'text-slate-900 font-medium' : 'text-[#dadcd9] font-normal'} text-sm sm:text-[15px]`}>
                 <BionicText text={part} enabled={bionicMode} subjectShort={subject.short} />
               </span>
-              {idx < parts.length - 1 && (
-                <span className={`font-extrabold text-sm ${slideStyle ? 'text-sky-700' : 'text-[#e5d84e]'}`}>→</span>
-              )}
-            </React.Fragment>
+            </span>
           ))}
         </div>
       );
@@ -239,7 +240,7 @@ export default function AnimatedExplainer({
           <button
             onClick={() => setMode('simpleclub')}
             className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-medium transition cursor-pointer ${
-              mode === 'simpleclub' ? 'bg-[#0a84ff] text-white shadow-sm' : 'text-[#98989d] hover:text-white'
+              mode === 'simpleclub' ? 'bg-[#0071e3] text-white shadow-sm' : 'text-[#98989d] hover:text-white'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" /> Motion-Clip
@@ -443,7 +444,7 @@ export default function AnimatedExplainer({
             >
               <div className="flex flex-wrap items-center gap-2">
                 {slideStyle && (
-                  <span className="text-[10px] font-black tracking-wider px-2 py-0.5 rounded bg-slate-900 text-white">
+                  <span className="text-[10px] font-black tracking-wider px-2 py-0.5 rounded bg-slate-900 text-white sf-keep-dark">
                     OTH BW
                   </span>
                 )}
@@ -592,7 +593,10 @@ export default function AnimatedExplainer({
                           Wirkungskette:
                         </span>
                         {activeDeepBlock.flow.map((step, idx) => (
-                          <React.Fragment key={idx}>
+                          <span key={idx} className="inline-flex items-center gap-1.5 min-w-0">
+                            {idx > 0 && (
+                              <span aria-hidden="true" className={`font-bold shrink-0 ${slideStyle ? 'text-orange-700' : 'text-[#e8743b]'}`}>→</span>
+                            )}
                             <span
                               className={`px-2.5 py-1 rounded-lg border font-medium ${
                                 slideStyle
@@ -602,10 +606,7 @@ export default function AnimatedExplainer({
                             >
                               {step}
                             </span>
-                            {idx < activeDeepBlock.flow.length - 1 && (
-                              <span className="text-[#e8743b] font-bold">→</span>
-                            )}
-                          </React.Fragment>
+                          </span>
                         ))}
                       </div>
                     )}

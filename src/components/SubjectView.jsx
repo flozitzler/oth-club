@@ -59,7 +59,7 @@ export default function SubjectView({
           <div className="flex flex-wrap items-center gap-2 shrink-0 self-start">
             <button
               onClick={() => setShowChapterVideo((v) => !v)}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0a84ff] hover:bg-[#409cff] text-xs font-semibold text-white cursor-pointer transition shadow-[0_4px_16px_rgba(10,132,255,0.35)]"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-xs font-semibold text-white cursor-pointer transition shadow-[0_4px_16px_rgba(10,132,255,0.35)]"
             >
               <Film className="w-4 h-4" />
               {showChapterVideo ? 'Erklär-Reel ausblenden' : `${subject.short} Erklär-Reel (9:16)`}

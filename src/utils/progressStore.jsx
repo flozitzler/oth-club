@@ -183,7 +183,7 @@ export function ProgressBar({ done, total, label = 'Fortschritt', color = '#38bd
           {clamped} / {safeTotal} ({pct} %)
         </span>
       </div>
-      <div className="w-full h-2.5 rounded-full bg-slate-800/80 overflow-hidden">
+      <div className="sf-track w-full h-2.5 rounded-full bg-slate-800/80 overflow-hidden">
         <div
           className="h-full rounded-full transition-all duration-300"
           style={{ width: `${pct}%`, backgroundColor: pct === 100 ? '#10b981' : color }}

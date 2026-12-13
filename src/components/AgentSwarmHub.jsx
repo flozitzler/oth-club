@@ -406,7 +406,7 @@ export default function AgentSwarmHub({
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-extrabold px-2 py-0.5 rounded-lg" style={{ backgroundColor: `${s.color}25`, color: s.color }}>
+                      <span className="sf-ink text-xs font-extrabold px-2 py-0.5 rounded-lg" style={{ backgroundColor: `${s.color}25`, '--sf-ink': s.color }}>
                         {s.short}
                       </span>
                       <span className="text-base font-extrabold text-white tabular-nums">{s.readiness}%</span>

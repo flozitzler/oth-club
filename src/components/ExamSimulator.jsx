@@ -1398,7 +1398,7 @@ export default function ExamSimulator({
               <div className="flex flex-wrap gap-2.5">
                 <button
                   onClick={() => startExam(true)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0a84ff] hover:bg-[#409cff] text-white font-semibold text-xs sm:text-sm cursor-pointer shadow-[0_4px_16px_rgba(10,132,255,0.35)] transition"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-semibold text-xs sm:text-sm cursor-pointer shadow-[0_4px_16px_rgba(10,132,255,0.35)] transition"
                 >
                   <Play className="w-4 h-4 fill-white" /> Klausur mit {exam.durationMin}-Min-Timer starten
                 </button>

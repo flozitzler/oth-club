@@ -349,7 +349,7 @@ export default function StudyMethodsHub({
             </select>
             <button
               onClick={() => setBlurtRunning((r) => !r)}
-              className="px-4 py-2.5 rounded-full bg-[#0a84ff] hover:bg-[#409cff] text-white font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-semibold text-xs inline-flex items-center gap-1.5 cursor-pointer"
             >
               {blurtRunning ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-white" />}
               {blurtRunning ? 'Stopp' : '2-Min-Sprint starten'}

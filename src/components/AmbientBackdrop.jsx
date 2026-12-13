@@ -16,12 +16,12 @@ export const VISUAL_MODES = [
 ];
 
 export const ACCENT_THEMES = [
-  { id: 'blue', label: 'Apple Blue', hex: '#0a84ff', glow: 'rgba(10,132,255,0.35)' },
-  { id: 'amber', label: 'Kamin Gold', hex: '#ff9f0a', glow: 'rgba(255,159,10,0.35)' },
-  { id: 'green', label: 'Fokus Mint', hex: '#30d158', glow: 'rgba(48,209,88,0.35)' },
-  { id: 'indigo', label: 'Deep Indigo', hex: '#5e5ce6', glow: 'rgba(94,92,230,0.35)' },
-  { id: 'pink', label: 'Lo-Fi Pink', hex: '#ff375f', glow: 'rgba(255,55,95,0.35)' },
-  { id: 'cyan', label: 'Ice Cyan', hex: '#64d2ff', glow: 'rgba(100,210,255,0.35)' },
+  { id: 'blue', label: 'Apple Blue', hex: '#0a84ff', solid: '#0067d1', glow: 'rgba(10,132,255,0.35)' },
+  { id: 'amber', label: 'Kamin Gold', hex: '#ff9f0a', solid: '#b45309', glow: 'rgba(255,159,10,0.35)' },
+  { id: 'green', label: 'Fokus Mint', hex: '#30d158', solid: '#15803d', glow: 'rgba(48,209,88,0.35)' },
+  { id: 'indigo', label: 'Deep Indigo', hex: '#5e5ce6', solid: '#4f46e5', glow: 'rgba(94,92,230,0.35)' },
+  { id: 'pink', label: 'Lo-Fi Pink', hex: '#ff375f', solid: '#be123c', glow: 'rgba(255,55,95,0.35)' },
+  { id: 'cyan', label: 'Ice Cyan', hex: '#64d2ff', solid: '#0369a1', glow: 'rgba(100,210,255,0.35)' },
 ];
 
 export default function AmbientBackdrop({ mode = 'off', intensity = 0.85 }) {

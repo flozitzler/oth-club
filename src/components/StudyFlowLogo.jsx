@@ -28,7 +28,7 @@ export function StudyFlowWordmark({ compact = false }) {
       <div className="leading-none">
         <div className={`${compact ? 'text-[15px]' : 'text-[17px]'} font-extrabold tracking-[-0.03em] flex items-center`}>
           <span className="text-white">Study</span>
-          <span className="bg-gradient-to-r from-[#7dd3fc] via-[#75c5b5] to-[#e8743b] bg-clip-text text-transparent">
+          <span className="sf-wordmark-flow bg-gradient-to-r from-[#7dd3fc] via-[#75c5b5] to-[#e8743b] bg-clip-text text-transparent">
             Flow
           </span>
         </div>

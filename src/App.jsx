@@ -567,7 +567,7 @@ export default function App() {
             title={soundOn ? 'Sound-Effekte aus' : 'Sound-Effekte an'}
             className="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] flex items-center justify-center text-[#98a2b3] hover:text-white cursor-pointer transition"
           >
-            {soundOn ? <Volume2 className="w-3.5 h-3.5 text-[#75c5b5]" /> : <VolumeX className="w-3.5 h-3.5 text-[#667085]" />}
+            {soundOn ? <Volume2 className="w-3.5 h-3.5 text-[#75c5b5]" /> : <VolumeX className="w-3.5 h-3.5 text-[#8b95a7]" />}
           </button>
         </div>
 
@@ -640,7 +640,7 @@ export default function App() {
             },
           ].map((section) => (
             <div key={section.group} className="space-y-1">
-              <div className="px-3 text-[10px] font-bold uppercase tracking-[0.1em] text-[#667085]">
+              <div className="px-3 text-[10px] font-bold uppercase tracking-[0.1em] text-[#8b95a7]">
                 {section.group}
               </div>
               <div className="space-y-0.5">
@@ -651,10 +651,10 @@ export default function App() {
                     <button
                       key={item.id}
                       onClick={item.onClick}
-                      style={active ? { backgroundColor: activeAccent.hex, boxShadow: `0 2px 14px ${activeAccent.glow}` } : undefined}
+                      style={active ? { backgroundColor: activeAccent.solid || activeAccent.hex, boxShadow: `0 2px 14px ${activeAccent.glow}` } : undefined}
                       className={`w-full flex items-center justify-between px-3 py-2 rounded-[11px] font-medium transition cursor-pointer ${
                         active
-                          ? 'text-white'
+                          ? 'sf-keep-dark text-white'
                           : 'text-[#d0d5dd] hover:bg-white/[0.06] hover:text-white'
                       }`}
                     >
@@ -666,7 +666,7 @@ export default function App() {
                         <span
                           className={`text-[10px] px-2 py-0.5 rounded-full font-semibold tabular-nums ${
                             active
-                              ? 'bg-white/20 text-white'
+                              ? 'bg-black/20 text-white'
                               : item.badge === 'Neu'
                               ? 'bg-[#75c5b5]/20 text-[#75c5b5]'
                               : 'bg-white/[0.07] text-[#98a2b3]'
@@ -793,10 +793,10 @@ export default function App() {
                     key={s.id}
                     onClick={() => selectFocusSound(s.id)}
                     title={s.desc}
-                    style={active ? { backgroundColor: activeAccent.hex } : undefined}
+                    style={active ? { backgroundColor: activeAccent.solid || activeAccent.hex } : undefined}
                     className={`px-2 py-1 rounded-full text-[10.5px] font-medium transition cursor-pointer ${
                       active
-                        ? 'text-white shadow-sm'
+                        ? 'sf-keep-dark text-white shadow-sm'
                         : 'bg-white/[0.06] text-[#d1d1d6] hover:bg-white/[0.12] hover:text-white'
                     }`}
                   >
@@ -974,7 +974,7 @@ export default function App() {
           {account ? `${account.username} · Sync & Reset` : 'Account & Geräte-Sync'}
         </button>
         {!streamMode && (
-          <div className="flex items-center justify-between px-1 pt-0.5 text-[11px] text-[#667085]">
+          <div className="flex items-center justify-between px-1 pt-0.5 text-[11px] text-[#8b95a7]">
             <span>StudyFlow · WiSe 26/27</span>
             {account?.isAdmin && (
               <button
@@ -1046,7 +1046,7 @@ export default function App() {
               <button
                 onClick={() => selectFocusSound(focusSound || 'brown')}
                 className={`px-3 py-1 rounded-full font-medium cursor-pointer transition ${
-                  focusSound ? 'bg-[#0a84ff] text-white' : 'bg-white/[0.08] text-[#d1d1d6]'
+                  focusSound ? 'bg-[#0071e3] text-white' : 'bg-white/[0.08] text-[#d1d1d6]'
                 }`}
               >
                 {focusSound ? `Sound: ${focusSound}` : 'Brown Noise'}
@@ -1134,7 +1134,7 @@ export default function App() {
             <button
               onClick={() => selectFocusSound(focusSound || 'brown')}
               className={`p-2 rounded-full transition ${
-                focusSound ? 'bg-[#0a84ff] text-white' : 'bg-white/[0.08] text-[#d1d1d6]'
+                focusSound ? 'bg-[#0071e3] text-white' : 'bg-white/[0.08] text-[#d1d1d6]'
               }`}
               title="Focus Sound"
             >

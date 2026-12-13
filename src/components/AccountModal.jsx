@@ -187,7 +187,7 @@ export default function AccountModal({
                 key={t.id}
                 onClick={() => { setTab(t.id); setErrorMsg(''); }}
                 className={`py-1.5 rounded-full font-semibold transition cursor-pointer ${
-                  tab === t.id ? 'bg-[#0a84ff] text-white shadow-sm' : 'text-[#98989d] hover:text-white'
+                  tab === t.id ? 'bg-[#0071e3] text-white shadow-sm' : 'text-[#98989d] hover:text-white'
                 }`}
               >
                 {t.label}
@@ -299,7 +299,7 @@ export default function AccountModal({
                 <button
                   type="submit"
                   disabled={busy}
-                  className="w-full py-2.5 rounded-full bg-[#0a84ff] hover:bg-[#409cff] text-white text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition"
+                  className="w-full py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition"
                 >
                   <LogIn className="w-4 h-4" />
                   {busy ? 'Synchronisiere...' : authMode === 'register' ? 'Account erstellen & speichern' : 'Einloggen & synchronisieren'}
@@ -322,7 +322,7 @@ export default function AccountModal({
                 <div className="flex flex-wrap gap-2">
                   <button
                     onClick={handleCopyMagicLink}
-                    className="flex-1 py-2 px-3.5 rounded-full bg-[#0a84ff] hover:bg-[#409cff] text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition"
+                    className="flex-1 py-2 px-3.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition"
                   >
                     {copiedLink ? <><Check className="w-3.5 h-3.5" /> Link kopiert!</> : <><Link2 className="w-3.5 h-3.5" /> Magic Sync-Link kopieren</>}
                   </button>

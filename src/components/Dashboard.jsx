@@ -210,11 +210,11 @@ export default function Dashboard({
       {/* ===== 2. CLEAN FLAGSHIP HERO ("WEITERLERNEN" — NO wave background inside this card!) ===== */}
       <div
         onClick={() => onOpenLesson(nextLesson.subjectId, nextLesson.id)}
-        className="p-6 sm:p-7 rounded-[26px] bg-gradient-to-br from-[#141c2b] via-[#152030] to-[#13222a] border border-white/[0.12] shadow-[0_16px_42px_rgba(0,0,0,0.35)] cursor-pointer group flex flex-col sm:flex-row sm:items-center justify-between gap-6 transition hover:border-[#75c5b5]/55"
+        className="sf-keep-dark p-6 sm:p-7 rounded-[26px] bg-gradient-to-br from-[#141c2b] via-[#152030] to-[#13222a] border border-white/[0.12] shadow-[0_16px_42px_rgba(0,0,0,0.35)] cursor-pointer group flex flex-col sm:flex-row sm:items-center justify-between gap-6 transition hover:border-[#75c5b5]/55"
       >
         <div className="space-y-2 max-w-2xl">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[10.5px] font-bold uppercase tracking-[0.08em] px-2.5 py-1 rounded-full bg-[#e8743b] text-white">
+            <span className="text-[10.5px] font-bold uppercase tracking-[0.08em] px-2.5 py-1 rounded-full bg-[#b84a17] text-white">
               Weiterlernen · {nextLesson.subjectShort}
             </span>
             <span className="text-xs font-medium text-[#cbd5e1] flex items-center gap-1 tabular-nums">
@@ -559,7 +559,7 @@ export default function Dashboard({
                           {isD ? (
                             <CheckCircle2 className="w-4 h-4 text-[#30d158] shrink-0" />
                           ) : (
-                            <Circle className="w-4 h-4 text-[#667085] shrink-0" />
+                            <Circle className="w-4 h-4 text-[#8b95a7] shrink-0" />
                           )}
                           <span className="text-[10.5px] font-extrabold px-2 py-0.5 rounded-md bg-white/[0.08] text-[#75c5b5] shrink-0">
                             {lObj.subjectShort} #{lObj.lessonNumber}

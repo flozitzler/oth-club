@@ -16,11 +16,11 @@ import { playFlip } from '../utils/soundFx';
  */
 
 const SUBJECT_TABS = [
-  { id: 'wp', short: 'WP', label: 'Wirtschaftspolitik', tape: '#bae6fd', ink: '#0369a1', prof: 'Prof. Dr. Ruddies' },
+  { id: 'wp', short: 'WP', label: 'Wirtschaftspolitik', tape: '#bae6fd', ink: '#075985', prof: 'Prof. Dr. Ruddies' },
   { id: 'iuf', short: 'IUF', label: 'Int. Unternehmensführung', tape: '#e9d5ff', ink: '#6d28d9', prof: 'Prof. Leffers & Prof. Wörz' },
   { id: 'prm', short: 'PRM', label: 'Projektmanagement', tape: '#bbf7d0', ink: '#047857', prof: 'Prof. Jaritz & Prof. Chow' },
-  { id: 'cc', short: 'CC (EN)', label: 'Corporate Communications', tape: '#fef08a', ink: '#b45309', prof: 'Prof. Wörz-Hackenberg' },
-  { id: 'ups', short: 'UPS', label: 'Unternehmensplanspiel', tape: '#fbcfe8', ink: '#be185d', prof: 'TOPSIM COPYFIX' },
+  { id: 'cc', short: 'CC (EN)', label: 'Corporate Communications', tape: '#fef08a', ink: '#92400e', prof: 'Prof. Wörz-Hackenberg' },
+  { id: 'ups', short: 'UPS', label: 'Unternehmensplanspiel', tape: '#fbcfe8', ink: '#9d174d', prof: 'TOPSIM COPYFIX' },
 ];
 
 const PAPER_STYLES = [

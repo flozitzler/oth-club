@@ -599,7 +599,7 @@ export default function ChainFormulaTrainer({ onAwardXp }) {
                           ? 'bg-sky-500 text-slate-950 border-sky-300 shadow-md shadow-sky-500/30 scale-[1.03]'
                           : isPast
                           ? 'bg-emerald-500/15 text-emerald-200 border-emerald-400/35 hover:bg-emerald-500/25'
-                          : 'bg-slate-900/70 text-slate-500 border-white/10 hover:text-slate-300'
+                          : 'bg-slate-900/70 text-slate-400 border-white/10 hover:text-slate-200'
                       }`}
                     >
                       {idx + 1}. {st.sym}

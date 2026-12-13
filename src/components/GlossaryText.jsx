@@ -142,7 +142,7 @@ export function LessonGlossaryStrip({ lesson, subjectShort, defaultExpanded = fa
               onClick={() => setSelected(isSel ? null : item)}
               className={`px-2.5 py-1 rounded-full text-xs font-medium transition cursor-pointer border ${
                 isSel
-                  ? 'bg-[#0a84ff] text-white border-[#0a84ff] shadow-sm'
+                  ? 'bg-[#0071e3] text-white border-[#0a84ff] shadow-sm'
                   : 'bg-white/[0.06] text-[#f5f5f7] border-white/[0.08] hover:bg-white/[0.12]'
               }`}
             >
