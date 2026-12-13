@@ -35,10 +35,15 @@ import { syncUserRecord } from './utils/analyticsDb';
 import {
   getActiveAccount,
   saveAccountLocalSnapshot,
+  pullAccountFromCloud,
+  pushAccountToCloud,
+  mergeProgressStates,
+  getCloudConfig,
   decodeSyncBundle,
   applyDecodedSync,
   setActiveAccount,
 } from './utils/accountSync';
+import { mergeAndImportAllProgress } from './utils/progressStore.jsx';
 
 const STORAGE_KEY = 'oth_club_progress_v2';
 const DAILY_GOAL = 100;
@@ -99,6 +104,7 @@ export default function App() {
   const [accountModalOpen, setAccountModalOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [syncBanner, setSyncBanner] = useState('');
+  const [cloudSyncStatus, setCloudSyncStatus] = useState(() => (getCloudConfig().projectId ? 'idle' : 'unconfigured')); // 'unconfigured' | 'idle' | 'syncing' | 'synced' | 'error'
   const [studioOpen, setStudioOpen] = useState(false);
 
   // Global ⌘K / Ctrl+K Spotlight Search Shortcut
@@ -199,6 +205,66 @@ export default function App() {
       window.removeEventListener('studyflow-progress-updated', onProgressUpdate);
     };
   }, [account, state]);
+
+  // Echter geräteübergreifender Auto-Sync (Pull + Merge beim Start, Tab-Wechsel/Focus & alle 45s)
+  useEffect(() => {
+    const cfg = getCloudConfig();
+    if (!cfg.projectId) {
+      setCloudSyncStatus('unconfigured');
+      return;
+    }
+    if (!account?.accountId) {
+      setCloudSyncStatus('idle');
+      return;
+    }
+    let cancelled = false;
+    const pullAndMerge = async () => {
+      if (cancelled) return;
+      setCloudSyncStatus('syncing');
+      try {
+        const res = await pullAccountFromCloud(account.accountId);
+        if (cancelled) return;
+        if (res.ok && res.data) {
+          if (res.data.progressBars) {
+            mergeAndImportAllProgress(res.data.progressBars);
+          }
+          if (Array.isArray(res.data.mastered)) {
+            try {
+              const prevM = JSON.parse(localStorage.getItem('oth_club_mastered_cards_v1') || '[]');
+              localStorage.setItem('oth_club_mastered_cards_v1', JSON.stringify(Array.from(new Set([...prevM, ...res.data.mastered]))));
+            } catch {}
+          }
+          if (res.data.state) {
+            setState((prev) => mergeProgressStates(prev, res.data.state));
+          }
+          setCloudSyncStatus('synced');
+        } else {
+          // First push from this device if doc doesn't exist yet
+          const pushRes = await pushAccountToCloud(account, state);
+          if (!cancelled) setCloudSyncStatus(pushRes.ok ? 'synced' : 'error');
+        }
+      } catch {
+        if (!cancelled) setCloudSyncStatus('error');
+      }
+    };
+
+    pullAndMerge();
+    const onFocus = () => {
+      if (document.visibilityState === 'visible') pullAndMerge();
+    };
+    window.addEventListener('focus', pullAndMerge);
+    document.addEventListener('visibilitychange', onFocus);
+    const interval = setInterval(() => {
+      if (document.visibilityState === 'visible') pullAndMerge();
+    }, 45000);
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener('focus', pullAndMerge);
+      document.removeEventListener('visibilitychange', onFocus);
+      clearInterval(interval);
+    };
+  }, [account?.accountId, accountModalOpen]);
 
   // Auto-import Magic Sync Link (?sync=OTH2-...) when opened on Handy / Laptop / Tablet
   useEffect(() => {
@@ -629,6 +695,34 @@ export default function App() {
           </span>
           <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">
             {lightMode ? 'HELL' : 'DUNKEL'}
+          </span>
+        </button>
+
+        {/* Cross-Device Auto-Sync Status Pill */}
+        <button
+          type="button"
+          onClick={() => setAccountModalOpen(true)}
+          className="w-full px-3 py-2 rounded-2xl border border-white/[0.09] bg-[#161a22] hover:bg-white/[0.08] text-[11px] font-semibold text-[#d0d5dd] flex items-center justify-between gap-2 transition cursor-pointer"
+        >
+          <span className="truncate">
+            {cloudSyncStatus === 'synced'
+              ? '☁️ Auto-Sync aktiv'
+              : cloudSyncStatus === 'syncing'
+              ? '☁️ Synchronisiert…'
+              : cloudSyncStatus === 'error'
+              ? '⚠️ Cloud-Sync prüfen'
+              : '☁️ Auto-Sync verbinden'}
+          </span>
+          <span
+            className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${
+              cloudSyncStatus === 'synced'
+                ? 'bg-emerald-500/20 text-emerald-300'
+                : cloudSyncStatus === 'syncing'
+                ? 'bg-sky-500/20 text-sky-300'
+                : 'bg-amber-500/20 text-amber-300'
+            }`}
+          >
+            {cloudSyncStatus === 'synced' ? 'LIVE' : cloudSyncStatus === 'syncing' ? 'SYNC' : 'SETUP'}
           </span>
         </button>
 
