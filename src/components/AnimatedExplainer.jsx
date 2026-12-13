@@ -193,18 +193,18 @@ export default function AnimatedExplainer({
       : Math.max(1, Math.min(bullets.length, Math.ceil(sceneProgress * bullets.length + 0.15)));
 
   const renderKineticBullet = (b) => {
-    // Highlight causal chains (A → B → C) cleanly in SimpleClub Wirtschaft charcoal + yellow arrow style!
+    // Highlight causal chains (A → B → C) cleanly with high-contrast colors in BOTH Folien-Aufbau & Dark mode!
     if (b.includes('→')) {
       const parts = b.split('→').map((p) => p.trim());
       return (
         <div className="flex flex-wrap items-center gap-1.5">
           {parts.map((part, idx) => (
             <React.Fragment key={idx}>
-              <span className="text-[#dadcd9] font-normal text-sm sm:text-[15px]">
+              <span className={`${slideStyle ? 'text-slate-900 font-medium' : 'text-[#dadcd9] font-normal'} text-sm sm:text-[15px]`}>
                 <BionicText text={part} enabled={bionicMode} subjectShort={subject.short} />
               </span>
               {idx < parts.length - 1 && (
-                <span className="font-bold text-sm text-[#e5d84e]">→</span>
+                <span className={`font-extrabold text-sm ${slideStyle ? 'text-sky-700' : 'text-[#e5d84e]'}`}>→</span>
               )}
             </React.Fragment>
           ))}
@@ -341,7 +341,7 @@ export default function AnimatedExplainer({
           {/* Distinct StudyFlow Interactive Motion-Clip Stage — Authentic OTH Lecture-Slide Layout by default! */}
           <div
             className={`relative min-h-[340px] p-5 sm:p-7 flex flex-col justify-between overflow-hidden transition-colors ${
-              slideStyle ? 'bg-[#fcfcfd] text-slate-900 border-b border-slate-200' : ''
+              slideStyle ? 'sf-light-surface bg-[#fcfcfd] text-slate-900 border-b border-slate-200' : ''
             }`}
             style={
               slideStyle

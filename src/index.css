@@ -113,13 +113,24 @@ html.light-mode .apple-sidebar {
 /* Crisp light surfaces & legible dark typography across dark-coded Tailwind utility classes */
 html.light-mode [class*="bg-[#0d1424]"],
 html.light-mode [class*="bg-[#0b1222]"],
+html.light-mode [class*="bg-[#11151d]"],
+html.light-mode [class*="bg-[#12161f]"],
+html.light-mode [class*="bg-[#131c31]"],
 html.light-mode [class*="bg-[#141923]"],
 html.light-mode [class*="bg-[#161a22]"],
+html.light-mode [class*="bg-[#1c1c1e]"],
 html.light-mode [class*="bg-slate-900"],
 html.light-mode [class*="bg-slate-950"],
 html.light-mode [class*="from-[#0f172a]"],
 html.light-mode [class*="from-[#111b33]"] {
   background: #ffffff !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+
+html.light-mode [class*="bg-black/2"],
+html.light-mode [class*="bg-black/3"],
+html.light-mode [class*="bg-black/4"] {
+  background-color: #f1f5f9 !important;
   border-color: rgba(15, 23, 42, 0.12) !important;
 }
 
@@ -129,12 +140,17 @@ html.light-mode [class*="bg-[#090f1d]"] {
   color: #f8fafc !important;
 }
 
+/* High-contrast dark ink on BOTH Global White Mode AND embedded light surfaces (.sf-light-surface, .sf-paper-sheet) */
 html.light-mode [class*="text-white"],
 html.light-mode [class*="text-[#f5f5f7]"],
-html.light-mode [class*="text-[#f4f6fa]"] {
+html.light-mode [class*="text-[#f4f6fa]"],
+.sf-light-surface [class*="text-white"],
+.sf-light-surface [class*="text-[#f5f5f7]"],
+.sf-light-surface [class*="text-[#f4f6fa]"] {
   color: #0f172a !important;
 }
 
+html.light-mode [class*="text-slate-50"],
 html.light-mode [class*="text-slate-100"],
 html.light-mode [class*="text-slate-200"],
 html.light-mode [class*="text-cyan-50"],
@@ -142,47 +158,110 @@ html.light-mode [class*="text-emerald-50"],
 html.light-mode [class*="text-amber-50"],
 html.light-mode [class*="text-sky-100"],
 html.light-mode [class*="text-violet-100"],
-html.light-mode [class*="text-[#d1d1d6]"] {
+html.light-mode [class*="text-[#dadcd9]"],
+html.light-mode [class*="text-[#e5e7eb]"],
+html.light-mode [class*="text-[#d0d5dd]"],
+html.light-mode [class*="text-[#d1d1d6]"],
+html.light-mode [class*="text-[#ffedd5]"],
+html.light-mode [class*="text-[#fef3c7]"],
+html.light-mode [class*="text-[#fed7aa]"],
+.sf-light-surface [class*="text-slate-100"],
+.sf-light-surface [class*="text-slate-200"],
+.sf-light-surface [class*="text-[#dadcd9]"],
+.sf-light-surface [class*="text-[#e5e7eb]"],
+.sf-light-surface [class*="text-[#cbd5e1]"] {
   color: #1e293b !important;
 }
 
 html.light-mode [class*="text-slate-300"],
 html.light-mode [class*="text-slate-400"],
+html.light-mode [class*="text-[#cbd5e1]"],
 html.light-mode [class*="text-[#98989d]"],
-html.light-mode [class*="text-[#98a2b3]"] {
-  color: #475569 !important;
+html.light-mode [class*="text-[#98a2b3]"],
+.sf-light-surface [class*="text-slate-300"],
+.sf-light-surface [class*="text-slate-400"] {
+  color: #334155 !important;
 }
 
+html.light-mode [class*="text-sky-200"],
 html.light-mode [class*="text-sky-300"],
-html.light-mode [class*="text-cyan-300"] {
+html.light-mode [class*="text-cyan-200"],
+html.light-mode [class*="text-cyan-300"],
+html.light-mode [class*="text-[#64d2ff]"],
+.sf-light-surface [class*="text-sky-200"],
+.sf-light-surface [class*="text-sky-300"],
+.sf-light-surface [class*="text-cyan-200"],
+.sf-light-surface [class*="text-cyan-300"] {
   color: #0369a1 !important;
 }
+html.light-mode [class*="text-emerald-200"],
 html.light-mode [class*="text-emerald-300"],
-html.light-mode [class*="text-emerald-200"] {
+html.light-mode [class*="text-[#75c5b5]"],
+html.light-mode [class*="text-[#a7f3d0]"],
+.sf-light-surface [class*="text-emerald-200"],
+.sf-light-surface [class*="text-emerald-300"],
+.sf-light-surface [class*="text-[#75c5b5]"] {
   color: #047857 !important;
 }
+html.light-mode [class*="text-amber-200"],
 html.light-mode [class*="text-amber-300"],
-html.light-mode [class*="text-amber-200"] {
-  color: #b45309 !important;
+html.light-mode [class*="text-[#ffd60a]"],
+html.light-mode [class*="text-[#e5d84e]"],
+.sf-light-surface [class*="text-amber-200"],
+.sf-light-surface [class*="text-amber-300"],
+.sf-light-surface [class*="text-[#ffd60a]"],
+.sf-light-surface [class*="text-[#e5d84e]"] {
+  color: #92400e !important;
 }
+html.light-mode [class*="text-violet-200"],
 html.light-mode [class*="text-violet-300"],
-html.light-mode [class*="text-violet-200"] {
-  color: #6d28d9 !important;
+html.light-mode [class*="text-indigo-200"],
+html.light-mode [class*="text-indigo-300"],
+.sf-light-surface [class*="text-violet-200"],
+.sf-light-surface [class*="text-violet-300"],
+.sf-light-surface [class*="text-indigo-200"],
+.sf-light-surface [class*="text-indigo-300"] {
+  color: #5b21b6 !important;
+}
+html.light-mode [class*="text-pink-200"],
+html.light-mode [class*="text-pink-300"],
+html.light-mode [class*="text-rose-200"],
+html.light-mode [class*="text-rose-300"],
+.sf-light-surface [class*="text-pink-200"],
+.sf-light-surface [class*="text-pink-300"],
+.sf-light-surface [class*="text-rose-200"],
+.sf-light-surface [class*="text-rose-300"] {
+  color: #9f1239 !important;
 }
 
 html.light-mode [class*="bg-white/[0.0"],
 html.light-mode [class*="bg-white/[0.1"] {
-  background-color: rgba(15, 23, 42, 0.05) !important;
+  background-color: rgba(15, 23, 42, 0.06) !important;
 }
 html.light-mode [class*="border-white/"] {
-  border-color: rgba(15, 23, 42, 0.12) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
 }
 
-/* Preserve white text on solid colored buttons */
+/* Preserve white text on solid dark/colored badges & CTA buttons */
 html.light-mode .bg-sky-500,
 html.light-mode .bg-cyan-500,
 html.light-mode .bg-emerald-500,
-html.light-mode .bg-violet-500 {
+html.light-mode .bg-violet-500,
+html.light-mode .bg-indigo-500,
+html.light-mode .bg-rose-500,
+html.light-mode [class*="bg-[#2b7fff]"],
+html.light-mode [class*="bg-[#0a84ff]"],
+html.light-mode .bg-gradient-to-r,
+.sf-light-surface .bg-slate-900,
+.sf-light-surface .bg-slate-900\/85,
+.sf-light-surface [class*="bg-[#2b7fff]"] {
+  color: #ffffff !important;
+}
+html.light-mode .bg-sky-500 *,
+html.light-mode .bg-violet-500 *,
+html.light-mode .bg-indigo-500 *,
+html.light-mode .bg-gradient-to-r *,
+.sf-light-surface .bg-slate-900 * {
   color: #ffffff !important;
 }
 html.light-mode [class*="bg-[#090f1d]"] * {
