@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Play, Pause, RotateCcw, FastForward, Film, Sparkles, ChevronLeft,
-  ChevronRight, Volume2, FileText, ExternalLink, Brain, CheckCircle2, Zap
+  ChevronRight, Volume2, FileText, ExternalLink, Brain, CheckCircle2, Zap, ZoomIn, X
 } from 'lucide-react';
 import BionicText from './BionicText';
 import InteractiveDiagrams from './InteractiveDiagrams';
@@ -34,6 +34,21 @@ export default function AnimatedExplainer({
   const [midCheckPicked, setMidCheckPicked] = useState(null);
   const [useSubjectFallbackReel, setUseSubjectFallbackReel] = useState(false);
   const [showDeepDiveInVideo, setShowDeepDiveInVideo] = useState(false);
+  const [slideStyle, setSlideStyle] = useState(true); // Default: OTH-Vorlesungsfolien-Aufbau mit echten ausgefüllten Folien
+  const [lessonSlideEntry, setLessonSlideEntry] = useState(null);
+  const [zoomSlideUrl, setZoomSlideUrl] = useState(null);
+
+  useEffect(() => {
+    let alive = true;
+    fetch(`${import.meta.env.BASE_URL}lesson-slides/manifest.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((m) => {
+        if (alive && m && m[lesson.id]) setLessonSlideEntry(m[lesson.id]);
+        else if (alive) setLessonSlideEntry(null);
+      })
+      .catch(() => { if (alive) setLessonSlideEntry(null); });
+    return () => { alive = false; };
+  }, [lesson.id]);
 
   const audioRef = useRef(null);
   const videoRef = useRef(null);
@@ -267,9 +282,19 @@ export default function AnimatedExplainer({
           )}
         </div>
 
-        {/* ELI12 & Deep-Dive im Video Toggles */}
+        {/* Folien-Aufbau, ELI12 & Deep-Dive im Video Toggles */}
         {(mode === 'simpleclub' || mode === 'step') && (
           <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              onClick={() => setSlideStyle((s) => !s)}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+                slideStyle
+                  ? 'bg-white text-slate-900 border-slate-300 shadow-sm'
+                  : 'bg-[#1c1c1e]/90 border-white/[0.08] text-[#98989d] hover:text-white'
+              }`}
+            >
+              <FileText className="w-3.5 h-3.5" /> {slideStyle ? '📄 Folien-Aufbau AN' : '📄 Folien-Aufbau'}
+            </button>
             {deepBlocks.length > 0 && (
               <button
                 onClick={() => setShowDeepDiveInVideo((d) => !d)}
@@ -313,22 +338,30 @@ export default function AnimatedExplainer({
             }}
           />
 
-          {/* Distinct StudyFlow Interactive Motion-Clip Stage (Zero character-text overlap; Playback bar right below!) */}
+          {/* Distinct StudyFlow Interactive Motion-Clip Stage — Authentic OTH Lecture-Slide Layout by default! */}
           <div
-            className="relative min-h-[340px] p-5 sm:p-7 flex flex-col justify-between overflow-hidden"
-            style={{
-              background: 'linear-gradient(145deg, #131926 0%, #10141e 65%, #121c22 100%)',
-              backgroundImage: 'radial-gradient(rgba(117,197,181,0.12) 1px, transparent 1px)',
-              backgroundSize: '22px 22px',
-            }}
+            className={`relative min-h-[340px] p-5 sm:p-7 flex flex-col justify-between overflow-hidden transition-colors ${
+              slideStyle ? 'bg-[#fcfcfd] text-slate-900 border-b border-slate-200' : ''
+            }`}
+            style={
+              slideStyle
+                ? { borderTop: `4px solid ${subject.color}` }
+                : {
+                    background: 'linear-gradient(145deg, #131926 0%, #10141e 65%, #121c22 100%)',
+                    backgroundImage: 'radial-gradient(rgba(117,197,181,0.12) 1px, transparent 1px)',
+                    backgroundSize: '22px 22px',
+                  }
+            }
           >
-            {/* Subtle StudyFlow triple-wave top-right ambient motif */}
-            <svg viewBox="0 0 360 110" fill="none" className="pointer-events-none select-none absolute top-0 right-0 w-72 opacity-20" aria-hidden="true">
-              <path d="M 10 34 C 110 8, 210 64, 350 28" stroke="#75c5b5" strokeWidth="3" strokeLinecap="round" />
-              <path d="M 10 56 C 110 30, 210 86, 275 56" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" />
-              <path d="M 10 78 C 110 52, 210 108, 350 72" stroke="#75c5b5" strokeWidth="2" strokeLinecap="round" />
-              <circle cx="305" cy="56" r="5" fill="#e8743b" />
-            </svg>
+            {/* Subtle StudyFlow triple-wave top-right ambient motif (only in dark motion mode) */}
+            {!slideStyle && (
+              <svg viewBox="0 0 360 110" fill="none" className="pointer-events-none select-none absolute top-0 right-0 w-72 opacity-20" aria-hidden="true">
+                <path d="M 10 34 C 110 8, 210 64, 350 28" stroke="#75c5b5" strokeWidth="3" strokeLinecap="round" />
+                <path d="M 10 56 C 110 30, 210 86, 275 56" stroke="#38bdf8" strokeWidth="2.5" strokeLinecap="round" />
+                <path d="M 10 78 C 110 52, 210 108, 350 72" stroke="#75c5b5" strokeWidth="2" strokeLinecap="round" />
+                <circle cx="305" cy="56" r="5" fill="#e8743b" />
+              </svg>
+            )}
 
             {/* Mid-Video Active-Recall Pause Overlay */}
             {midCheckOpen && quickCheckQ && (
@@ -402,26 +435,44 @@ export default function AnimatedExplainer({
               </div>
             )}
 
-            {/* StudyFlow Motion-Clip Header with Clean Host Avatar Pill (NEVER overlaps body text!) */}
-            <div className="relative z-10 flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]">
-              <div className="flex items-center gap-2">
+            {/* StudyFlow Motion-Clip Header — OTH Lecture-Slide Header Bar when slideStyle is active */}
+            <div
+              className={`relative z-10 flex flex-wrap items-center justify-between gap-2 pb-3 border-b ${
+                slideStyle ? 'border-slate-200' : 'border-white/[0.08]'
+              }`}
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                {slideStyle && (
+                  <span className="text-[10px] font-black tracking-wider px-2 py-0.5 rounded bg-slate-900 text-white">
+                    OTH BW
+                  </span>
+                )}
                 <span
                   className="text-[11px] font-bold px-3 py-1 rounded-full text-slate-950"
                   style={{ backgroundColor: subject.color }}
                 >
-                  {scene?.badge || `Baustein ${computedSceneIdx + 1}`}
+                  {scene?.badge || `Folie ${computedSceneIdx + 1}`}
                 </span>
-                <span className="text-[11px] font-semibold text-[#98a2b3] font-mono">
-                  {computedSceneIdx + 1} / {scenes.length}
+                <span className={`text-[11px] font-semibold font-mono ${slideStyle ? 'text-slate-600' : 'text-[#98a2b3]'}`}>
+                  Folie {computedSceneIdx + 1} / {scenes.length}
                 </span>
+                {slideStyle && lessonSlideEntry?.label && (
+                  <span className="hidden sm:inline text-[11px] font-medium text-slate-500">
+                    · {lessonSlideEntry.label}
+                  </span>
+                )}
               </div>
-              <div className="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-white/[0.06] border border-white/[0.1]">
+              <div
+                className={`inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full border ${
+                  slideStyle ? 'bg-slate-100 border-slate-200' : 'bg-white/[0.06] border-white/[0.1]'
+                }`}
+              >
                 <img
                   src={`${import.meta.env.BASE_URL}avatars/${computedSceneIdx % 2 === 0 ? 'max' : 'lea'}.png`}
                   alt={computedSceneIdx % 2 === 0 ? 'Max' : 'Lea'}
                   className="w-6 h-6 rounded-full object-cover object-top bg-[#1b2434] ring-1 ring-[#75c5b5]/50"
                 />
-                <span className="text-[11px] font-semibold text-[#f4f6fa]">
+                <span className={`text-[11px] font-semibold ${slideStyle ? 'text-slate-800' : 'text-[#f4f6fa]'}`}>
                   {computedSceneIdx % 2 === 0 ? 'Max' : 'Lea'} erklärt
                 </span>
                 {playing ? (
@@ -438,105 +489,217 @@ export default function AnimatedExplainer({
 
             {/* ELI12 Everyday Hook Banner */}
             {eli12 && lesson.summary && (
-              <div className="relative z-10 mt-3 p-3.5 rounded-2xl bg-[#e8743b]/12 border border-[#e8743b]/35 text-xs sm:text-sm text-[#fef3c7] space-y-1 animate-slide-up">
-                <div className="text-[10px] uppercase tracking-widest text-[#fb923c] font-bold">
+              <div
+                className={`relative z-10 mt-3 p-3.5 rounded-2xl border text-xs sm:text-sm space-y-1 animate-slide-up ${
+                  slideStyle
+                    ? 'bg-amber-50 border-amber-300 text-amber-950'
+                    : 'bg-[#e8743b]/12 border-[#e8743b]/35 text-[#fef3c7]'
+                }`}
+              >
+                <div className={`text-[10px] uppercase tracking-widest font-bold ${slideStyle ? 'text-amber-700' : 'text-[#fb923c]'}`}>
                   💡 Einfach erklärt (ELI12)
                 </div>
                 <div><BionicText text={lesson.summary.tldr} enabled={bionicMode} /></div>
                 {lesson.summary.example && (
-                  <div className="text-[#fed7aa] text-xs">
+                  <div className={`text-xs ${slideStyle ? 'text-amber-900' : 'text-[#fed7aa]'}`}>
                     <span className="text-[#e8743b] font-bold">→</span> <BionicText text={lesson.summary.example} enabled={bionicMode} />
                   </div>
                 )}
               </div>
             )}
 
-            {/* Clean StudyFlow Interactive Cards Body (Full Width, Zero Character Overlap!) */}
-            <div key={`${computedSceneIdx}-${mode}`} className="relative z-10 my-5 space-y-3.5 animate-slide-up">
-              <h3 className="text-xl sm:text-2xl font-bold text-white tracking-[-0.02em] leading-snug">
-                {scene?.title}
-              </h3>
+            {/* Clean StudyFlow Interactive Body — 2-Column OTH Lecture-Slide + Synced Filled-In Original Slide */}
+            {(() => {
+              const slideArr = lessonSlideEntry?.slides || [];
+              const activeSlide = slideArr.length > 0 ? slideArr[computedSceneIdx % slideArr.length] : null;
+              const activeSlideUrl = activeSlide ? `${import.meta.env.BASE_URL}lesson-slides/${activeSlide.file}` : null;
 
-              <ul className="space-y-2.5">
-                {bullets.slice(0, visibleBulletCount).map((b, i) => (
-                  <li
-                    key={i}
-                    className="flex items-start gap-3 p-3 rounded-2xl bg-white/[0.04] border border-white/[0.08] text-sm sm:text-[15px] text-[#e5e7eb] leading-snug animate-slide-up"
-                  >
-                    <span
-                      className="w-5 h-5 rounded-lg flex items-center justify-center text-[10.5px] font-extrabold text-slate-950 mt-0.5 shrink-0"
-                      style={{ backgroundColor: subject.color }}
+              return (
+                <div
+                  key={`${computedSceneIdx}-${mode}-${slideStyle}`}
+                  className={`relative z-10 my-5 animate-slide-up ${
+                    slideStyle && activeSlideUrl ? 'grid grid-cols-1 lg:grid-cols-12 gap-5 items-start' : 'space-y-3.5'
+                  }`}
+                >
+                  <div className={slideStyle && activeSlideUrl ? 'lg:col-span-7 space-y-3' : 'space-y-3.5'}>
+                    <h3
+                      className={`text-xl sm:text-2xl font-extrabold tracking-[-0.02em] leading-snug ${
+                        slideStyle ? 'text-slate-900 border-b-2 border-slate-900/15 pb-2' : 'text-white'
+                      }`}
                     >
-                      {i + 1}
-                    </span>
-                    <div className="flex-1">{renderKineticBullet(b)}</div>
-                  </li>
-                ))}
-              </ul>
+                      {scene?.title}
+                    </h3>
 
-              {/* Tap-to-Reveal button in ADHD Step Mode */}
-              {mode === 'step' && (
-                <div className="pt-1">
-                  {stepRevealIdx < bullets.length ? (
-                    <button
-                      onClick={() => setStepRevealIdx((n) => n + 1)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2b7fff] hover:bg-[#4d94ff] text-white font-bold text-xs cursor-pointer shadow"
-                    >
-                      Nächsten Punkt aufdecken ({stepRevealIdx}/{bullets.length}) →
-                    </button>
-                  ) : computedSceneIdx + 1 < scenes.length ? (
-                    <button
-                      onClick={() => {
-                        setManualScene(computedSceneIdx + 1);
-                        setStepRevealIdx(1);
-                      }}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#75c5b5] hover:opacity-90 text-slate-950 font-bold text-xs cursor-pointer shadow"
-                    >
-                      <CheckCircle2 className="w-4 h-4" /> Nächste Szene ({computedSceneIdx + 2}/{scenes.length}) →
-                    </button>
-                  ) : (
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#75c5b5]">
-                      <CheckCircle2 className="w-4 h-4" /> Alle Szenen durch! Direkt zu den Übungen 👇
-                    </span>
+                    <ul className="space-y-2">
+                      {bullets.slice(0, visibleBulletCount).map((b, i) => (
+                        <li
+                          key={i}
+                          className={`flex items-start gap-3 p-3 rounded-xl border text-sm sm:text-[15px] leading-snug animate-slide-up ${
+                            slideStyle
+                              ? 'bg-white border-slate-200 text-slate-800 shadow-xs'
+                              : 'bg-white/[0.04] border-white/[0.08] text-[#e5e7eb] rounded-2xl'
+                          }`}
+                        >
+                          <span
+                            className="w-5 h-5 rounded-md flex items-center justify-center text-[10.5px] font-extrabold text-slate-950 mt-0.5 shrink-0"
+                            style={{ backgroundColor: subject.color }}
+                          >
+                            {i + 1}
+                          </span>
+                          <div className="flex-1">{renderKineticBullet(b)}</div>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {/* Tap-to-Reveal button in ADHD Step Mode */}
+                    {mode === 'step' && (
+                      <div className="pt-1">
+                        {stepRevealIdx < bullets.length ? (
+                          <button
+                            onClick={() => setStepRevealIdx((n) => n + 1)}
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2b7fff] hover:bg-[#4d94ff] text-white font-bold text-xs cursor-pointer shadow"
+                          >
+                            Nächsten Punkt aufdecken ({stepRevealIdx}/{bullets.length}) →
+                          </button>
+                        ) : computedSceneIdx + 1 < scenes.length ? (
+                          <button
+                            onClick={() => {
+                              setManualScene(computedSceneIdx + 1);
+                              setStepRevealIdx(1);
+                            }}
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#75c5b5] hover:opacity-90 text-slate-950 font-bold text-xs cursor-pointer shadow"
+                          >
+                            <CheckCircle2 className="w-4 h-4" /> Nächste Szene ({computedSceneIdx + 2}/{scenes.length}) →
+                          </button>
+                        ) : (
+                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600">
+                            <CheckCircle2 className="w-4 h-4" /> Alle Folien durch! Direkt zu den Übungen 👇
+                          </span>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Compact StudyFlow Wirkungskette Chips */}
+                    {activeDeepBlock?.flow && activeDeepBlock.flow.length > 0 && (
+                      <div
+                        className={`p-3 rounded-xl border flex flex-wrap items-center gap-1.5 text-xs ${
+                          slideStyle
+                            ? 'bg-sky-50 border-sky-200 text-slate-900'
+                            : 'bg-[#75c5b5]/[0.07] border-[#75c5b5]/25 rounded-2xl'
+                        }`}
+                      >
+                        <span className={`text-[10px] font-bold uppercase tracking-wider mr-1 ${slideStyle ? 'text-sky-700' : 'text-[#75c5b5]'}`}>
+                          Wirkungskette:
+                        </span>
+                        {activeDeepBlock.flow.map((step, idx) => (
+                          <React.Fragment key={idx}>
+                            <span
+                              className={`px-2.5 py-1 rounded-lg border font-medium ${
+                                slideStyle
+                                  ? 'bg-white border-sky-200 text-slate-800'
+                                  : 'bg-[#161e2c] border-white/10 text-[#f4f6fa] rounded-xl'
+                              }`}
+                            >
+                              {step}
+                            </span>
+                            {idx < activeDeepBlock.flow.length - 1 && (
+                              <span className="text-[#e8743b] font-bold">→</span>
+                            )}
+                          </React.Fragment>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Warm Flow-Orange Analogy Callout */}
+                    {activeDeepBlock?.analogy && (
+                      <div
+                        className={`px-3.5 py-2.5 rounded-xl border text-xs sm:text-[13px] leading-snug ${
+                          slideStyle
+                            ? 'bg-orange-50 border-orange-200 text-orange-950'
+                            : 'bg-[#e8743b]/10 border-[#e8743b]/30 text-[#ffedd5] rounded-2xl'
+                        }`}
+                      >
+                        <strong className={slideStyle ? 'text-orange-700' : 'text-[#fb923c]'}>🖼️ Bildlich:</strong> {activeDeepBlock.analogy}
+                      </div>
+                    )}
+
+                    {scene?.highlight && (visibleBulletCount >= bullets.length || mode === 'simpleclub') && (
+                      <div
+                        className={`px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold ${
+                          slideStyle
+                            ? 'bg-blue-50 border-blue-200 text-slate-900'
+                            : 'bg-[#2b7fff]/12 border-[#2b7fff]/35 text-white rounded-2xl'
+                        }`}
+                      >
+                        💡 <BionicText text={scene.highlight} enabled={bionicMode} />
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Right Column: Live Synced Original Filled-In OTH Lecture Slide */}
+                  {slideStyle && activeSlideUrl && (
+                    <div className="lg:col-span-5 space-y-2">
+                      <button
+                        type="button"
+                        onClick={() => setZoomSlideUrl(activeSlideUrl)}
+                        className="group relative w-full rounded-xl overflow-hidden border border-slate-300 bg-white shadow-md hover:shadow-lg transition cursor-zoom-in text-left"
+                        title="Original-Folie vergrößern"
+                      >
+                        <img
+                          src={activeSlideUrl}
+                          alt={`Original-Folie S. ${activeSlide.page}`}
+                          className="w-full h-auto object-contain block"
+                        />
+                        <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-900/85 text-white text-[10px] font-bold opacity-90 group-hover:opacity-100">
+                          <ZoomIn className="w-3 h-3" /> Zoom
+                        </span>
+                      </button>
+                      <div className="flex items-center justify-between text-[11px] text-slate-500 px-1">
+                        <span className="truncate font-medium">
+                          📄 {lessonSlideEntry?.pdfName || 'Original-Skript'}
+                        </span>
+                        <span className="font-mono font-bold text-slate-700 shrink-0 ml-2">
+                          S. {activeSlide.page}
+                        </span>
+                      </div>
+                    </div>
                   )}
                 </div>
-              )}
-
-              {/* Compact StudyFlow Wirkungskette Chips */}
-              {activeDeepBlock?.flow && activeDeepBlock.flow.length > 0 && (
-                <div className="p-3 rounded-2xl bg-[#75c5b5]/[0.07] border border-[#75c5b5]/25 flex flex-wrap items-center gap-1.5 text-xs">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#75c5b5] mr-1">Flow:</span>
-                  {activeDeepBlock.flow.map((step, idx) => (
-                    <React.Fragment key={idx}>
-                      <span className="px-2.5 py-1 rounded-xl bg-[#161e2c] border border-white/10 text-[#f4f6fa] font-medium">
-                        {step}
-                      </span>
-                      {idx < activeDeepBlock.flow.length - 1 && (
-                        <span className="text-[#e8743b] font-bold">→</span>
-                      )}
-                    </React.Fragment>
-                  ))}
-                </div>
-              )}
-
-              {/* Warm Flow-Orange Analogy Callout */}
-              {activeDeepBlock?.analogy && (
-                <div className="px-3.5 py-2.5 rounded-2xl bg-[#e8743b]/10 border border-[#e8743b]/30 text-xs sm:text-[13px] text-[#ffedd5] leading-snug">
-                  <strong className="text-[#fb923c]">🖼️ Bildlich:</strong> {activeDeepBlock.analogy}
-                </div>
-              )}
-
-              {scene?.highlight && (visibleBulletCount >= bullets.length || mode === 'simpleclub') && (
-                <div className="px-3.5 py-2.5 rounded-2xl bg-[#2b7fff]/12 border border-[#2b7fff]/35 text-xs sm:text-sm font-semibold text-white">
-                  💡 <BionicText text={scene.highlight} enabled={bionicMode} />
-                </div>
-              )}
-            </div>
+              );
+            })()}
 
             {/* Clean Caption Strip */}
             {scene?.caption && (
-              <div className="relative z-10 px-4 py-2.5 rounded-xl bg-black/45 border border-white/[0.08] text-xs sm:text-[13px] text-[#cbd5e1] text-center">
+              <div
+                className={`relative z-10 px-4 py-2.5 rounded-xl border text-xs sm:text-[13px] text-center ${
+                  slideStyle
+                    ? 'bg-slate-100 border-slate-200 text-slate-700 font-medium'
+                    : 'bg-black/45 border-white/[0.08] text-[#cbd5e1]'
+                }`}
+              >
                 <BionicText text={scene.caption} enabled={bionicMode} />
+              </div>
+            )}
+
+            {/* Slide Zoom Lightbox */}
+            {zoomSlideUrl && (
+              <div
+                className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4"
+                onClick={() => setZoomSlideUrl(null)}
+              >
+                <button
+                  type="button"
+                  onClick={() => setZoomSlideUrl(null)}
+                  className="fixed top-4 right-4 p-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+                <img
+                  src={zoomSlideUrl}
+                  alt="Original-Folie Zoom"
+                  className="max-w-[95vw] max-h-[90vh] rounded-xl shadow-2xl bg-white"
+                  onClick={(e) => e.stopPropagation()}
+                />
               </div>
             )}
           </div>
