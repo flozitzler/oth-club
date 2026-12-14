@@ -22,6 +22,7 @@ import SubjectMasterSheets from './components/SubjectMasterSheets';
 import CommandPalette from './components/CommandPalette';
 import AgentSwarmHub from './components/AgentSwarmHub';
 import HandwrittenSummaries from './components/HandwrittenSummaries';
+import ExamWorksheets from './components/ExamWorksheets';
 import ExamSimulator from './components/ExamSimulator';
 import PomodoroWidget from './components/PomodoroWidget';
 import AdminPanel from './components/AdminPanel';
@@ -486,6 +487,7 @@ export default function App() {
   const openSubjectMasters = (sub = 'wp') => navigateTo({ type: 'subject-masters', subject: sub });
   const openSwarm = () => navigateTo({ type: 'swarm' });
   const openPaperNotes = (sub = 'wp') => navigateTo({ type: 'paper-notes', subject: sub });
+  const openWorksheets = (sub = 'wp') => navigateTo({ type: 'worksheets', subject: sub });
   const openExams = () => navigateTo({ type: 'exams' });
   const openGlossary = () => navigateTo({ type: 'glossary' });
   const openMethods = () => navigateTo({ type: 'methods' });
@@ -624,6 +626,7 @@ export default function App() {
                 { id: 'graph-master', label: 'Graphen-Master-Blatt', icon: Sparkles, badge: '37', onClick: openGraphMaster },
                 { id: 'subject-masters', label: '5 Fach-Masterblätter', icon: Layers, badge: '5', onClick: () => openSubjectMasters('wp') },
                 { id: 'iuf-models', label: 'IUF Modelle (22)', icon: BookOpen, badge: '22', onClick: openIufModels },
+                { id: 'worksheets', label: 'Klausur-Arbeitsblätter', icon: FileCheck2, badge: 'A4', onClick: () => openWorksheets('wp') },
                 { id: 'exams', label: 'Altklausuren', icon: FileCheck2, badge: '5', onClick: openExams },
                 { id: 'wp-draw', label: 'WP Zeichen-Trainer', icon: Pencil, badge: '9', onClick: openGraphTrainer },
                 { id: 'chain-trainer', label: 'Ketten- & Formel-Trainer', icon: Link2, badge: 'Neu', onClick: openChainTrainer },
@@ -1252,6 +1255,10 @@ export default function App() {
 
           {view.type === 'paper-notes' && (
             <HandwrittenSummaries initialSubject={view.subject || 'wp'} onAwardXp={handleAwardXp} />
+          )}
+
+          {view.type === 'worksheets' && (
+            <ExamWorksheets initialSubject={view.subject || 'wp'} onAwardXp={handleAwardXp} />
           )}
 
           {view.type === 'swarm' && (
