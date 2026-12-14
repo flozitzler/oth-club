@@ -627,9 +627,9 @@
     ]
   },
   "iuf-11": {
-    "label": "Prof. Leffers Kap. 5 Teil 3 (NEU 14.12.!) · Make/Ally/Buy, 7-S & Kontrolle",
-    "pdfName": "Kap 5 - Strategisches Management (Teil 3).pdf",
-    "totalPages": 19,
+    "label": "Prof. Leffers Kap. 5 Teil 3 (ausgefüllt · NEU 14.12.!)",
+    "pdfName": "Kap 5 - Strategisches Management (Teil 3) (ausgefüllt).pdf",
+    "totalPages": 25,
     "slides": [
       {
         "file": "iuf-11-1.jpg",
@@ -637,11 +637,11 @@
       },
       {
         "file": "iuf-11-2.jpg",
-        "page": 12
+        "page": 14
       },
       {
         "file": "iuf-11-3.jpg",
-        "page": 14
+        "page": 17
       }
     ]
   },
