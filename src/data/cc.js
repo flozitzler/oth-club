@@ -54,6 +54,17 @@ export const ccSubject = {
           ],
           highlight: 'Merkel quote (SZ 2021): Echo chambers & filter bubbles make democratic compromise much harder!',
           caption: 'Make sure you can sketch the Communication Model (2 overlapping circles + feedback + noise) from memory!'
+        },
+        {
+          badge: 'NEW · AI in Comm Model',
+          title: 'How AI Transforms the Classic Communication Model (17.11.2026)',
+          bullets: [
+            'Sender & AI as Co-Producer: Humans supply core intent via prompt; AI encodes words, adjusts tone, or translates in real time',
+            'Channel & Algorithmic Control: Transmission path is no longer neutral — AI algorithms on social media & search engines decide what gets amplified or hidden',
+            'Receiver & AI as Co-Receiver + New Noise + Autonomous Actor: AI summarizes/prioritizes messages; adds new Noise (hallucinations, deepfakes, bot comments); or acts autonomously (chatbots, news tickers) without a human sender'
+          ],
+          highlight: '5 AI shifts: Co-Producer · Algorithmic Channel · Co-Receiver · New Noise (Hallucinations/Deepfakes/Bots) · Autonomous Actor!',
+          caption: 'New Prof. Wörz-Hackenberg slide (17.11.2026) — connects classic Shannon/Schramm encoding-decoding directly to Generative AI!'
         }
       ],
       summary: {
@@ -135,6 +146,19 @@ export const ccSubject = {
             'Links to messy, emergent many-to-many crowd-casting in the new media environment'
           ],
           modelAnswer: 'While corporate identity reflects what a company sends through behavior, communication, and symbolism, stakeholders form image and reputation through decoding inside their own fields of experience. Because corporate reputation is a collective value judgement that evolves over time—and can even be shaped by misinformation—organizations can influence but never control it. In today’s messy, emergent many-to-many crowd-casting environment, rumors or misinterpretations can rapidly distort reputation despite an honest internal identity.'
+        },
+        {
+          id: 'cc-1-q7',
+          type: 'mc',
+          question: 'New Slide (17.11.2026 — AI in the Communication Model): Which of the following correctly lists the NEW AI-driven interference factors ("Noise") in the Communication Model?',
+          options: [
+            'Only slow internet connections and printing typos',
+            'Fabricated facts (hallucinations), deceptive media (deepfakes), and automated bot comments distorting feedback',
+            'Monolithic, Endorsed, and Branded identities',
+            'Buffering, Bridging, and Advocacy'
+          ],
+          answer: 1,
+          explanation: 'According to the 17.11.2026 slide, AI transforms all 5 elements: Co-Producer (encoding), Algorithmic Channel Control, Co-Receiver (summaries), New Noise (hallucinations, deepfakes, bot comments), and AI as Autonomous Actor (chatbots/news tickers).'
         }
       ]
     },

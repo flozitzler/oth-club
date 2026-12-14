@@ -52,6 +52,17 @@ export const upsSubject = {
           ],
           highlight: 'Falle #1: Barkauf einer Maschine ist AUSZAHLUNG, aber KEIN AUFWAND (erst über Abschreibung)!',
           caption: 'Falle #2: Periodenüberschuss steht auf der PASSIVSEITE im Eigenkapital, Überziehungskredit ist Fremdkapital!'
+        },
+        {
+          badge: 'NEU · Prüfung 29.01. & RW-Übung',
+          title: 'Prüfungshinweise (29.01.2027) & 4 Rechengrößen-Übung',
+          bullets: [
+            'Prüfung: Fr, 29.01.2027, 13:30 Uhr, Raum S051 · 60 Min. / 60 P. (50 % Portfolioprüfung) · Hilfsmittel: NUR nicht-programmierbarer Taschenrechner (KEIN Handbuch, kein Smartphone!)',
+            'Relevant: Alle operativen Planspielbereiche, KLR, DB-Rechnung, externes RW & Finanzplanung · NICHT relevant: SEED, Werbevideo, Hauptversammlung, Auswendig-Zahlen aus dem Handbuch!',
+            '4 Rechengrößen & Teilbereiche: Auszahlung/Einzahlung (Fi-Li) · Ausgaben/Einnahmen (Bilanz) · Aufwendungen/Erträge (GuV) · Kosten/Leistungen (KLR)'
+          ],
+          highlight: 'Übung Kopiererhersteller (70 Tsd. × 400 € = 28 Mio.): Auszahlung Okt 14 + Nov 14 · Ausgabe Okt 28 · Aufwand & Kosten Nov 8 / Dez 12 / Jan 8!',
+          caption: 'Immer exakt trennen: Kaufen = Ausgabe (Okt 28), Bezahlen = Auszahlung (Okt 14/Nov 14), Verbrauchen = Aufwand & Kosten (Nov 8/Dez 12/Jan 8)!'
         }
       ],
       summary: {
@@ -134,6 +145,32 @@ export const upsSubject = {
           question: 'Aussage: „Die planmäßige Abschreibung (AfA) einer Maschine um 4 MEUR führt sofort zu einer Auszahlung von 4 MEUR aus der Kasse.“',
           answer: false,
           explanation: 'Falsch! Abschreibungen sind unbare Aufwendungen (Aufwand JA → Eigenkapital sinkt; Auszahlung NEIN → Kasse bleibt unverändert; genau deshalb wird AfA im Cash-Flow wieder addiert!).'
+        },
+        {
+          id: 'ups-1-q7',
+          type: 'mc',
+          question: 'NEU — Übung Rechnungswesen (Kopiererhersteller): Kauf im Oktober von 70 Tsd. Einsatzstoffen à 400 € (= 28 Mio. €); Zahlung je 14 Mio. € im Okt & Nov; Verbrauch Nov 20 Tsd., Dez 30 Tsd., Jan 20 Tsd. Was fällt im OKTOBER an?',
+          options: [
+            'Auszahlung 14 Mio. € (Fi-Li), Ausgabe 28 Mio. € (Bilanz), Aufwand 0 € (GuV), Kosten 0 € (KLR)',
+            'Auszahlung 28 Mio. €, Ausgabe 14 Mio. €, Aufwand 28 Mio. €, Kosten 28 Mio. €',
+            'Auszahlung 14 Mio. €, Ausgabe 14 Mio. €, Aufwand 14 Mio. €, Kosten 0 €',
+            'Im Oktober fallen nur Kosten von 8 Mio. € an'
+          ],
+          answer: 0,
+          explanation: 'Im Oktober wird gekauft (Ausgabe = 28 Mio. €) und die erste Hälfte bezahlt (Auszahlung = 14 Mio. €). Verbraucht wird erst ab November (Aufwand & Kosten: Nov 8 Mio., Dez 12 Mio., Jan 8 Mio.)!'
+        },
+        {
+          id: 'ups-1-q8',
+          type: 'mc',
+          question: 'Offizielle UPS-Prüfungshinweise (29.01.2027, 13:30 Uhr, S051): Welche Hilfsmittel sind erlaubt und was ist NICHT prüfungsrelevant?',
+          options: [
+            'TOPSIM-Handbuch & Smartphone sind erlaubt; SEED & Werbevideo sind Hauptthema',
+            'Nur nicht-programmierbarer Taschenrechner (+ ggf. Fremdsprachen-Wörterbuch), KEIN Handbuch; NICHT relevant sind SEED, Werbevideo, Hauptversammlung & auswendige Handbuch-Zahlen',
+            'Open Book mit Laptop; nur Hauptversammlung wird geprüft',
+            'Keine Hilfsmittel (auch kein Taschenrechner)'
+          ],
+          answer: 1,
+          explanation: '60 Min. / 60 Punkte, nur nicht-programmierbarer Taschenrechner (kein Handbuch!), Fokus auf operative Zusammenhänge, KLR, DB, externes RW & Finanzplanung.'
         }
       ]
     },

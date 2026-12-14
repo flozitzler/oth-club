@@ -418,7 +418,7 @@
     ]
   },
   "cc-1": {
-    "label": "Prof. Wörz Script (pp. 11–28)",
+    "label": "Prof. Wörz Script (pp. 11–12) + NEW AI in Communication Model (17.11.)",
     "pdfName": "Skript Corporate Communications WS 2627.pdf",
     "totalPages": 69,
     "slides": [
@@ -513,7 +513,7 @@
     ]
   },
   "ups-1": {
-    "label": "Prof-LU 1 Bilanz/GuV (PDF)",
+    "label": "UPS Bilanz & NEU: Übung Rechnungswesen + Prüfung 29.01.2027",
     "pdfName": "1 - Externes Rechnungswesen (Bilanz, GuV).pdf",
     "totalPages": 14,
     "slides": [
@@ -623,6 +623,44 @@
       {
         "file": "ups-6-3.jpg",
         "page": 9
+      }
+    ]
+  },
+  "iuf-11": {
+    "label": "Prof. Leffers Kap. 5 Teil 3 (NEU 14.12.!) · Make/Ally/Buy, 7-S & Kontrolle",
+    "pdfName": "Kap 5 - Strategisches Management (Teil 3).pdf",
+    "totalPages": 19,
+    "slides": [
+      {
+        "file": "iuf-11-1.jpg",
+        "page": 2
+      },
+      {
+        "file": "iuf-11-2.jpg",
+        "page": 12
+      },
+      {
+        "file": "iuf-11-3.jpg",
+        "page": 14
+      }
+    ]
+  },
+  "iuf-12": {
+    "label": "Gastvortrag Prof. Hartmann (04.12., NEU!) · New Leadership & AI",
+    "pdfName": "Gastvortrag Hartmann 04.12.2026 - Leadership.pdf",
+    "totalPages": 100,
+    "slides": [
+      {
+        "file": "iuf-12-1.jpg",
+        "page": 13
+      },
+      {
+        "file": "iuf-12-2.jpg",
+        "page": 35
+      },
+      {
+        "file": "iuf-12-3.jpg",
+        "page": 85
       }
     ]
   }

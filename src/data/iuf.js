@@ -1363,6 +1363,199 @@ export const iufSubject = {
           explanation: 'Die 4 Strategiefelder aus dem Krones-Vortrag: (1) Upgrade Premium (TCO = CAPEX + OPEX), (2) Grow into Value Segment (Beispiele Jungheinrich AntOn & ENGEL WINTEC!), (3) Reinvent Premium (Pay-per-use/Outcome), (4) New Business Areas (Software/Ökosysteme).'
         }
       ]
+    },
+    {
+      id: 'iuf-11',
+      title: 'Kap. 5 Teil 3: Make/Ally/Buy, 7-S, Kontrolle & BCG-Übung',
+      subtitle: 'NEU (14.12.): Prof. Leffers Kap. 5.4–5.5, Bayer-Aufgabe 5 & Donau Getränke',
+      duration: '10 Min',
+      xp: 90,
+      scenes: [
+        {
+          badge: '5.4 Make, Ally or Buy',
+          title: 'Drei Wege zur Umsetzung einer Strategie (Capron/Mitchell)',
+          bullets: [
+            'Make (organisch): langsam, hohe Kontrolle, Risiko verteilt (Apple iPhone/Chips, Amazon AWS, dm; Gegenbeispiel: VW Cariad zu langsam → 2024 Rivian)',
+            'Ally (Kooperation): mittel schnell, Kontrolle & Risiko geteilt — 4 Formen: Strategische Allianz (Star Alliance), Joint Venture (VW/Rivian), Netzwerk/Ökosystem (Catena-X), Lizenz/Franchising (McDonald’s, LEGO/Star Wars)',
+            'Buy (Akquisition): schnell, hohe Kosten auf einen Schlag — Horizontal (Microsoft/Activision), Vertikal (Google/Motorola), Konglomerat (Berkshire Hathaway; Trend: Fokus statt Konglomerat!)'
+          ],
+          highlight: '5 M&A-Scheitergründe: fehlende Logik, schwache Due Diligence, Überzahlung, Integration & KULTUR (häufigster Grund)!',
+          caption: '3 teure Lektionen: Daimler-Chrysler (36 Mrd. $), Microsoft/Skype (8,5 Mrd. $), Bayer/Monsanto (63 Mrd. $, ~12,9 Mrd. € Abschreibungen).'
+        },
+        {
+          badge: '5.5 Umsetzung & 7-S',
+          title: '4 Umsetzungsbarrieren & McKinsey 7-S-Modell',
+          bullets: [
+            '4 Barrieren (Kaplan/Norton 2001): Vision (nicht verstanden), Menschen (falsche Anreize), Ressourcen (Budget folgt Vorjahr), Management (kaum Zeit für Strategie)',
+            '7-S-Modell (Peters/Waterman 1982): Hart (leicht änderbar) = Strategy, Structure, Systems · Weich (schwer änderbar) = Shared Values, Style, Staff, Skills',
+            'Bayer DSO ab 2024 in 7-S-Sicht: selbstorganisierte Teams mit Missionen, 90-Tage-Zyklen, > 12.000 Stellen abgebaut (v. a. Management) → Struktur, Systeme, Stil & Werte ändern sich zugleich!'
+          ],
+          highlight: '„Culture eats strategy for breakfast.“ — Strategie-Übersetzung ins Operative über Balanced Scorecard & OKR (Kap. 6)!',
+          caption: 'Bei Bayer DSO reichen neue Organigramme allein nicht: erst wenn weiche S (Kultur, Stil, Skills) mitziehen, greift die Strategie.'
+        },
+        {
+          badge: 'Strategische Kontrolle & Übung',
+          title: '3 Kontrollformen (Steinmann/Schreyögg) & Donau-Getränke BCG',
+          bullets: [
+            'Prämissenkontrolle (stimmen Annahmen noch?), Durchführungskontrolle (läuft Umsetzung nach Plan?), Strategische Überwachung (ungerichtet: gibt es Unerwartetes?)',
+            'Beispiel Prämissen kippen (E-Autos DE): 12/2023 Umweltbonus-Aus → 2024 E-Neuzulassungen −27 % → Mercedes/Porsche/VW korrigieren E-Ziele',
+            'Übung Donau Getränke (14 P., Trennlinien rel. MA = 1, Wachstum = 10 %): Mineralwasser 30%/15% = 2,0 (Cash Cow, 40 Mio.) · Bio-Limo 25%/20% = 1,25 (Star, 25 Mio.) · Energy 5%/40% = 0,125 (Question Mark, 10 Mio.) · Fruchtsaft 8%/24% = 0,33 (Poor Dog, 15 Mio.)'
+          ],
+          highlight: 'Merke: Kontrolle beginnt NICHT erst am Ende, sondern bereits MIT der strategischen Planung!',
+          caption: 'Bayer-Aufgabe 5 (12 P.): SWOT Crop Science + ST-Strategie, BCG der 3 Divisionen, Pro/Contra Aufspaltung & 2 M&A-Probleme Monsanto.'
+        }
+      ],
+      summary: {
+        tldr: 'Strategie-Wege folgen Make (organisch), Ally (Allianz, JV, Ökosystem, Lizenz) oder Buy (M&A: horizontal, vertikal, konglomerat). Umsetzung gelingt nur, wenn harte UND weiche 7-S-Faktoren zusammenpassen und alle 3 Kontrollformen ab Planungsbeginn laufen.',
+        merke: '7-S Hart = Strategy, Structure, Systems · Weich = Shared Values, Style, Staff, Skills · Kontrolle = Prämissen, Durchführung, Überwachung.',
+        trap: 'Kontrolle beginnt NICHT erst nach der Umsetzung! Und bei M&A ist KULTUR/Integration der häufigste Scheitergrund — nicht nur der Kaufpreis.',
+        formula: 'Relativer Marktanteil (BCG) = Eigener Marktanteil / Marktanteil des größten Wettbewerbers',
+        example: 'Donau Getränke: Mineralwasser rel. MA 2,0 & 2 % Wachstum = Cash Cow (40 Mio.) finanziert Star Bio-Limo (1,25; 12 %) & Question Mark Energy (0,125; 15 %).'
+      },
+      exercises: [
+        {
+          id: 'iuf-11-q1',
+          type: 'mc',
+          question: 'Kap. 5.4 (Make, Ally or Buy): Welche Zuordnung der 4 Kooperationsformen & Beispiele von Prof. Leffers ist komplett richtig?',
+          options: [
+            'Joint Venture = Star Alliance; Strategische Allianz = McDonald’s; Netzwerk = VW/Rivian',
+            'Strategische Allianz = Star Alliance · Joint Venture = VW & Rivian · Netzwerk/Ökosystem = Catena-X · Lizenz/Franchising = McDonald’s & LEGO/Star Wars',
+            'Akquisition = Catena-X; Organisches Wachstum = Bayer/Monsanto',
+            'Franchising = Siemens kauft Altair; Joint Venture = Amazon AWS'
+          ],
+          answer: 1,
+          explanation: 'Folie 8 (Kap. 5 Teil 3): Star Alliance (Allianz), VW/Rivian (JV), Catena-X (Netzwerk/Ökosystem), McDonald’s & LEGO/Star Wars (Lizenz/Franchising).'
+        },
+        {
+          id: 'iuf-11-q2',
+          type: 'mc',
+          question: '7-S-Modell nach Peters/Waterman (Folie 12): Welche drei Faktoren gehören zu den „harten“ (leichter änderbaren) S?',
+          options: [
+            'Shared Values, Style, Staff',
+            'Strategy, Structure, Systems',
+            'Skills, Staff, Strategy',
+            'Structure, Style, Shared Values'
+          ],
+          answer: 1,
+          explanation: 'Hart (leicht änderbar) = Strategy, Structure, Systems. Weich (schwer änderbar) = Shared Values, Style, Staff, Skills.'
+        },
+        {
+          id: 'iuf-11-q3',
+          type: 'mc',
+          question: 'Strategische Kontrolle nach Steinmann/Schreyögg (Folie 14–15): Der plötzliche Wegfall des deutschen E-Auto-Umweltbonus 12/2023 (−27 % Neuzulassungen 2024) ist das Paradebeispiel für welche Kontrollform?',
+          options: [
+            'Reine Endkontrolle am Jahresende',
+            'Prämissenkontrolle (Prüfung, ob zentrale Planungsannahmen noch gelten!)',
+            'Buchhalterische Inventur',
+            'Ausschließlich operative Stückkostenkontrolle'
+          ],
+          answer: 1,
+          explanation: 'Die Prämisse „Förderung bleibt & E-Nachfrage wächst stetig“ kippte → Prämissenkontrolle deckt auf, dass Annahmen nicht mehr stimmen!'
+        },
+        {
+          id: 'iuf-11-q4',
+          type: 'mc',
+          question: 'Übung BCG-Matrix Donau Getränke (14 P.): Bio-Limonaden haben 25 % eigenen Marktanteil, größter Wettbewerber 20 %, Marktwachstum 12 % (Trennlinien: rel. MA = 1, Wachstum = 10 %). Ergebnis?',
+          options: [
+            'Rel. MA = 0,80 → Question Mark (Selektiv investieren)',
+            'Rel. MA = 1,25 → Star (Investieren / Marktposition ausbauen)',
+            'Rel. MA = 1,25 → Cash Cow (Abschöpfen)',
+            'Rel. MA = 2,00 → Poor Dog (Desinvestieren)'
+          ],
+          answer: 1,
+          explanation: 'Rel. MA = 25 % / 20 % = 1,25 (> 1) und Wachstum 12 % (> 10 %) → Star! Normstrategie: Investieren & Wachstum sichern.'
+        }
+      ]
+    },
+    {
+      id: 'iuf-12',
+      title: 'Gastvortrag Prof. Hartmann: New Leadership & AI-Leadership',
+      subtitle: 'NEU (04.12.2026): New Work, 4 I’s, Toxic Triangle, Ethical, Digital & AI',
+      duration: '9 Min',
+      xp: 85,
+      scenes: [
+        {
+          badge: 'New Work & Transformational',
+          title: 'New Leadership angesichts New Work & die Vier I’s',
+          bullets: [
+            'New Work (Bergmann 2019): deutlich MEHR als Homeoffice & flexible Arbeitszeiten — Kern sind sinnstiftende Arbeit, Partizipation, Eigenverantwortung & individuelle Weiterentwicklung',
+            'Transformational Leadership (Avolio/Bass): Führung über Vision, Sinn & Entwicklung statt bloßem Tausch „Leistung gegen Geld“ (transaktional)',
+            'Vier I’s: Idealized Influence (Vorbild), Inspirational Motivation (Vision), Intellectual Stimulation (Innovation), Individualized Consideration (individuelle Förderung)'
+          ],
+          highlight: 'New Leadership reagiert auf Wandel (Digitalisierung, Demografie, Klima, Wertewandel) mit adaptivem Führungshandeln.',
+          caption: 'Gastvortrag Prof. Dr. Julia Hartmann (04.12.2026) — prüfungsrelevanter Zusatz im Teil Wörz-Hackenberg!'
+        },
+        {
+          badge: 'Destructive & Ethical',
+          title: 'Toxic Triangle (Destructive Leadership) & Ethical Leadership',
+          bullets: [
+            'Destructive Leadership (Einarsen et al. 2007): systematisches, wiederholtes Verhalten, das Ziele/Ressourcen der Organisation ODER Wohlbefinden/Motivation der Mitarbeitenden schädigt',
+            'Toxic Triangle (Lang & Rybnikova 2021): Destruktive Führung entsteht erst im Zusammenspiel aus (1) Destruktiver Führungskraft, (2) anfälligen Geführten & (3) förderlichem Umfeld!',
+            'Ethical Leadership: 2 Säulen — „Moral Person“ (Integrität, Fairness, Vorbild) + „Moral Manager“ (Ethik aktiv kommunizieren, belohnen & durchsetzen)'
+          ],
+          highlight: 'Meta-Analyse Schyns & Schilling (2013): Destruktive Führung wirkt überproportional stark negativ auf Vertrauen, Gesundheit & Leistung!',
+          caption: 'Prüfungs-Klassiker: Nie nur die Führungskraft isoliert betrachten — im Toxic Triangle gehören Umfeld & Geführte immer dazu!'
+        },
+        {
+          badge: 'Digital & AI-driven Leadership',
+          title: 'Digital Leadership (Entgrenzung) & AI-driven Leadership',
+          bullets: [
+            'Digital / Virtual / e-Leadership: Führen auf Distanz über IKT — Kultur für Selbstorganisation schaffen; Tagebuchstudie Kunz et al. (2025): TASW & Effort-Recovery-Modell (Erholung schützen, Abgrenzung statt ständiger Erreichbarkeit!)',
+            'AI-driven Leadership: Führung hybrider Mensch-KI-Teams; Future Skills = Anpassungsfähigkeit, Kollaboration, kritisches Hinterfragen & ethische Verantwortung',
+            '3 Theorien zu AI-driven Leadership: Upper Echelons Theory (UET, Hambrick & Mason 1984), Resource-Based View (RBV, Barney 1991) & New Institutional Theory (NIT)'
+          ],
+          highlight: 'KI ersetzt Führung nicht, sondern verschiebt sie hin zu Sinnstiftung, ethischer Steuerung & hybrider Team-Koordination!',
+          caption: '3 Theorie-Anker merken: UET (Top-Management-Prägung) · RBV (KI als wertvolle Ressource) · NIT (Institutioneller Druck zur KI-Adoption).'
+        }
+      ],
+      summary: {
+        tldr: 'Prof. Hartmann verbindet New Work (Sinn & Partizipation statt nur Homeoffice) mit 5 modernen Führungsansätzen: Transformational (4 I’s), Destructive (Toxic Triangle), Ethical (Moral Person + Moral Manager), Digital (Effort-Recovery/Abgrenzung) und AI-driven Leadership (UET, RBV, NIT).',
+        merke: 'Toxic Triangle = Destruktive FK + anfällige Geführte + förderliches Umfeld · Ethical = Moral Person + Moral Manager · AI-Theorien = UET, RBV, NIT.',
+        trap: 'New Work ist NICHT gleich „nur Homeoffice“! Und destruktive Führung erfordert systematisches, wiederholtes Verhalten — nicht einen einmaligen schlechten Tag.',
+        formula: 'Ethical Leadership = Moral Person + Moral Manager  |  Toxic Triangle = Leader + Followers + Environment',
+        example: 'Kunz et al. (2025): Technologiegestützte Arbeit außerhalb der Arbeitszeit (TASW) gefährdet Erholung → Führungskräfte müssen klare Erreichbarkeits-Rahmen setzen.'
+      },
+      exercises: [
+        {
+          id: 'iuf-12-q1',
+          type: 'mc',
+          question: 'Gastvortrag Prof. Hartmann: Aus welchen drei Komponenten besteht das „Toxic Triangle“ bei Destructive Leadership (Lang & Rybnikova 2021)?',
+          options: [
+            'Preis, Qualität und Zeit',
+            'Destruktive Führungskraft, anfällige Geführte (Susceptible Followers) und ein förderliches Umfeld (Conducive Environment)',
+            'Strategy, Structure und Systems',
+            'Macht, Legitimität und Dringlichkeit'
+          ],
+          answer: 1,
+          explanation: 'Toxic Triangle: Destruktive Führung entfaltet sich im Zusammenspiel von destruktiver Führungskraft, anfälligen Geführten und einem Umfeld ohne wirksame Kontrollen.'
+        },
+        {
+          id: 'iuf-12-q2',
+          type: 'mc',
+          question: 'Welche beiden Säulen definieren Ethical Leadership im Vortrag von Prof. Hartmann?',
+          options: [
+            'Cost Leader und Differentiator',
+            '„Being a moral person“ (eigenes integeres Handeln) und „Being a moral manager“ (Ethik aktiv vorleben, kommunizieren & durchsetzen)',
+            'Transaktional und Laissez-faire',
+            'Homeoffice und Präsenzpflicht'
+          ],
+          answer: 1,
+          explanation: 'Ethical Leadership erfordert beides: persönlich integer sein (Moral Person) UND die Führungsrolle aktiv für ethische Standards nutzen (Moral Manager).'
+        },
+        {
+          id: 'iuf-12-q3',
+          type: 'mc',
+          question: 'Welche drei Management-Theorien nennt Prof. Hartmann als Fundament für AI-driven Leadership?',
+          options: [
+            'BCG, Ansoff und Porter',
+            'Upper Echelons Theory (UET), Resource-Based View (RBV) und New Institutional Theory (NIT)',
+            'IS-LM, AS-AD und Phillips-Kurve',
+            'Maslow, Herzberg und Taylor'
+          ],
+          answer: 1,
+          explanation: 'Folien 90–92: UET (Hambrick & Mason 1984), RBV (Barney 1991; Grant 1991) und NIT (AlNuaimi et al. 2022).'
+        }
+      ]
     }
   ]
 };
