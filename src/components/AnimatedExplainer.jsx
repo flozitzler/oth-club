@@ -33,7 +33,7 @@ export default function AnimatedExplainer({
   const [midCheckOpen, setMidCheckOpen] = useState(false);
   const [midCheckPicked, setMidCheckPicked] = useState(null);
   const [useSubjectFallbackReel, setUseSubjectFallbackReel] = useState(false);
-  const [showDeepDiveInVideo, setShowDeepDiveInVideo] = useState(false);
+  const [showDeepDiveInVideo, setShowDeepDiveInVideo] = useState(true); // Default AN: 100 % Tiefenerklärung direkt im Motion-Clip!
   const [slideStyle, setSlideStyle] = useState(true); // Default: OTH-Vorlesungsfolien-Aufbau mit echten ausgefüllten Folien
   const [lessonSlideEntry, setLessonSlideEntry] = useState(null);
   const [zoomSlideUrl, setZoomSlideUrl] = useState(null);
