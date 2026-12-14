@@ -103,7 +103,7 @@ export default function SubjectMasterSheets({ initialSubject = 'wp' }) {
         <div className="flex flex-wrap gap-2 pt-2 border-t border-white/10">
           {[
             { id: 'wp', label: 'WP · Wirtschaftspolitik (7)' },
-            { id: 'iuf', label: 'IUF · 22 Modelle (Leffers & Wörz)' },
+            { id: 'iuf', label: 'IUF · 24 Modelle (Leffers & Wörz)' },
             { id: 'prm', label: 'PRM · Project Mgmt (6)' },
             { id: 'cc', label: 'CC · Corporate Comms EN (5)' },
             { id: 'ups', label: 'UPS · Planspiel & ReWe (5)' },

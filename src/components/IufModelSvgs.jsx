@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * 22 crisp vector SVG diagrams — one per IUF model (Frau Prof. Leffers & Frau Prof. Wörz-Hackenberg)
+ * 24 crisp vector SVG diagrams — one per IUF model (Frau Prof. Leffers & Frau Prof. Wörz-Hackenberg)
  */
 export function IufModelSvg({ id }) {
   switch (id) {
@@ -447,6 +447,73 @@ export function IufModelSvg({ id }) {
           <rect x="34" y="88" width="212" height="32" rx="8" fill="rgba(52,211,153,0.18)" stroke="#34d399" strokeWidth="1.8" />
           <text x="140" y="107" fill="#6ee7b7" fontSize="8.5" fontWeight="800" textAnchor="middle">Operativer Kern (+ 6. Ideologie / Kultur)</text>
           <text x="140" y="140" fill="#cbd5e1" fontSize="8" fontWeight="700" textAnchor="middle">Merksatz: Kein „One fits all“!</text>
+        </svg>
+      );
+
+    case 'make-ally-buy-7s':
+      return (
+        <svg viewBox="0 0 280 155" className="w-full h-40">
+          {/* Top Row: Make / Ally / Buy */}
+          <rect x="8" y="8" width="84" height="44" rx="7" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" strokeWidth="1.5" />
+          <text x="50" y="22" fill="#7dd3fc" fontSize="8.2" fontWeight="800" textAnchor="middle">MAKE · Organisch</text>
+          <text x="50" y="34" fill="#e2e8f0" fontSize="6.8" textAnchor="middle">langsam · Kontrolle hoch</text>
+          <text x="50" y="45" fill="#bae6fd" fontSize="6.6" fontWeight="700" textAnchor="middle">Amazon AWS</text>
+
+          <rect x="98" y="8" width="84" height="44" rx="7" fill="rgba(251,191,36,0.16)" stroke="#fbbf24" strokeWidth="1.5" />
+          <text x="140" y="22" fill="#fde68a" fontSize="8.2" fontWeight="800" textAnchor="middle">ALLY · Kooperation</text>
+          <text x="140" y="34" fill="#e2e8f0" fontSize="6.8" textAnchor="middle">mittel · Risiko geteilt</text>
+          <text x="140" y="45" fill="#fef3c7" fontSize="6.6" fontWeight="700" textAnchor="middle">VW/Rivian · Catena-X</text>
+
+          <rect x="188" y="8" width="84" height="44" rx="7" fill="rgba(251,113,133,0.18)" stroke="#fb7185" strokeWidth="1.5" />
+          <text x="230" y="22" fill="#fda4af" fontSize="8.2" fontWeight="800" textAnchor="middle">BUY · Akquisition</text>
+          <text x="230" y="34" fill="#e2e8f0" fontSize="6.8" textAnchor="middle">schnell · hohe Kosten</text>
+          <text x="230" y="45" fill="#ffe4e6" fontSize="6.6" fontWeight="700" textAnchor="middle">Siemens/Altair · M&amp;A</text>
+
+          {/* Middle Row: McKinsey 7-S Hart vs. Weich */}
+          <rect x="8" y="60" width="128" height="46" rx="7" fill="rgba(52,211,153,0.14)" stroke="#34d399" strokeWidth="1.5" />
+          <text x="72" y="75" fill="#6ee7b7" fontSize="8" fontWeight="800" textAnchor="middle">7-S HART (leicht änderbar)</text>
+          <text x="72" y="89" fill="#e2e8f0" fontSize="7.2" textAnchor="middle">Strategy · Structure · Systems</text>
+          <text x="72" y="100" fill="#a7f3d0" fontSize="6.6" textAnchor="middle">Organigramme &amp; Prozesse</text>
+
+          <rect x="144" y="60" width="128" height="46" rx="7" fill="rgba(167,139,250,0.16)" stroke="#a78bfa" strokeWidth="1.5" />
+          <text x="208" y="75" fill="#c4b5fd" fontSize="8" fontWeight="800" textAnchor="middle">7-S WEICH (schwer änderbar)</text>
+          <text x="208" y="89" fill="#e2e8f0" fontSize="7.2" textAnchor="middle">Shared Values · Style · Staff · Skills</text>
+          <text x="208" y="100" fill="#ddd6fe" fontSize="6.6" textAnchor="middle">Culture eats strategy!</text>
+
+          {/* Bottom Bar: 3 Kontrollformen */}
+          <rect x="8" y="114" width="264" height="33" rx="7" fill="rgba(15,23,42,0.9)" stroke="#38bdf8" strokeWidth="1.4" />
+          <text x="140" y="128" fill="#7dd3fc" fontSize="7.8" fontWeight="800" textAnchor="middle">3 Kontrollformen (ab Planungsbeginn! · Steinmann/Schreyögg)</text>
+          <text x="140" y="141" fill="#fde68a" fontSize="7.3" fontWeight="700" textAnchor="middle">1. Prämissenkontrolle · 2. Durchführungskontrolle · 3. Strateg. Überwachung</text>
+        </svg>
+      );
+
+    case 'hartmann-leadership':
+      return (
+        <svg viewBox="0 0 280 155" className="w-full h-40">
+          {/* Left: Toxic Triangle */}
+          <text x="72" y="16" fill="#fda4af" fontSize="8.3" fontWeight="800" textAnchor="middle">TOXIC TRIANGLE</text>
+          <polygon points="72,30 22,102 122,102" fill="rgba(251,113,133,0.22)" stroke="#fb7185" strokeWidth="1.8" />
+          <text x="72" y="26" fill="#ffe4e6" fontSize="6.9" fontWeight="800" textAnchor="middle">Destruktive FK</text>
+          <text x="72" y="76" fill="#fda4af" fontSize="7.2" fontWeight="800" textAnchor="middle">Destructive</text>
+          <text x="72" y="87" fill="#fda4af" fontSize="7.2" fontWeight="800" textAnchor="middle">Leadership</text>
+          <text x="34" y="114" fill="#fde68a" fontSize="6.9" fontWeight="700" textAnchor="middle">Umfeld</text>
+          <text x="110" y="114" fill="#fde68a" fontSize="6.9" fontWeight="700" textAnchor="middle">Anfällige MA</text>
+
+          {/* Right Top: Ethical Leadership */}
+          <rect x="140" y="12" width="132" height="50" rx="8" fill="rgba(52,211,153,0.15)" stroke="#34d399" strokeWidth="1.6" />
+          <text x="206" y="27" fill="#6ee7b7" fontSize="8.2" fontWeight="800" textAnchor="middle">ETHICAL LEADERSHIP</text>
+          <text x="206" y="41" fill="#e2e8f0" fontSize="7.3" fontWeight="700" textAnchor="middle">Moral Person (Integrität)</text>
+          <text x="206" y="54" fill="#a7f3d0" fontSize="7.3" fontWeight="700" textAnchor="middle">+ Moral Manager (Vorleben)</text>
+
+          {/* Right Bottom: AI-driven Leadership */}
+          <rect x="140" y="70" width="132" height="50" rx="8" fill="rgba(167,139,250,0.16)" stroke="#a78bfa" strokeWidth="1.6" />
+          <text x="206" y="85" fill="#c4b5fd" fontSize="8.2" fontWeight="800" textAnchor="middle">AI-DRIVEN LEADERSHIP</text>
+          <text x="206" y="99" fill="#fde68a" fontSize="7.5" fontWeight="800" textAnchor="middle">UET · RBV · NIT</text>
+          <text x="206" y="112" fill="#e2e8f0" fontSize="7" textAnchor="middle">Hybride Mensch-KI-Teams</text>
+
+          {/* Footer: New Work & Digital */}
+          <rect x="10" y="126" width="262" height="22" rx="6" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" strokeWidth="1.3" />
+          <text x="141" y="140" fill="#7dd3fc" fontSize="7.3" fontWeight="700" textAnchor="middle">New Work (Bergmann: Sinn!) · Digital: Effort-Recovery / TASW (Kunz 2025)</text>
         </svg>
       );
 

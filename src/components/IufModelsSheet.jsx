@@ -28,6 +28,8 @@ const SLIDE_SOURCES = {
   'orga-center': 'Skript Wörz-Hackenberg · Folie 49',
   'mintzberg-orga': 'Skript Wörz-Hackenberg · Folie 68',
   'dei-byrne': 'Skript Wörz-Hackenberg · Folie 82',
+  'make-ally-buy-7s': 'Kap 5 Teil 3 · Umsetzung & Kontrolle · Folie 2',
+  'hartmann-leadership': 'Gastvortrag Prof. Hartmann (04.12.2026) · Folie 35',
 };
 
 /**
@@ -37,7 +39,7 @@ const SLIDE_SOURCES = {
  */
 
 const IUF_MODELS = [
-  // ===================== FRAU PROF. LEFFERS (16 Modelle) =====================
+  // ===================== FRAU PROF. LEFFERS (17 Modelle) =====================
   {
     id: 'kotter',
     prof: 'leffers',
@@ -214,8 +216,20 @@ const IUF_MODELS = [
     example: 'Krones argumentiert im Premium-Feld über TCO = CAPEX + OPEX (Lebenszykluskosten). Industrie-Vorbilder für Value-Zweitmarken: Jungheinrich „AntOn“ (mit EP Equipment) & ENGEL „WINTEC“!',
     limit: 'Zweitmarke birgt Kannibalisierungsrisiko fürs Premium-Kerngeschäft; reine Premium-Nische schrumpft, wenn chinesische Anbieter qualitativ schnell aufholen.',
   },
+  {
+    id: 'make-ally-buy-7s',
+    prof: 'leffers',
+    badge: 'Frau Prof. Leffers · Kap. 5.4–5.5',
+    title: 'Make, Ally or Buy, McKinsey 7-S & Strategische Kontrolle',
+    author: 'Capron/Mitchell (2012) · Peters/Waterman (1982) · Steinmann/Schreyögg (2013)',
+    accent: 'cyan',
+    slide: 'lesson-slides/iuf-11-1.jpg',
+    core: '3 Strategie-Wege: Make (organisch: langsam, hohe Kontrolle, Risiko verteilt) · Ally (Kooperation: Allianz, Joint Venture, Ökosystem, Lizenz/Franchising — Kontrolle & Risiko geteilt) · Buy (Akquisition/M&A: schnell, hohe Kosten auf einen Schlag). 7-S-Modell: Hart (leicht änderbar: Strategy, Structure, Systems) vs. Weich (schwer änderbar: Shared Values, Style, Staff, Skills). 3 Kontrollformen ab Planungsbeginn: Prämissenkontrolle, Durchführungskontrolle, Strategische Überwachung.',
+    example: 'Make: Amazon AWS (Gegenbeispiel: VW Cariad zu langsam → 2024 JV mit Rivian = Ally). Ally: Star Alliance, Catena-X, McDonald’s. Buy: Siemens/Altair; M&A-Warnungen: Bayer/Monsanto (63 Mrd. $), Daimler-Chrysler. 7-S: Bayer DSO verändert Struktur, Systeme, Stil & Kultur zugleich. Prämissenkontrolle: Wegfall E-Auto-Umweltbonus 12/2023 (−27 % Neuzulassungen 2024).',
+    limit: 'M&A scheitert am häufigsten an KULTUR & Integration (nicht nur am Kaufpreis). Im 7-S-Modell verpuffen neue Organigramme („harte S“), wenn „weiche S“ nicht mitziehen („Culture eats strategy for breakfast“). Kontrolle beginnt NICHT erst am Ende!',
+  },
 
-  // ===================== FRAU PROF. WÖRZ-HACKENBERG (6 Modelle) =====================
+  // ===================== FRAU PROF. WÖRZ-HACKENBERG (7 Modelle) =====================
   {
     id: 'dunbar-harari',
     prof: 'woerz',
@@ -282,6 +296,18 @@ const IUF_MODELS = [
     example: 'In einem internationalen Projektteam bewusst gemeinsame Ziele & Schnittmengen betonen (Wir-Gefühl), statt nur Unterschiede herauszustellen; Mentoring für alle öffnen.',
     limit: 'Diversity allein verbessert Leistung nicht automatisch — ohne echte Inclusion und psychologische Sicherheit steigen Konflikte und Fluktuation.',
   },
+  {
+    id: 'hartmann-leadership',
+    prof: 'woerz',
+    badge: 'Gastvortrag · Prof. Dr. Julia Hartmann (04.12.2026)',
+    title: 'New Leadership, Toxic Triangle & AI-driven Leadership',
+    author: 'Bergmann (2019) · Lang & Rybnikova (2021) · Kunz et al. (2025) · Hambrick & Mason (UET) · Barney (RBV)',
+    accent: 'violet',
+    slide: 'lesson-slides/iuf-12-2.jpg',
+    core: 'New Work (Bergmann: Sinn, Partizipation & Eigenverantwortung — mehr als Homeoffice!) trifft 5 moderne Führungsansätze: Transformational (4 I’s), Destructive Leadership (Toxic Triangle: destruktive FK + anfällige Geführte + förderliches Umfeld), Ethical Leadership (Moral Person + Moral Manager), Digital Leadership (Führen auf Distanz, Effort-Recovery) & AI-driven Leadership (hybride Mensch-KI-Teams; 3 Theorien: UET, RBV, NIT).',
+    example: 'Toxic Triangle: Destruktive Führung entsteht erst im Zusammenspiel mit anfälligen Mitarbeitenden und fehlenden Kontrollen im Umfeld. Digital Leadership (Kunz et al. 2025): Technologiegestützte Arbeit außerhalb der Arbeitszeit (TASW) gefährdet Erholung → Führungskräfte müssen klare Erreichbarkeits-Grenzen setzen!',
+    limit: 'New Work ≠ „nur Homeoffice“; destruktive Führung erfordert systematisches, wiederholtes Verhalten (nicht einen einmaligen schlechten Tag). KI ersetzt Führung nicht, sondern verschiebt sie hin zu Sinnstiftung, ethischer Steuerung & kritischem Hinterfragen.',
+  },
 ];
 
 const ACCENT_STYLE = {
@@ -292,12 +318,15 @@ const ACCENT_STYLE = {
 export default function IufModelsSheet() {
   const [filter, setFilter] = useState('all'); // all | leffers | woerz
   const [visualMode, setVisualMode] = useState('slide'); // slide (Original-Folie!) | svg (Kompakt-Schaubild)
-  const [focusMode, setFocusMode] = useState(true); // Ruhig: 1 Modell auf einmal (Standard) vs. Alle 22
+  const [focusMode, setFocusMode] = useState(true); // Ruhig: 1 Modell auf einmal (Standard) vs. Alle
   const [focusIdx, setFocusIdx] = useState(0);
   const [zoomModel, setZoomModel] = useState(null);
   const { ids: doneIds, toggle: toggleDone } = useProgressList('iuf_models_master');
 
-  const slideUrl = (id) => `${import.meta.env.BASE_URL}iuf-slides/${id}.jpg`;
+  const slideUrl = (model) =>
+    model.slide
+      ? `${import.meta.env.BASE_URL}${model.slide}`
+      : `${import.meta.env.BASE_URL}iuf-slides/${model.id}.jpg`;
 
   const visible = filter === 'all' ? IUF_MODELS : IUF_MODELS.filter((m) => m.prof === filter);
   const leffersCount = IUF_MODELS.filter((m) => m.prof === 'leffers').length;
@@ -312,7 +341,7 @@ export default function IufModelsSheet() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold uppercase tracking-wider mb-2">
-              <Layers className="w-3.5 h-3.5" /> IUF Visuelles Modelle-Master-Blatt · 22 Schaubilder
+              <Layers className="w-3.5 h-3.5" /> IUF Visuelles Modelle-Master-Blatt · {IUF_MODELS.length} Schaubilder
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               IUF Modelle visualisiert (Frau Prof. Leffers &amp; Frau Prof. Wörz-Hackenberg)
@@ -343,7 +372,7 @@ export default function IufModelsSheet() {
                   : 'bg-white/[0.08] text-slate-200 border-white/15 hover:bg-white/[0.14]'
               }`}
             >
-              {focusMode ? 'Alle 22 gleichzeitig zeigen' : 'Ruhig: 1 Modell auf einmal'}
+              {focusMode ? `Alle ${IUF_MODELS.length} gleichzeitig zeigen` : 'Ruhig: 1 Modell auf einmal'}
             </button>
             <button
               type="button"
@@ -422,7 +451,7 @@ export default function IufModelsSheet() {
         </div>
       )}
 
-      {/* Karten-Ansicht (1 fokussiert ODER 2-spaltig alle 22) */}
+      {/* Karten-Ansicht (1 fokussiert ODER 2-spaltig alle) */}
       <div className={focusMode ? 'max-w-3xl mx-auto' : 'grid grid-cols-1 lg:grid-cols-2 gap-5'}>
         {renderedList.map((m) => {
           const num = visible.findIndex((x) => x.id === m.id) + 1;
@@ -492,7 +521,7 @@ export default function IufModelsSheet() {
                 </button>
                 {visualMode === 'slide' ? (
                   <img
-                    src={slideUrl(m.id)}
+                    src={slideUrl(m)}
                     alt={`Original-Folie: ${m.title}`}
                     loading="lazy"
                     className="w-full h-auto rounded-xl object-contain bg-white"
@@ -558,7 +587,7 @@ export default function IufModelsSheet() {
             <div className="rounded-2xl bg-white border border-slate-700/70 p-2 max-h-[72vh] overflow-auto">
               {visualMode === 'slide' ? (
                 <img
-                  src={slideUrl(zoomModel.id)}
+                  src={slideUrl(zoomModel)}
                   alt={`Original-Folie: ${zoomModel.title}`}
                   className="w-full h-auto rounded-xl"
                 />
