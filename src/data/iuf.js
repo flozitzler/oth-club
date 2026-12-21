@@ -434,13 +434,14 @@ export const iufSubject = {
         },
         {
           badge: 'Zukunftsblick',
-          title: 'DCF nach Rappaport',
+          title: 'DCF nach Rappaport (Formel & Folienbeispiel)',
           bullets: [
-            'Unternehmenswert = Σ CF_t / (1 + WACC)^t + Restwert / (1 + WACC)^n',
-            'Restwert = letzter CF ÷ WACC (ewige Rente) – mit Faktor des LETZTEN Jahres abzinsen!',
-            'Shareholder Value = Unternehmenswert MINUS Fremdkapital (nicht EK!)'
+            'Unternehmenswert = Σ Netto-CF_t / (1 + WACC)^t + Restwert / (1 + WACC)^n',
+            'Restwert = letzter CF ÷ WACC (ewige Rente) – mit Faktor des LETZTEN Jahres abzinsen (nicht n+1!)',
+            'Shareholder Value = Unternehmenswert MINUS Fremdkapital (nicht EK!)',
+            'Folienbeispiel (WACC 10 %, CF 100/180/150/80/50): Barwerte 438,05 + Restwert-BW (500 × 0,6209 = 310,46) = 748,51 Mio. € (41 % im Restwert!) · Übung S. 50 (WACC 15 %, FK 100): UW 605,96 − FK 100 = SV 505,96 Mio. €!'
           ],
-          highlight: 'Merksatz: „Theoretisch sauber, praktisch annahmengetrieben“ (Restwert dominiert!)',
+          highlight: 'Merksatz: „Theoretisch sauber, praktisch annahmengetrieben“ (Restwert dominiert: 41–60 % des Werts!)',
           caption: 'Vergleich: DuPont (ohne Kapitalkosten) · EVA (1 Jahr rückblickend) · DCF (Zukunft, Barwert).'
         }
       ],
@@ -1399,10 +1400,11 @@ export const iufSubject = {
           bullets: [
             'Prämissenkontrolle (stimmen Annahmen noch?), Durchführungskontrolle (läuft Umsetzung nach Plan?), Strategische Überwachung (ungerichtet: gibt es Unerwartetes?)',
             'Beispiel Prämissen kippen (E-Autos DE): 12/2023 Umweltbonus-Aus → 2024 E-Neuzulassungen −27 % → Mercedes/Porsche/VW korrigieren E-Ziele',
-            'Übung Donau Getränke (14 P., Trennlinien rel. MA = 1, Wachstum = 10 %): Mineralwasser 30%/15% = 2,0 (Cash Cow, 40 Mio.) · Bio-Limo 25%/20% = 1,25 (Star, 25 Mio.) · Energy 5%/40% = 0,125 (Question Mark, 10 Mio.) · Fruchtsaft 8%/24% = 0,33 (Poor Dog, 15 Mio.)'
+            'Übung Donau Getränke (14 P., Gesamtumsatz 90 Mio. €, Trennlinien rel. MA = 1, Wachstum = 10 %): Mineralwasser 30%/15% = 2,0 | +2 % Wachstum → Cash Cow (40 Mio., abschöpfen) · Bio-Limo 25%/20% = 1,25 | +12 % → Star (25 Mio., investieren) · Energy Drinks 5%/40% = 0,125 | +15 % → Question Mark (10 Mio., selektiv/Rückzug) · Fruchtsaft 8%/24% = 0,333 | −1 % → Poor Dog (15 Mio., desinvestieren)',
+            'Bayer-Aufgabe 5 (Original K5-III S. 18, 12 P.): a) SWOT Crop Science (je 2 Punkte) + ST-Strategie (4 P.) · b) BCG für Pharma, Crop Science & Consumer Health + Normstrategie (3 P.) · c) Aufspaltung Pro/Contra je 2 Argumente (3 P.) · d) 2 M&A-Probleme bei Monsanto (2 P.: Überzahlung ~63 Mrd. $, schwache Due Diligence/Glyphosat, Kultur)'
           ],
           highlight: 'Merke: Kontrolle beginnt NICHT erst am Ende, sondern bereits MIT der strategischen Planung!',
-          caption: 'Bayer-Aufgabe 5 (12 P.): SWOT Crop Science + ST-Strategie, BCG der 3 Divisionen, Pro/Contra Aufspaltung & 2 M&A-Probleme Monsanto.'
+          caption: 'Donau-Portfolio ist weitgehend ausgewogen (40 Mio. Cash Cow trägt Star & QM), aber Poor Dog Fruchtsaft (15 Mio., −1 %) abbauen & Energy Drinks (0,125) klar entscheiden!'
         }
       ],
       summary: {
@@ -1464,6 +1466,33 @@ export const iufSubject = {
           ],
           answer: 1,
           explanation: 'Rel. MA = 25 % / 20 % = 1,25 (> 1) und Wachstum 12 % (> 10 %) → Star! Normstrategie: Investieren & Wachstum sichern.'
+        },
+        {
+          id: 'iuf-11-q5',
+          type: 'calc',
+          question: 'Übung Donau Getränke (14 P.): Energy Drinks haben 5 % eigenen Marktanteil, größter Wettbewerber 40 %, Marktwachstum +15 %, Umsatz 10 Mio. €. Wie hoch ist der relative Marktanteil (als Dezimalzahl, 3 Nachkommastellen)?',
+          unit: 'rel. MA',
+          answer: 0.125,
+          tolerance: 0.005,
+          hint: 'Relativer Marktanteil = eigener Marktanteil ÷ Marktanteil des größten Wettbewerbers (5 ÷ 40).',
+          steps: [
+            'Rel. MA = 5 % ÷ 40 % = 0,125 (Wettbewerber ist achtmal so groß!)',
+            'Wachstum +15 % > 10 % & rel. MA 0,125 < 1 → Question Mark',
+            'Normstrategie: Offensive oder Rückzug — bei nur 0,125 eher selektiv bzw. Rückzug!'
+          ]
+        },
+        {
+          id: 'iuf-11-q6',
+          type: 'case',
+          question: 'Original Bayer-Aufgabe 5 (K5-III S. 18, 12 P.): Nenne (1) zwei Argumente PRO und CONTRA eine Konzernaufspaltung Bayers sowie (2) zwei zentrale M&A-Probleme der Monsanto-Übernahme (~63 Mrd. $).',
+          promptHint: 'Pro: Fokus/Konglomeratsabschlag abbauen, Schulden tilgen; Contra: Verlust von Synergien/Risikoausgleich, Transaktionskosten; Monsanto: Überzahlung, Due Diligence (Glyphosat-Klagen), Kultur.',
+          rubric: [
+            'Pro Aufspaltung: klarerer strategischer Fokus (Investoren belohnen Fokus statt Konglomerat) & Erlöse zum Abbau der 29,8 Mrd. € Schulden',
+            'Contra Aufspaltung: Verlust von Diversifikation/Risikoausgleich & Verbundeffekten sowie hohe Transaktions-/Steuerkosten',
+            'Monsanto M&A-Problem 1: Überzahlung (~63 Mrd. $) bzw. unzureichende Due Diligence (Glyphosat-Rechtsrisiken → ~12,9 Mrd. € Abschreibungen)',
+            'Monsanto M&A-Problem 2: Kulturelle & Integrationskonflikte (häufigster M&A-Scheitergrund) + Reputationsverlust (HV 2019)'
+          ],
+          modelAnswer: '(1) Aufspaltung: Pro sind höherer strategischer Fokus für die 3 sehr unterschiedlichen SGEs (Abbau des Konglomeratsabschlags) und Verkaufserlöse zum Abbau der hohen Nettofinanzverschuldung (29,8 Mrd. €). Contra sind der Verlust von Risikoausgleich/Synergien sowie hohe Transaktions- und Trennungskosten. (2) Monsanto-M&A-Probleme: Erstens Überzahlung (~63 Mrd. $) und schwache Risiko-/Due-Diligence-Bewertung der Glyphosat-Klagen (~12,9 Mrd. € Abschreibungen); zweitens schwierige kulturelle Integration und massiver Reputationsschaden.'
         }
       ]
     },
@@ -1554,6 +1583,19 @@ export const iufSubject = {
           ],
           answer: 1,
           explanation: 'Folien 90–92: UET (Hambrick & Mason 1984), RBV (Barney 1991; Grant 1991) und NIT (AlNuaimi et al. 2022).'
+        },
+        {
+          id: 'iuf-12-q4',
+          type: 'mc',
+          question: 'Gastvortrag Prof. Hartmann (Digital Leadership & New Work): Was zeigt die Tagebuchstudie von Kunz et al. (2025) zu TASW (Technology-Assisted Supplemental Work) — und wie grenzt Bergmann (2019) New Work ab?',
+          options: [
+            'Ständige Erreichbarkeit nach Feierabend verbessert die Erholung; New Work bedeutet ausschließlich Homeoffice',
+            'TASW gefährdet nach dem Effort-Recovery-Modell die Erholung → Führungskräfte müssen klare Abgrenzung schützen; New Work (Bergmann) geht weit über Homeoffice hinaus (Sinn, Partizipation, Eigenverantwortung)',
+            'Digital Leadership ersetzt alle menschlichen Führungskräfte durch Chatbots',
+            'Effort-Recovery gilt nur für Produktionsmitarbeitende ohne Laptop'
+          ],
+          answer: 1,
+          explanation: 'Kunz et al. (2025) belegen über das Effort-Recovery-Modell, dass entgrenzte Arbeit außerhalb der Arbeitszeit (TASW) die Erholung schädigt. Und nach Bergmann (2019) steht New Work primär für sinnstiftende Arbeit, Partizipation und Eigenverantwortung!'
         }
       ]
     }

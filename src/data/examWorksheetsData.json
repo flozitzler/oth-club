@@ -1,0 +1,1276 @@
+{
+  "wp": {
+    "id": "wp",
+    "short": "WP",
+    "name": "Wirtschaftspolitik",
+    "color": "#0284c7",
+    "lang": "de",
+    "sheets": [
+      {
+        "id": "wp-01",
+        "tabLabel": "01 · Vollklausur (90 P.)",
+        "pdfName": "Arbeitsblatt_WP_01_Vollklausur.pdf",
+        "title": "Wirtschaftspolitik — Vollklausur-Simulation (90 P.)",
+        "meta": "Prof. Dr. Alexander Ruddies · 90 Min. · 90 Punkte · Mit Rechen- & Zeichenfeldern",
+        "allowed": "Hilfsmittel: Nicht-programmierbarer Taschenrechner, Lineal & Stifte (Diagramme sauber beschriften!).",
+        "tasks": [
+          {
+            "id": "wp-01-t1",
+            "title": "Aufgabe 1: Negative Externalität, Pigou-Steuer & Coase-Theorem",
+            "points": 16,
+            "needsGrid": true,
+            "prompt": [
+              "Auf einem Chemiemarkt gelten die privaten Grenzkosten MPC(x) = 10 + 2x und die Nachfrage D: p(x) = 70 − x. Jede produzierte Einheit verursacht konstante externe Umweltschäden von MEC = 12 €.",
+              "a) Berechnen Sie das freie Marktgleichgewicht (x_M, p_M) und das gesellschaftliche Optimum (x*, p*).",
+              "b) Berechnen Sie die optimale Pigou-Steuer t* sowie die Größe des Wohlfahrtsverlusts (Dreieck) ohne staatlichen Eingriff.",
+              "c) Skizzieren Sie den Markt im Kästchenfeld (Achsen p, x; MPC, MSC, D, E_M, E*, t*, Wohlfahrtsverlust) und schreiben Sie die formale Wirkungskette mit Pfeilen auf.",
+              "d) Unter welchen zwei Bedingungen macht das Coase-Theorem die Pigou-Steuer überflüssig?"
+            ],
+            "solution": [
+              "a) Marktgleichgewicht (MPC = D): 10 + 2x = 70 − x → 3x = 60 → x_M = 20, p_M = 50 €. Soziales Optimum (MSC = MPC + 12 = 22 + 2x = 70 − x): 3x = 48 → x* = 16, p* = 54 €.",
+              "b) Optimale Pigou-Steuer: t* = MEC(x*) = 12 € pro Einheit. Wohlfahrtsverlust = 0,5 · (x_M − x*) · MEC = 0,5 · (20 − 16) · 12 = 24 €.",
+              "c) Wirkungskette: Negative Externalität → MPC < MSC → x_M > x* (Überproduktion) → Pigou-Steuer t* = MEC → Angebot verschiebt sich nach links/oben auf MSC → p ↑ (50 → 54), x ↓ (20 → 16) → E* erreicht, WFV = 0.",
+              "d) Coase-Theorem gilt bei (1) klar definierten Eigentumsrechten und (2) Transaktionskosten = 0."
+            ]
+          },
+          {
+            "id": "wp-01-t2",
+            "title": "Aufgabe 2: Positiver externer Effekt, Subvention & Sonderfälle",
+            "points": 14,
+            "needsGrid": true,
+            "prompt": [
+              "a) Erklären Sie am Beispiel Impfungen oder Bildung, warum der freie Markt bei positiven externen Effekten zu wenig produziert (MPB vs. MSB, x_M vs. x*).",
+              "b) Zeichnen Sie das Diagramm inkl. Pigou-Subvention und notieren Sie die exakte Pfeil-Wirkungskette.",
+              "c) Warum ist der externe Grenznutzen (EGN) in der Praxis schwer messbar — und warum ist der Zertifikatehandel bei negativen Externalitäten ein Sonderfall (Mengen- vs. Preissteuerung)?"
+            ],
+            "solution": [
+              "a) Unbeteiligte Dritte profitieren ohne zu zahlen → gesellschaftlicher Grenznutzen MSB = MPB + EGN > MPB → Markt produziert x_M < x* (Unterproduktion).",
+              "b) Wirkungskette: Positiver externer Effekt → MPB < MSB → x_M < x* → Pigou-Subvention s* = EGN(x*) → Nachfrage/Zahlungsbereitschaft ↑ (oder Grenzkosten ↓) → x ↑ auf x* → E* erreicht.",
+              "c) EGN ist schwer messbar, weil Nutzen bei unbeteiligten Dritten subjektiv und verstreut ist (nur über Zahlungsbereitschaftsstudien schätzbar). Zertifikatehandel = Sonderfall, weil der Staat die Gesamtmenge (Cap) fixiert und der Markt den Preis bildet (umgekehrt zur Pigou-Steuer)."
+            ]
+          },
+          {
+            "id": "wp-01-t3",
+            "title": "Aufgabe 3: Phillips-Kurve (kurzfristig vs. langfristig) & Stagflation",
+            "points": 16,
+            "needsGrid": true,
+            "prompt": [
+              "a) Zeichnen Sie eine kurzfristige (PK_1, fallend) und die langfristige (senkrecht bei u*) Phillips-Kurve.",
+              "b) Der Staat erhöht schuldenfinanziert die Staatsausgaben (G ↑). Zeigen Sie in der Grafik und als Wirkungskette, was kurzfristig (Bewegung A → B) und langfristig nach Anpassung der Inflationserwartungen π^e (B → C) passiert.",
+              "c) Erklären Sie Stagflation (z. B. Ölpreisschock): Wohin verschiebt sich die PK und warum entsteht gleichzeitig höhere Inflation UND höhere Arbeitslosigkeit?"
+            ],
+            "solution": [
+              "a) Achsen: Ordinate = Inflationsrate π, Abszisse = Arbeitslosenquote u. PK_1 fallend, langfristige PK senkrecht bei u* (NAIRU).",
+              "b) Kurzfristig: G ↑ → Y ↑ → u ↓ (unter u*), π ↑ (Bewegung links oben auf PK_1: A → B). Langfristig: Arbeitnehmer passen π^e ↑ an → höhere Lohnforderungen → PK verschiebt sich nach rechts oben (PK_2) → u kehrt zurück zu u*, aber π bleibt dauerhaft höher (Punkt C).",
+              "c) Negativer Angebotsschock (z. B. Energiepreis ↑) → Produktionskosten ↑ → PK verschiebt sich nach rechts oben → π ↑ UND u ↑ gleichzeitig (Stagflation)."
+            ]
+          },
+          {
+            "id": "wp-01-t4",
+            "title": "Aufgabe 4: Einnahmen-Ausgaben-Modell (45°), Multiplikator & IS-LM",
+            "points": 16,
+            "needsGrid": true,
+            "prompt": [
+              "Die marginale Konsumneigung beträgt c = 0,75. Der Staat erhöht die Staatsausgaben dauerhaft um ΔG = +20 Mrd. €.",
+              "a) Berechnen Sie den Staatsausgabenmultiplikator m und die gesamte BIP-Steigerung ΔY (bei festem Zins im 45°-Modell).",
+              "b) Wie hoch wäre ΔY nach dem Haavelmo-Theorem, wenn die +20 Mrd. € komplett über zusätzliche Steuern (ΔT = +20 Mrd. €) finanziert werden?",
+              "c) Übertragen Sie ΔG > 0 ins IS-LM-Modell: Welche Kurve verschiebt sich, was passiert mit Zins i und privaten Investitionen I (Crowding-Out)?",
+              "d) Warum ist Geldpolitik in der Liquiditätsfalle wirkungslos, während Fiskalpolitik dort maximal wirkt?"
+            ],
+            "solution": [
+              "a) m = 1 / (1 − 0,75) = 4. ΔY = 4 · 20 = +80 Mrd. €.",
+              "b) Haavelmo-Theorem (Multiplikator = 1): ΔY = ΔG = +20 Mrd. € (weil Steuererhöhung den Konsum nur um c · ΔT dämpft, während G zu 100 % nachfragewirksam ist).",
+              "c) IS verschiebt sich nach rechts → Y ↑ → Transaktionskasse L_T ↑ → Zins i ↑ → private Investitionen I ↓ (teilweises Crowding-Out).",
+              "d) Liquiditätsfalle = waagerechter Bereich der LM-Kurve bei i_min: Mehr Geld (LM rechts) senkt i nicht weiter → I und Y unverändert. IS nach rechts erhöht dagegen Y maximal ohne Zinsanstieg (0 % Crowding-Out)."
+            ]
+          },
+          {
+            "id": "wp-01-t5",
+            "title": "Aufgabe 5: Neoklassik vs. Keynes & AS-AD-Gesamtmodell",
+            "points": 14,
+            "needsGrid": false,
+            "prompt": [
+              "a) Nennen Sie die drei Teilmärkte des neoklassischen Gleichgewichts und erklären Sie, warum nach dem Sayschen Theorem kein eigener Gütermarkt mit Nachfragelücke existiert.",
+              "b) Stellen Sie Neoklassik und Keynesianismus in 4 Kriterien gegenüber (Preise/Löhne, Ursache von Arbeitslosigkeit, Rolle des Geldes, Rolle des Staates).",
+              "c) Wie leitet man die fallende AD-Kurve aus dem IS-LM-Modell ab (Wirkungskette bei sinkendem Preisniveau P ↓)?"
+            ],
+            "solution": [
+              "a) Arbeitsmarkt (flexibler Reallohn w/P → Vollbeschäftigung N*), Produktionsfunktion (Y* = f(N*)), Kapitalmarkt (flexibler Zins r gleicht S = I aus). Saysches Theorem: Jedes Angebot schafft sich über Einkommen & zinsgesteuerte Investitionen seine eigene Nachfrage.",
+              "b) Neoklassik: flexible Preise/Löhne, freiwillige/Mindestlohn-AL, Geld neutral (nur P ↑), minimaler Staat. Keynes: starre Löhne/Preise, unfreiwillige Nachfrage-AL, Geld wirkt kurzfristig über Zins auf Y, aktive antizyklische Fiskalpolitik.",
+              "c) P ↓ → reale Geldmenge M/P ↑ → LM nach rechts → i ↓ → I ↑ → Y ↑ → jeder (P, Y)-Punkt ergibt die fallende AD-Kurve."
+            ]
+          },
+          {
+            "id": "wp-01-t6",
+            "title": "Aufgabe 6: EZB-Geldpolitik, Geldschöpfung & Laffer-/Lorenz-Kurve",
+            "points": 14,
+            "needsGrid": false,
+            "prompt": [
+              "a) Eine Geschäftsbank erhält 10.000 € Zentralbankgeld. Der Mindestreservesatz beträgt r = 2 % (kein Bargeldabfluss). Berechnen Sie den Geldschöpfungsmultiplikator und die maximal mögliche Giralgeldschöpfung.",
+              "b) Beschreiben Sie den EZB-Zinskorridor (Spitzenrefinanzierungsfazilität, Hauptrefinanzierungssatz, Einlagefazilität) und wo der Interbanken-Geldmarktsatz liegt.",
+              "c) Erklären Sie kurz Laffer-Kurve (Steuersatz vs. Steueraufkommen) und Lorenz-Kurve / Gini-Koeffizient (0 vs. 1)."
+            ],
+            "solution": [
+              "a) Multiplikator m = 1 / 0,02 = 50. Maximale Gesamtgeldmenge = 50 · 10.000 € = 500.000 € (davon 490.000 € zusätzlich geschöpftes Giralgeld).",
+              "b) Obergrenze = Spitzenrefinanzierungsfazilität (SRF), Mitte = Hauptrefinanzierungssatz (HRS), Untergrenze = Einlagefazilität (EF). Der Interbankensatz (€STR) bewegt sich immer innerhalb dieses Korridors.",
+              "c) Laffer-Kurve: Bei 0 % und 100 % Steuersatz ist das Aufkommen 0 €; rechts vom Optimum senken zu hohe Steuern Leistungsanreize/Aufkommen. Lorenz-Kurve zeigt Einkommensverteilung: Gini = 0 (perfekte Gleichverteilung auf 45°-Linie), Gini = 1 (maximale Ungleichheit)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "wp-02",
+        "tabLabel": "02 · Rechen- & Grafik-Drill",
+        "pdfName": "Arbeitsblatt_WP_02_Rechen_Grafik_Drill.pdf",
+        "title": "Wirtschaftspolitik — Rechen- & Grafik-Drill (90 P.)",
+        "meta": "Prof. Dr. Alexander Ruddies · 90 Min. · 90 Punkte · Intensiv-Rechenblatt",
+        "allowed": "Alle 6 Aufgaben verlangen exakte Rechenschritte UND saubere, vollständig beschriftete Grafiken im Karo-Feld!",
+        "tasks": [
+          {
+            "id": "wp-02-t1",
+            "title": "Aufgabe 1: Pigou-Steuer mit mengenabhängigen externen Kosten",
+            "points": 16,
+            "needsGrid": true,
+            "prompt": [
+              "Auf einem Stahlmarkt gilt die Nachfrage D: p(x) = 100 − 2x und private Grenzkosten MPC(x) = 20 + x. Die externen Grenzkosten steigen mit der Menge: MEC(x) = x.",
+              "a) Bestimmen Sie das freie Marktgleichgewicht (x_M, p_M) und das gesellschaftliche Optimum (x*, p*).",
+              "b) Berechnen Sie die optimale Pigou-Steuer t* = MEC(x*) sowie die Steuereinnahmen T = t* · x*.",
+              "c) Berechnen Sie die Fläche des Wohlfahrtsverlusts ohne Steuer und zeichnen Sie die sich öffnende Schere (MPC vs. MSC) exakt ins Karo-Feld."
+            ],
+            "solution": [
+              "a) Marktgleichgewicht (MPC = D): 20 + x = 100 − 2x → 3x = 80 → x_M = 26,67; p_M = 46,67 €. Soziales Optimum (MSC = MPC + MEC = 20 + 2x = 100 − 2x): 4x = 80 → x* = 20; p* = 60 €.",
+              "b) Optimale Pigou-Steuer: t* = MEC(20) = 20 €/Stk. Steuereinnahmen: T = 20 · 20 = 400 €.",
+              "c) Wohlfahrtsverlust = Dreieck zwischen x* = 20 und x_M = 26,67 mit Basis MEC(x_M) = 26,67: WFV = 0,5 · (26,67 − 20) · 26,67 = 0,5 · 6,67 · 26,67 = 88,89 €. Grafik: MSC verläuft steiler als MPC (Schere ab x = 0)."
+            ]
+          },
+          {
+            "id": "wp-02-t2",
+            "title": "Aufgabe 2: Multiplikator-Kette, Steuer-Multiplikator & Haavelmo-Vergleich",
+            "points": 16,
+            "needsGrid": true,
+            "prompt": [
+              "In einer geschlossenen Volkswirtschaft ohne Zinseffekte gilt die Konsumfunktion C = 100 + 0,8 · (Y − T), autonome Investitionen I = 150, Staatsausgaben G = 150 und Pauschalsteuern T = 100.",
+              "a) Berechnen Sie das Gleichgewichtseinkommen Y_0 im 45°-Modell.",
+              "b) Der Staat erhöht G um ΔG = +30 (schuldenfinanziert). Berechnen Sie den Staatsausgabenmultiplikator m_G und das neue Y_1.",
+              "c) Alternativ senkt der Staat die Steuern um ΔT = −30. Berechnen Sie den Steuermultiplikator m_T = −c / (1 − c) und ΔY_T.",
+              "d) Prüfen Sie das Haavelmo-Theorem rechnerisch für ΔG = +30 und ΔT = +30 und skizzieren Sie die Verschiebung im 45°-Diagramm."
+            ],
+            "solution": [
+              "a) Y = 100 + 0,8(Y − 100) + 150 + 150 → Y = 320 + 0,8Y → 0,2Y = 320 → Y_0 = 1.600.",
+              "b) m_G = 1 / (1 − 0,8) = 5. ΔY = 5 · 30 = +150 → Y_1 = 1.750.",
+              "c) m_T = −0,8 / 0,2 = −4. Bei ΔT = −30 ergibt sich ΔY_T = (−4) · (−30) = +120 (kleiner als +150, da 20 % der Steuersenkung gespart werden!).",
+              "d) Haavelmo: ΔY = ΔY_G + ΔY_T = (+5 · 30) + (−4 · 30) = +150 − 120 = +30 = ΔG (Multiplikator = 1). Im 45°-Diagramm verschiebt sich die Gesamtnachfragekurve Z parallel nach oben."
+            ]
+          },
+          {
+            "id": "wp-02-t3",
+            "title": "Aufgabe 3: Geldschöpfung mit und ohne Bargeldabfluss",
+            "points": 14,
+            "needsGrid": true,
+            "prompt": [
+              "Die EZB stellt dem Bankensektor zusätzliches Zentralbankgeld (Geldbasis) von ΔB = 50 Mio. € bereit. Der Mindestreservesatz beträgt r = 5 %.",
+              "a) Berechnen Sie den maximalen Geldschöpfungsmultiplikator und die maximal mögliche Geldmenge M1 ohne Bargeldhaltung (b = 0).",
+              "b) Nun halten die Haushalte eine Bargeldquote von b = 15 % ihrer Einlagen. Berechnen Sie den realistischen Multiplikator m = (1 + b) / (r + b) sowie die resultierende Geldmenge ΔM.",
+              "c) Skizzieren Sie den Geldmarkt (Zins i auf Ordinate, reale Geldmenge M/P auf Abszisse) und zeigen Sie grafisch, wie eine Erhöhung von M den Zins i senkt."
+            ],
+            "solution": [
+              "a) Ohne Bargeld: m = 1 / 0,05 = 20. Maximale Geldmenge ΔM = 20 · 50 Mio. = 1.000 Mio. € (1 Mrd. €, davon 950 Mio. € Giralgeldschöpfung).",
+              "b) Mit Bargeldquote b = 0,15: m = (1 + 0,15) / (0,05 + 0,15) = 1,15 / 0,20 = 5,75. ΔM = 5,75 · 50 Mio. = 287,5 Mio. € (Bargeldabfluss bremst die Geldschöpfung drastisch!).",
+              "c) Geldmarkt-Grafik: Senkrechte Geldangebotskurve M/P verschiebt sich nach rechts → Schnittpunkt mit fallender Geldnachfrage L(i, Y) wandert nach rechts unten → Gleichgewichtszins i sinkt."
+            ]
+          },
+          {
+            "id": "wp-02-t4",
+            "title": "Aufgabe 4: Laffer-Kurve rechnerisch & grafisch",
+            "points": 14,
+            "needsGrid": true,
+            "prompt": [
+              "In einem Modell hängt die gesamtwirtschaftliche Bemessungsgrundlage B (Einkommen) vom Steuersatz t (0 ≤ t ≤ 1) ab: B(t) = 1.000 · (1 − t). Das Steueraufkommen lautet T(t) = t · B(t).",
+              "a) Stellen Sie die Steueraufkommensfunktion T(t) auf und berechnen Sie T für t = 0 %, 25 %, 50 %, 75 % und 100 %.",
+              "b) Bestimmen Sie durch Ableitung (T'(t) = 0) den aufkommensmaximierenden Steuersatz t* und das maximale Steueraufkommen T_max.",
+              "c) Zeichnen Sie die Laffer-Kurve ins Karo-Feld und markieren Sie den „prohibitiven Bereich“ (rechts von t*). Welche wirtschaftspolitische Konsequenz folgt dort?"
+            ],
+            "solution": [
+              "a) T(t) = 1.000 · t − 1.000 · t^2. Werte: T(0) = 0 · T(0,25) = 187,5 · T(0,5) = 250 · T(0,75) = 187,5 · T(1) = 0.",
+              "b) T'(t) = 1.000 − 2.000t = 0 → t* = 0,5 (50 %). Maximales Aufkommen: T_max = 250.",
+              "c) Im prohibitiven Bereich (t > 50 %) führt eine Steuersenkung zu HÖHEREN Steuereinnahmen, weil Leistungsanreize, Arbeitsangebot und legale Wertschöpfung stärker steigen als der Satz sinkt."
+            ]
+          },
+          {
+            "id": "wp-02-t5",
+            "title": "Aufgabe 5: Lorenz-Kurve & Gini-Koeffizient berechnen",
+            "points": 16,
+            "needsGrid": true,
+            "prompt": [
+              "In einer kleinen Volkswirtschaft mit 4 gleich großen Haushaltsgruppen (je 25 % der Bevölkerung) verteilen sich die Einkommen wie folgt: Gruppe 1: 10 €, Gruppe 2: 20 €, Gruppe 3: 30 €, Gruppe 4: 40 € (Gesamteinkommen = 100 €).",
+              "a) Erstellen Sie die kumulierte Wertetabelle (kumulierter Bevölkerungsanteil vs. kumulierter Einkommensanteil in %).",
+              "b) Zeichnen Sie die 45°-Gleichverteilungslinie und die Lorenz-Kurve exakt ins Karo-Feld (Achsen 0 % bis 100 %).",
+              "c) Berechnen Sie die Fläche B unter der Lorenz-Kurve mittels Trapezformel und bestimmen Sie daraus den Gini-Koeffizienten G = 1 − 2B."
+            ],
+            "solution": [
+              "a) Kumulierte Punkte (Bevölkerung; Einkommen): (0; 0) · (0,25; 0,10) · (0,50; 0,30) · (0,75; 0,60) · (1,00; 1,00).",
+              "b) Zeichnung: 45°-Diagonale von (0;0) nach (1;1); darunter gekrümmter Streckenzug durch die 5 Punkte. Fläche A liegt zwischen Diagonale und Lorenz-Kurve.",
+              "c) Trapezflächen (Breite je 0,25): B = 0,25 · [0,5·(0+0,10) + 0,5·(0,10+0,30) + 0,5·(0,30+0,60) + 0,5·(0,60+1,00)] = 0,25 · [0,05 + 0,20 + 0,45 + 0,80] = 0,25 · 1,50 = 0,375. Gini: G = 1 − 2 · 0,375 = 0,25 (moderate Ungleichheit)."
+            ]
+          },
+          {
+            "id": "wp-02-t6",
+            "title": "Aufgabe 6: Mengensteuer, Steuerinzidenz & Elastizitäten",
+            "points": 14,
+            "needsGrid": true,
+            "prompt": [
+              "Auf einem Markt (z. B. Kraftstoff) ist die Nachfrage stark preisunelastisch, während das Angebot relativ elastisch ist. Der Staat führt eine Mengensteuer t auf der Anbieterseite ein.",
+              "a) Zeichnen Sie das Marktdiagramm (steile Nachfragekurve D, flache Angebotskurve S und S + t) und markieren Sie Konsumenten- und Produzentenanteil der Steuerlast sowie die Zusatzlast (Deadweight Loss).",
+              "b) Wer trägt den größeren Teil der Steuerlast — unabhängig davon, wer die Steuer formal ans Finanzamt abführt? Formulieren Sie die goldene Elastizitätsregel."
+            ],
+            "solution": [
+              "a) Grafik: Steile D, flache S. S verschiebt sich um t vertikal nach oben. Der Bruttopreis p_B steigt fast um das volle t; der Nettopreis p_N für Anbieter sinkt nur leicht. Rechteck der Steuereinnahmen zerfällt in großen oberen Konsumentenanteil und kleinen unteren Produzentenanteil; rechts davon kleines Dreieck = Zusatzlast (WFV).",
+              "b) Die weniger elastische (unelastischere) Marktseite trägt immer den größeren Teil der Steuerlast — hier die Konsumenten, weil sie kaum ausweichen können. Die formale Zahllast spielt für die ökonomische Traglast keine Rolle."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "wp-03",
+        "tabLabel": "03 · Wirkungsketten & Check",
+        "pdfName": "Arbeitsblatt_WP_03_Wirkungsketten_Check.pdf",
+        "title": "Wirtschaftspolitik — Wirkungsketten-, Sonderfälle- & Abkürzungs-Check",
+        "meta": "Prof. Dr. Alexander Ruddies · 90 Min. · 90 Punkte · Prüfungs-Transfer & Schnell-Check",
+        "allowed": "Achten Sie bei Wirkungsketten auf lückenlose Pfeil-Logik (Ursache → Zwischenschritt → Endergebnis) ohne Sprünge!",
+        "tasks": [
+          {
+            "id": "wp-03-t1",
+            "title": "Aufgabe 1: Wirkungsketten-Marathon im IS-LM & AS-AD-Modell",
+            "points": 18,
+            "needsGrid": false,
+            "prompt": [
+              "Notieren Sie zu allen 4 wirtschaftspolitischen Impulsen die vollständige Pfeil-Wirkungskette (inkl. Kurvenverschiebung, Zins i, Investitionen I, Output Y und Preisniveau P):",
+              "a) Expansive Geldpolitik der EZB (M ↑) im normalen IS-LM-Bereich.",
+              "b) Expansive Fiskalpolitik (G ↑) im klassischen Bereich (senkrechte LM-Kurve).",
+              "c) Negativer Angebotsschock (Energiepreise ↑) im AS-AD-Modell (kurzfristig).",
+              "d) Geldpolitik in der Investitionsfalle (senkrechte IS-Kurve)."
+            ],
+            "solution": [
+              "a) M ↑ → M/P ↑ → LM nach rechts → Geldangebotsüberschuss → i ↓ → I ↑ → Y ↑ (keine Crowding-Out-Gefahr; im AS-AD wandert AD nach rechts → Y ↑, P ↑).",
+              "b) G ↑ → IS nach rechts → Y droht zu steigen → L_T ↑ → bei senkrechter LM fehlt freie Spekulationskasse → i ↑↑ stark → I ↓↓ fällt exakt um ΔG (100 % vollständiges Crowding-Out!) → ΔY = 0.",
+              "c) Energiepreise ↑ → Produktionskosten ↑ → AS nach links oben → Preisniveau P ↑ (Inflation) UND BIP Y ↓ (Rezession) → Stagflation.",
+              "d) M ↑ → LM nach rechts → i ↓, ABER bei senkrechter IS sind Investitionen völlig zinsunelastisch (z. B. tiefe Krise) → I bleibt konstant → ΔY = 0 (Geldpolitik wirkungslos!)."
+            ]
+          },
+          {
+            "id": "wp-03-t2",
+            "title": "Aufgabe 2: Marktversagen-Sonderfälle (Öffentliche Güter & Asymmetrische Info)",
+            "points": 18,
+            "needsGrid": false,
+            "prompt": [
+              "a) Klassifizieren Sie die 4 Güterarten anhand der Kriterien Ausschließbarkeit und Rivalität (mit je einem konkreten Beispiel).",
+              "b) Erklären Sie das Trittbrettfahrerproblem bei reinen öffentlichen Gütern und warum der Staat eingreifen muss.",
+              "c) Unterscheiden Sie Adverse Selection (vor Vertragsschluss) und Moral Hazard (nach Vertragsschluss) anhand von Beispielen und nennen Sie je 2 Gegenmaßnahmen (Signaling, Screening, Selbstbehalt etc.)."
+            ],
+            "solution": [
+              "a) Private Güter (Ausschluss JA, Rivalität JA: Brot) · Klubgüter (Ausschluss JA, Rivalität NEIN: Streaming/Mautstraße) · Allmendegüter (Ausschluss NEIN, Rivalität JA: Fischbestände/volle Autobahn → Übernutzung!) · Öffentliche Güter (Ausschluss NEIN, Rivalität NEIN: Landesverteidigung, Straßenbeleuchtung).",
+              "b) Da niemand ausgeschlossen werden kann, verheimlichen Konsumenten ihre wahre Zahlungsbereitschaft und hoffen, dass andere zahlen → private Bereitstellung scheitert → Steuerfinanzierung durch Staat.",
+              "c) Adverse Selection (Hidden Characteristics vor Vertrag, z. B. „Market for Lemons“ / Gebrauchtwagen, kranke Versicherte): Gegenmaßnahmen = Signaling (Garantien, Zeugnisse) & Screening (Gesundheitsprüfung). Moral Hazard (Hidden Action nach Vertrag, z. B. leichtsinniges Verhalten bei Vollkasko): Gegenmaßnahmen = Selbstbehalt, Bonus-Malus-System, Monitoring."
+            ]
+          },
+          {
+            "id": "wp-03-t3",
+            "title": "Aufgabe 3: Mindestlohn-Grafik & Arten der Arbeitslosigkeit",
+            "points": 16,
+            "needsGrid": true,
+            "prompt": [
+              "a) Skizzieren Sie einen neoklassischen Arbeitsmarkt mit bindendem Mindestlohn (w_min > w*) und markieren Sie Arbeitsangebot, Arbeitsnachfrage und die resultierende klassische Arbeitslosigkeit.",
+              "b) Warum kann ein moderater Mindestlohn auf einem Monopson-Arbeitsmarkt (ein dominanter Arbeitgeber) die Beschäftigung sogar ERHÖHEN (Sonderfall)?",
+              "c) Grenzen Sie friktionelle, saisonale, konjunkturelle und strukturelle Arbeitslosigkeit voneinander ab."
+            ],
+            "solution": [
+              "a) Achsen: Reallohn w/P (Ordinate), Arbeit N (Abszisse). Bei w_min > w* gilt N_Angebot > N_Nachfrage → waagerechter Abstand = Angebotsüberschuss (klassische Arbeitslosigkeit).",
+              "b) Sonderfall Monopson: Der einzige Arbeitgeber drückt Lohn und Beschäftigung künstlich unter das Wettbewerbsniveau. Ein klug gesetzter Mindestlohn zwischen Monopson- und Wettbewerbslohn beseitigt den Anreiz zur Mengenbeschränkung → Lohn UND Beschäftigung steigen!",
+              "c) Friktionell = kurzfristige Such-AL beim Jobwechsel · Saisonal = Wetter/Jahreszeit (Bau, Tourismus) · Konjunkturell = Nachfragemangel in Rezession (Keynes) · Strukturell = Qualifikations-/Branchen-Mismatch (Digitalisierung, Strukturwandel)."
+            ]
+          },
+          {
+            "id": "wp-03-t4",
+            "title": "Aufgabe 4: Quantitätsgleichung, EZB-Mandat & Stabilitätsgesetz",
+            "points": 16,
+            "needsGrid": false,
+            "prompt": [
+              "a) Schreiben Sie die Fisher'sche Quantitätsgleichung auf und erklären Sie die klassische Dichotomie (Neutralität des Geldes bei konstantem V und Y).",
+              "b) Nennen Sie das primäre Ziel der EZB (inkl. exakter Inflationszielmarke seit 2021) sowie die 4 Ziele des „Magischen Vierecks“ (StabG 1967).",
+              "c) Zeigen Sie an zwei Beispielen konkrete Zielkonflikte im Magischen Viereck auf."
+            ],
+            "solution": [
+              "a) M · V = P · Y (Geldmenge × Umlaufgeschwindigkeit = Preisniveau × reales BIP). Sind V und Y kurzfristig/langfristig fix, führt ΔM % direkt zu ΔP % (reine Inflation, kein reales Wachstum).",
+              "b) Primäres Ziel der EZB: Preisniveaustabilität = symmetrisch 2 % Inflation (HVPI) mittelfristig. Magisches Viereck (StabG 1967): (1) Preisniveaustabilität, (2) hoher Beschäftigungsstand, (3) außenwirtschaftliches Gleichgewicht, (4) stetiges und angemessenes Wirtschaftswachstum.",
+              "c) Zielkonflikte: (1) Hohe Beschäftigung vs. Preisstabilität (kurzfristige Phillips-Kurve: Boom treibt Löhne/Preise), (2) Wachstum vs. außenwirtschaftliches Gleichgewicht (Boom erhöht Importe) oder Wachstum vs. Umweltschutz (Magisches Sechseck)."
+            ]
+          },
+          {
+            "id": "wp-03-t5",
+            "title": "Aufgabe 5: Großer WP-Abkürzungs- & Symbol-Schnellcheck",
+            "points": 22,
+            "needsGrid": false,
+            "prompt": [
+              "Schreiben Sie zu jeder der 11 Prüfungs-Abkürzungen den exakten Fachbegriff (deutsch oder englisch) UND in einem Satz die wirtschaftspolitische Bedeutung auf:",
+              "1) MPC / MSC   2) MPB / MSB   3) MEC / EGN   4) WFV   5) NAIRU (u*)   6) SRF / HRS / EF   7) €STR   8) HVPI   9) IS / LM   10) AS / AD   11) Gini / HHI"
+            ],
+            "solution": [
+              "1) MPC / MSC = Marginal Private Cost / Marginal Social Cost (private vs. gesellschaftliche Grenzkosten; Differenz = MEC).",
+              "2) MPB / MSB = Marginal Private Benefit / Marginal Social Benefit (privater vs. gesellschaftlicher Grenznutzen; Differenz = EGN).",
+              "3) MEC / EGN = Marginal External Cost (externe Grenzkosten) / Externer Grenznutzen.",
+              "4) WFV = Wohlfahrtsverlust (Deadweight Loss; Effizienzverlust durch Marktversagen oder verzerrende Eingriffe).",
+              "5) NAIRU (u*) = Non-Accelerating Inflation Rate of Unemployment (inflationsstabile/natürliche Arbeitslosenquote auf der langfristigen PK).",
+              "6) SRF / HRS / EF = Spitzenrefinanzierungsfazilität (Obergrenze), Hauptrefinanzierungssatz (Mitte), Einlagefazilität (Untergrenze des EZB-Zinskorridors).",
+              "7) €STR = Euro Short-Term Rate (Tagesgeldsatz am Interbankenmarkt innerhalb des EZB-Korridors).",
+              "8) HVPI = Harmonisierter Verbraucherpreisindex (offizielle Inflationsmessgröße der EZB für den Euroraum).",
+              "9) IS / LM = Investment-Saving (Gütermarktgleichgewicht) / Liquidity-Money (Geldmarktgleichgewicht).",
+              "10) AS / AD = Aggregate Supply / Aggregate Demand (gesamtwirtschaftliches Angebot / Nachfrage im P-Y-Diagramm).",
+              "11) Gini = Ungleichheitsmaß der Einkommensverteilung (0 bis 1) · HHI = Herfindahl-Hirschman-Index (Marktkonzentrationsmaß im Wettbewerbsrecht)."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "iuf": {
+    "id": "iuf",
+    "short": "IUF",
+    "name": "Internationale Unternehmensführung",
+    "color": "#7c3aed",
+    "lang": "de",
+    "sheets": [
+      {
+        "id": "iuf-01",
+        "tabLabel": "01 · Vollklausur (60 P.)",
+        "pdfName": "Arbeitsblatt_IUF_01_Vollklausur.pdf",
+        "title": "Internationale Unternehmensführung — Vollklausur Leffers & Wörz",
+        "meta": "Prof. Dr. Nina Leffers & Prof. Dr. Claudia Wörz-Hackenberg · 60 Min. · 60 Punkte",
+        "allowed": "Goldene Regel bei Prof. Leffers: Immer 1) Modell + Autor nennen, 2) kurz definieren, 3) konkret auf den Praxisfall anwenden!",
+        "tasks": [
+          {
+            "id": "iuf-01-t1",
+            "title": "Aufgabe 1: St. Galler Management-Modell (Bleicher) & 7-S-Modell auf Bayer DSO",
+            "points": 15,
+            "needsGrid": false,
+            "prompt": [
+              "Bayer führt seit 2024 „Dynamic Shared Ownership“ (DSO) ein: selbstorganisierte Teams, 90-Tage-Zyklen, > 12.000 gestrichene Stellen (v. a. Management).",
+              "a) Ordnen Sie Bayers DSO in die 3 Ebenen des St. Galler Management-Modells (Autor nennen!) ein.",
+              "b) Analysieren Sie DSO mit dem 7-S-Modell (Peters/Waterman): Trennen Sie harte und weiche S und begründen Sie, warum Strukturänderungen allein nicht reichen."
+            ],
+            "solution": [
+              "a) Knut Bleicher: Normativ = Vision („Health for all, Hunger for none“), Werte, Eigenverantwortung; Strategisch = Organisationsstruktur DSO, 90-Tage-Programme; Operativ = tägliche Arbeit in autonomen Mission-Teams.",
+              "b) Hart (leicht änderbar): Strategy, Structure, Systems. Weich (schwer änderbar): Shared Values, Style, Staff, Skills. Bei Bayer ändern sich Kultur/Führungsstil (weich) zwingend mit — „Culture eats strategy for breakfast“."
+            ]
+          },
+          {
+            "id": "iuf-01-t2",
+            "title": "Aufgabe 2: BCG-Matrix Rechenübung „Donau Getränke GmbH“ (Kap. 5)",
+            "points": 14,
+            "needsGrid": true,
+            "prompt": [
+              "Mineralwasser: Umsatz 40 Mio., Wachstum 2 %, eig. MA 30 %, größter WB 15 %. Energy Drinks: 10 Mio., 15 %, 5 % vs. 40 %. Bio-Limo: 25 Mio., 12 %, 25 % vs. 20 %. Fruchtsaft: 15 Mio., −1 %, 8 % vs. 24 %.",
+              "a) Berechnen Sie für alle 4 Geschäftsfelder den relativen Marktanteil.",
+              "b) Ordnen Sie jedes Feld der BCG-Matrix zu (Trennlinien: rel. MA = 1, Wachstum = 10 %) und nennen Sie je die Normstrategie.",
+              "c) Ist das Portfolio ausgewogen? Begründen Sie kurz."
+            ],
+            "solution": [
+              "a) Mineralwasser: 30/15 = 2,0 · Energy: 5/40 = 0,125 · Bio-Limo: 25/20 = 1,25 · Fruchtsaft: 8/24 = 0,33.",
+              "b) Mineralwasser = Cash Cow (Abschöpfen/Halten) · Bio-Limo = Star (Investieren/Wachsen) · Energy = Question Mark (Selektiv investieren oder abstoßen) · Fruchtsaft = Poor Dog (Desinvestieren).",
+              "c) Ja, weitgehend ausgewogen: Starke Cash Cow (40 Mio.) finanziert Star (25 Mio.) und Question Mark (10 Mio.); Poor Dog (15 Mio.) prüfen/bereinigen."
+            ]
+          },
+          {
+            "id": "iuf-01-t3",
+            "title": "Aufgabe 3: Make, Ally or Buy, M&A-Scheitern & Strategische Kontrolle (Kap. 5.4–5.5)",
+            "points": 16,
+            "needsGrid": false,
+            "prompt": [
+              "Ein Oberpfälzer Maschinenbauer (800 MA) braucht schnell KI-Wartung, hat aber kaum eigene KI-Kompetenz.",
+              "a) Vergleichen Sie Make, Ally und Buy (Geschwindigkeit, Kontrolle, Risiko) und geben Sie eine begründete Empfehlung.",
+              "b) Nennen Sie 3 typische Gründe, warum M&A-Übernahmen wie Bayer/Monsanto (63 Mrd. $) scheitern.",
+              "c) Erklären Sie die 3 Formen strategischer Kontrolle nach Steinmann/Schreyögg am Beispiel des deutschen E-Auto-Marktes 2024."
+            ],
+            "solution": [
+              "a) Make = langsam, hohe Kontrolle, Kompetenz fehlt; Buy = schnell, sehr teuer & Kultur-/Integrationsrisiko; Ally (Kooperation/JV mit KI-Spezialist) = mittel schnell, Risiko & Kosten geteilt → beste Empfehlung für 800-MA-Mittelständler!",
+              "b) Überzahlung/zu optimistische Synergien, schwache Due Diligence (Rechtsrisiken übersehen), Kultur- & Integrationsprobleme.",
+              "c) Prämissenkontrolle (Annahme „Umweltbonus bleibt“ kippt 12/2023), Durchführungskontrolle (Absatzplan vs. Ist −27 %), Strategische Überwachung (ungerichtetes Radar: günstige China-EVs)."
+            ]
+          },
+          {
+            "id": "iuf-01-t4",
+            "title": "Aufgabe 4: Wörz-Organisation & Gastvortrag Prof. Hartmann (Leadership)",
+            "points": 15,
+            "needsGrid": false,
+            "prompt": [
+              "a) Erklären Sie Dunbars Zahl (150) & Hararis „Imagined Realities“ für die Skalierung großer Organisationen.",
+              "b) Nennen Sie die 3 Komponenten des „Toxic Triangle“ (Destructive Leadership, Prof. Hartmann) sowie die 2 Säulen von Ethical Leadership.",
+              "c) Welche 3 Management-Theorien bilden das Fundament für AI-driven Leadership?"
+            ],
+            "solution": [
+              "a) Über ~150 Personen reichen persönliche Bindungen nicht mehr → geteilte Narrative, Kultur, Marken & Strukturen (Imagined Realities) koordinieren Tausende Fremde.",
+              "b) Toxic Triangle = Destruktive Führungskraft + anfällige Geführte + förderliches Umfeld. Ethical Leadership = „Moral Person“ + „Moral Manager“.",
+              "c) Upper Echelons Theory (UET), Resource-Based View (RBV) und New Institutional Theory (NIT)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "iuf-02",
+        "tabLabel": "02 · Fallstudien & Rechnen",
+        "pdfName": "Arbeitsblatt_IUF_02_Fallstudien_Rechenblatt.pdf",
+        "title": "IUF — Bayer- & Donau-Getränke-Fallstudien + Rechenblatt",
+        "meta": "Prof. Dr. Nina Leffers · 60 Min. · 60 Punkte · Kennzahlen, Bewertung & Strategie-Cases",
+        "allowed": "Rechenwege sauber dokumentieren! Bei strategischen Fragen immer Modell + Autor + konkrete Fallanwendung liefern.",
+        "tasks": [
+          {
+            "id": "iuf-02-t1",
+            "title": "Aufgabe 1: DuPont-Kennzahlensystem (ROI-Zerlegung & Strategiehebel)",
+            "points": 15,
+            "needsGrid": true,
+            "prompt": [
+              "Die „Donau Getränke GmbH“ erzielt im Geschäftsjahr einen Umsatz von 90 Mio. €, einen Gewinn (EBIT) von 7,2 Mio. € und setzt ein Gesamtkapital von 60 Mio. € ein.",
+              "a) Berechnen Sie Umsatzrendite (ROS), Kapitalumschlag und Return on Investment (ROI) nach dem DuPont-Schema.",
+              "b) Der Vorstand will den ROI auf 15 % steigern. Zeigen Sie rechnerisch zwei verschiedene strategische Hebel (entweder über ROS bei gleichem Kapitalumschlag ODER über Kapitalumschlag bei gleicher ROS).",
+              "c) Nennen Sie 2 Vorteile und 1 Kritikpunkt am DuPont-System (Stichwort: Kurzfristigkeit / Balanced Scorecard)."
+            ],
+            "solution": [
+              "a) Umsatzrendite = 7,2 / 90 = 8,0 %. Kapitalumschlag = 90 / 60 = 1,5. ROI = ROS × Kapitalumschlag = 8,0 % × 1,5 = 12,0 % (Gegenprobe: 7,2 / 60 = 12,0 %).",
+              "b) Hebel 1 (Marge/Kosten): ROS müsste auf 15 % / 1,5 = 10,0 % steigen (EBIT = 9,0 Mio. €). Hebel 2 (Kapitaleffizienz/Lagerabbau): Kapitalumschlag müsste auf 15 % / 8 % = 1,875 steigen (Gesamtkapital sinkt auf 90 / 1,875 = 48 Mio. €).",
+              "c) Vorteile: Klare Ursachenanalyse bis auf Einzelkosten/Lagerbestand; einfache Steuerung. Kritik: Rein vergangenheitsorientiert & finanziell — vernachlässigt Kunden, Prozesse & Innovation (daher Ergänzung durch Balanced Scorecard nach Kaplan/Norton)."
+            ]
+          },
+          {
+            "id": "iuf-02-t2",
+            "title": "Aufgabe 2: DCF-Unternehmensbewertung (Discounted Cash Flow)",
+            "points": 15,
+            "needsGrid": true,
+            "prompt": [
+              "Ein mittelständischer Getränke-Zulieferer soll per DCF-Verfahren bewertet werden. Erwartete Free Cash Flows: Jahr 1 = 11 Mio. €, Jahr 2 = 12,1 Mio. €. Ab Jahr 3 wird ein ewiger Free Cash Flow (ohne Wachstum) von 12 Mio. € p. a. erwartet. Der Kapitalkostensatz (WACC) beträgt 10 %.",
+              "a) Berechnen Sie die Barwerte der Free Cash Flows in Jahr 1 und Jahr 2.",
+              "b) Berechnen Sie den Terminal Value (Restwert am Ende von Jahr 2: FCF_3 / WACC) und diskontieren Sie ihn auf heute (t = 0).",
+              "c) Bestimmen Sie den gesamten Unternehmenswert (Enterprise Value) und erklären Sie, warum ein Anstieg des WACC den Unternehmenswert senkt."
+            ],
+            "solution": [
+              "a) PV_1 = 11 / 1,10 = 10,0 Mio. €. PV_2 = 12,1 / 1,10^2 = 12,1 / 1,21 = 10,0 Mio. €.",
+              "b) Terminal Value (t = 2) = 12 / 0,10 = 120,0 Mio. €. Barwert des TV (t = 0) = 120 / 1,21 = 99,17 Mio. €.",
+              "c) Enterprise Value = 10,0 + 10,0 + 99,17 = 119,17 Mio. €. Steigt der WACC (höheres Risiko oder höheres Zinsniveau), werden künftige Cash Flows stärker abgezinst → der heutige Barwert sinkt deutlich (besonders beim Terminal Value!)."
+            ]
+          },
+          {
+            "id": "iuf-02-t3",
+            "title": "Aufgabe 3: BCG-Matrix zeichnen & Kritik + Erweiterung (McKinsey 9-Felder)",
+            "points": 15,
+            "needsGrid": true,
+            "prompt": [
+              "Nutzen Sie die Daten der Donau Getränke GmbH: Mineralwasser (Umsatz 40 Mio., rel. MA 2,0, Wachstum 2 %), Bio-Limo (25 Mio., 1,25, 12 %), Energy Drinks (10 Mio., 0,125, 15 %), Fruchtsaft (15 Mio., 0,33, −1 %).",
+              "a) Zeichnen Sie das BCG-Portfolio maßstabsgetreu ins Karo-Feld (Kreisgröße proportional zum Umsatz, Achsen beschriften, Trennlinien bei 1,0 und 10 %).",
+              "b) Leiten Sie die idealen Cash-Flow-Ströme mit Pfeilen in Ihrer Grafik ein.",
+              "c) Nennen Sie 2 zentrale Kritikpunkte an der BCG-Matrix und erklären Sie, wie die McKinsey-9-Felder-Matrix (Marktattraktivität / relativer Wettbewerbsvorteil) diese löst."
+            ],
+            "solution": [
+              "a) X-Achse: Relativer Marktanteil (Trennlinie 1,0; links hoch oder rechts hoch — Achsenrichtung klar markieren!). Y-Achse: Marktwachstum (Trennlinie 10 %). Kreise: Mineralwasser größter Kreis (Cash Cow), Bio-Limo zweitgrößter (Star), Fruchtsaft mittel (Poor Dog), Energy kleinster (Question Mark).",
+              "b) Pfeile: Cash Cow (Mineralwasser) liefert Überschüsse → finanziert Wachstum von Star (Bio-Limo) und ausgewähltem Question Mark (Energy). Poor Dog (Fruchtsaft) abschöpfen/abstoßen.",
+              "c) Kritik an BCG: (1) Reduziert Komplexität auf nur 2 Faktoren (Marktwachstum & rel. MA), (2) ignoriert Synergien zwischen Geschäftsfeldern. McKinsey-Matrix nutzt mehrdimensionale Scoring-Modelle für Marktattraktivität & Wettbewerbsstärke."
+            ]
+          },
+          {
+            "id": "iuf-02-t4",
+            "title": "Aufgabe 4: Bayer-Case Deep Dive (Monsanto-M&A, Make/Ally/Buy & 7-S-Diagnose)",
+            "points": 15,
+            "needsGrid": false,
+            "prompt": [
+              "Die Übernahme von Monsanto (2018, 63 Mrd. $) brachte Bayer Milliarden-Rechtsrisiken (Glyphosat), hohe Schulden und einen massiven Kursverlust. CEO Bill Anderson reagiert seit 2024 mit dem Organisationsmodell „Dynamic Shared Ownership“ (DSO).",
+              "a) Bewerten Sie die Monsanto-Übernahme anhand der Kriterien von Make, Ally or Buy: Hätte eine strategische Allianz (Ally) die Risiken begrenzen können?",
+              "b) Nennen Sie 3 konkrete Risiken bei der Einführung von DSO mithilfe des 7-S-Modells (Peters/Waterman) — mindestens zwei aus dem Bereich der „weichen S“.",
+              "c) Wie greift hier die Strategische Kontrolle (Steinmann/Schreyögg)?"
+            ],
+            "solution": [
+              "a) Buy bot zwar sofortige Größe/Patente im Saatgutmarkt, übertrug aber 100 % der Rechts- und Integrationsrisiken sowie hohe Verschuldung auf Bayer. Eine Allianz/F&E-Kooperation (Ally) hätte gemeinsame Innovationen ohne existenzgefährdende Altlasten ermöglicht.",
+              "b) Weiche S: (1) Style — Führungskräfte müssen plötzlich Macht abgeben und als Coach agieren (Widerstand); (2) Shared Values — Verunsicherung durch > 12.000 Stellenstreichungen gefährdet Vertrauen; (3) Skills — Mitarbeitende brauchen erst Training für Selbstorganisation. Hartes S: Systems (Anreiz- & Budgetsysteme müssen auf 90-Tage-Zyklen umgebaut werden).",
+              "c) Prämissenkontrolle (laufend prüfen, ob die Annahme „weniger Hierarchie = schnellere Pharma-Pipeline“ aufgeht) und Durchführungskontrolle (90-Tage-Review der Mission-Teams)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "iuf-03",
+        "tabLabel": "03 · Orga, DEI & Leadership",
+        "pdfName": "Arbeitsblatt_IUF_03_Organisation_DEI_Leadership.pdf",
+        "title": "IUF — Organisation, DEI & Hartmann-Leadership Transfer-Blatt",
+        "meta": "Prof. Dr. Claudia Wörz-Hackenberg & Gastvortrag Prof. Hartmann · 60 Min. · 60 Punkte",
+        "allowed": "Achten Sie auf präzise Theoriebezüge (Dunbar, Harari, Perlmutter, Edmondson, Padilla/Hartmann, UET/RBV/NIT).",
+        "tasks": [
+          {
+            "id": "iuf-03-t1",
+            "title": "Aufgabe 1: Organisationsformen, Dunbars Zahl & Imagined Realities",
+            "points": 15,
+            "needsGrid": false,
+            "prompt": [
+              "a) Vergleichen Sie funktionale Organisation, divisionale (Sparten-)Organisation und Matrixorganisation hinsichtlich Entscheidungsgeschwindigkeit, Kundennähe und Konfliktpotenzial.",
+              "b) Erklären Sie, warum Startups ab ~150 Mitarbeitenden (Dunbars Zahl) plötzlich formale Prozesse, Kultur und Visionen (Hararis „Imagined Realities“) benötigen.",
+              "c) Worin liegt der Unterschied zwischen klassischer Hierarchie und Selbstorganisation (z. B. Holacracy / Bayer DSO)?"
+            ],
+            "solution": [
+              "a) Funktional: hohe Spezialisierung, aber Silodenken & geringe Kundennähe. Divisional: hohe Kundennähe & schnelle Entscheidungen je Sparte, aber Doppelstrukturen (höhere Kosten). Matrix: verbindet Funktion & Produkt/Region, aber hohes Konfliktpotenzial durch Doppelunterstellung (2 Chefs).",
+              "b) Dunbars Zahl (~150) markiert die kognitive Grenze stabiler persönlicher Beziehungen. Darüber hinaus funktioniert Kooperation unter Fremden nur durch gemeinsame „Imagined Realities“ (Marken, Werte, Rechtsformen, Organigramme).",
+              "c) Klassische Hierarchie steuert über Weisung, Abteilungen und feste Stellenbeschreibungen; Selbstorganisation verteilt Autorität auf autonome Kreise/Rollen mit kurzen Feedbackzyklen."
+            ]
+          },
+          {
+            "id": "iuf-03-t2",
+            "title": "Aufgabe 2: Diversity, Equity & Inclusion (DEI) & Psychological Safety",
+            "points": 15,
+            "needsGrid": false,
+            "prompt": [
+              "a) Grenzen Sie die drei Begriffe Diversity, Equity und Inclusion präzise voneinander ab (gerne mit kurzem Praxisbild).",
+              "b) Erklären Sie den Unterschied zwischen dem „Business Case“ und dem „Moral Case“ für DEI — und warum gemischte Teams ohne Psychological Safety (Amy Edmondson) oft schlechter performen als homogene Teams.",
+              "c) Nennen Sie zwei konkrete Maßnahmen, um Unconscious Bias im Recruiting zu reduzieren."
+            ],
+            "solution": [
+              "a) Diversity = Vielfalt der Perspektiven/Merkmale im Raum (wer ist da?); Equity = bedarfsgerechte Chancengleichheit (nicht alle gleich behandeln, sondern faire Startbedingungen schaffen); Inclusion = Zugehörigkeit & Gehörtwerden (wird die Stimme geschätzt?).",
+              "b) Business Case: höhere Innovationskraft, bessere Entscheidungen, Zugang zu Talenten. Moral Case: Fairness & Menschenrechte unabhängig vom Profit. Ohne Psychological Safety (Fehler/Widerspruch ohne Angst vor Blamage) schweigen Minderheiten oder es entstehen unproduktive Konflikte → Diversitäts-Potenzial verpufft.",
+              "c) Anonymisierte Bewerbungen, strukturierte Interviews mit standardisierten Bewertungsrastern, diverse Auswahlgremien."
+            ]
+          },
+          {
+            "id": "iuf-03-t3",
+            "title": "Aufgabe 3: Destructive vs. Ethical Leadership (Gastvortrag Prof. Hartmann)",
+            "points": 15,
+            "needsGrid": true,
+            "prompt": [
+              "a) Skizzieren Sie das „Toxic Triangle“ (Padilla et al. / Prof. Hartmann) im Kästchenfeld und erklären Sie alle drei Eckpunkte anhand eines Unternehmensskandals (z. B. Wirecard oder Dieselgate).",
+              "b) Unterscheiden Sie bei den „Susceptible Followers“ die beiden Typen Conformers vs. Colluders.",
+              "c) Was macht eine Führungskraft laut Treviño/Hartmann zu einem „Ethical Leader“ (2 Säulen erklären)?"
+            ],
+            "solution": [
+              "a) Dreieck mit 3 Ecken: (1) Destructive Leaders (Charisma, Machthunger, Narzissmus), (2) Susceptible Followers (anfällige Geführte), (3) Conducive Environments (Instabilität, schwache Checks & Balances, starker Erfolgsdruck — z. B. bei Wirecard fehlende Aufsicht & blinde Wachstums-Euphorie).",
+              "b) Conformers folgen passiv aus Angst, Unsicherheit oder Autoritätshörigkeit; Colluders beteiligen sich aktiv aus eigenem Ehrgeiz, Gier oder geteilter Weltanschauung.",
+              "c) Zwei Säulen: (1) Moral Person (ehrliches, faires eigenes Vorbildverhalten) UND (2) Moral Manager (ethische Standards aktiv kommunizieren, belohnen und Verstöße konsequent sanktionieren)."
+            ]
+          },
+          {
+            "id": "iuf-03-t4",
+            "title": "Aufgabe 4: AI-driven Leadership (UET, RBV, NIT) & Internationalisierung (EPRG)",
+            "points": 15,
+            "needsGrid": false,
+            "prompt": [
+              "a) Erklären Sie knapp, was Upper Echelons Theory (UET), Resource-Based View (RBV) und New Institutional Theory (NIT) für die Einführung von KI durch Führungskräfte bedeuten.",
+              "b) Ein bayerischer Automobilzulieferer expandiert nach Mexiko und China. Erklären Sie die 4 Orientierungen des EPRG-Modells (Perlmutter) und empfehlen Sie eine sinnvolle Ausrichtung für Führungskräfte vor Ort."
+            ],
+            "solution": [
+              "a) UET: Top-Management-Entscheidungen über KI spiegeln Werte, Alter & Erfahrungen der Vorstände wider. RBV: KI wird nur zum nachhaltigen Wettbewerbsvorteil, wenn sie VRIO erfüllt (wertvoll, selten, schwer imitierbar, organisatorisch verankert — v. a. eigene Daten + Skills). NIT: Unternehmen führen KI oft aus institutionellem Druck/Nachahmung (Isomorphismus) ein, um legitim zu wirken.",
+              "b) EPRG (Perlmutter): Ethnozentrisch (Stammhaus-Kultur & Expats dominieren), Polyzentrisch (starke lokale Anpassung durch lokale Manager), Regiozentrisch (regionale Hubs wie Nordamerika/Asien), Geozentrisch (weltweit beste Talente & globale Integration). Empfehlung: Regio- oder geozentrisch, um globale Standards mit lokaler Marktkenntnis zu verbinden."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "prm": {
+    "id": "prm",
+    "short": "PRM",
+    "name": "Project Management",
+    "color": "#059669",
+    "lang": "de",
+    "sheets": [
+      {
+        "id": "prm-01",
+        "tabLabel": "01 · Klausur & Speed-Drill",
+        "pdfName": "Arbeitsblatt_PRM_01_Klausur_Speed_Drill.pdf",
+        "title": "Project Management — Klausur-Simulation & Open-Book-Speed-Drill",
+        "meta": "Prof. Dr. Sabine Jaritz & Prof. Chow · 60 Min. · 60 Punkte",
+        "allowed": "Fokus: Stacey-Matrix, Scrum-Fallen, Earned Value (CPI/SPI/EAC), ADKAR, RACI & Design Thinking.",
+        "tasks": [
+          {
+            "id": "prm-01-t1",
+            "title": "Aufgabe 1: Earned Value Management (EVM) — Rechenaufgabe",
+            "points": 16,
+            "needsGrid": true,
+            "prompt": [
+              "Ein Softwareprojekt hat ein Gesamtbudget BAC = 200.000 €. Zum Stichtag sind PV = 100.000 €, EV = 80.000 € und AC = 100.000 €.",
+              "a) Berechnen Sie CV, SV, CPI und SPI.",
+              "b) Interpretieren Sie den Projektstatus klar (Kosten & Zeit).",
+              "c) Berechnen Sie EAC (typische Abweichung: BAC / CPI) und VAC."
+            ],
+            "solution": [
+              "a) CV = EV − AC = −20.000 € · SV = EV − PV = −20.000 € · CPI = 80/100 = 0,80 · SPI = 80/100 = 0,80.",
+              "b) Over Budget (CPI < 1: pro 1 € nur 0,80 € Wert) UND Behind Schedule (SPI < 1: 20 % im Verzug).",
+              "c) EAC = 200.000 / 0,80 = 250.000 € → VAC = BAC − EAC = −50.000 € drohende Budgetüberschreitung."
+            ]
+          },
+          {
+            "id": "prm-01-t2",
+            "title": "Aufgabe 2: Stacey-Matrix & Scrum-Rollen / Fallen",
+            "points": 15,
+            "needsGrid": true,
+            "prompt": [
+              "a) Zeichnen Sie die Stacey-Matrix (Achsen: Anforderungen vs. Technologie) und ordnen Sie Klassisch, Agil/Scrum und Chaos zu.",
+              "b) Wer priorisiert das Product Backlog, wer ist für die Definition of Done verantwortlich und darf der Scrum Master dem Team Aufgaben zuteilen?"
+            ],
+            "solution": [
+              "a) Einfach (beides klar) = Klassisch/Wasserfall · Kompliziert/Komplex (unklar/dynamisch) = Agil/Scrum · Chaos = erst stabilisieren.",
+              "b) Product Owner priorisiert Product Backlog; Developers/Scrum Team halten DoD ein; Scrum Master ist Servant Leader/Coach und erteilt KEINE fachlichen Arbeitsanweisungen!"
+            ]
+          },
+          {
+            "id": "prm-01-t3",
+            "title": "Aufgabe 3: Change Management (ADKAR / Lewin) & Design Thinking",
+            "points": 15,
+            "needsGrid": false,
+            "prompt": [
+              "a) Buchstabieren Sie ADKAR und erklären Sie, was passiert, wenn „Desire“ fehlt.",
+              "b) Nennen Sie die Phasen von Design Thinking (Prof. Chow) und den Unterschied zwischen Problemraum und Lösungsraum."
+            ],
+            "solution": [
+              "a) Awareness, Desire, Knowledge, Ability, Reinforcement. Ohne Desire entsteht Widerstand — Schulungen (Knowledge) verpuffen!",
+              "b) Problemraum (Understand, Observe, Point of View) streng getrennt vom Lösungsraum (Ideate, Prototype, Test) — erst tief verstehen, dann Lösungen entwickeln!"
+            ]
+          },
+          {
+            "id": "prm-01-t4",
+            "title": "Aufgabe 4: Risiko-Matrix, RACI & Velocity",
+            "points": 14,
+            "needsGrid": false,
+            "prompt": [
+              "a) Was bedeutet jeder Buchstabe in RACI — und welche goldene Regel gilt für das „A“?",
+              "b) Warum darf man Scrum-Velocity (Story Points/Sprint) NICHT zum Vergleich zweier verschiedener Teams benutzen?"
+            ],
+            "solution": [
+              "a) Responsible (Durchführung), Accountable (Gesamtverantwortung — GENAU EINE Person pro Aufgabe!), Consulted, Informed.",
+              "b) Story Points sind teamspezifische relative Schätzgrößen — unterschiedliche Teams kalibrieren ihre Skala völlig verschieden."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "prm-02",
+        "tabLabel": "02 · Scrum, Burndown & Fallen",
+        "pdfName": "Arbeitsblatt_PRM_02_Scrum_Burndown_Fallen.pdf",
+        "title": "PRM — Scrum Velocity, Burndown, Netzplan & Mock-Exam-Fallen",
+        "meta": "Prof. Dr. Sabine Jaritz · 60 Min. · 60 Punkte · Praxis- & Rechen-Drill",
+        "allowed": "Achten Sie bei Scrum-Fallen exakt auf den Scrum Guide (keine „Projektleiter-Logik“!) und zeichnen Sie sauber im Karo-Feld.",
+        "tasks": [
+          {
+            "id": "prm-02-t1",
+            "title": "Aufgabe 1: Sprint-Burndown-Chart zeichnen & analysieren",
+            "points": 15,
+            "needsGrid": true,
+            "prompt": [
+              "Ein 5-Tage-Sprint startet mit 40 Story Points (Tag 0 = 40 SP). Restaufwand am Ende von Tag 1: 35 SP, Tag 2: 30 SP, Tag 3: 34 SP (neue ungeplante Anforderung!), Tag 4: 20 SP, Tag 5: 8 SP.",
+              "a) Zeichnen Sie die Ideal-Linie (40 → 0 SP) und die tatsächliche Burndown-Kurve ins Karo-Feld.",
+              "b) Interpretieren Sie den Anstieg an Tag 3 (Fachbegriff!) und beurteilen Sie das Sprint-Ergebnis an Tag 5.",
+              "c) Welche 2 konkreten Maßnahmen schlägt der Scrum Master in der Retrospektive vor?"
+            ],
+            "solution": [
+              "a) X-Achse: Tag 0 bis Tag 5; Y-Achse: Rest-Story-Points (0 bis 40). Ideal-Linie fällt linear um 8 SP/Tag (40, 32, 24, 16, 8, 0). Ist-Linie liegt dauerhaft über der Ideal-Linie und steigt an Tag 3 von 30 auf 34 SP.",
+              "b) Tag 3 zeigt typischen Scope Creep (ungeplante Zusatzanforderung während des laufenden Sprints). Ergebnis an Tag 5: Sprint-Ziel nicht voll erreicht (8 SP verbleiben und wandern zurück ins Product Backlog).",
+              "c) Maßnahmen: (1) Sprint-Scope schützen (keine neuen Stories ohne Rücksprache mit PO/Tausch gleich großer Stories), (2) Stories kleiner schneiden & realistischere Sprint-Commitment-Planung."
+            ]
+          },
+          {
+            "id": "prm-02-t2",
+            "title": "Aufgabe 2: Scrum Velocity, Story Points & Release-Prognose",
+            "points": 14,
+            "needsGrid": true,
+            "prompt": [
+              "Ein Scrum-Team hat in den letzten 4 Sprints (je 2 Wochen) folgende Story Points abgeschlossen („Done“): Sprint 1: 24 SP, Sprint 2: 32 SP, Sprint 3: 28 SP, Sprint 4: 36 SP. Im Product Backlog liegen noch 180 SP für das Release 1.0.",
+              "a) Berechnen Sie die durchschnittliche Velocity und die voraussichtliche Anzahl verbleibender Sprints (und Wochen) bis Release 1.0.",
+              "b) Eine Story mit 8 SP ist am Sprint-Ende zu 80 % fertig programmiert, aber noch nicht getestet. Wie viele Story Points zählen für die Velocity dieses Sprints?",
+              "c) Warum schätzt Scrum mit Fibonacci-Story-Points (1, 2, 3, 5, 8, 13) statt in Personenstunden?"
+            ],
+            "solution": [
+              "a) Durchschnitts-Velocity = (24 + 32 + 28 + 36) / 4 = 120 / 4 = 30 SP/Sprint. Restliche Sprints = 180 / 30 = 6 Sprints = 12 Wochen.",
+              "b) 0 Story Points! Nach Scrum gilt das „Done / Not Done“-Prinzip — halbfertige Arbeit zählt NICHT zur Velocity (verhindert Schönrechnen!).",
+              "c) Relative Komplexitätsschätzung ist schneller, menschengerechter (Abstände wachsen bei Unsicherheit) und vermeidet die Illusion exakter Stundengenauigkeit."
+            ]
+          },
+          {
+            "id": "prm-02-t3",
+            "title": "Aufgabe 3: Netzplantechnik (FAZ, FEZ, SAZ, SEZ, Puffer & Kritischer Pfad)",
+            "points": 16,
+            "needsGrid": true,
+            "prompt": [
+              "Gegeben ist ein Projekt mit 5 Vorgängen: A (Dauer 3 Tage, Start), B (Dauer 4, Vorgänger A), C (Dauer 2, Vorgänger A), D (Dauer 5, Vorgänger B), E (Dauer 3, Vorgänger C und D).",
+              "a) Zeichnen Sie den Netzplan ins Karo-Feld und berechnen Sie für alle Vorgänge FAZ, FEZ, SAZ, SEZ sowie Gesamtpuffer (GP).",
+              "b) Nennen Sie die Gesamtdauer des Projekts und den Kritischen Pfad.",
+              "c) Vorgang C verzögert sich um 4 Tage. Verzögert sich das Gesamtprojekt? Begründen Sie mit dem GP!"
+            ],
+            "solution": [
+              "a) Vorwärts: A (0–3), B (3–7), C (3–5), D (7–12), E (12–15). Rückwärts (Ende = 15): E (12–15, GP=0), D (7–12, GP=0), B (3–7, GP=0), C (SAZ=10, SEZ=12 → GP = 10−3 = 7 Tage!), A (0–3, GP=0).",
+              "b) Gesamtdauer = 15 Tage. Kritischer Pfad = A → B → D → E (alle Vorgänge mit GP = 0).",
+              "c) NEIN! Da C einen Gesamtpuffer von GP = 7 Tagen hat, fängt der Puffer 4 Tage Verzögerung vollständig auf (neuer FEZ von C = 9 ≤ 12)."
+            ]
+          },
+          {
+            "id": "prm-02-t4",
+            "title": "Aufgabe 4: Klassische Scrum- & PM-Mock-Exam-Fallen (Richtig / Falsch + Begründung)",
+            "points": 15,
+            "needsGrid": false,
+            "prompt": [
+              "Entscheiden Sie jeweils „Richtig“ oder „Falsch“ und begründen Sie in 1–2 präzisen Sätzen:",
+              "a) Das Daily Scrum (15 Min.) ist ein Status-Meeting, in dem die Developers dem Product Owner berichten.",
+              "b) Der Product Owner darf als Einziger einen laufenden Sprint abbrechen, wenn das Sprint-Ziel obsolet geworden ist.",
+              "c) Wenn ein Projekt im Verzug ist, hilft das Hinzufügen neuer Entwickler („Crashing“) immer proportional (Brooks’s Law).",
+              "d) Im Sprint Review geht es um das Produkt-Inkrement mit Stakeholdern; in der Sprint Retrospektive um Teamprozess & Zusammenarbeit.",
+              "e) Die Definition of Done (DoD) legt fest, wann eine einzelne User Story inhaltlich abgenommen ist (identisch zu Acceptance Criteria)."
+            ],
+            "solution": [
+              "a) FALSCH! Das Daily Scrum ist ein reines Synchronisations-Meeting der Developers für die nächsten 24 Stunden — KEIN Statusbericht an PO oder Manager.",
+              "b) RICHTIG! Laut Scrum Guide hat ausschließlich der Product Owner die Befugnis, einen Sprint abzubrechen.",
+              "c) FALSCH! Brooks’s Law: „Adding manpower to a late software project makes it later“ (Einarbeitungs- und Kommunikationsaufwand steigen sprunghaft).",
+              "d) RICHTIG! Review = „Was haben wir gebaut?“ (Produkt-Feedback mit Stakeholdern); Retrospektive = „Wie haben wir zusammengearbeitet?“ (Prozessverbesserung im Scrum-Team).",
+              "e) FALSCH! Acceptance Criteria sind story-spezifische Fachanforderungen; die DoD ist der globale Qualitätsstandard für JEDES Produkt-Inkrement (Tests, Doku, Code-Review)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "prm-03",
+        "tabLabel": "03 · Hybrid, Kanban, OKR & Chow",
+        "pdfName": "Arbeitsblatt_PRM_03_Hybrid_Kanban_OKR_Chow.pdf",
+        "title": "PRM — Hybrides PM, Kanban, OKR & Co-Design Lab (Prof. Chow)",
+        "meta": "Prof. Dr. Sabine Jaritz & Prof. Chow · 60 Min. · 60 Punkte · Moderne PM-Frameworks",
+        "allowed": "Achten Sie auf klare Praxisbeispiele, exakte Formeln (Little's Law) und den Unterschied zwischen Output und Outcome!",
+        "tasks": [
+          {
+            "id": "prm-03-t1",
+            "title": "Aufgabe 1: Hybrides Projektmanagement (Water-Scrum-Fall & Stage-Gate)",
+            "points": 15,
+            "needsGrid": false,
+            "prompt": [
+              "Ein Automobilzulieferer entwickelt ein neues Fahrerassistenzsystem: Hardware-Fertigung und TÜV-Zulassung folgen festen Meilensteinen, die KI-Software entwickelt sich iterativ.",
+              "a) Warum scheitert hier sowohl ein reiner Wasserfall als auch reines Scrum? Begründen Sie mit der Stacey-Matrix.",
+              "b) Erklären Sie das hybride „Stage-Gate + Scrum“-Modell (z. B. Wasserfall-Rahmen für Budget/Meilensteine, agile Sprints in der Entwicklung).",
+              "c) Nennen Sie 2 typische Stolpersteine in hybriden Projekten und wie man sie vermeidet."
+            ],
+            "solution": [
+              "a) Hardware/TÜV sind stabil & reguliert (einfach/kompliziert → Meilensteine nötig); KI-Software hat hohe Unsicherheit (komplex → kurze Feedback-Schleifen nötig). Rein klassisch blockiert Software-Lernen; rein agil kollidiert mit Zulassungsfristen.",
+              "b) Makroebene (Governance, Budgetfreigabe, Hardware-Termine) läuft über Stage-Gate-Meilensteine; Mikroebene (Software-Teams) arbeitet in 2-Wochen-Sprints mit synchronisierten Integrations-Meilensteinen.",
+              "c) Stolpersteine: (1) Kulturkonflikt („Kommando vs. Selbstorganisation“), (2) Schnittstellen-Stau zwischen Hardware- und Software-Taktung. Lösung: Klare Schnittstellen-Verträge, gemeinsame Reviews, hybride PMO-Spielregeln."
+            ]
+          },
+          {
+            "id": "prm-03-t2",
+            "title": "Aufgabe 2: Kanban-Prinzipien, WIP-Limits & Little's Law",
+            "points": 15,
+            "needsGrid": true,
+            "prompt": [
+              "Ein IT-Support-Team arbeitet mit einem Kanban-Board (Backlog → In Analysis → In Progress → Review → Done). Aktuell befinden sich durchschnittlich WIP = 18 Tickets gleichzeitig in Arbeit; das Team schließt im Schnitt Throughput = 6 Tickets pro Woche ab.",
+              "a) Berechnen Sie die durchschnittliche Durchlaufzeit (Cycle Time) mithilfe von Little's Law (Cycle Time = WIP / Throughput).",
+              "b) Das Team führt ein strenges WIP-Limit ein und senkt WIP auf 9 Tickets bei gleichem Throughput (6/Woche). Wie verändert sich die Cycle Time?",
+              "c) Erklären Sie den Unterschied zwischen Pull-Prinzip und Push-Prinzip sowie Lead Time vs. Cycle Time."
+            ],
+            "solution": [
+              "a) Cycle Time = 18 / 6 = 3 Wochen pro Ticket.",
+              "b) Neue Cycle Time = 9 / 6 = 1,5 Wochen — halbe Durchlaufzeit durch weniger Multitasking und weniger Context Switching („Stop starting, start finishing!“).",
+              "c) Push = Arbeit wird von außen ins Team gedrückt (Überlastung); Pull = Team zieht erst eine neue Aufgabe, wenn das WIP-Limit frei wird. Lead Time = Kundenauftrag bis Fertigstellung (inkl. Wartezeit im Backlog); Cycle Time = Start der aktiven Bearbeitung bis Fertigstellung."
+            ]
+          },
+          {
+            "id": "prm-03-t3",
+            "title": "Aufgabe 3: Objectives & Key Results (OKR) — Output vs. Outcome",
+            "points": 15,
+            "needsGrid": false,
+            "prompt": [
+              "Ein E-Commerce-Team formuliert folgendes OKR: Objective = „Neuen Checkout-Button programmieren“. Key Result 1 = „Bis 30.06. live gehen“, Key Result 2 = „10 Meetings mit Marketing abhalten“.",
+              "a) Kritisieren Sie dieses OKR anhand von 3 OKR-Qualitätskriterien (qualitativ/inspirierend, messbar, Outcome statt Output).",
+              "b) Formulieren Sie ein sauberes, prüfungstaugliches OKR (1 inspirierendes Objective + 2 messbare Outcome-Key-Results) für dasselbe Ziel.",
+              "c) Warum gilt bei ambitionierten OKRs („Moonshots“) ein Zielerreichungsgrad von 0,7 (70 %) bereits als Erfolg — und warum sollten OKRs NICHT an Boni gekoppelt werden?"
+            ],
+            "solution": [
+              "a) Kritik: (1) Objective ist nur eine To-do-Aufgabe statt inspirierendem Ziel; (2) KRs messen nur Aktivität/Output (Button live, 10 Meetings) statt Kundenwirkung (Outcome); (3) keine messbare Geschäftsverbesserung.",
+              "b) Besser: Objective = „Wir bieten das schnellste und reibungsloseste Checkout-Erlebnis der Branche.“ KR 1 = „Senkung der Warenkorb-Abbruchrate von 68 % auf 52 %“. KR 2 = „Verkürzung der durchschnittlichen Checkout-Dauer von 95 Sek. auf unter 45 Sek.“",
+              "c) 0,7 zeigt ambitioniertes Strecken über die Komfortzone hinaus (1,0 deutet oft auf zu leichte „Sandbagging“-Ziele hin). Bonuskopplung zerstört Ambition, weil Teams dann nur noch sichere Minimalziele setzen."
+            ]
+          },
+          {
+            "id": "prm-03-t4",
+            "title": "Aufgabe 4: Co-Design Lab & Design Thinking (Prof. Chow)",
+            "points": 15,
+            "needsGrid": true,
+            "prompt": [
+              "Ihre Aufgabe im Co-Design Lab (Prof. Chow): Verbesserung des Campus-ÖPNV für Studierende an der OTH Regensburg.",
+              "a) Skizzieren Sie den „Double Diamond“ (Divergieren vs. Konvergieren im Problemraum und Lösungsraum) im Kästchenfeld.",
+              "b) Formulieren Sie eine präzise „Point-of-View“-(POV)-Aussage (Nutzer + Bedürfnis + überraschender Insight) sowie eine passende „How Might We…“-(HMW)-Frage.",
+              "c) Warum baut man im Design Thinking zuerst „Low-Fidelity“-Papierprototypen statt sofort eine fertige App zu programmieren?"
+            ],
+            "solution": [
+              "a) Double Diamond: 1. Diamant = Problemraum (Discover: divergieren/forschen → Define: konvergieren auf POV/HMW). 2. Diamant = Lösungsraum (Develop: divergieren/Ideate → Deliver: konvergieren/Prototype & Test).",
+              "b) POV-Beispiel: „Pendelnde Studierende brauchen verlässliche Echtzeit-Umsteigeinfos am Hauptbahnhof, weil verpasste Busse zu 20 Min. Verspätung und Stress vor Vorlesungen führen.“ HMW: „How might we make morning bus connections transparent and stress-free within 5 seconds?“",
+              "c) Low-Fidelity-Prototypen sind billig, schnell änderbar und laden Nutzer zu ehrlicher Kritik ein („Fail fast, learn cheap“) — niemand verliebt sich vorzeitig in teuren Code."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "cc": {
+    "id": "cc",
+    "short": "CC (EN)",
+    "name": "Corporate Communications",
+    "color": "#d97706",
+    "lang": "en",
+    "sheets": [
+      {
+        "id": "cc-01",
+        "tabLabel": "01 · Full Exam (60 pts)",
+        "pdfName": "Arbeitsblatt_CC_01_Full_Exam.pdf",
+        "title": "Corporate Communications — Full Exam Simulation (60 pts)",
+        "meta": "Prof. Dr. Claudia Wörz-Hackenberg · 60 Min. · 60 Points · 100% English",
+        "allowed": "Exam Tip: Always use exact Cornelissen & lecture terminology (Influence vs. Control, Crowd-Casting, Bridging vs. Buffering).",
+        "tasks": [
+          {
+            "id": "cc-01-t1",
+            "title": "Task 1: Identity, Image, Reputation & AI in the Communication Model (17.11.2026)",
+            "points": 16,
+            "needsGrid": true,
+            "prompt": [
+              "a) Define Corporate Identity, Corporate Image, and Corporate Reputation (Cornelissen) and state the #1 exam trap regarding control.",
+              "b) Sketch the classic Communication Model (Sender, Encoding, Channel, Noise, Decoding, Receiver, Feedback).",
+              "c) Based on the 17.11.2026 lecture slide ('How AI Sees the Role of AI in the Communication Model'), explain all 5 ways AI transforms the model."
+            ],
+            "solution": [
+              "a) Identity = sent via behavior, communication, symbolism; Image = immediate mental snapshot; Reputation = collective value judgement evolving over time (even from misinformation). Trap: Firms can only INFLUENCE, NEVER control image or reputation!",
+              "b) Overlapping Fields of Experience + Source → Encode → Channel (+ Noise) → Decode → Receiver → Feedback.",
+              "c) (1) Sender & AI as Co-Producer (prompt → AI encodes/translates), (2) Channel & Algorithmic Control (amplification/filtering), (3) Receiver & AI as Co-Receiver (summaries/prioritization), (4) New Noise (hallucinations, deepfakes, bot comments), (5) AI as Autonomous Actor (chatbots/news tickers)."
+            ]
+          },
+          {
+            "id": "cc-01-t2",
+            "title": "Task 2: Stakeholder Salience Model & Engagement",
+            "points": 15,
+            "needsGrid": true,
+            "prompt": [
+              "a) Draw the 3-circle Stakeholder Salience Venn diagram (Power, Legitimacy, Urgency) and distinguish Dangerous vs. Dependent vs. Definitive stakeholders.",
+              "b) Explain the 'Megaphone Effect' and distinguish Stakeholder Management (Buffering) from Stakeholder Engagement (Bridging)."
+            ],
+            "solution": [
+              "a) Dangerous = P+U (no L, e.g., wildcat strikes); Dependent = L+U (no P, rely on press/NGOs); Definitive = P+L+U (engage immediately!).",
+              "b) Megaphone Effect: Media hands Power to Dependent stakeholders → they jump to Definitive overnight. Management = short-term Buffering; Engagement = long-term transparent Bridging."
+            ]
+          },
+          {
+            "id": "cc-01-t3",
+            "title": "Task 3: Media Relations, Agenda Setting & Framing",
+            "points": 14,
+            "needsGrid": false,
+            "prompt": [
+              "a) Explain First-Level vs. Second-Level Agenda Setting (Framing).",
+              "b) Explain why journalists and PR professionals live in 'mutual dependence' (up to 80% rule) and list the PESO media categories."
+            ],
+            "solution": [
+              "a) 1st Level = WHAT people think about (issue salience); 2nd Level = HOW people evaluate it (Framing).",
+              "b) Journalists distrust PR as biased, yet up to 80% of corporate news originates from CC. PESO = Paid, Earned, Shared, Owned media."
+            ]
+          },
+          {
+            "id": "cc-01-t4",
+            "title": "Task 4: CSR (Carroll's Pyramid) & Crisis Communication (SCCT)",
+            "points": 15,
+            "needsGrid": false,
+            "prompt": [
+              "a) List the 4 levels of Carroll's CSR Pyramid from base to top and explain Greenwashing vs. Greenhushing.",
+              "b) In Coombs' SCCT, match the 3 crisis clusters (Victim, Accidental, Preventable) with the appropriate response strategy."
+            ],
+            "solution": [
+              "a) Base → Top: Economic (be profitable), Legal (obey law), Ethical (do what is right), Philanthropic (good corporate citizen). Greenwashing = overstating green claims; Greenhushing = hiding real sustainability work out of fear of backlash.",
+              "b) Victim (low attribution) → Deny/Inform; Accidental (moderate) → Diminish (excuse/justification); Preventable (high) → Rebuild (apology & compensation!)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cc-02",
+        "tabLabel": "02 · Models, AI & SCCT Lab",
+        "pdfName": "Arbeitsblatt_CC_02_Models_AI_SCCT_Lab.pdf",
+        "title": "Corporate Communications — Models, AI & SCCT/Coombs Crisis Case Lab",
+        "meta": "Prof. Dr. Claudia Wörz-Hackenberg · 60 Min. · 60 Points · 100% English Case Lab",
+        "allowed": "Apply frameworks explicitly: name the model, classify the case, and justify the exact communication response.",
+        "tasks": [
+          {
+            "id": "cc-02-t1",
+            "title": "Task 1: Applied Lab — 'How AI Sees the Role of AI in the Communication Model'",
+            "points": 16,
+            "needsGrid": true,
+            "prompt": [
+              "Case: A viral deepfake video falsely shows a pharmaceutical CEO claiming a vaccine batch is unsafe. Simultaneously, an AI customer chatbot hallucinates wrong refund rules, while social media algorithms amplify outrage.",
+              "a) Map this incident onto the updated AI Communication Model (sketch the diagram with all 5 AI intervention points).",
+              "b) Identify which specific AI roles (Co-Producer, Algorithmic Channel, Co-Receiver, New Noise, Autonomous Actor) are triggered in this case.",
+              "c) Propose 3 concrete corporate communication safeguards to reduce AI-driven reputational damage."
+            ],
+            "solution": [
+              "a) Sketch: Sender (+ AI Co-Producer) → Encoding → Channel (+ Algorithmic Amplification/Filtering + New AI Noise) → Decoding → Receiver (+ AI Co-Receiver/Summaries) + Autonomous AI Actors interacting directly.",
+              "b) Deepfake video = New Noise (synthetic disinformation); AI chatbot giving wrong refund rules = Autonomous Actor + Hallucination Noise; Social media feeds pushing outrage = Algorithmic Channel Control.",
+              "c) Safeguards: (1) Human-in-the-loop review & guardrails for chatbots, (2) Rapid pre-bunking/verification hub with cryptographic content credentials, (3) 24/7 social & AI-answer monitoring (tracking what LLMs say about the brand)."
+            ]
+          },
+          {
+            "id": "cc-02-t2",
+            "title": "Task 2: SCCT / Coombs Crisis Case Lab (3 Mini-Cases)",
+            "points": 16,
+            "needsGrid": false,
+            "prompt": [
+              "Classify each scenario into Coombs' SCCT cluster (Victim, Accidental, Preventable), evaluate the attribution of responsibility, and select the optimal response strategy:",
+              "a) Case A: A severe flood destroys a supplier's warehouse, delaying deliveries to hospitals.",
+              "b) Case B: A software update triggers an unforeseen technical glitch causing 4 hours of payment outage (first-ever incident).",
+              "c) Case C: Internal emails leak showing management knowingly ignored safety warnings for 12 months to cut costs.",
+              "d) Explain how 'Prior Crisis History' acts as an intensifier in SCCT and explain the tactic of 'Stealing Thunder'."
+            ],
+            "solution": [
+              "a) Case A = Victim cluster (very low attribution) → Instructing/Adjusting Information + Bolstering/Inform (no need for expensive compensation beyond empathy & updates).",
+              "b) Case B = Accidental cluster (moderate attribution) → Diminish strategy (excuse: unintended technical malfunction + clear fix timeline) plus Instructing Information.",
+              "c) Case C = Preventable cluster (very high attribution) → Rebuild strategy (full apology, accountability, compensation, structural reform — denying would destroy trust!).",
+              "d) Prior crisis history & bad prior reputation push an Accidental crisis toward Preventable attribution (Velcro Effect vs. Halo Effect). Stealing Thunder = proactively disclosing a crisis yourself before media/whistleblowers break it → significantly lowers reputational damage."
+            ]
+          },
+          {
+            "id": "cc-02-t3",
+            "title": "Task 3: Power-Interest Matrix, Crowd-Casting & Stakeholder Shifts",
+            "points": 14,
+            "needsGrid": true,
+            "prompt": [
+              "a) Draw the 2x2 Power-Interest Matrix (Mendelow / Cornelissen) and label all 4 quadrants with their exact communication strategy.",
+              "b) Explain 'Crowd-Casting' in modern digital communication and why it weakens traditional corporate gatekeeping.",
+              "c) Give a realistic example of a Latent (Low-Salience) stakeholder becoming a Definitive stakeholder within 48 hours."
+            ],
+            "solution": [
+              "a) High Power / High Interest = Key Players (Manage Closely / Engage); High Power / Low Interest = Keep Satisfied; Low Power / High Interest = Keep Informed; Low Power / Low Interest = Minimal Effort (Monitor).",
+              "b) Crowd-Casting = decentralized, many-to-many amplification where audiences create, remix, and broadcast messages faster than corporate PR can respond.",
+              "c) Example: A small local NGO (Legitimate only) films polluted river water → posts viral TikTok picked up by national TV (Megaphone Effect adds Power + Urgency) → immediately becomes a Definitive stakeholder."
+            ]
+          },
+          {
+            "id": "cc-02-t4",
+            "title": "Task 4: Strategic Communication Planning & Evaluation (Output vs. Outtake vs. Outcome)",
+            "points": 14,
+            "needsGrid": false,
+            "prompt": [
+              "a) Outline the 4 phases of strategic communication planning (e.g., RACE or ROPE: Research, Action/Objectives, Communication/Programming, Evaluation).",
+              "b) Distinguish Output, Outtake, and Outcome metrics using a corporate employer-branding campaign as an example.",
+              "c) Why is measuring only 'number of press releases published' insufficient for board-level legitimacy?"
+            ],
+            "solution": [
+              "a) Research (situation & stakeholder analysis) → Objectives/Strategy (SMART goals, key messages) → Programming/Communication (PESO channels & tactics) → Evaluation (measuring impact against goals).",
+              "b) Output = 12 LinkedIn posts & 3 campus events delivered; Outtake = 45,000 video views & +18% brand recall among engineering students; Outcome = +25% qualified job applications & lower cost-per-hire.",
+              "c) Press releases measure mere activity (Output), not whether stakeholders understood the message (Outtake) or changed attitudes/behavior to create business value (Outcome)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cc-03",
+        "tabLabel": "03 · Krones, ESG & Definitions",
+        "pdfName": "Arbeitsblatt_CC_03_Krones_ESG_Definitions.pdf",
+        "title": "Corporate Communications — Krones Guest Lecture, ESG & Applied Definitions",
+        "meta": "Prof. Dr. Claudia Wörz-Hackenberg & Guest Lecture Krones AG (Bräu) · 60 Min. · 60 Points · 100% English",
+        "allowed": "Write concise, high-precision English answers linking Krones B2B practice, ESG standards, and Cornelissen theory.",
+        "tasks": [
+          {
+            "id": "cc-03-t1",
+            "title": "Task 1: Krones AG Guest Lecture (Bräu) — Global B2B Industrial Communications",
+            "points": 16,
+            "needsGrid": false,
+            "prompt": [
+              "Krones AG (headquartered in Neutraubling near Regensburg) is a global B2B leader in beverage filling and packaging technology.",
+              "a) Explain 3 major differences between B2B industrial communications (like Krones) and B2C consumer PR (target audiences, channels, buying cycle).",
+              "b) Why are global flagship trade fairs (such as 'drinktec'), thought leadership, and customer references central pillars of Krones' communications mix?",
+              "c) Why is Employer Branding & Internal Communication critical for an industrial champion located in Eastern Bavaria?"
+            ],
+            "solution": [
+              "a) B2B targets specialized decision-makers (engineers, plant directors, CFOs) rather than mass consumers; relies on trade media, LinkedIn, whitepapers, and trade fairs instead of mass TV; supports long, high-value investment cycles requiring deep technical trust.",
+              "b) Complex multi-million-euro bottling lines cannot be sold via slogans — customers need live machine demonstrations (drinktec), proven sustainability/efficiency data, and peer credibility.",
+              "c) Global hidden champions compete fiercely for scarce STEM/IT talent; strong Employer Branding attracts international specialists to the region, while transparent Internal Comms aligns 18,000+ global employees during transformation."
+            ]
+          },
+          {
+            "id": "cc-03-t2",
+            "title": "Task 2: ESG Communication, Double Materiality & Greenwashing Risks",
+            "points": 15,
+            "needsGrid": false,
+            "prompt": [
+              "a) Break down the three dimensions of ESG (Environmental, Social, Governance) with 2 concrete corporate examples each.",
+              "b) Explain the EU CSRD concept of 'Double Materiality' (Financial Materiality vs. Impact Materiality).",
+              "c) Compare Greenwashing, Greenhushing, and Purpose-Washing — and state 2 rules for credible ESG communication."
+            ],
+            "solution": [
+              "a) Environmental: Scope 1–3 CO2 emissions, circular packaging/energy efficiency. Social: workplace safety, DEI, fair supply chains. Governance: board independence, anti-corruption compliance, transparent executive pay.",
+              "b) Double Materiality: (1) Outside-In (Financial Materiality) = how sustainability risks affect the company's finances; (2) Inside-Out (Impact Materiality) = how the company's operations impact people and the planet.",
+              "c) Greenwashing = exaggerating eco-credentials; Greenhushing = staying silent on real progress to avoid scrutiny; Purpose-Washing = empty moral slogans not backed by action. Rules: prove claims with audited data & communicate honestly about remaining gaps."
+            ]
+          },
+          {
+            "id": "cc-03-t3",
+            "title": "Task 3: Internal Communication, Change Communication & Employee Advocacy",
+            "points": 14,
+            "needsGrid": false,
+            "prompt": [
+              "a) Explain why employees are often the most credible 'brand ambassadors' (Employee Advocacy) — and the biggest reputational risk during poorly communicated restructuring.",
+              "b) Distinguish one-way 'Cascading' from two-way 'Dialogue/Townhalls' in change communication.",
+              "c) What happens when leadership stays silent during a merger or layoff rumor ('Communication Vacuum')?"
+            ],
+            "solution": [
+              "a) External audiences trust peer employees far more than official CEO press releases. If employees feel blindsided or disrespected, leaks and negative Glassdoor/LinkedIn posts rapidly damage employer brand and reputation.",
+              "b) Cascading flows top-down through management layers (fast alignment, but risks message distortion/filtering); Dialogue/Townhalls allow Q&A, feedback, and emotional buy-in.",
+              "c) A communication vacuum is immediately filled by rumors, anxiety, and worst-case speculation — leading to productivity drops and top talent leaving."
+            ]
+          },
+          {
+            "id": "cc-03-t4",
+            "title": "Task 4: Applied Definitions & Exam-Trap Rapid Check",
+            "points": 15,
+            "needsGrid": false,
+            "prompt": [
+              "Define each concept concisely in 1–2 crisp English sentences AND name the key distinction or exam trap:",
+              "1) Corporate Identity vs. Corporate Image vs. Corporate Reputation",
+              "2) Issues Management vs. Crisis Management",
+              "3) Buffering vs. Bridging",
+              "4) Framing vs. Agenda Setting",
+              "5) Earned Media vs. Owned Media"
+            ],
+            "solution": [
+              "1) Identity = what the firm sends/is; Image = immediate mental impression; Reputation = cumulative long-term evaluation. Trap: Firms can manage Identity, but only INFLUENCE (never control) Image and Reputation.",
+              "2) Issues Management = proactive early radar to spot & shape emerging topics before they escalate; Crisis Management = reactive/prepared response once an acute threat hits operations or reputation.",
+              "3) Buffering = defensive PR trying to shield the firm from stakeholder pressure; Bridging = open dialogue adapting corporate behavior to build mutual trust.",
+              "4) Agenda Setting (1st level) = selecting WHICH issues get attention; Framing (2nd level) = shaping the interpretive angle/lens on HOW an issue is judged.",
+              "5) Earned Media = third-party editorial coverage/word-of-mouth (high credibility, low control); Owned Media = company-controlled channels like website/newsroom (high control, lower independent credibility)."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "ups": {
+    "id": "ups",
+    "short": "UPS",
+    "name": "Unternehmensplanspiel",
+    "color": "#e11d48",
+    "lang": "de",
+    "sheets": [
+      {
+        "id": "ups-01",
+        "tabLabel": "01 · Vollklausur (60 P.)",
+        "pdfName": "Arbeitsblatt_UPS_01_Vollklausur.pdf",
+        "title": "Unternehmensplanspiel — Vollklausur Rechnungswesen (60 Min. / 60 P.)",
+        "meta": "Prüfung: Fr, 29.01.2027 · 13:30 Uhr · Raum S051 · 60 Min. · 60 Punkte",
+        "allowed": "Hilfsmittel: NUR nicht-programmierbarer Taschenrechner (KEIN Handbuch, kein Smartphone!).",
+        "tasks": [
+          {
+            "id": "ups-01-t1",
+            "title": "Aufgabe 1: Rechengrößen-Übung „Kopiererhersteller“ & 5 Bilanzvorgänge",
+            "points": 15,
+            "needsGrid": true,
+            "prompt": [
+              "Ein Kopiererhersteller kauft im Oktober 70 Tsd. Einsatzstoffe à 400 € (= 28 Mio. €). Bezahlung: je 14 Mio. € im Oktober & November. Verbrauch in der Produktion: Nov 20 Tsd., Dez 30 Tsd., Jan 20 Tsd.",
+              "a) Ordnen Sie Auszahlung (Fi-Li), Ausgabe (Bilanz), Aufwand (GuV) und Kosten (KLR) exakt den Monaten Okt, Nov, Dez, Jan zu.",
+              "b) Nennen Sie zu (1) Maschinenkauf bar, (2) Kredittilgung bar und (3) planmäßiger AfA jeweils den Bilanzvorgang und ob Auszahlung/Aufwand vorliegt."
+            ],
+            "solution": [
+              "a) Auszahlung (Fi-Li): Okt 14, Nov 14 (Summe 28) · Ausgabe (Bilanz): Okt 28 · Aufwand (GuV) & Kosten (KLR): Nov 8, Dez 12, Jan 8 (Summe 28).",
+              "b) (1) Aktivtausch: Auszahlung JA, Aufwand NEIN · (2) Bilanzverkürzung: Auszahlung JA, Aufwand NEIN · (3) Erfolgswirksam (EK ↓, AV ↓): Auszahlung NEIN, Aufwand JA!"
+            ]
+          },
+          {
+            "id": "ups-01-t2",
+            "title": "Aufgabe 2: GuV nach GKV vs. UKV bei Lageraufbau",
+            "points": 15,
+            "needsGrid": true,
+            "prompt": [
+              "COPYFIX produziert 50.000 Kopierer (HK = 1.600 €/Stk.), verkauft aber nur 40.000 Stück zu 2.500 €/Stk. Vertriebs-/Verwaltungskosten = 18 Mio. €.",
+              "a) Berechnen Sie das Betriebsergebnis nach GKV (Gesamtkostenverfahren) inkl. Bestandsveränderung.",
+              "b) Berechnen Sie das Betriebsergebnis nach UKV (Umsatzkostenverfahren) und prüfen Sie die Identität!"
+            ],
+            "solution": [
+              "a) GKV: Umsatz (40T · 2.500 = 100 Mio.) + Bestandserhöhung (+10T · 1.600 = +16 Mio.) − HK der Produktion (50T · 1.600 = 80 Mio.) − V&V (18 Mio.) = +18 Mio. €.",
+              "b) UKV: Umsatz (100 Mio.) − HK des Umsatzes (40T · 1.600 = 64 Mio.) − V&V (18 Mio.) = +18 Mio. € → EXAKT identisch!"
+            ]
+          },
+          {
+            "id": "ups-01-t3",
+            "title": "Aufgabe 3: Deckungsbeitragsrechnung & Break-Even-Point",
+            "points": 15,
+            "needsGrid": true,
+            "prompt": [
+              "Verkaufspreis p = 2.600 €, variable Stückkosten k_v = 1.400 €, Fixkosten K_f = 36 Mio. €.",
+              "a) Berechnen Sie Stückdeckungsbeitrag db und Break-Even-Menge x_BEP.",
+              "b) Ein Großabnehmer bietet 5.000 Zusatzgeräte zu 1.550 € an (freie Kapazität vorhanden). Annehmen oder ablehnen? Begründen Sie mit der kurzfristigen Preisuntergrenze (PUG)!"
+            ],
+            "solution": [
+              "a) db = 2.600 − 1.400 = 1.200 €/Stk. · x_BEP = 36.000.000 / 1.200 = 30.000 Stück.",
+              "b) ANNEHMEN! Kurzfristige PUG = k_v = 1.400 €. Da 1.550 € > 1.400 €, bringt jedes Zusatzgerät +150 € DB → +750.000 € Zusatzgewinn!"
+            ]
+          },
+          {
+            "id": "ups-01-t4",
+            "title": "Aufgabe 4: Indirekter Cash-Flow & Liquiditätsfalle",
+            "points": 15,
+            "needsGrid": true,
+            "prompt": [
+              "Jahresüberschuss = 12 Mio. €, Abschreibungen (AfA) = 8 Mio. €, Erhöhung Pensionsrückstellungen = +2 Mio. €, Forderungsaufbau = +5 Mio. €, Vorratsabbau = −3 Mio. €.",
+              "a) Berechnen Sie den operativen Cash-Flow (indirekte Methode).",
+              "b) Warum kann ein Unternehmen trotz hohem Gewinn (JÜ > 0) insolvent werden?"
+            ],
+            "solution": [
+              "a) CF = 12 (JÜ) + 8 (AfA) + 2 (+Rückst.) − 5 (+Forderungen binden Geld!) + 3 (−Vorräte setzen Geld frei!) = 20 Mio. €.",
+              "b) Zahlungsunfähigkeit (Illiquidität): Gewinn entsteht bei Rechnungsstellung/Lageraufbau, aber Geld fließt erst bei Zahlungseingang — hohe Investitionen, Kredittilgungen oder offene Forderungen können die Kasse leeren!"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ups-02",
+        "tabLabel": "02 · COPYFIX Rechenblatt",
+        "pdfName": "Arbeitsblatt_UPS_02_COPYFIX_Rechenblatt.pdf",
+        "title": "UPS — COPYFIX Rechen-Intensivblatt (4 Rechengrößen, GKV/UKV, DB I–V, CF)",
+        "meta": "TOPSIM General Management II · 60 Min. · 60 Punkte · Rechen-Intensivtraining",
+        "allowed": "Alle Zwischenschritte und Vorzeichen (+ / −) sauber aufschreiben! Typische Vorzeichenfehler bei Vorräten & Forderungen vermeiden.",
+        "tasks": [
+          {
+            "id": "ups-02-t1",
+            "title": "Aufgabe 1: Die 4 Rechengrößen im COPYFIX-Alltag (Auszahlung, Ausgabe, Aufwand, Kosten)",
+            "points": 15,
+            "needsGrid": true,
+            "prompt": [
+              "Prüfen Sie für folgende 6 Geschäftsvorfälle der COPYFIX AG, welche der 4 Rechengrößen (Auszahlung, Ausgabe, Aufwand, Kosten) in der aktuellen Periode ausgelöst werden (Ja/Nein + kurze Begründung):",
+              "1) Kauf von Einsatzstoffen auf Ziel (Lieferung heute, Zahlung erst nächste Periode, noch nicht verbraucht).",
+              "2) Bezahlung der Lieferantenrechnung aus Fall 1 per Banküberweisung in der Folgeperiode.",
+              "3) Spende von 50.000 € per Banküberweisung an einen örtlichen Sportverein (betriebsfremd).",
+              "4) Planmäßige Abschreibung auf eine Fertigungsanlage (AfA = 4 Mio. €).",
+              "5) Kalkulatorische Eigenkapitalzinsen (nur in der internen KLR verrechnet).",
+              "6) Verbrauch von bereits bezahlten Einsatzstoffen aus dem Lager für die Kopierer-Fertigung."
+            ],
+            "solution": [
+              "1) Auszahlung NEIN, Ausgabe JA (Verbindlichkeit steigt), Aufwand NEIN, Kosten NEIN.",
+              "2) Auszahlung JA (Bank sinkt), Ausgabe NEIN (bereits bei Kauf erfasst), Aufwand NEIN, Kosten NEIN.",
+              "3) Auszahlung JA, Ausgabe JA, Aufwand JA (neutraler Aufwand), Kosten NEIN (betriebsfremd!).",
+              "4) Auszahlung NEIN, Ausgabe NEIN, Aufwand JA (bilanzielle AfA), Kosten JA (sofern betriebsbedingt).",
+              "5) Auszahlung NEIN, Ausgabe NEIN, Aufwand NEIN, Kosten JA (Zusatzkosten).",
+              "6) Auszahlung NEIN, Ausgabe NEIN, Aufwand JA (Materialaufwand), Kosten JA (Grundkosten)."
+            ]
+          },
+          {
+            "id": "ups-02-t2",
+            "title": "Aufgabe 2: GKV vs. UKV bei LAGERABBAU (Klausurfalle!)",
+            "points": 15,
+            "needsGrid": true,
+            "prompt": [
+              "In Periode 4 produziert COPYFIX 42.000 Kopierer (Herstellkosten HK = 1.500 €/Stk.), verkauft aber dank starker Werbung 48.000 Kopierer zu je 2.400 € (6.000 Stück kommen aus dem Fertiglager, ebenfalls mit HK = 1.500 € bewertet). Vertriebs- & Verwaltungskosten betragen 20 Mio. €.",
+              "a) Berechnen Sie das Betriebsergebnis nach dem Gesamtkostenverfahren (GKV) — Achtung beim Vorzeichen der Bestandsminderung!",
+              "b) Berechnen Sie das Betriebsergebnis nach dem Umsatzkostenverfahren (UKV) und vergleichen Sie beide Ergebnisse."
+            ],
+            "solution": [
+              "a) GKV: Umsatzerlöse (48.000 · 2.400 = 115,2 Mio.) − Bestandsminderung (6.000 · 1.500 = −9,0 Mio.) − HK der Produktion (42.000 · 1.500 = −63,0 Mio.) − V&V (−20,0 Mio.) = +23,2 Mio. €.",
+              "b) UKV: Umsatzerlöse (115,2 Mio.) − HK des Umsatzes (48.000 · 1.500 = −72,0 Mio.) − V&V (−20,0 Mio.) = +23,2 Mio. € → EXAKT identisch! (Merksatz: Bestandsabbau = MINUS im GKV!)"
+            ]
+          },
+          {
+            "id": "ups-02-t3",
+            "title": "Aufgabe 3: Mehrstufige Deckungsbeitragsrechnung (DB I bis DB V)",
+            "points": 15,
+            "needsGrid": true,
+            "prompt": [
+              "COPYFIX bietet zwei Modelle an (Angaben in Mio. €): COPYFIX Classic: Umsatz 90, variable Kosten 50, Produktfixkosten 12. COPYFIX Eco: Umsatz 40, variable Kosten 28, Produktfixkosten 14. Gemeinsame Bereichsfixkosten (Sparte Büro) = 8; Unternehmensfixkosten (Vorstand/Verwaltung) = 10.",
+              "a) Stellen Sie die mehrstufige Deckungsbeitragsrechnung (DB I, DB II, DB III, DB IV / Betriebsergebnis) sauber in Tabellenform auf.",
+              "b) Sollte COPYFIX Eco kurzfristig oder mittelfristig aus dem Sortiment genommen werden? Begründen Sie präzise mit DB I vs. DB II!"
+            ],
+            "solution": [
+              "a) Classic: Umsatz 90 − var. K 50 = DB I 40 − Produktfix 12 = DB II +28. Eco: Umsatz 40 − var. K 28 = DB I +12 − Produktfix 14 = DB II −2. Summe DB II = 28 − 2 = +26 − Bereichsfix 8 = DB III +18 − Unternehmensfix 10 = Betriebsergebnis (DB IV) +8 Mio. €.",
+              "b) Kurzfristig: BEHALTEN, da DB I = +12 Mio. € > 0 (deckt Teile der Fixkosten). Mittelfristig (wenn Produktfixkosten von 14 Mio. € abbaubar sind): PRÜFEN/SANIEREN oder ELIMINIEREN, da DB II = −2 Mio. € negativ ist (Eco vernichtet mittelfristig 2 Mio. € Ergebnis!)."
+            ]
+          },
+          {
+            "id": "ups-02-t4",
+            "title": "Aufgabe 4: Cash-Flow & Liquiditätsplan (Überziehungskredit-Falle)",
+            "points": 15,
+            "needsGrid": true,
+            "prompt": [
+              "COPYFIX startet Periode 5 mit einem Kassenbestand von 4 Mio. €. Operativer Cash-Flow = +18 Mio. €, Investitionen in neue Fertigungsanlage Typ C = −25 Mio. €, Dividendenauszahlung = −3 Mio. €, Tilgung Langfristkredit = −4 Mio. €.",
+              "a) Berechnen Sie den Free Cash-Flow (Operativer CF + Investitions-CF) sowie den Kassenbestand am Periodenende OHNE neue Kreditaufnahme.",
+              "b) Welche teure Konsequenz tritt in TOPSIM automatisch ein, wenn der Kassenbestand unter 0 € fällt — und wie hoch sollte ein neuer Langfristkredit mindestens sein, um 2 Mio. € Sicherheits-Puffer zu behalten?"
+            ],
+            "solution": [
+              "a) Free Cash-Flow = +18 − 25 = −7 Mio. €. Kassenbestand ohne neuen Kredit = 4 (Anfang) + 18 − 25 − 3 − 4 = −10 Mio. € (Liquiditätslücke!).",
+              "b) TOPSIM bucht automatisch einen sehr teuren Überziehungskredit (hoher Strafzins, drückt Ergebnis & Aktienkurs!). Mindestkredit für +2 Mio. € Endbestand = 10 + 2 = 12 Mio. € (planmäßiger Langfrist- oder Mittelfristkredit)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "ups-03",
+        "tabLabel": "03 · TOPSIM, Aktienkurs & DISG",
+        "pdfName": "Arbeitsblatt_UPS_03_TOPSIM_Aktienkurs_DISG.pdf",
+        "title": "UPS — TOPSIM Spielmechanik, Aktienkurs & DISG-Teamrollen",
+        "meta": "TOPSIM General Management II · 60 Min. · 60 Punkte · Strategie & Führung",
+        "allowed": "Verknüpfen Sie Spielmechanik immer mit betriebswirtschaftlichen Ursache-Wirkungs-Ketten!",
+        "tasks": [
+          {
+            "id": "ups-03-t1",
+            "title": "Aufgabe 1: TOPSIM-Aktienkurs & Werttreiber-Steuerung",
+            "points": 15,
+            "needsGrid": false,
+            "prompt": [
+              "In TOPSIM General Management II ist der Aktienkurs eine zentrale Zielgröße für den Unternehmenserfolg.",
+              "a) Nennen Sie 5 wesentliche Einflussfaktoren, die den TOPSIM-Aktienkurs positiv bzw. negativ treiben.",
+              "b) Warum schadet radikales „F&E auf Null setzen“ in der vorletzten Periode oft dem nachhaltigen Unternehmenswert?",
+              "c) Wie wirkt sich eine zu hohe Verschuldung (Eigenkapitalquote sinkt stark) auf Zinskosten und Aktienkurs aus?"
+            ],
+            "solution": [
+              "a) Zentrale Treiber: (1) Periodenergebnis & kumulierter Gewinn, (2) Eigenkapitalquote / Verschuldungsgrad, (3) Technologie- & Ökologieindex (F&E-Zukunftsfähigkeit), (4) Marktanteil & Kundenzufriedenheit/Lieferfähigkeit, (5) Dividendenkontinuität & Produktivität.",
+              "b) Kurzfristig steigt zwar der Gewinn, aber der Technologie- und Ökologieindex stagniert/fällt zurück → Verlust an Zukunftsfähigkeit, sinkender Marktanteil und Abschlag bei der Aktienkurs-Bewertung.",
+              "c) Sinkende Eigenkapitalquote erhöht das Insolvenzrisiko → Rating verschlechtert sich → Zinsaufschläge für Kredite steigen → Finanzierungskosten drücken Gewinn und Aktienkurs."
+            ]
+          },
+          {
+            "id": "ups-03-t2",
+            "title": "Aufgabe 2: Kapazitäts-, Personal- & Einkaufsplanung in TOPSIM",
+            "points": 15,
+            "needsGrid": true,
+            "prompt": [
+              "COPYFIX verfügt über 4 Fertigungsanlagen mit je 11.000 Stück Normalkapazität (= 44.000 Stk.). Durch Überstunden sind maximal +10 % Mehrproduktion möglich. Die Absatzprognose beträgt 50.000 Stück (Anfangslager = 0).",
+              "a) Reicht die bestehende Kapazität inkl. Überstunden für 50.000 Stück aus? Berechnen Sie die genaue Deckungslücke!",
+              "b) Welche 2 Folgen hat eine zu optimistische Absatzprognose (z. B. 50.000 produziert, aber nur 38.000 verkauft) auf Kosten und Liquidität?",
+              "c) Warum lohnt sich im Einkauf oft das Ausnutzen von Mengenrabatt-Staffeln — und wo liegt die Grenze (Lagerkosten / Kapitalbindung)?"
+            ],
+            "solution": [
+              "a) Maximalkapazität inkl. 10 % Überstunden = 44.000 · 1,10 = 48.400 Stück. Lücke = 50.000 − 48.400 = 1.600 Stück (entweder Preis leicht anheben, rechtzeitig neue Anlage kaufen oder Fehlmengen/Lieferunfähigkeit riskieren).",
+              "b) (1) Hohe Lagerkosten für 12.000 unverkaufte Geräte, (2) massive Kapitalbindung (Liquidität fehlt, da Material & Löhne bereits bezahlt wurden → Gefahr Überziehungskredit!).",
+              "c) Mengenrabatte senken die variablen Stückkosten (db steigt!), aber zu große Lagerbestände verursachen Lagerkosten, binden Liquidität und riskieren veraltete Teile bei Produktwechsel."
+            ]
+          },
+          {
+            "id": "ups-03-t3",
+            "title": "Aufgabe 3: Marketing-Mix & Preiselastizität im Planspiel",
+            "points": 15,
+            "needsGrid": false,
+            "prompt": [
+              "a) Nennen Sie die 4 klassischen Marketing-Mix-Hebel (4 Ps) und ordnen Sie jedem P eine konkrete Entscheidungsgröße aus TOPSIM zu.",
+              "b) Zwei Teams starten einen ruinösen Preiskampf (Preissenkung um 15 % ohne Produktivitätsvorteil). Warum sinkt dabei oft der Branchengewinn ALLER Anbieter?",
+              "c) Wie differenziert man COPYFIX strategisch aus der Preiskampf-Falle (Verbindung zu Porters Wettbewerbsstrategien)?"
+            ],
+            "solution": [
+              "a) Product = F&E (Technologie, Ökologie, Wertanalyse) · Price = Verkaufspreis pro Markt (Inland/Ausland/Großabnehmer) · Place = Anzahl Vertriebsmitarbeiter & Lieferfähigkeit · Promotion = Werbebudget & Corporate Identity.",
+              "b) Ziehen Wettbewerber beim Preis mit, steigen die Marktanteile kaum, aber der Stückdeckungsbeitrag (db = p − k_v) bricht bei allen ein → Umsatz und Gewinn fallen massiv.",
+              "c) Differenzierungsstrategie (Porter): Investition in F&E (Top-Technologie & Ökologie), starke Marke (Werbung/CI) und exzellenter Vertrieb ermöglichen höhere Preise ohne Mengenverlust."
+            ]
+          },
+          {
+            "id": "ups-03-t4",
+            "title": "Aufgabe 4: Teamdynamik & DISG-Persönlichkeitsmodell im Vorstand",
+            "points": 15,
+            "needsGrid": false,
+            "prompt": [
+              "Im Unternehmensplanspiel arbeiten 4–5 Studierende unter Zeitdruck als Vorstandsteam zusammen.",
+              "a) Nennen Sie die 4 Typen des DISG-Modells (Buchstaben ausschreiben!) mit je 1 Kernstärke und 1 typischen Stress-Falle.",
+              "b) Welche Ressorts im TOPSIM-Vorstand (Finanzen/Controlling, Marketing/Vertrieb, Produktion/Einkauf, Gesamtkoordination) passen typischerweise gut zu welchem DISG-Profil?",
+              "c) Nennen Sie 2 konkrete Spielregeln, wie ein diverses DISG-Team Konflikte unter Zeitdruck konstruktiv löst."
+            ],
+            "solution": [
+              "a) D = Dominant (entscheidungsstark/zielorientiert; Falle: ungeduldig/überfährt andere) · I = Initiativ (kreativ/begeisternd; Falle: unstrukturiert/zu optimistisch) · S = Stetig (loyal/ausgleichend; Falle: konfliktscheu/zögerlich) · G = Gewissenhaft (analytisch/präzise; Falle: Perfektionismus/Entscheidungslähmung).",
+              "b) G → Finanzen/Controlling & Kalkulation · I → Marketing/Vertrieb & Präsentation · S → Personal/Produktion & Team-Moderation · D → Strategie-Fokus, Zeitmanagement & Entscheidungsabschluss.",
+              "c) (1) Klare Entscheidungs-Deadlines (z. B. Analyse-Stopp 15 Min. vor Abgabe → schützt vor G-Perfektionismus), (2) Jede Entscheidung mit Daten (G) UND Markteinschätzung (I) absichern, bevor abgestimmt wird."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -5,8 +5,8 @@ export const upsSubject = {
   prof: 'TOPSIM General Management (COPYFIX AG)',
   color: '#06b6d4',
   gradient: 'from-cyan-500 to-sky-600',
-  badge: '1. Prüfung im Jan. · 60 Min',
-  examInfo: '50 % Spielergebnis + 50 % schriftliche Prüfung Rechnungswesen (60 Min, Januar 2027!)',
+  badge: '1. Prüfung: 29.01.2027 · 60 Min',
+  examInfo: '50 % Spielergebnis + 50 % Prüfung: Fr, 29.01.2027, 13:30 Uhr, S051 (60 Min./60 P., nur nicht-programmierbarer TR, KEIN Handbuch!)',
   profTip: 'Kommt als ALLERERSTE Prüfung im Januar! Hier gewinnst du nicht durch Lesen, sondern durch blindes Durchrechnen der 5 Blöcke (Bilanz, GKV/UKV, Lager/HK, DB I–V, Cash-Flow) und Vermeiden der 10 Vorzeichen- & Mengenfallen!',
   videoKey: 'ups',
   officialPdfs: [
@@ -557,8 +557,8 @@ export const upsSubject = {
           bullets: [
             'Cash-Flow-Rechnung (= Kapitalflussrechnung, KFR) gehört ins EXTERNE Rechnungswesen (Pflicht für Konzerne nach § 297 Abs. 1 HGB)!',
             'Zeigt Innenfinanzierungskraft (Ertrags- & Finanzkraft aus eigener Kraft) für Investoren, Kreditgeber & Aktionäre',
-            'Indirekte Methode (TOPSIM): Jahresüberschuss − nicht zahlungswirksame Erträge + nicht zahlungswirksame Aufwendungen = CF i.e.S.',
-            'Direkte Methode: + zahlungswirksame Erträge − zahlungswirksame Aufwendungen = CF i.e.S. (immer identisches Ergebnis!)'
+            'Indirekte Methode (Bericht R13 Cash-Flow): Jahresüberschuss − nicht zahlungswirksame Erträge + nicht zahlungswirksame Aufwendungen = CF i.e.S. (COPYFIX: PÜ 11,97 + AfA 8,50 + Pensionsrückst. 3,32 = trad. CF 23,79 → operativer CF 16,58)',
+            'Direkte Methode (Bericht R12 Liquiditätsbericht): + zahlungswirksame Einzahlungen (COPYFIX: 213,52 MEUR, davon 80 % aktueller Umsatz 162,62 + Vorperioden-Forderungen 27,95 + Überziehungskredit 22,95) − zahlungswirksame Auszahlungen (213,52 MEUR) → immer identisches Ergebnis!'
           ],
           highlight: 'Achtung Kontrast: Deckungsbeitrag = INTERNES RW · Cash-Flow / KFR = EXTERNES RW (§ 297 Abs. 1 HGB)!',
           caption: 'Merksatz: Der Cash-Flow entfernt alle unbaren Posten (wie AfA, Zuschreibungen, Rückstellungen) aus dem Gewinn.'
@@ -684,15 +684,28 @@ export const upsSubject = {
           ],
           answer: 1,
           explanation: 'Beide Methoden kommen zum selben Cash-Flow (TOPSIM nutzt die indirekte Methode), und der Free Cash-Flow liegt VOR Dividenden und Kredittilgungen (Folie 3 & 6)!'
+        },
+        {
+          id: 'ups-5-q8',
+          type: 'mc',
+          question: 'TOPSIM-Berichte R12 vs. R13: Welche Aussage unterscheidet die DIREKTE von der INDIREKTEN Cash-Flow-/Liquiditätsrechnung im Planspiel korrekt?',
+          options: [
+            'Bericht R12 (Liquiditätsbericht) folgt der DIREKTEN Methode (Einzahlungen − Auszahlungen, inkl. 80 % Sofortzahlung & 20 % Vorperioden-Forderungen); Bericht R13 (Cash-Flow) folgt der INDIREKTEN Methode (Start beim Periodenüberschuss ± unbare Posten & Working Capital)',
+            'R12 ist indirekt und R13 ist direkt',
+            'In R12 werden Abschreibungen als Auszahlung abgezogen',
+            'R12 und R13 liefern unterschiedliche Kassenendbestände'
+          ],
+          answer: 0,
+          explanation: 'Exakt laut Planspiel-Hilfestellungen & LU 6: R12 Liquidität = direkte Methode (reale Ein- und Auszahlungen, Mindestkasse 0,10 MEUR), R13 Cash-Flow = indirekte Methode (Start beim PÜ). Beide führen zur exakt selben Kassenveränderung!'
         }
       ]
     },
     {
       id: 'ups-6',
-      title: 'Teamrollen nach Belbin & TOPSIM-Erfolgshebel',
-      subtitle: 'Vorlesung Prof. Jaritz (9 Belbin-Rollen in 3 Gruppen) & Planspiel-Logik',
-      duration: '6 Min',
-      xp: 60,
+      title: 'Teamrollen (Belbin), DISG-Modell & TOPSIM-Erfolgshebel',
+      subtitle: 'Vorlesung Prof. Jaritz (9 Belbin-Rollen), DISG-Persönlichkeitsmodell & Planspiel-Logik',
+      duration: '8 Min',
+      xp: 70,
       profPdf: { path: '05_Unternehmensplanspiel/04_Teamrollen/Teamrollen (Vorlesung).pdf', page: 7, label: 'Prof. Jaritz Teamrollen (PDF)' },
       scenes: [
         {
@@ -705,6 +718,19 @@ export const upsSubject = {
           ],
           highlight: 'Jede Rolle hat „zulässige Schwächen“ (allowable weaknesses) – niemand muss alles allein können!',
           caption: 'Ausgewogene Teams decken alle 3 Orientierungen ab (denken, handeln, kommunizieren).'
+        },
+        {
+          badge: 'Persönlichkeit im Team',
+          title: 'Das DISG-Persönlichkeitsmodell (D · I · S · G)',
+          bullets: [
+            '2 Achsen: Aufgaben- vs. Menschenorientierung sowie aktiv/extrovertiert vs. zurückhaltend/analytisch → 4 Verhaltensstile (keine Schublade, sondern Mischprofil!)',
+            'D – Dominant (Rot): ergebnisorientiert, direkt, entscheidungsstark, risikobereit (Gefahr: Ungeduld, Übergehen anderer)',
+            'I – Initiativ (Gelb): kommunikativ, optimistisch, begeisternd, kreativ (Gefahr: Detailvergessenheit, Sprunghaftigkeit)',
+            'S – Stetig (Grün): harmonisch, verlässlich, geduldig, teamorientiert (Gefahr: Konfliktscheu, zögerlich bei schnellem Wandel)',
+            'G – Gewissenhaft (Blau): analytisch, präzise, fakten- & qualitätsorientiert (Gefahr: Perfektionismus, Analyse-Paralyse)'
+          ],
+          highlight: 'Brücke DISG ↔ Belbin im TOPSIM-Vorstand: D = Macher/Entscheider · I = Weichensteller/Pitch · S = Teamarbeiter · G = Beobachter/Perfektionist (Bilanz, DB & Cash-Flow)!',
+          caption: 'Erfolgreiche Planspiel-Teams nutzen DISG- & Belbin-Unterschiede bewusst, statt Konflikte gegeneinander auszuspielen.'
         },
         {
           badge: 'TOPSIM-Praxis',
@@ -731,11 +757,11 @@ export const upsSubject = {
         }
       ],
       summary: {
-        tldr: 'Meredith Belbin unterscheidet 9 Teamrollen in 3 Gruppen: wissensorientiert (Erfinder, Beobachter, Spezialist), handlungsorientiert (Macher, Umsetzer, Perfektionist) und kommunikationsorientiert (Koordinator, Teamarbeiter, Weichensteller) – jede mit typischen Stärken und zulässigen Schwächen.',
-        merke: '3×3 Belbin: Wissen (Erfinder, Beobachter, Spezialist) · Handlung (Macher, Umsetzer, Perfektionist) · Kommunikation (Koordinator, Teamarbeiter, Weichensteller).',
-        trap: 'Belbin-Rollen sind KEINE festen Jobtitel – eine Person übernimmt in kleinen Teams oft 2–3 Rollen, und „zulässige Schwächen“ sind normal.',
-        formula: '3 Gruppen × 3 Rollen = 9 Belbin-Teamrollen',
-        example: 'Ein reines „Erfinder“-Team entwickelt tolle Ideen, aber ohne „Umsetzer“ und „Perfektionist“ werden die TOPSIM-Eingaben fehlerhaft oder zu spät fertig!'
+        tldr: 'Meredith Belbin unterscheidet 9 Teamrollen in 3 Gruppen (wissens-, handlungs-, kommunikationsorientiert) mit zulässigen Schwächen. Ergänzend beschreibt das DISG-Modell 4 Verhaltensstile (Dominant, Initiativ, Stetig, Gewissenhaft), die im TOPSIM-Vorstand gezielt kombiniert werden sollten.',
+        merke: '3×3 Belbin: Wissen (Erfinder, Beobachter, Spezialist) · Handlung (Macher, Umsetzer, Perfektionist) · Kommunikation (Koordinator, Teamarbeiter, Weichensteller) · DISG = Dominant (Rot), Initiativ (Gelb), Stetig (Grün), Gewissenhaft (Blau).',
+        trap: 'Weder Belbin-Rollen noch DISG-Typen sind starre Schubladen — Menschen zeigen Mischprofile, und jede Stärke bringt typische zulässige Schwächen mit.',
+        formula: '3 Gruppen × 3 Rollen = 9 Belbin-Teamrollen   |   DISG = 4 Verhaltenstypen (2 Achsen)',
+        example: 'Ein reines „Erfinder/I“-Team entwickelt tolle Ideen, aber ohne „Umsetzer/Perfektionist (G)“ werden die TOPSIM-Eingaben fehlerhaft oder zu spät fertig!'
       },
       exercises: [
         {
@@ -822,6 +848,32 @@ export const upsSubject = {
           ],
           answer: 1,
           explanation: 'Exakt aus Aufgabe P1 (ELO): 60 s (±10 %), max. 2 USPs, B2B-Zielgruppe (Bürofachhandel/Unternehmen), >10 % Stimmen im Plenum → Bekanntheits-Bonus in Markt 1; Zeit-/Fristverstoß = −0,5 Malus!'
+        },
+        {
+          id: 'ups-6-q8',
+          type: 'mc',
+          question: 'Wofür stehen die vier Buchstaben des DISG-Persönlichkeitsmodells zur Reflexion von Teamverhalten?',
+          options: [
+            'Digital, Innovativ, Strategisch, Global',
+            'Dominant (ergebnisorientiert/direkt), Initiativ (kommunikativ/begeisternd), Stetig (harmonisch/verlässlich), Gewissenhaft (analytisch/präzise)',
+            'Delegierend, Instruierend, Steuernd, Gruppierend',
+            'Defensiv, Intuitiv, Spontan, Generisch'
+          ],
+          answer: 1,
+          explanation: 'DISG = Dominant (Rot), Initiativ (Gelb), Stetig (Grün), Gewissenhaft (Blau) — beschreibt Verhaltenspräferenzen entlang der Achsen Aufgaben- vs. Menschenorientierung und aktiv vs. zurückhaltend.'
+        },
+        {
+          id: 'ups-6-q9',
+          type: 'mc',
+          question: 'In einem TOPSIM-Team möchte ein Mitglied „einfach sportlich viele Rahmen bestellen“, während ein anderes erst „alles exakt durchrechnen“ will (Teamrollen-Folie 3). Welche DISG-/Belbin-Kombination prallt hier aufeinander und wie löst man das produktiv?',
+          options: [
+            'Ausschließlich zwei Gewissenhafte streiten über Farben',
+            'Ein eher Dominanter/Initiativer („Macher/Erfinder“) trifft auf einen Gewissenhaften („Beobachter/Perfektionist“) — Lösung: Stärken respektieren, erst Fakten/DB/Cash-Flow prüfen (G) und dann zügig entscheiden (D)!',
+            'Alle Teammitglieder müssen denselben DISG-Typ haben, damit es keine Diskussionen gibt',
+            'Im Planspiel sollte man immer ohne Rechnung entscheiden'
+          ],
+          answer: 1,
+          explanation: 'Folie 3 & 13: Unterschiedliche Teamrollen/DISG-Typen sind eine Stärke — wenn man sie kennt und respektiert, verbindet man fundierte Zahlenprüfung (G / Beobachter) mit Entscheidungskraft (D / Macher)!'
         }
       ]
     }

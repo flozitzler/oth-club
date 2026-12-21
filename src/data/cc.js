@@ -11,6 +11,8 @@ export const ccSubject = {
   videoKey: 'cc',
   officialPdfs: [
     { label: 'Prof. Wörz-Hackenberg – Corporate Communications Script WS 26/27 (full, 69 slides)', path: '03_Corporate Communications/01_Vorlesung/Skript Corporate Communications WS 2627.pdf' },
+    { label: 'How AI Sees AI in the Communication Model (17.11.2026, ELO)', path: '03_Corporate Communications/01_Vorlesung/How AI Sees AI in the Communication Model (17.11.2026).pdf' },
+    { label: 'Guest Lecture Dr. Anne-Kathrin Bräu (Krones AG, 27.11.2026) – Slides & Task', path: '03_Corporate Communications/04_Reflective Paper Bräu/Gastvortrag Bräu - Folien und Aufgabe.pdf' },
   ],
   lessons: [
     {
@@ -56,15 +58,16 @@ export const ccSubject = {
           caption: 'Make sure you can sketch the Communication Model (2 overlapping circles + feedback + noise) from memory!'
         },
         {
-          badge: 'NEW · AI in Comm Model',
-          title: 'How AI Transforms the Classic Communication Model (17.11.2026)',
+          badge: 'NEW · 17.11.2026 Slide',
+          title: 'How AI Sees AI in the Communication Model (17.11.2026)',
           bullets: [
-            'Sender & AI as Co-Producer: Humans supply core intent via prompt; AI encodes words, adjusts tone, or translates in real time',
-            'Channel & Algorithmic Control: Transmission path is no longer neutral — AI algorithms on social media & search engines decide what gets amplified or hidden',
-            'Receiver & AI as Co-Receiver + New Noise + Autonomous Actor: AI summarizes/prioritizes messages; adds new Noise (hallucinations, deepfakes, bot comments); or acts autonomously (chatbots, news tickers) without a human sender'
+            'Sender & AI as Co-Producer: Humans supply core intent via prompt; AI handles encoding (wording, tone adjustment, real-time translation)',
+            'Channel & Algorithmic Control: Transmission path is no longer neutral — AI algorithms on social media & search engines decide which messages get amplified or suppressed',
+            'Receiver & AI as Co-Receiver: AI summarizes, filters, and drafts replies — stakeholders often decode only an AI-generated summary',
+            'New Noise & Autonomous Actor: AI introduces new Noise (hallucinations, deepfakes, automated bot comments distorting feedback) and can act as an autonomous sender (chatbots, automated news tickers) with no human source'
           ],
           highlight: '5 AI shifts: Co-Producer · Algorithmic Channel · Co-Receiver · New Noise (Hallucinations/Deepfakes/Bots) · Autonomous Actor!',
-          caption: 'New Prof. Wörz-Hackenberg slide (17.11.2026) — connects classic Shannon/Schramm encoding-decoding directly to Generative AI!'
+          caption: 'Prof. Wörz-Hackenberg’s ELO slide "How AI Sees the Role of AI in the Communication Model" (Gemini, 17.11.2026) — link every classic element to an AI example!'
         }
       ],
       summary: {
@@ -309,15 +312,16 @@ export const ccSubject = {
           caption: 'Careful: Advocacy tries to change OTHERS’ views; Bridging changes YOUR OWN practices!'
         },
         {
-          badge: 'Crisis Communication',
-          title: 'Strategy Based on Perceived Culpability',
+          badge: 'Crisis Communication & SCCT',
+          title: 'Perceived Culpability & SCCT (Coombs)',
           bullets: [
-            'Perceived NOT responsible (4 options, slide 44) → 1. Deny/Accuse · 2. Distance/Downplay · 3. Connect to positively valued things · 4. Stress higher-order values',
-            'Directly responsible / culpable → accept responsibility, apologize, compensate, take corrective action!',
-            'What matters most is PERCEIVED responsibility in the public eye!'
+            'Situational Crisis Communication Theory (SCCT, Coombs): Matches crisis response strategy directly to perceived organizational responsibility across 3 clusters — Victim (minimal responsibility), Accidental (low), and Preventable/Intentional (high)!',
+            'Perceived NOT responsible (5 options, slide 44) → 1. Deny / accuse others · 2. Distance / downplay · 3. Connect/associate with positively valued things (bolstering) · 4. Stress higher-order goals · 5. Victim role (gain sympathy as a sufferer)',
+            'Directly responsible / culpable (Preventable cluster) → Rebuild strategy: accept responsibility, apologize, offer compensation, and take corrective action to prevent recurrence!',
+            'Crucial rule: What drives reputational damage is PERCEIVED responsibility in the public eye (plus crisis history & prior reputation)!'
           ],
-          highlight: 'Exam sentence: "If directly responsible, accept responsibility, apologize, compensate, take corrective action."',
-          caption: 'Denying obvious guilt destroys corporate reputation permanently.'
+          highlight: 'SCCT Exam Sentence: "Match crisis response to perceived culpability — if directly responsible, accept responsibility, apologize, compensate, and take corrective action."',
+          caption: 'Denying obvious guilt in a preventable crisis destroys corporate reputation permanently.'
         },
         {
           badge: 'Chapter 6: Misleading Info',
@@ -332,8 +336,8 @@ export const ccSubject = {
         }
       ],
       summary: {
-        tldr: 'Issues Management is proactive (Buffering, Advocacy, Bridging, Thought Leadership), whereas Crisis Management is reactive and depends on perceived culpability. Misinformation (unintentional) and Disinformation (deliberate) are separated solely by intent.',
-        merke: 'Issue = proactive · Crisis = immediate & reactive · Misinformation = no intent · Disinformation = deliberate intent · Preparation = senior (!) management.',
+        tldr: 'Issues Management is proactive (Buffering, Advocacy, Bridging, Thought Leadership), whereas Crisis Management is reactive and follows SCCT logic (Coombs) based on perceived culpability. Misinformation (unintentional) and Disinformation (deliberate) are separated solely by intent.',
+        merke: 'Issue = proactive · Crisis = immediate & reactive · SCCT (Coombs): Victim / Accidental / Preventable clusters → Deny / Diminish / Rebuild · Misinformation = no intent · Disinformation = deliberate intent · Preparation = senior (!) management.',
         trap: 'Advocacy (changing others’ opinion) ≠ Bridging (changing your own behavior)! And BOTH misinformation and disinformation are false — the sole dividing line is INTENT!',
         formula: 'Latent → Active → Intense → Crisis   |   High Culpability → Apologize + Compensate + Correct',
         example: 'A defective product injured customers (company is culpable) → Never use Buffering or Denial! Immediately accept responsibility, apologize, recall/compensate, and fix the process.'
@@ -410,6 +414,19 @@ export const ccSubject = {
             'States culpable response (accept responsibility, apologize, compensate, corrective action) vs. non-culpable options (deny, distance, connect to positive values, stress higher-order values)'
           ],
           modelAnswer: 'Issues develop along a lifecycle from latent to active to intense before escalating into a crisis. Issues management acts proactively to pre-empt escalation (via buffering, advocacy, bridging, or thought leadership), whereas crisis management is reactive, immediate damage limitation when organizational existence is threatened. In a crisis, perceived culpability determines the strategy: if perceived not culpable, a firm may deny, distance, connect to positively valued achievements, or stress higher-order values; if directly culpable, it must accept responsibility, apologize, compensate, and take corrective action.'
+        },
+        {
+          id: 'cc-3-q7',
+          type: 'mc',
+          question: 'According to Situational Crisis Communication Theory (SCCT by Coombs) and Chapter 5 (slide 44), which crisis response strategy fits a PREVENTABLE crisis where the company is perceived as directly culpable?',
+          options: [
+            'Deny the crisis and blame external critics',
+            'Adopt the victim role to gain public sympathy',
+            'Rebuild strategy: accept responsibility, apologize, offer compensation, and take corrective action',
+            'Pure buffering (stay completely silent until media attention fades)'
+          ],
+          answer: 2,
+          explanation: 'In Coombs’ SCCT, high perceived responsibility (Preventable cluster) requires Rebuild strategies: accepting responsibility, apologizing, compensating victims, and implementing corrective action. Deny/Distance/Victim-role apply only when perceived culpability is minimal or absent.'
         }
       ]
     },
@@ -454,11 +471,23 @@ export const ccSubject = {
           ],
           highlight: 'Critique (Ch. 3 link): Greenhushing violates transparency & forfeits hard-earned reputation!',
           caption: 'Greenwashing = say more than you do · Greenhushing = do more than you say!'
+        },
+        {
+          badge: 'Guest Lecture · 27.11.2026',
+          title: 'Dr. Anne-Kathrin Bräu (Krones AG): Consistent Corporate Narrative',
+          bullets: [
+            'Krones AG Profile (Head of PR & Spokesperson, 27.11.2026): €5,664 m sales (2025), 21,000+ employees, 6,800+ patents, every 4th beverage container worldwide runs on Krones lines; Net-zero target by 2040',
+            'Core Challenge (Slide 12): How to ensure a consistent corporate narrative in an increasingly complex stakeholder & media environment without losing relevance and credibility for individual target groups?',
+            'Key Takeaway ("Consistency is key!", Slides 13–14): Stakeholder groups talk to each other across channels (employees ↔ applicants, journalists ↔ customers at trade fairs). Communications strategy must mirror Company Strategy across 4 transformations (organizational, product, digital, sustainable)',
+            'Branding & Implementation (Esch 2018, Slide 19): Brand Identity ("Who & what do you want to be?") → consistent internal & external implementation ("What you communicate") → Brand Image ("What is perceived"). Krones bundles ~100 subsidiaries under clear sub-brands (e.g., "Krones Processing") while evolving its core umbrella brand step by step'
+          ],
+          highlight: 'Bräu’s Golden Rule: Consistency through ONE clear corporate narrative + relevance through target-group-specific implementation!',
+          caption: 'Key practice bridge from the Krones guest lecture (27.11.2026) connecting Integrated Communication (Ch. 1), Branding (Ch. 1), and Stakeholder Engagement (Ch. 3).'
         }
       ],
       summary: {
-        tldr: 'Generative AI enables personalized content at scale, but creates deepfake, IP, and ethical challenges. In CSR, Defensive/Charitable/Promotional (greenwashing) stay siloed in CC; only Strategic and Transformational embed responsibility across the whole organization. Greenhushing (85 % act, only 16 % speak) avoids short-term political backlash but sacrifices transparency.',
-        merke: 'Promotional CSR = Greenwashing · Strategic/Transformational = spread across the organization · Greenhushing = 85 % vs. 16 % (Hawkins & Cooper 2025).',
+        tldr: 'Generative AI enables personalized content at scale, but creates deepfake, IP, and ethical challenges. In CSR, Defensive/Charitable/Promotional (greenwashing) stay siloed in CC; only Strategic and Transformational embed responsibility across the whole organization. Greenhushing (85 % act, only 16 % speak) avoids short-term political backlash but sacrifices transparency. Dr. Bräu (Krones AG, 27.11.2026) highlights that a consistent corporate narrative backed by aligned internal/external implementation (Esch 2018) is vital because stakeholders talk across channels.',
+        merke: 'Promotional CSR = Greenwashing · Strategic/Transformational = spread across the organization · Greenhushing = 85 % vs. 16 % (Hawkins & Cooper 2025) · Krones Guest Lecture (Bräu): "Consistency is key!" (Brand Identity → Implementation → Brand Image).',
         trap: 'Never equate Greenwashing with Greenhushing! And do not treat ESG as identical to CSR (ESG = measurable investor-facing criteria).',
         formula: 'Carroll CSR = Economic + Legal + Ethical + Philanthropic',
         example: 'A firm invests heavily in renewable energy yet removes the acronym "ESG" from all press releases → Greenhushing (e.g., Coca-Cola CEO James Quincey).'
@@ -535,6 +564,19 @@ export const ccSubject = {
             'Critiques via Ch. 3 Stakeholder Engagement: violates transparency/openness and forfeits long-term reputation & trust'
           ],
           modelAnswer: 'Greenhushing—doing more on sustainability than a company communicates—has surged as Hawkins & Cooper (2025) show 85 % of firms maintain or expand ESG while only 16 % reaffirm it publicly, the exact opposite of greenwashing (promotional CSR). In the short term, staying silent helps companies dodge polarized political or activist backlash. However, viewed through Chapter 3’s stakeholder engagement principles, greenhushing violates transparency and openness, prevents honest dialogue, and wastes hard-earned long-term corporate reputation.'
+        },
+        {
+          id: 'cc-4-q7',
+          type: 'mc',
+          question: 'Guest Lecture Dr. Anne-Kathrin Bräu (Krones AG, 27.11.2026): Why is a consistent corporate narrative essential across all stakeholder groups, and how does Esch (2018) model brand image creation?',
+          options: [
+            'Because stakeholders never interact with one another, so each group can receive contradictory messages',
+            'Because stakeholders talk to each other across channels (e.g., employees, journalists, customers); Brand Identity ("who you want to be") translates via consistent internal & external implementation into Brand Image ("what is perceived")',
+            'Because brand image is created solely by advertising slogans without internal behavior',
+            'Because Krones replaces its main logo every year to stay relevant'
+          ],
+          answer: 1,
+          explanation: 'Dr. Bräu stressed "Consistency is key!": audiences cross-communicate across channels, so corporate narrative and behavior must align. Following Esch (2018), Brand Identity drives internal and external implementation, which shapes perceived Brand Image.'
         }
       ]
     },

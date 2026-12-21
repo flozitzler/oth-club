@@ -304,7 +304,19 @@ export const prmSubject = {
             'Verbesserungs-Check (INVEST & Given-When-Then): Links fehlte „so that…“ + vages „a text message“; rechts stand Bearbeiten („remove text / save modified“) statt Löschen → immer komplett neu ausformulieren + mit „because…“ begründen!'
           ],
           highlight: 'Goldregel Mock #2: Rechts auf der Story-Karte stehen die ACCEPTANCE CRITERIA (Confirmation), NICHT der „so that“-Satz! Und bei „Improve“ IMMER voll ausformulieren + 1.–4. nummerieren!',
-          caption: 'Direkt aus deiner Original-Probeklausur #2 (12.11.2026) — auch in der PRM-Altklausur-Simulation trainierbar!'
+          caption: 'Direkt aus der Original-Probeklausur #2 (12.11.2026) — auch in der PRM-Altklausur-Simulation trainierbar!'
+        },
+        {
+          badge: 'NEU: Topic 04c (Scrum Velocity & Burndown)',
+          title: 'Velocity, Burndown-Kurve & Sprint-5-Fall (Day 8!)',
+          bullets: [
+            'Sprint 1–4 Planning-Fall (Folie 3): Geplant 25/22/24/20 SP vs. Completed 20/21/18/19 SP → Ø Velocity = 78 ÷ 4 = 19,5 SP · Ø Abweichung (Overcommitment) = (5+1+6+1) ÷ 4 = 3,25 SP → Empfehlung Sprint 5: 20 SP (NICHT 22 oder 25!)',
+            'Sprint 5 Burndown (Folie 5, 20 SP / 10 Tage): Ideale Linie fällt linear um 2 SP/Tag (20 → 0). Ist-Verlauf: Start 20 → T1: 20 → T2: 17 → T3–4: 17 → T5: 12 → T6: 10 → T7: 10 → T8: 5 → T9: 5 → T10: 3 SP offen (zurück ins Product Backlog!). Stillstand an Tagen 1, 3, 4, 7, 9 → Impediments spätestens an Tag 3–4 ansprechen!',
+            'Day-8-Management-Challenge (Folie 7): Story komplexer + 1 Dev 2 Tage krank + PO will +3 SP extra → NIE Sprint verlängern oder heimlich Scope draufpacken! Sprint Goal schützen, +3 SP ablehnen/ins Product Backlog, Scope mit PO nachverhandeln & im Team umplanen!',
+            'Velocity vs. Burndown (Folie 9): Velocity = abgeschlossene SP pro Sprint (historisch, künftiges Planning — Kapazität, NICHT Produktivität & nie zwischen Teams vergleichen!) · Burndown = verbleibende SP täglich im laufenden Sprint. Beide sind Praktiken, KEINE offiziellen Scrum-Artefakte!'
+          ],
+          highlight: 'Velocity-Fallen: Nur COMPLETED SP zählen · Velocity ≠ Produktivität · Keine Team-Vergleiche · Kein Scope Creep an Tag 8!',
+          caption: 'Vollständig aus Prof. Jaritz’ neuem ELO-Deck „Topic 04c - Scrum Velocity.pdf“ (Folien 1–9).'
         },
         {
           badge: 'Topic 5 & 6',
@@ -444,6 +456,32 @@ export const prmSubject = {
           ],
           answer: 1,
           explanation: 'Die 2 Elemente einer Story-Karte sind User Story (Card) + Acceptance Criteria (Confirmation; zusammen mit Conversation = 3 Cs!). Rechts stand fälschlicherweise Bearbeiten statt Löschen — niemals als „so that“-Teil verwechseln!'
+        },
+        {
+          id: 'prm-3-q11',
+          type: 'mc',
+          question: 'NEU (Topic 04c, Folie 5 – Sprint 5 Burndown, 20 SP / 10 Tage): An Tagen 1, 3 und 4 sinkt der Restaufwand gar nicht (Tag 2–4 verharrt bei 17 SP) und an Tag 10 bleiben 3 SP offen. Was sagt der Burndown Chart?',
+          options: [
+            'Alles lief perfekt; die 3 offenen SP zählen trotzdem als fertig zur Velocity',
+            'Das Team hätte spätestens an Tag 3–4 potenzielle Impediments im Daily ansprechen müssen; die 3 unfertigen SP an Tag 10 gehen zurück ins Product Backlog (kein Sprint-Aufschub!)',
+            'Der Scrum Master verlängert Sprint 5 automatisch auf 12 Tage',
+            'Die ideale Burndown-Linie muss immer treppenförmig steigen'
+          ],
+          answer: 1,
+          explanation: 'Bei 20 SP über 10 Tage fällt die ideale Linie um 2 SP/Tag. Mehrere Tage ohne Fortschritt (Tag 3–4 flach bei 17 SP) sind das Frühwarnsignal für Impediments; unfertige 3 SP am Ende wandern zurück ins Product Backlog!'
+        },
+        {
+          id: 'prm-3-q12',
+          type: 'mc',
+          question: 'NEU (Topic 04c, Folie 7 – Day 8 Challenge): Am 8. Tag von Sprint 5 ist eine Story komplexer als gedacht, ein Entwickler fällt 2 Tage aus, und der PO möchte ein zusätzliches 3-SP-Feature in den laufenden Sprint aufnehmen. Wie reagiert das Scrum Team korrekt?',
+          options: [
+            'Das zusätzliche 3-SP-Feature sofort mit aufnehmen und Überstunden anordnen',
+            'Den Sprint stillschweigend um 4 Tage verlängern',
+            'Das Sprint Goal schützen, das zusätzliche 3-SP-Feature ablehnen (kommt ins Product Backlog) und den verbleibenden Sprint-Scope transparent mit dem PO abstimmen',
+            'Die Definition of Done vorübergehend senken, damit alle Stories als Done gelten'
+          ],
+          answer: 2,
+          explanation: 'Scrum Guide 2020 & Topic 04c: Sprint-Länge und DoD werden NIEMALS aufgeweicht! Bei Kapazitätsverlust an Tag 8 wird kein neuer Scope aufgenommen — das Sprint Goal hat Priorität, Scope-Anpassungen werden transparent mit dem PO verhandelt.'
         }
       ]
     },
@@ -744,16 +782,17 @@ export const prmSubject = {
           caption: 'Aktualisiert mit Prof. Chows offizieller ELO-Fassung vom 03.12.!'
         },
         {
-          badge: 'NEU ELO 03.12. (Prof. Chow)',
-          title: 'Wallet Challenge, HMW-Fragen, Reinecke & Interviews',
+          badge: 'NEU ELO 03.12.2026 (Prof. Rosan Chow)',
+          title: 'Co-Design Lab, Wallet Challenge, HMW, Reinecke & Interviews',
           bullets: [
-            'Wallet Challenge Bootcamp (Schritte 0–10): Baseline → Interview → Dig deeper → Capture findings → POV → Meet user needs → Feedback → Reflect → Build → Feedback → Wrap up.',
-            'Close-ended vs. Open-ended Design Questions: Close-ended = Problem & Lösung vorab definiert · Open-ended („How might we…“) = Problem NICHT definiert & Lösung NICHT bekannt!',
-            'Market Research vs. Design Thinking (Reinecke 2016): MR = Business POV, statistisch/große Stichproben, Trends vs. DT = End-User POV, kleine fokussierte Stichproben, verborgene emotionale Insights.',
-            'Empathetic Interview Tips (Folie 8): Kurze offene Fragen · nach Geschichten fragen · wiederholt „Warum?“ · „usually“ vermeiden (stattdessen „When was the last time…“) · eine Frage auf einmal · Stille aushalten · Körpersprache & Widersprüche beobachten!'
+            'Design Thinking Workshop (03.12.2026, Prof. Dr. Rosan Chow): DT ist eine Form der „inquiry / investigation“ — ein Prozess, um herauszufinden, WAS überhaupt gestaltet werden soll (Human-Centered Design + Co-Design Lab: Nutzer als aktive Mitgestalter!).',
+            'Wallet Challenge Bootcamp (Schritte 0–10): 0 Baseline → 1 Interview → 2 Dig deeper → 3 Capture findings → 4 Point of view → 5 Meet user needs → 6 Get feedbacks → 7 Reflect → 8 Build → 9 Get feedbacks → 10 Wrap up.',
+            'Close-ended vs. Open-ended Design Questions (Folie 5): Close-ended (z. B. „Design a refrigerator that scans food“) = Problem & Lösung vorab definiert · Open-ended („How might we avoid food waste? / enhance shopping experience in Regensburg center?“) = Problem NICHT definiert & Lösung NICHT bekannt!',
+            'Market Research vs. Design Thinking (Reinecke 2016, Folie 7): MR = Business POV, numerisch/statistisch, große Stichproben, Objektivität/Replizierbarkeit vs. DT = End-User POV, sprachbasiert, kleine fokussierte Stichproben, tief verborgene Insights & Kontext.',
+            'Empathetic Interview Tips (Folie 8): Kurze offene Fragen · nach Geschichten fragen · wiederholt „Why?“ · „usually“ vermeiden (stattdessen „When was the last time…“) · eine Frage auf einmal · Stille aushalten · Körpersprache & Widersprüche beobachten!'
           ],
           highlight: 'Interview-Goldregel (Folie 8): Nie „Was machst du normalerweise (usually)?“ fragen – immer nach einer konkreten letzten Story („When was the last time…“)!',
-          caption: 'Alle 8 Seiten der neuen ELO-Fassung vom 03.12. komplett integriert.'
+          caption: 'Alle 8 Seiten der offiziellen ELO-Fassung von Prof. Rosan Chow (03.12.2026) komplett integriert.'
         },
         {
           badge: 'Topic 15: Standards',

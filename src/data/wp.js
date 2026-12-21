@@ -703,23 +703,36 @@ export const wpSubject = {
     },
     {
       id: 'wp-6',
-      title: 'Fiskalregeln, EZB-Geldpolitik & Arbeitsmarkt',
-      subtitle: 'Schuldenbremse 2025, Geldschöpfung, Mengentender & Zinskorridor',
-      duration: '10 Min',
-      xp: 75,
+      title: 'Fiskalregeln, Laffer/Lorenz, EZB & Altklausur-Stil',
+      subtitle: 'SWP (3 %/60 %), Schuldenbremse 2025, Laffer, Lorenz/Gini, EZB & Altklausur Ruddies',
+      duration: '12 Min',
+      xp: 85,
       profPdf: { path: '04_Wirtschaftspolitik/01_Vorlesung/3 - Instrumente der Wirtschaftspolitik.pdf', page: 1, label: 'Prof-Folien Kap. 3 (Instrumente)' },
       originalVideo: { subjectKey: 'wp', startSec: 2017, label: 'Kapitel-Video S. 8 (33:37)' },
       scenes: [
         {
           badge: 'Kapitel 3.1',
-          title: 'Fiskalpolitik, Time-Lags & Schuldenbremse',
+          title: 'Fiskalpolitik, Time-Lags, SWP & Schuldenbremse',
           bullets: [
-            '3 Time-Lags: Erkennungs-, Handlungs- (nicht Entscheidungs-!), Wirkungs-Lag → Gefahr prozyklischer Wirkung',
-            'Automatische Stabilisatoren (Steuerprogression, ALG) wirken sofort ohne Beschluss',
-            'Maastricht: 3 % Defizit / 60 % Schulden · Schuldenbremse: 0,35 % strukturell Bund (GG-Änderung 24.03.2025, Art. 109/115/143h GG: Verteidigung > 1 % BIP frei + 500 Mrd. € Infrastruktur + Länder erhalten 0,35 % BIP Spielraum)'
+            '3 Time-Lags: Erkennungs-, Handlungs- (nicht Entscheidungs-!), Wirkungs-Lag → Gefahr prozyklischer Wirkung; automatische Stabilisatoren (Steuerprogression, ALG) wirken sofort ohne Beschluss',
+            'StWG 1967 (§ 1) & Art. 109 Abs. 2 GG: Magisches Viereck (Preisstabilität, Beschäftigung, außenw. Gleichgewicht, Wachstum); Kritik: Nachhaltigkeit/Umwelt & Verteilung (Magisches Sechseck)',
+            'Maastricht (1992) & Stabilitäts- und Wachstumspakt (SWP, 1997): ≤ 3 % Defizit & ≤ 60 % Schuldenstand des BIP (Defizitverfahren mit Sanktionen) · Sixpack (2011): 1/20-Abbau · Fiskalvertrag (2013): 0,5 % strukturell · EU-Reform 30.04.2024: 4-Jahres-Referenzpfad (streckbar auf 7 J.), 3 %/60 % bleiben!',
+            'Schuldenbremse (Art. 109/115 GG): 0,35 % strukturell Bund · GG-Änderung 24./25.03.2025 (Art. 109/115/143h GG): Verteidigung > 1 % BIP frei + 500 Mrd. € Sondervermögen Infrastruktur (12 J.) + Länder erhalten 0,35 % BIP Spielraum'
           ],
-          highlight: 'Ruddies: „Schulden von heute = Steuern von morgen. Aber: Staat kann ihnen entwachsen!“',
+          highlight: 'Ruddies: „Schulden von heute = Steuern von morgen. Aber: Staat kann ihnen entwachsen!“ (Nachhaltigkeitslücke = explizite + implizite Schulden)',
           caption: 'Dilemma der Fiskalregeln: Starre Regeln sind glaubwürdig, aber unflexibel; flexible binden niemanden.'
+        },
+        {
+          badge: 'Steuern & Verteilung',
+          title: 'Laffer-Kurve, Lorenz-Kurve & Gini-Koeffizient',
+          bullets: [
+            'Laffer-Kurve (Steuersatz t ↔ Steueraufkommen T): Umgekehrt U-förmig — bei t = 0 % und t = 100 % ist das Aufkommen 0 €! Jenseits des optimalen Steuersatzes t* senken weitere Steuererhöhungen das Aufkommen (Leistungsanreize ↓, Ausweichreaktionen, Schattenwirtschaft)',
+            'Angebotsorientierte Fiskalpolitik (Kap. 3.1): Unternehmenssteuersenkung wirkt nach Keynes über Einkommenseffekt (I ↑ kurzfristig), nach Neoklassik über Kapazitätseffekt (Potenzial ↑)',
+            'Lorenz-Kurve (Verteilungspolitik): Kumulierter Anteil der Einkommensempfänger (x-Achse) vs. kumulierter Einkommensanteil (y-Achse); 45°-Diagonale = perfekte Gleichverteilung — je stärker die Kurve durchhängt („Bauch“), desto ungleicher!',
+            'Gini-Koeffizient = Fläche zwischen 45°-Linie & Lorenz-Kurve ÷ Gesamtfläche unter 45°-Linie: Gini = 0 (absolute Gleichverteilung) bis Gini = 1 (maximale Ungleichverteilung: 1 Person hat alles)! Umverteilung (Primär- → Sekundärverteilung) rückt die Lorenz-Kurve näher an die Diagonale'
+          ],
+          highlight: 'Merke: Gini = 0 → alle gleich · Gini = 1 → maximale Ungleichheit! Laffer rechts von t* → Steuersenkung kann Aufkommen ERHÖHEN!',
+          caption: 'Steuerlast DE (Kap. 3, S. 250): Oberstes 10. Dezil trägt 48,2 % der ESt+Soli, unterstes 1. Dezil 0,0 % (43,8 % Sozialtransfers).'
         },
         {
           badge: 'Kapitel 3.2',
@@ -756,14 +769,26 @@ export const wpSubject = {
           ],
           highlight: 'Klausur-Klassiker: Strukturelle Arbeitslosigkeit (Mismatch) lässt sich NICHT durch Konjunkturpakete lösen!',
           caption: 'Erhaltungssubventionen für schrumpfende Branchen schaden florierenden Branchen und erhöhen langfristig die AL.'
+        },
+        {
+          badge: 'Altklausur Ruddies',
+          title: 'Prüfungsstil (SoSe 2020) & 5-Schritt-Antwortschema',
+          bullets: [
+            'Original-Altklausur (Take-Home IWB SoSe 2020, 90 P.): Jede Aufgabe startet mit zugespitzter Aussage aus Zeitung, TV oder von einem Minister („Hat der Kommentator Recht?“), oft mit fiktivem Land („Absurdistan“) & Wortrichtwerten (50–275 Wörter)',
+            'Pflichtanforderung: „graphisch und verbal“ bewerten — in vollständigen Sätzen und eigenen Worten! Achsen, Kurven, Verschiebungen sowie altes & neues Gleichgewicht sauber benennen',
+            'Ruddies-Denkmuster: Die Antwort ist fast NIE ein glattes Ja/Nein, sondern „nur kurzfristig“, „teilweise“ oder „u. U.“ — immer kurz- vs. langfristig abwägen und Staatsversagen / Time-Lags / Fallen prüfen!',
+            '5-Schritt-Schema: 1. Differenziertes Urteil → 2. Modell + Grafik → 3. Wirkungskette mit Pfeilen → 4. „Aber / u. U.“ (Langfrist, Fallen, Lags, Empirie) → 5. Fazit mit Bezug auf die Aussage'
+          ],
+          highlight: 'Ruddies’ Schlüsselbegriffe exakt nutzen: Handlungs-Lag · Staatsversagen · Internalisierung · Crowding Out · Zielharmonie · entwachsen · Nachhaltigkeitslücke!',
+          caption: 'Auch Art. 123 AEUV (Verbot monetärer Staatsfinanzierung durch die EZB) & Zielkonflikt Preis- vs. Finanzmarktstabilität (OMT/QE/PEPP) parat haben!'
         }
       ],
       summary: {
-        tldr: 'Fiskalpolitik leidet unter 3 Time-Lags; automatische Stabilisatoren wirken sofort. Die EZB sichert 2 % Inflation symmetrisch über ZBG, Tender und Zinskorridor. Auf dem Arbeitsmarkt gilt Ordnungspolitik statt Erhaltungssubventionen.',
-        merke: 'Schuldenbremse 0,35 % strukturell (konjunkturelle Defizite erlaubt). Mengentender: EZB setzt Zins. Zinskorridor: Spitzenrefi oben, Einlage unten.',
-        trap: 'Die Zentralbank steuert NICHT M1 direkt, sondern Zentralbankgeld! Und es heißt „Handlungs-Lag“, nicht „Entscheidungs-Lag“.',
-        formula: 'ΔM = 1 / (c + r·(1−c)) · ÜR   |   M·V = P·Y   |   Repartierung = Zuteilung / Gesamtgebote',
-        example: 'ÜR = 1.500, r = 25 %, c = 1/3 → Multiplikator = 1 / (1/3 + 0,25·2/3) = 2 → ΔM = 3.000! Mengentender: Gebote 30/40/70 = 140, Zuteilung 105 → 75 % Quote → 22,5 / 30 / 52,5.'
+        tldr: 'Fiskalpolitik unterliegt 3 Time-Lags und Fiskalregeln (SWP 3 %/60 %, EU-Reform 2024, Schuldenbremse 2025). Laffer-Kurve (umgekehrt U-förmig) und Lorenz-Kurve/Gini (0 = gleich, 1 = maximal ungleich) erklären Steuer- und Verteilungsfragen. Die EZB steuert 2 % Inflation symmetrisch über ZBG, Tender und Zinskorridor; bei Ruddies stets im 5-Schritt-Schema „graphisch & verbal“ antworten.',
+        merke: 'SWP: 3 % Defizit / 60 % Schulden (EU-Reform 2024: 4 bzw. 7 J.) · Schuldenbremse: 0,35 % strukturell · Gini: 0 = gleich, 1 = extrem ungleich · Laffer: 0 % & 100 % → 0 € Aufkommen · Ruddies: fast nie glattes Ja/Nein!',
+        trap: 'Die Zentralbank steuert NICHT M1 direkt, sondern Zentralbankgeld! Es heißt „Handlungs-Lag“, nicht „Entscheidungs-Lag“. Und Gini = 0 bedeutet GLEICHverteilung (nicht Ungleichheit)!',
+        formula: 'ΔM = 1 / (c + r·(1−c)) · ÜR   |   M·V = P·Y   |   Gini = A / (A + B) ∈ [0, 1]   |   Repartierung = Zuteilung / Gesamtgebote',
+        example: 'ÜR = 1.500, r = 25 %, c = 1/3 → m = 2 → ΔM = 3.000! Mengentender: Gebote 30/40/70 = 140, Zuteilung 105 → 75 % Quote → 22,5 / 30 / 52,5. Lorenz: Fläche A = 0,15, A+B = 0,5 → Gini = 0,30.'
       },
       exercises: [
         {
@@ -878,6 +903,58 @@ export const wpSubject = {
           ],
           answer: 2,
           explanation: 'Bei struktureller Arbeitslosigkeit (Mismatch zwischen Qualifikation/Region und offenen Stellen) verpuffen Konjunkturpakete in Inflation — hier helfen Bildung, Umschulung, Mobilität und flexible Arbeitsmärkte!'
+        },
+        {
+          id: 'wp-6-q10',
+          type: 'mc',
+          question: 'Was beschreibt die Laffer-Kurve im Zusammenhang zwischen Steuersatz t und staatlichem Steueraufkommen T?',
+          options: [
+            'Je höher der Steuersatz, desto höher steigt das Steueraufkommen linear bis t = 100 %',
+            'Umgekehrt U-förmiger Verlauf: Bei 0 % und 100 % ist das Aufkommen 0 €; jenseits des Maximums t* führen weitere Steuererhöhungen zu SINKENDEN Einnahmen durch Leistungsanreizverlust, Ausweichreaktionen & Schattenwirtschaft',
+            'Sie misst die Einkommensungleichheit zwischen 0 und 1',
+            'Sie beschreibt den kurzfristigen Zielkonflikt zwischen Inflation und Arbeitslosigkeit'
+          ],
+          answer: 1,
+          explanation: 'Laffer-Kurve: Bei 0 % zahlt niemand, bei 100 % arbeitet legal niemand mehr → Aufkommen 0 €. Im fallenden Ast (rechts von t*) kann eine Steuersenkung das Aufkommen sogar steigern!'
+        },
+        {
+          id: 'wp-6-q11',
+          type: 'mc',
+          question: 'Wie werden Lorenz-Kurve und Gini-Koeffizient (0 vs. 1) bei der Messung der Einkommensverteilung korrekt interpretiert?',
+          options: [
+            'Gini = 0 bedeutet maximale Ungleichheit; Gini = 1 bedeutet absolute Gleichverteilung',
+            'Gini = 0 bedeutet absolute Gleichverteilung (Lorenz-Kurve liegt exakt auf der 45°-Diagonale); Gini = 1 bedeutet maximale Ungleichverteilung (eine Person besitzt das gesamte Einkommen)',
+            'Die Lorenz-Kurve liegt stets OBERHALB der 45°-Diagonale',
+            'Staatliche Umverteilung verschiebt die Lorenz-Kurve weiter weg von der 45°-Diagonale'
+          ],
+          answer: 1,
+          explanation: 'Gini = 0 (auf der 45°-Linie) = perfekte Gleichverteilung; Gini = 1 = maximale Ungleichverteilung. Staatliche Umverteilung (Sekundärverteilung) verringert den „Bauch“ und senkt den Gini-Koeffizienten.'
+        },
+        {
+          id: 'wp-6-q12',
+          type: 'mc',
+          question: 'Welche Fiskalregeln gelten im Europäischen Stabilitäts- und Wachstumspakt (SWP) inklusive der EU-Reform vom 30.04.2024?',
+          options: [
+            'Die 3-%-Defizit- und 60-%-Schuldenstands-Grenze wurden 2024 ersatzlos abgeschafft',
+            'Die Maastricht-Grenzen (≤ 3 % Defizit, ≤ 60 % Schuldenstand des BIP) gelten unverändert weiter; die EU-Reform 2024 ergänzt länderspezifische 4-Jahres-Referenzpfade (streckbar auf 7 Jahre bei Reformen/Investitionen)',
+            'Nur Länder mit unter 20 % Schuldenquote unterliegen dem SWP',
+            'Der SWP erlaubt der EZB die unbegrenzte direkte Staatsfinanzierung'
+          ],
+          answer: 1,
+          explanation: 'Maastricht 1992 & SWP 1997: 3 % Defizit / 60 % Schuldenstand bleiben unverändert in Kraft. Seit 30.04.2024 gelten länderspezifische 4-Jahres-Pläne (auf 7 Jahre streckbar), und Art. 123 AEUV verbietet der EZB direkte Staatsfinanzierung.'
+        },
+        {
+          id: 'wp-6-q13',
+          type: 'mc',
+          question: 'Altklausur-Stil Prof. Ruddies (Take-Home SoSe 2020): Wie sollte eine zugespitzte Zeitungs-Aussage („Hat der Kommentator Recht?“) beantwortet werden?',
+          options: [
+            'Mit einem knappen „Ja“ oder „Nein“ in Stichpunkten ohne Grafik',
+            'Im 5-Schritt-Schema „graphisch und verbal“ in vollständigen Sätzen: Differenziertes Urteil („nur kurzfristig / teilweise / u. U.“) → Modell & beschriftete Grafik → Wirkungskette → Aber/Einschränkungen (Langfrist, Fallen, Time-Lags, Staatsversagen) → Fazit',
+            'Ausschließlich durch Aufzählen von Paragraphen ohne ökonomisches Modell',
+            'Nur eine Seite der Diskussion darstellen und Gegenargumente weglassen'
+          ],
+          answer: 1,
+          explanation: 'Ruddies’ Markenzeichen: Zuspitzende Aussagen aus Medien/Politik differenziert („nur kurzfristig“, „teilweise“, „u. U.“), graphisch UND verbal in ganzen Sätzen nach dem 5-Schritt-Schema bewerten!'
         }
       ]
     }
