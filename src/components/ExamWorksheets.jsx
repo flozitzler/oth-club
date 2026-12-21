@@ -35,7 +35,7 @@ export default function ExamWorksheets({ initialSubject = 'wp', onAwardXp }) {
   const subject = WORKSHEETS[subjectId] || WORKSHEETS.wp;
   const activeIdx = sheetIdxBySubject[subject.id] ?? 0;
   const ws = subject.sheets[activeIdx] || subject.sheets[0];
-  const isEn = subject.lang === 'en';
+  const isEn = subject?.lang === 'en' || subject?.id === 'cc' || subject?.id === 'prm';
 
   const { ids: doneIds, toggle } = useProgressList(`exam_worksheet_${ws.id}`);
   const totalPoints = ws.tasks.reduce((sum, t) => sum + t.points, 0);
@@ -64,13 +64,15 @@ export default function ExamWorksheets({ initialSubject = 'wp', onAwardXp }) {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold mb-1.5">
-              <FileSpreadsheet className="w-3.5 h-3.5" /> 15 Druckfertige DIN-A4 Klausur-Arbeitsblätter
+              <FileSpreadsheet className="w-3.5 h-3.5" /> {isEn ? '15 Printable DIN-A4 Exam Worksheets' : '15 Druckfertige DIN-A4 Klausur-Arbeitsblätter'}
             </div>
             <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-              Klausur-Übungsblätter zum Ausfüllen &amp; Ausdrucken
+              {isEn ? 'Exam Practice Worksheets to Fill In & Print' : 'Klausur-Übungsblätter zum Ausfüllen & Ausdrucken'}
             </h1>
             <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
-              3 Arbeitsblätter pro Fach mit Punkten, Schreibzeilen &amp; Karo-Zeichenfeldern — Lösungen per Klick ein- oder ausblendbar.
+              {isEn
+                ? '3 worksheets per subject with point allocations, lined answer spaces & diagram grids — toggle model solutions with one click.'
+                : '3 Arbeitsblätter pro Fach mit Punkten, Schreibzeilen & Karo-Zeichenfeldern — Lösungen per Klick ein- oder ausblendbar.'}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -114,7 +116,7 @@ export default function ExamWorksheets({ initialSubject = 'wp', onAwardXp }) {
                     : 'bg-white/[0.06] text-slate-300 hover:bg-white/[0.12] hover:text-white'
                 }`}
               >
-                {item.short} ({item.sheets.length} {item.lang === 'en' ? 'Sheets' : 'Blätter'})
+                {item.short} ({item.sheets.length} {(item.lang === 'en' || item.id === 'cc' || item.id === 'prm') ? 'Sheets' : 'Blätter'})
               </button>
             );
           })}

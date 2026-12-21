@@ -14,6 +14,59 @@ import { ProgressBar, useProgressList } from '../utils/progressStore';
  *    direkt aus allen Lektionen + Original-Vorlesungsfolien + dauerhaft gespeicherter Progress-Bar!
  */
 
+const SUBJECT_META = {
+  wp: {
+    subtitle: 'Wirtschaftspolitik (Prof. Ruddies) · Marktversagen, Makro-Modelle, EZB-Geldpolitik & Wirkungsketten',
+    accentBorder: 'border-emerald-400/30',
+    pillBg: 'bg-emerald-500/15 border-emerald-400/35 text-emerald-300',
+    badgeBg: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+    tabActive: 'bg-emerald-500 text-slate-950 shadow-md',
+    coreLabel: 'Modell-Kernaussage, Wirkungskette & Formeln',
+    exampleLabel: 'Klausur-Rechen- & Anwendungsbeispiel',
+    trapLabel: 'Ruddies-Klausurfalle & „Aber“-Argument',
+  },
+  iuf: {
+    subtitle: 'Internationale Unternehmensführung (Leffers & Wörz) · 24 Management- & Strategie-Modelle',
+    accentBorder: 'border-cyan-400/30',
+    pillBg: 'bg-cyan-500/15 border-cyan-400/35 text-cyan-300',
+    badgeBg: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30',
+    tabActive: 'bg-cyan-500 text-slate-950 shadow-md',
+    coreLabel: 'Kernmodell & Struktur',
+    exampleLabel: 'Praxis- & Fallbeispiel',
+    trapLabel: 'Klausur-Falle',
+  },
+  prm: {
+    subtitle: 'Project Management (EN) · Waterfall, Stacey Matrix, Scrum Guide 2020, EVM, ADKAR/OKR & Design Thinking',
+    accentBorder: 'border-indigo-400/35',
+    pillBg: 'bg-indigo-500/15 border-indigo-400/35 text-indigo-300',
+    badgeBg: 'bg-indigo-500/15 text-indigo-300 border-indigo-400/30',
+    tabActive: 'bg-indigo-500 text-white shadow-md',
+    coreLabel: 'Core Framework, Rules & Key Formulas',
+    exampleLabel: 'Applied Exam Example',
+    trapLabel: 'PRM Exam Trap',
+  },
+  cc: {
+    subtitle: 'Corporate Communications (EN) · Identity/Reputation, Stakeholder Salience, CSR/ESG, Crisis, PESO & AI',
+    accentBorder: 'border-pink-400/35',
+    pillBg: 'bg-pink-500/15 border-pink-400/35 text-pink-300',
+    badgeBg: 'bg-pink-500/15 text-pink-300 border-pink-400/30',
+    tabActive: 'bg-pink-500 text-white shadow-md',
+    coreLabel: 'Core Theory & Communication Framework',
+    exampleLabel: 'Case & Exam Application',
+    trapLabel: 'CC Exam Trap',
+  },
+  ups: {
+    subtitle: 'Unternehmensplanspiel & ReWe (COPYFIX AG) · Bilanz, GKV/UKV, DB I–V, Cash-Flow & TOPSIM-Hebel',
+    accentBorder: 'border-amber-400/35',
+    pillBg: 'bg-amber-500/15 border-amber-400/35 text-amber-300',
+    badgeBg: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+    tabActive: 'bg-amber-500 text-slate-950 shadow-md',
+    coreLabel: 'Rechenschema & TOPSIM-Goldregeln',
+    exampleLabel: 'COPYFIX-Praxis- & Rechenbeispiel',
+    trapLabel: 'Buchungs- & Klausurfalle',
+  },
+};
+
 const SUBJECT_MASTER_CARDS = {
   wp: [
     { id: 'wp-m1', badge: 'WP · Kap. 1', title: 'Negative Externalität & Pigou-Steuer', slide: 'master-slides/wp-pigou.jpg', slideLabel: 'Kap. 1 · Externalitäten', core: 'EGK > 0 ⇒ GK < SGK (= GK + EGK) ⇒ Markt produziert zu viel (x_M > x*) & zu billig (p_M < p*). Pigou-Steuer t* = EGK(x*) hebt Angebot auf SGK ⇒ p ↑, x ↓ ⇒ Optimum E*.', example: 'GN = 100 − x, GK = 20 + x, EGK = 20 ⇒ x_M = 40, x* = 30, t* = 20 €, T = 600 €, WLV = 100 €.', trap: 'Coase-Theorem gilt nur bei 0 Transaktionskosten. Zertifikatehandel (EU-ETS) fixiert die Menge x*, Markt bildet den Preis!' },
@@ -25,12 +78,12 @@ const SUBJECT_MASTER_CARDS = {
     { id: 'wp-m7', badge: 'WP · Kap. 3', title: 'EZB-Zinskorridor, Geldschöpfung & WP-Formeln', slide: 'master-slides/wp-ezb-korridor.jpg', slideLabel: 'Kap. 3 · Geld- & Finanzpolitik', core: 'Zinskorridor: EF (HRS − 15 BP ab 09/2024) ≤ €STR ≤ SRF (HRS + 25 BP). Aktive Giralgeldschöpfung (Kredit → M1 ↑) vs. Passiv (Bareinzahlung). m = 1 / [c + r·(1−c)]. Realwert = Nom / (1+π)^t. Schuldenbremse: 0,35 % strukturell (+ Reform 2025: Verteidigung >1 % & 500 Mrd. €).', example: 'Strukturelle AL (Mismatch) ≠ konjunkturelle AL: Konjunkturpaket löst keinen Mismatch!', trap: 'Abh. AL-Quote = AL/(E_abh+AL) ist immer höher als ALQ aller Erwerbspersonen!' },
   ],
   prm: [
-    { id: 'prm-m1', badge: 'PRM · Topic 01–03', title: 'Projektmerkmale, Magisches Dreieck, WBS & RACI', slide: 'lesson-slides/prm-1-1.jpg', slideLabel: 'Topic 01–03 · Grundlagen', core: 'Projekt = einmalig, zielgerichtet, befristet, begrenzte Ressourcen. Magisches Dreieck: Zeit · Kosten · Leistung/Qualität. WBS (PSP) zerlegt den Scope vollständig. RACI: Responsible · Accountable (genau 1×!) · Consulted · Informed.', example: 'Risiko = Eintrittswahrscheinlichkeit × Schaden → Vermeiden, Vermindern, Übertragen, Akzeptieren.', trap: 'In einer RACI-Zeile darf es IMMER genau EIN „A“ (Accountable) geben!' },
-    { id: 'prm-m2', badge: 'PRM · Topic 03', title: 'Stacey-Matrix: Klassisch (Wasserfall) vs. Agil (Scrum)', slide: 'master-slides/prm-stacey-agile.jpg', slideLabel: 'Topic 03 · Stacey-Matrix', core: '2 Achsen: Einigkeit über WAS (Agreement) × Sicherheit über WIE (Certainty). Simple (nah/nah) → Wasserfall. Complicated → Experten/Hybrid. Complex (fern/fern) → Agil/Scrum. Anarchy → erst Chaos stoppen!', example: 'Standard-Hausbau = Simple (Wasserfall) · Neue KI-App = Complex (Scrum).', trap: 'Nie blind Scrum auf Simple oder Wasserfall auf Complex anwenden!' },
-    { id: 'prm-m3', badge: 'PRM · Topic 04 & Mock #2', title: 'Scrum Guide 2020, 3 Cs, Velocity & Kanban WIP-Limits', slide: 'lesson-slides/prm-3-1.jpg', slideLabel: 'Topic 04c · Scrum & Velocity', core: '3 Rollen: PO (Wert, Backlog, einziger Sprint-Abbruch!) · Developers (Wie viel im Sprint & Daily) · Scrum Master (Coach, Impediments). 3 Artefakte: Product Backlog, Sprint Backlog, Increment. 3 Cs: Card (User Story mit „so that“) · Conversation · Confirmation (testbare Acceptance Criteria!).', example: 'Story Points (Fibonacci) messen relativen Aufwand; Kanban WIP-Limits stoppen Multitasking.', trap: 'Mock #2 Falle: Burndown Chart ist KEIN offizielles Scrum-Artefakt! Und rechts auf der Story-Card stehen Acceptance Criteria, NICHT „so that“!' },
-    { id: 'prm-m4', badge: 'PRM · Modul 05', title: 'Earned Value Management (EVM) & Netzplan', slide: 'master-slides/prm-evm.jpg', slideLabel: 'vhb Modul 05 · EVM', core: 'EV steht IMMER vorn! CV = EV − AC · SV = EV − PV · CPI = EV/AC · SPI = EV/PV · EAC = BAC/CPI. Wert < 0 bzw. < 1 = Problem (zu teuer / im Verzug)! Netzplan: GP = SAZ − FAZ; kritischer Pfad hat GP = 0.', example: 'BAC 100k, EV 40k, AC 50k ⇒ CPI = 0,80 ⇒ EAC = 100k / 0,80 = 125k € Endkosten!', trap: 'Niemals AC − EV rechnen! Vorwärtsrechnung = Maximum, Rückwärtsrechnung = Minimum.' },
-    { id: 'prm-m5', badge: 'PRM · Topic 06–08', title: 'NPV (Kapitalwert), ADKAR, Lewin, OKR, MTA & DoI', slide: 'master-slides/prm-adkar-okr-burndown.jpg', slideLabel: 'Topic 06–08 · Change & Steuerung', core: 'NPV = −I₀ + Σ CF_t/(1+i)^t (I₀ in t=0 nicht abzinsen!). ADKAR (Individuum) vs. Lewin (Organisation: Unfreeze-Change-Refreeze). OKR: Objective (ohne Zahl) + Key Results (mit Zahl, 70 % = Erfolg). MTA steigend = Verzug. DoI 4 = umgesetzt, 5 = wirtschaftl. Wirkung.', example: 'ADKAR A=4, D=2, K=2, A=3, R=1 ⇒ Barrier Point ist DESIRE (2), der ERSTE Wert ≤ 3 von links!', trap: 'Beim ADKAR Barrier Point niemals den kleinsten Balken weiter rechts wählen!' },
-    { id: 'prm-m6', badge: 'PRM · Topic 13–14', title: 'Matheson-Portfolio & Design Thinking (Prof. Chow)', slide: 'master-slides/prm-portfolio-dt.jpg', slideLabel: 'Topic 14 · Design Thinking 03.12.', core: 'Matheson: Pearls (gewinnen), Oysters (Wetten), Bread & Butter, White Elephants (stoppen!). DT: iterativ in 5 Modi (Empathize → Define POV ohne Lösung → Ideate → Prototype → Test) + 5 HP D-School Pillars + Abduktion („Logic of what might be“).', example: 'Reinecke (2016): Market Research = Business POV / große Zahlen vs. DT = End-User POV / kleine tiefe Insights.', trap: 'Nur Abduktion erschafft wirklich neue Ideen (Deduktion testet, Induktion verallgemeinert).' },
+    { id: 'prm-m1', badge: 'PRM · Topics 01–03 (EN)', title: 'Project Characteristics, Iron Triangle, WBS & RACI', slide: 'lesson-slides/prm-1-1.jpg', slideLabel: 'Topics 01–03 · Fundamentals', core: 'Project = unique, goal-oriented, temporary, limited resources. Iron Triangle: Time · Cost · Scope/Quality. WBS (Work Breakdown Structure) decomposes the full scope hierarchically. RACI: Responsible · Accountable (EXACTLY 1×!) · Consulted · Informed.', example: 'Risk Exposure = Probability × Impact → Strategies: Avoid, Mitigate, Transfer, Accept.', trap: 'Every single row in a RACI matrix MUST have EXACTLY ONE “A” (Accountable)!' },
+    { id: 'prm-m2', badge: 'PRM · Topic 03 (EN)', title: 'Stacey Matrix: Traditional (Waterfall) vs. Agile (Scrum)', slide: 'master-slides/prm-stacey-agile.jpg', slideLabel: 'Topic 03 · Stacey Matrix', core: '2 Axes: Agreement on WHAT (requirements) × Certainty on HOW (technology). Simple (close/close) → Waterfall. Complicated → Expert/Hybrid. Complex (far/far) → Agile/Scrum. Anarchy → stop & stabilize chaos first!', example: 'Standard house construction = Simple (Waterfall) · Novel AI app = Complex (Scrum).', trap: 'Never blindly apply Scrum to Simple or Anarchy, nor Waterfall to Complex!' },
+    { id: 'prm-m3', badge: 'PRM · Topic 04 & Mock #2 (EN)', title: 'Scrum Guide 2020, 3 Cs, Velocity & Kanban WIP Limits', slide: 'lesson-slides/prm-3-1.jpg', slideLabel: 'Topic 04c · Scrum & Velocity', core: '3 Accountabilities: Product Owner (value, backlog, ONLY role allowed to cancel a Sprint!) · Developers (“how much” in Sprint & Daily) · Scrum Master (coach, removes impediments). 3 Artifacts: Product Backlog, Sprint Backlog, Increment. 3 Cs: Card (User Story with “so that”) · Conversation · Confirmation (testable Acceptance Criteria!).', example: 'Story Points (Fibonacci) measure relative effort; Kanban WIP limits stop multitasking and speed up flow.', trap: 'Mock #2 Trap: Burndown Chart is NOT an official Scrum artifact! And the back/right side of a Story Card holds Acceptance Criteria, NOT the “so that” clause!' },
+    { id: 'prm-m4', badge: 'PRM · Module 05 (EN)', title: 'Earned Value Management (EVM) & Critical Path', slide: 'master-slides/prm-evm.jpg', slideLabel: 'Module 05 · EVM & Network Plan', core: 'EV ALWAYS comes FIRST! CV = EV − AC · SV = EV − PV · CPI = EV/AC · SPI = EV/PV · EAC = BAC/CPI. Value < 0 or < 1 = trouble (over budget / behind schedule)! Network diagram: Total Float TF = LS − ES; Critical Path has TF = 0.', example: 'BAC 100k, EV 40k, AC 50k ⇒ CPI = 0.80 ⇒ EAC = 100k / 0.80 = 125k € forecasted total cost!', trap: 'Never compute AC − EV! Forward pass takes the MAXIMUM; backward pass takes the MINIMUM.' },
+    { id: 'prm-m5', badge: 'PRM · Topics 06–10 (EN)', title: 'NPV, ADKAR, Lewin, OKR, MTA & DoI', slide: 'master-slides/prm-adkar-okr-burndown.jpg', slideLabel: 'Topics 06–10 · Change & Steering', core: 'NPV = −I₀ + Σ CF_t/(1+k)^t (I₀ at t=0 is NOT discounted!). ADKAR (individual) vs. Lewin (organizational: Unfreeze-Change-Refreeze). OKR: Objective (no number) + Key Results (with number, 70 % = success). Rising MTA = delay. DoI 4 = implemented, 5 = economic impact realized.', example: 'ADKAR A=4, D=2, K=2, A=3, R=1 ⇒ Barrier Point is DESIRE (2), the FIRST score ≤ 3 from left to right!', trap: 'For the ADKAR Barrier Point, NEVER pick the smallest bar further to the right!' },
+    { id: 'prm-m6', badge: 'PRM · Topics 13–14 (EN)', title: 'Matheson Portfolio & Design Thinking (Prof. Chow)', slide: 'master-slides/prm-portfolio-dt.jpg', slideLabel: 'Topic 14 · Design Thinking 03.12.', core: 'Matheson: Pearls (winners), Oysters (breakthrough bets), Bread & Butter, White Elephants (STOP!). Design Thinking: iterative across 5 modes (Empathize → Define POV without solution → Ideate → Prototype → Test) + 5 HP D-School Pillars + Abductive Reasoning (“logic of what might be”).', example: 'Reinecke (2016): Market Research = Business POV / large quantitative samples vs. DT = End-User POV / small deep insights.', trap: 'Only Abduction creates genuinely new ideas (Deduction tests; Induction generalizes).' },
   ],
   cc: [
     { id: 'cc-m1', badge: 'CC · Ch. 1–2 (EN)', title: 'Corporate Identity → Image → Reputation (Cornelissen)', slide: 'master-slides/cc-identity-carroll-culpability.jpg', slideLabel: 'CC Script · Identity & CSR', core: 'Identity = internal self-presentation (behavior, communication, symbolism — controlled by firm). Image = immediate snapshot in stakeholders’ minds. Reputation = long-term collective value judgement across stakeholders (influenceable, NEVER 100 % controllable!).', example: 'Strong alignment between what a firm says, does, and delivers builds lasting trust.', trap: 'Do not confuse Image (short-term snapshot) with Reputation (long-term collective judgement)!' },
@@ -58,6 +111,8 @@ export default function SubjectMasterSheets({ initialSubject = 'wp' }) {
   const { ids: doneIds, toggle } = useProgressList(`subject_master_${subject}`);
   const cards = SUBJECT_MASTER_CARDS[subject] || [];
   const subObj = SUBJECTS.find((s) => s.id === subject) || SUBJECTS[0];
+  const meta = SUBJECT_META[subject] || SUBJECT_META.wp;
+  const isEn = subject === 'cc' || subject === 'prm';
   const safeIdx = Math.min(focusIdx, Math.max(0, cards.length - 1));
   const rendered = focusMode ? [cards[safeIdx]].filter(Boolean) : cards;
 
@@ -69,15 +124,19 @@ export default function SubjectMasterSheets({ initialSubject = 'wp' }) {
   return (
     <div className="max-w-7xl mx-auto space-y-6 pb-20">
       {/* 5-Subject Top Selector */}
-      <div className="rounded-3xl bg-gradient-to-br from-[#0f172a] via-[#131c31] to-[#111827] border border-sky-400/25 p-5 shadow-2xl space-y-4">
+      <div className={`rounded-3xl bg-gradient-to-br from-[#0f172a] via-[#131c31] to-[#111827] border ${meta.accentBorder} p-5 shadow-2xl space-y-4`}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-bold uppercase tracking-wider mb-1.5">
-              <Layers className="w-3.5 h-3.5" /> 5 Eigene Fach-Masterblätter · Mit Original-Folien &amp; Fortschritt
+            <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-bold uppercase tracking-wider mb-1.5 ${meta.pillBg}`}>
+              <Layers className="w-3.5 h-3.5" />
+              {isEn
+                ? '5 Tailored Subject Master Sheets · Original Slides & Progress'
+                : '5 Eigene Fach-Masterblätter · Mit Original-Folien & Fortschritt'}
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Masterblatt: {subObj?.name || subject.toUpperCase()}
+              {isEn ? `Master Sheet: ${subObj?.name || subject.toUpperCase()}` : `Masterblatt: ${subObj?.name || subject.toUpperCase()}`}
             </h1>
+            <p className="text-xs sm:text-sm text-slate-300 mt-1">{meta.subtitle}</p>
           </div>
           {subject !== 'iuf' && (
             <div className="print:hidden flex flex-wrap gap-2">
@@ -86,14 +145,16 @@ export default function SubjectMasterSheets({ initialSubject = 'wp' }) {
                 onClick={() => setFocusMode((v) => !v)}
                 className="px-3.5 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-xs font-extrabold text-slate-200 cursor-pointer"
               >
-                {focusMode ? `Alle ${cards.length} Karten zeigen` : 'Ruhig: 1 Karte auf einmal'}
+                {focusMode
+                  ? (isEn ? `Show all ${cards.length} cards` : `Alle ${cards.length} Karten zeigen`)
+                  : (isEn ? 'Focus Mode: 1 card at a time' : 'Ruhig: 1 Karte auf einmal')}
               </button>
               <button
                 type="button"
                 onClick={() => { setFocusMode(false); setTimeout(() => window.print(), 100); }}
                 className="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <Printer className="w-4 h-4" /> DIN-A4 / PDF
+                <Printer className="w-4 h-4" /> {isEn ? 'Print A4 / PDF' : 'DIN-A4 / PDF'}
               </button>
             </div>
           )}
@@ -104,8 +165,8 @@ export default function SubjectMasterSheets({ initialSubject = 'wp' }) {
           {[
             { id: 'wp', label: 'WP · Wirtschaftspolitik (7)' },
             { id: 'iuf', label: 'IUF · 24 Modelle (Leffers & Wörz)' },
-            { id: 'prm', label: 'PRM · Project Mgmt (6)' },
-            { id: 'cc', label: 'CC · Corporate Comms EN (5)' },
+            { id: 'prm', label: 'PRM · Project Mgmt EN (6)' },
+            { id: 'cc', label: 'CC · Corporate Comms EN (6)' },
             { id: 'ups', label: 'UPS · Planspiel & ReWe (5)' },
           ].map((s) => (
             <button
@@ -114,7 +175,7 @@ export default function SubjectMasterSheets({ initialSubject = 'wp' }) {
               onClick={() => { setSubject(s.id); setFocusIdx(0); }}
               className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition cursor-pointer ${
                 subject === s.id
-                  ? 'bg-sky-500 text-slate-950 shadow-md'
+                  ? (SUBJECT_META[s.id]?.tabActive || 'bg-sky-500 text-slate-950 shadow-md')
                   : 'bg-white/[0.06] text-slate-300 hover:bg-white/[0.12] hover:text-white'
               }`}
             >
@@ -128,7 +189,11 @@ export default function SubjectMasterSheets({ initialSubject = 'wp' }) {
           <ProgressBar
             done={doneCount}
             total={cards.length}
-            label={`Masterblatt-Fortschritt ${subject.toUpperCase()} (dauerhaft gespeichert)`}
+            label={
+              isEn
+                ? `${subject.toUpperCase()} Master Sheet Progress (saved automatically)`
+                : `Masterblatt-Fortschritt ${subject.toUpperCase()} (dauerhaft gespeichert)`
+            }
             color={subObj?.color || '#38bdf8'}
           />
         )}
@@ -181,7 +246,7 @@ export default function SubjectMasterSheets({ initialSubject = 'wp' }) {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-sky-500/15 text-sky-300 border border-sky-400/30 mb-1.5">
+                      <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border mb-1.5 ${meta.badgeBg}`}>
                         {card.badge}
                       </span>
                       <h2 className="text-lg font-extrabold text-white leading-snug">{card.title}</h2>
@@ -196,7 +261,7 @@ export default function SubjectMasterSheets({ initialSubject = 'wp' }) {
                       }`}
                     >
                       {isDone ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Circle className="w-3.5 h-3.5" />}
-                      {isDone ? 'Sitzt ✓' : 'Abhaken'}
+                      {isDone ? (isEn ? 'Mastered ✓' : 'Sitzt ✓') : (isEn ? 'Mark Done' : 'Abhaken')}
                     </button>
                   </div>
 
@@ -228,21 +293,21 @@ export default function SubjectMasterSheets({ initialSubject = 'wp' }) {
 
                   <div className="rounded-2xl bg-sky-500/[0.07] border border-sky-400/25 p-3.5 space-y-1">
                     <div className="text-[11px] font-extrabold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
-                      <BookOpen className="w-3.5 h-3.5" /> Kernaussage &amp; Formeln
+                      <BookOpen className="w-3.5 h-3.5" /> {meta.coreLabel}
                     </div>
                     <p className="text-xs sm:text-sm text-slate-100 leading-relaxed">{card.core}</p>
                   </div>
 
                   <div className="rounded-2xl bg-emerald-500/[0.08] border border-emerald-400/30 p-3.5 space-y-1">
                     <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
-                      <Lightbulb className="w-3.5 h-3.5" /> Klausur-Beispiel
+                      <Lightbulb className="w-3.5 h-3.5" /> {meta.exampleLabel}
                     </div>
                     <p className="text-xs sm:text-sm text-emerald-50/95 leading-relaxed">{card.example}</p>
                   </div>
 
                   <div className="rounded-2xl bg-amber-500/[0.08] border border-amber-400/30 p-3.5 mt-auto space-y-1">
                     <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
-                      <AlertTriangle className="w-3.5 h-3.5" /> Klausur-Falle
+                      <AlertTriangle className="w-3.5 h-3.5" /> {meta.trapLabel}
                     </div>
                     <p className="text-xs sm:text-sm text-amber-50/90 leading-relaxed">{card.trap}</p>
                   </div>

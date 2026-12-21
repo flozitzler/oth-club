@@ -18,6 +18,7 @@ export default function SubjectView({
 }) {
   const [showPdfs, setShowPdfs] = useState(false);
   const [showChapterVideo, setShowChapterVideo] = useState(false);
+  const isEn = subject?.lang === 'en' || subject?.id === 'cc' || subject?.id === 'prm';
   const doneCount = subject.lessons.filter((l) => completedLessons.includes(l.id)).length;
   const pct = Math.round((doneCount / subject.lessons.length) * 100);
   const nextIdx = subject.lessons.findIndex((l) => !completedLessons.includes(l.id));
@@ -28,7 +29,7 @@ export default function SubjectView({
         onClick={onBack}
         className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0a84ff] hover:text-[#409cff] cursor-pointer transition"
       >
-        <ArrowLeft className="w-4 h-4" /> Alle 5 Fächer
+        <ArrowLeft className="w-4 h-4" /> {isEn ? 'All 5 Subjects' : 'Alle 5 Fächer'}
       </button>
 
       {/* Apple Glass Hero Subject Header */}
@@ -62,7 +63,9 @@ export default function SubjectView({
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-xs font-semibold text-white cursor-pointer transition shadow-[0_4px_16px_rgba(10,132,255,0.35)]"
             >
               <Film className="w-4 h-4" />
-              {showChapterVideo ? 'Erklär-Reel ausblenden' : `${subject.short} Erklär-Reel (9:16)`}
+              {showChapterVideo
+                ? (isEn ? 'Hide Explainer Reel' : 'Erklär-Reel ausblenden')
+                : (isEn ? `${subject.short} Explainer Reel (9:16)` : `${subject.short} Erklär-Reel (9:16)`)}
             </button>
             {subject.id === 'wp' && onOpenGraphTrainer && (
               <button
@@ -100,7 +103,7 @@ export default function SubjectView({
             </div>
             <div className="px-5 py-3 bg-[#1c1c1e]/90 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs text-[#98989d]">
               <span className="text-[#f5f5f7] font-medium">
-                🎬 {subject.short} Papier-Diorama Reel · im YouTube/Insta-Stil
+                🎬 {subject.short} {isEn ? 'Paper Diorama Reel · Short-Form Style' : 'Papier-Diorama Reel · im YouTube/Insta-Stil'}
               </span>
               <span className="text-[11px] text-[#64d2ff] font-medium">9:16 Full HD · Voice + Karaoke + SFX</span>
             </div>
@@ -110,9 +113,9 @@ export default function SubjectView({
         {/* Mastery bar */}
         <div className="relative z-10 mt-6 space-y-2">
           <div className="flex justify-between text-xs">
-            <span className="text-[#98989d] font-medium">Lernpfad-Fortschritt</span>
+            <span className="text-[#98989d] font-medium">{isEn ? 'Learning Path Progress' : 'Lernpfad-Fortschritt'}</span>
             <span className="tabular-nums font-semibold text-[#f5f5f7]">
-              {doneCount}/{subject.lessons.length} Lektionen ({pct} %)
+              {doneCount}/{subject.lessons.length} {isEn ? 'Lessons' : 'Lektionen'} ({pct}%)
             </span>
           </div>
           <div className="h-2 rounded-full bg-white/[0.08] overflow-hidden">
@@ -125,7 +128,7 @@ export default function SubjectView({
 
         {/* Prof-Tip Box */}
         <div className="relative z-10 mt-4 p-4 rounded-2xl bg-black/35 border border-white/[0.08] text-xs text-[#d1d1d6] leading-relaxed">
-          <span className="font-semibold text-[#f5f5f7]">🎯 Prüfungs-Code: </span>
+          <span className="font-semibold text-[#f5f5f7]">{isEn ? '🎯 Exam Strategy: ' : '🎯 Prüfungs-Code: '}</span>
           {subject.profTip}
         </div>
       </div>
@@ -139,7 +142,9 @@ export default function SubjectView({
           >
             <span className="flex items-center gap-2">
               <FileText className="w-4 h-4" />
-              Offizielle Prof- &amp; ELO-Unterlagen aus „7. Semester OTH Rgb“ ({subject.officialPdfs.length} PDFs)
+              {isEn
+                ? `Official Lecture & ELO Materials (${subject.officialPdfs.length} PDFs)`
+                : `Offizielle Prof- & ELO-Unterlagen aus „7. Semester OTH Rgb“ (${subject.officialPdfs.length} PDFs)`}
             </span>
             {showPdfs ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </button>
@@ -163,14 +168,18 @@ export default function SubjectView({
       ) : (
         <div className="px-4 py-3.5 rounded-[20px] apple-glass text-xs text-[#98989d] flex items-center gap-2.5">
           <FileText className="w-4 h-4 text-[#0a84ff] shrink-0" />
-          <span>Original-Vorlesungsfolien liegen auf ELO der OTH Regensburg – hier trainierst du alle Konzepte, Rechenwege &amp; Klausurfallen interaktiv.</span>
+          <span>
+            {isEn
+              ? 'Original lecture slides are hosted on OTH Regensburg ELO — here you train all concepts, calculations & exam traps interactively.'
+              : 'Original-Vorlesungsfolien liegen auf ELO der OTH Regensburg – hier trainierst du alle Konzepte, Rechenwege & Klausurfallen interaktiv.'}
+          </span>
         </div>
       )}
 
       {/* Apple Grouped Learning Path */}
       <div className="space-y-3">
         <div className="text-xs font-semibold text-[#8e8e93] px-1">
-          Dein Lernpfad (Erklärclip &amp; Reel → Spickzettel → Übungen)
+          {isEn ? 'Your Learning Path (Explainer Clip & Reel → Cheat Sheet → Exercises)' : 'Dein Lernpfad (Erklärclip & Reel → Spickzettel → Übungen)'}
         </div>
         <div className="space-y-3">
           {subject.lessons.map((lesson, idx) => {
@@ -204,20 +213,20 @@ export default function SubjectView({
                       </h3>
                       {isNext && (
                         <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-[#0a84ff]/20 text-[#64d2ff] border border-[#0a84ff]/30">
-                          Als Nächstes dran
+                          {isEn ? 'Up Next' : 'Als Nächstes dran'}
                         </span>
                       )}
                     </div>
                     <p className="text-xs text-[#98989d] mt-0.5">{lesson.subtitle}</p>
                     <div className="flex flex-wrap items-center gap-2.5 mt-2 text-[11px] text-[#8e8e93]">
-                      <span>🎬 Erklärclip + 9:16 Papier-Reel</span>
+                      <span>{isEn ? '🎬 Explainer Clip + 9:16 Paper Reel' : '🎬 Erklärclip + 9:16 Papier-Reel'}</span>
                       <span>·</span>
-                      <span>✅ {lesson.exercises.length} Übungen</span>
+                      <span>✅ {lesson.exercises.length} {isEn ? 'Exercises' : 'Übungen'}</span>
                       {lesson.diagramId && (
                         <>
                           <span>·</span>
                           <span className="inline-flex items-center gap-1 text-[#64d2ff] font-medium">
-                            <Sliders className="w-3 h-3" /> Interaktives Lab
+                            <Sliders className="w-3 h-3" /> {isEn ? 'Interactive Lab' : 'Interaktives Lab'}
                           </span>
                         </>
                       )}
@@ -235,7 +244,7 @@ export default function SubjectView({
                       : { backgroundColor: subject.color, color: '#000000' }
                   }
                 >
-                  <Play className="w-3.5 h-3.5" /> {done ? 'Wiederholen' : 'Starten'}
+                  <Play className="w-3.5 h-3.5" /> {done ? (isEn ? 'Review' : 'Wiederholen') : (isEn ? 'Start' : 'Starten')}
                 </button>
               </div>
             );

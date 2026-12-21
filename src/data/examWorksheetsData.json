@@ -568,158 +568,158 @@
   },
   "prm": {
     "id": "prm",
-    "short": "PRM",
+    "short": "PRM (EN)",
     "name": "Project Management",
     "color": "#059669",
-    "lang": "de",
+    "lang": "en",
     "sheets": [
       {
         "id": "prm-01",
-        "tabLabel": "01 · Klausur & Speed-Drill",
+        "tabLabel": "01 · Exam & Speed Drill",
         "pdfName": "Arbeitsblatt_PRM_01_Klausur_Speed_Drill.pdf",
-        "title": "Project Management — Klausur-Simulation & Open-Book-Speed-Drill",
-        "meta": "Prof. Dr. Sabine Jaritz & Prof. Chow · 60 Min. · 60 Punkte",
-        "allowed": "Fokus: Stacey-Matrix, Scrum-Fallen, Earned Value (CPI/SPI/EAC), ADKAR, RACI & Design Thinking.",
+        "title": "Project Management — Exam Simulation & Open-Book Speed Drill",
+        "meta": "Prof. Dr. Sabine Jaritz & Prof. Chow · 60 Min. · 60 Points · 100% English",
+        "allowed": "Focus: Stacey Matrix, Scrum Traps, Earned Value (CPI/SPI/EAC), ADKAR, RACI & Design Thinking.",
         "tasks": [
           {
             "id": "prm-01-t1",
-            "title": "Aufgabe 1: Earned Value Management (EVM) — Rechenaufgabe",
+            "title": "Task 1: Earned Value Management (EVM) — Calculation",
             "points": 16,
             "needsGrid": true,
             "prompt": [
-              "Ein Softwareprojekt hat ein Gesamtbudget BAC = 200.000 €. Zum Stichtag sind PV = 100.000 €, EV = 80.000 € und AC = 100.000 €.",
-              "a) Berechnen Sie CV, SV, CPI und SPI.",
-              "b) Interpretieren Sie den Projektstatus klar (Kosten & Zeit).",
-              "c) Berechnen Sie EAC (typische Abweichung: BAC / CPI) und VAC."
+              "A software project has a total budget BAC = €200,000. At the reporting date, PV = €100,000, EV = €80,000, and AC = €100,000.",
+              "a) Calculate CV, SV, CPI, and SPI.",
+              "b) Clearly interpret the project status (Cost & Schedule).",
+              "c) Calculate EAC (typical variance: BAC / CPI) and VAC."
             ],
             "solution": [
-              "a) CV = EV − AC = −20.000 € · SV = EV − PV = −20.000 € · CPI = 80/100 = 0,80 · SPI = 80/100 = 0,80.",
-              "b) Over Budget (CPI < 1: pro 1 € nur 0,80 € Wert) UND Behind Schedule (SPI < 1: 20 % im Verzug).",
-              "c) EAC = 200.000 / 0,80 = 250.000 € → VAC = BAC − EAC = −50.000 € drohende Budgetüberschreitung."
+              "a) CV = EV − AC = −€20,000 · SV = EV − PV = −€20,000 · CPI = 80/100 = 0.80 · SPI = 80/100 = 0.80.",
+              "b) Over Budget (CPI < 1: only €0.80 of value per €1 spent) AND Behind Schedule (SPI < 1: 20% behind plan).",
+              "c) EAC = 200,000 / 0.80 = €250,000 → VAC = BAC − EAC = −€50,000 projected budget overrun."
             ]
           },
           {
             "id": "prm-01-t2",
-            "title": "Aufgabe 2: Stacey-Matrix & Scrum-Rollen / Fallen",
+            "title": "Task 2: Stacey Matrix & Scrum Roles / Traps",
             "points": 15,
             "needsGrid": true,
             "prompt": [
-              "a) Zeichnen Sie die Stacey-Matrix (Achsen: Anforderungen vs. Technologie) und ordnen Sie Klassisch, Agil/Scrum und Chaos zu.",
-              "b) Wer priorisiert das Product Backlog, wer ist für die Definition of Done verantwortlich und darf der Scrum Master dem Team Aufgaben zuteilen?"
+              "a) Sketch the Stacey Matrix (axes: Requirements Agreement vs. Technology Certainty) and map Traditional, Agile/Scrum, and Anarchy/Chaos.",
+              "b) Who prioritizes the Product Backlog, who is accountable for the Definition of Done, and may the Scrum Master assign tasks to the team?"
             ],
             "solution": [
-              "a) Einfach (beides klar) = Klassisch/Wasserfall · Kompliziert/Komplex (unklar/dynamisch) = Agil/Scrum · Chaos = erst stabilisieren.",
-              "b) Product Owner priorisiert Product Backlog; Developers/Scrum Team halten DoD ein; Scrum Master ist Servant Leader/Coach und erteilt KEINE fachlichen Arbeitsanweisungen!"
+              "a) Simple (both clear) = Traditional/Waterfall · Complicated = Traditional or Agile · Complex (unclear/dynamic) = Agile/Scrum · Anarchy/Chaos = establish clarity first (no method yet).",
+              "b) Product Owner orders the Product Backlog; the Scrum Team creates & Developers uphold the DoD; the Scrum Master is a Servant Leader/Coach and NEVER assigns tasks!"
             ]
           },
           {
             "id": "prm-01-t3",
-            "title": "Aufgabe 3: Change Management (ADKAR / Lewin) & Design Thinking",
+            "title": "Task 3: Change Management (ADKAR / Lewin) & Design Thinking",
             "points": 15,
             "needsGrid": false,
             "prompt": [
-              "a) Buchstabieren Sie ADKAR und erklären Sie, was passiert, wenn „Desire“ fehlt.",
-              "b) Nennen Sie die Phasen von Design Thinking (Prof. Chow) und den Unterschied zwischen Problemraum und Lösungsraum."
+              "a) Spell out ADKAR and explain what happens when 'Desire' is missing.",
+              "b) Name the phases of Design Thinking (Prof. Chow) and explain the separation between Problem Space and Solution Space."
             ],
             "solution": [
-              "a) Awareness, Desire, Knowledge, Ability, Reinforcement. Ohne Desire entsteht Widerstand — Schulungen (Knowledge) verpuffen!",
-              "b) Problemraum (Understand, Observe, Point of View) streng getrennt vom Lösungsraum (Ideate, Prototype, Test) — erst tief verstehen, dann Lösungen entwickeln!"
+              "a) Awareness, Desire, Knowledge, Ability, Reinforcement. Without Desire, resistance builds — training (Knowledge) fails completely!",
+              "b) Problem Space (Empathize/Understand, Observe, Define/Point of View) is strictly separated from Solution Space (Ideate, Prototype, Test) — deeply understand users before jumping to solutions!"
             ]
           },
           {
             "id": "prm-01-t4",
-            "title": "Aufgabe 4: Risiko-Matrix, RACI & Velocity",
+            "title": "Task 4: Risk Matrix, RACI & Velocity",
             "points": 14,
             "needsGrid": false,
             "prompt": [
-              "a) Was bedeutet jeder Buchstabe in RACI — und welche goldene Regel gilt für das „A“?",
-              "b) Warum darf man Scrum-Velocity (Story Points/Sprint) NICHT zum Vergleich zweier verschiedener Teams benutzen?"
+              "a) What does each letter in RACI stand for — and what is the golden rule for 'A'?",
+              "b) Why must Scrum Velocity (Story Points/Sprint) NEVER be used to compare two different teams?"
             ],
             "solution": [
-              "a) Responsible (Durchführung), Accountable (Gesamtverantwortung — GENAU EINE Person pro Aufgabe!), Consulted, Informed.",
-              "b) Story Points sind teamspezifische relative Schätzgrößen — unterschiedliche Teams kalibrieren ihre Skala völlig verschieden."
+              "a) Responsible (executes work), Accountable (final ownership — EXACTLY ONE person per task!), Consulted, Informed.",
+              "b) Story Points are team-specific relative estimates — different teams calibrate their scale completely differently."
             ]
           }
         ]
       },
       {
         "id": "prm-02",
-        "tabLabel": "02 · Scrum, Burndown & Fallen",
+        "tabLabel": "02 · Scrum, Burndown & Traps",
         "pdfName": "Arbeitsblatt_PRM_02_Scrum_Burndown_Fallen.pdf",
-        "title": "PRM — Scrum Velocity, Burndown, Netzplan & Mock-Exam-Fallen",
-        "meta": "Prof. Dr. Sabine Jaritz · 60 Min. · 60 Punkte · Praxis- & Rechen-Drill",
-        "allowed": "Achten Sie bei Scrum-Fallen exakt auf den Scrum Guide (keine „Projektleiter-Logik“!) und zeichnen Sie sauber im Karo-Feld.",
+        "title": "PRM — Scrum Velocity, Burndown, Network Diagram & Mock Exam Traps",
+        "meta": "Prof. Dr. Sabine Jaritz · 60 Min. · 60 Points · 100% English Practice & Calculation Drill",
+        "allowed": "Follow the Scrum Guide 2020 strictly on Scrum traps (no traditional 'project manager logic'!) and draw cleanly on the grid.",
         "tasks": [
           {
             "id": "prm-02-t1",
-            "title": "Aufgabe 1: Sprint-Burndown-Chart zeichnen & analysieren",
+            "title": "Task 1: Draw & Analyze a Sprint Burndown Chart",
             "points": 15,
             "needsGrid": true,
             "prompt": [
-              "Ein 5-Tage-Sprint startet mit 40 Story Points (Tag 0 = 40 SP). Restaufwand am Ende von Tag 1: 35 SP, Tag 2: 30 SP, Tag 3: 34 SP (neue ungeplante Anforderung!), Tag 4: 20 SP, Tag 5: 8 SP.",
-              "a) Zeichnen Sie die Ideal-Linie (40 → 0 SP) und die tatsächliche Burndown-Kurve ins Karo-Feld.",
-              "b) Interpretieren Sie den Anstieg an Tag 3 (Fachbegriff!) und beurteilen Sie das Sprint-Ergebnis an Tag 5.",
-              "c) Welche 2 konkreten Maßnahmen schlägt der Scrum Master in der Retrospektive vor?"
+              "A 5-day Sprint starts with 40 Story Points (Day 0 = 40 SP). Remaining effort at the end of Day 1: 35 SP, Day 2: 30 SP, Day 3: 34 SP (unplanned new requirement!), Day 4: 20 SP, Day 5: 8 SP.",
+              "a) Draw the Ideal Line (40 → 0 SP) and the actual Burndown curve on the grid.",
+              "b) Interpret the jump on Day 3 (exact technical term!) and assess the Sprint outcome on Day 5.",
+              "c) Propose 2 concrete improvement actions the Scrum Master can facilitate in the Retrospective."
             ],
             "solution": [
-              "a) X-Achse: Tag 0 bis Tag 5; Y-Achse: Rest-Story-Points (0 bis 40). Ideal-Linie fällt linear um 8 SP/Tag (40, 32, 24, 16, 8, 0). Ist-Linie liegt dauerhaft über der Ideal-Linie und steigt an Tag 3 von 30 auf 34 SP.",
-              "b) Tag 3 zeigt typischen Scope Creep (ungeplante Zusatzanforderung während des laufenden Sprints). Ergebnis an Tag 5: Sprint-Ziel nicht voll erreicht (8 SP verbleiben und wandern zurück ins Product Backlog).",
-              "c) Maßnahmen: (1) Sprint-Scope schützen (keine neuen Stories ohne Rücksprache mit PO/Tausch gleich großer Stories), (2) Stories kleiner schneiden & realistischere Sprint-Commitment-Planung."
+              "a) X-axis: Day 0 to Day 5; Y-axis: Remaining Story Points (0 to 40). Ideal line drops linearly by 8 SP/day (40, 32, 24, 16, 8, 0). Actual line stays above ideal and rises on Day 3 from 30 to 34 SP.",
+              "b) Day 3 illustrates classic Scope Creep (unplanned extra requirement injected mid-Sprint). Day 5 outcome: Sprint Goal not fully met (8 unfinished SP return to the Product Backlog).",
+              "c) Actions: (1) Protect Sprint scope (no new stories without PO renegotiation / swapping equal-sized work), (2) Slice stories smaller & plan more realistic Sprint commitments."
             ]
           },
           {
             "id": "prm-02-t2",
-            "title": "Aufgabe 2: Scrum Velocity, Story Points & Release-Prognose",
+            "title": "Task 2: Scrum Velocity, Story Points & Release Forecast",
             "points": 14,
             "needsGrid": true,
             "prompt": [
-              "Ein Scrum-Team hat in den letzten 4 Sprints (je 2 Wochen) folgende Story Points abgeschlossen („Done“): Sprint 1: 24 SP, Sprint 2: 32 SP, Sprint 3: 28 SP, Sprint 4: 36 SP. Im Product Backlog liegen noch 180 SP für das Release 1.0.",
-              "a) Berechnen Sie die durchschnittliche Velocity und die voraussichtliche Anzahl verbleibender Sprints (und Wochen) bis Release 1.0.",
-              "b) Eine Story mit 8 SP ist am Sprint-Ende zu 80 % fertig programmiert, aber noch nicht getestet. Wie viele Story Points zählen für die Velocity dieses Sprints?",
-              "c) Warum schätzt Scrum mit Fibonacci-Story-Points (1, 2, 3, 5, 8, 13) statt in Personenstunden?"
+              "A Scrum Team completed ('Done') the following Story Points over the last 4 Sprints (2 weeks each): Sprint 1: 24 SP, Sprint 2: 32 SP, Sprint 3: 28 SP, Sprint 4: 36 SP. The Product Backlog still contains 180 SP for Release 1.0.",
+              "a) Calculate the average Velocity and the forecasted number of remaining Sprints (and weeks) until Release 1.0.",
+              "b) An 8-SP story is 80% coded at Sprint end, but not yet tested. How many Story Points count toward this Sprint's Velocity?",
+              "c) Why does Scrum estimate with Fibonacci Story Points (1, 2, 3, 5, 8, 13) instead of person-hours?"
             ],
             "solution": [
-              "a) Durchschnitts-Velocity = (24 + 32 + 28 + 36) / 4 = 120 / 4 = 30 SP/Sprint. Restliche Sprints = 180 / 30 = 6 Sprints = 12 Wochen.",
-              "b) 0 Story Points! Nach Scrum gilt das „Done / Not Done“-Prinzip — halbfertige Arbeit zählt NICHT zur Velocity (verhindert Schönrechnen!).",
-              "c) Relative Komplexitätsschätzung ist schneller, menschengerechter (Abstände wachsen bei Unsicherheit) und vermeidet die Illusion exakter Stundengenauigkeit."
+              "a) Average Velocity = (24 + 32 + 28 + 36) / 4 = 120 / 4 = 30 SP/Sprint. Remaining Sprints = 180 / 30 = 6 Sprints = 12 weeks.",
+              "b) 0 Story Points! Scrum follows a strict 'Done / Not Done' rule — partially completed work NEVER counts toward Velocity (prevents inflated reporting!).",
+              "c) Relative complexity estimation is faster, reflects growing uncertainty with wider gaps, and avoids the illusion of false hour-level precision."
             ]
           },
           {
             "id": "prm-02-t3",
-            "title": "Aufgabe 3: Netzplantechnik (FAZ, FEZ, SAZ, SEZ, Puffer & Kritischer Pfad)",
+            "title": "Task 3: Network Diagram (ES, EF, LS, LF, Total Float & Critical Path)",
             "points": 16,
             "needsGrid": true,
             "prompt": [
-              "Gegeben ist ein Projekt mit 5 Vorgängen: A (Dauer 3 Tage, Start), B (Dauer 4, Vorgänger A), C (Dauer 2, Vorgänger A), D (Dauer 5, Vorgänger B), E (Dauer 3, Vorgänger C und D).",
-              "a) Zeichnen Sie den Netzplan ins Karo-Feld und berechnen Sie für alle Vorgänge FAZ, FEZ, SAZ, SEZ sowie Gesamtpuffer (GP).",
-              "b) Nennen Sie die Gesamtdauer des Projekts und den Kritischen Pfad.",
-              "c) Vorgang C verzögert sich um 4 Tage. Verzögert sich das Gesamtprojekt? Begründen Sie mit dem GP!"
+              "A project has 5 activities: A (duration 3 days, start), B (duration 4, predecessor A), C (duration 2, predecessor A), D (duration 5, predecessor B), E (duration 3, predecessors C and D).",
+              "a) Draw the network diagram on the grid and calculate Early Start (ES), Early Finish (EF), Late Start (LS), Late Finish (LF), and Total Float (TF) for every activity.",
+              "b) State the total project duration and the Critical Path.",
+              "c) Activity C is delayed by 4 days. Does the overall project get delayed? Justify using Total Float!"
             ],
             "solution": [
-              "a) Vorwärts: A (0–3), B (3–7), C (3–5), D (7–12), E (12–15). Rückwärts (Ende = 15): E (12–15, GP=0), D (7–12, GP=0), B (3–7, GP=0), C (SAZ=10, SEZ=12 → GP = 10−3 = 7 Tage!), A (0–3, GP=0).",
-              "b) Gesamtdauer = 15 Tage. Kritischer Pfad = A → B → D → E (alle Vorgänge mit GP = 0).",
-              "c) NEIN! Da C einen Gesamtpuffer von GP = 7 Tagen hat, fängt der Puffer 4 Tage Verzögerung vollständig auf (neuer FEZ von C = 9 ≤ 12)."
+              "a) Forward pass: A (0–3), B (3–7), C (3–5), D (7–12), E (12–15). Backward pass (Finish = 15): E (12–15, TF=0), D (7–12, TF=0), B (3–7, TF=0), C (LS=10, LF=12 → TF = 10−3 = 7 days!), A (0–3, TF=0).",
+              "b) Total duration = 15 days. Critical Path = A → B → D → E (all activities with TF = 0).",
+              "c) NO! Since C has a Total Float of TF = 7 days, the buffer absorbs the 4-day delay completely (new EF of C = 9 ≤ 12)."
             ]
           },
           {
             "id": "prm-02-t4",
-            "title": "Aufgabe 4: Klassische Scrum- & PM-Mock-Exam-Fallen (Richtig / Falsch + Begründung)",
+            "title": "Task 4: Classic Scrum & PM Mock Exam Traps (True / False + Justification)",
             "points": 15,
             "needsGrid": false,
             "prompt": [
-              "Entscheiden Sie jeweils „Richtig“ oder „Falsch“ und begründen Sie in 1–2 präzisen Sätzen:",
-              "a) Das Daily Scrum (15 Min.) ist ein Status-Meeting, in dem die Developers dem Product Owner berichten.",
-              "b) Der Product Owner darf als Einziger einen laufenden Sprint abbrechen, wenn das Sprint-Ziel obsolet geworden ist.",
-              "c) Wenn ein Projekt im Verzug ist, hilft das Hinzufügen neuer Entwickler („Crashing“) immer proportional (Brooks’s Law).",
-              "d) Im Sprint Review geht es um das Produkt-Inkrement mit Stakeholdern; in der Sprint Retrospektive um Teamprozess & Zusammenarbeit.",
-              "e) Die Definition of Done (DoD) legt fest, wann eine einzelne User Story inhaltlich abgenommen ist (identisch zu Acceptance Criteria)."
+              "Decide 'True' or 'False' for each statement and justify in 1–2 concise sentences:",
+              "a) The Daily Scrum (15 min) is a status meeting where Developers report progress to the Product Owner.",
+              "b) The Product Owner is the sole person authorized to cancel an active Sprint if the Sprint Goal becomes obsolete.",
+              "c) When a software project is late, adding more developers ('crashing') always speeds it up proportionally (Brooks's Law).",
+              "d) The Sprint Review focuses on inspecting the Product Increment with stakeholders; the Sprint Retrospective focuses on team process & collaboration.",
+              "e) The Definition of Done (DoD) defines when a single User Story is functionally accepted (identical to Acceptance Criteria)."
             ],
             "solution": [
-              "a) FALSCH! Das Daily Scrum ist ein reines Synchronisations-Meeting der Developers für die nächsten 24 Stunden — KEIN Statusbericht an PO oder Manager.",
-              "b) RICHTIG! Laut Scrum Guide hat ausschließlich der Product Owner die Befugnis, einen Sprint abzubrechen.",
-              "c) FALSCH! Brooks’s Law: „Adding manpower to a late software project makes it later“ (Einarbeitungs- und Kommunikationsaufwand steigen sprunghaft).",
-              "d) RICHTIG! Review = „Was haben wir gebaut?“ (Produkt-Feedback mit Stakeholdern); Retrospektive = „Wie haben wir zusammengearbeitet?“ (Prozessverbesserung im Scrum-Team).",
-              "e) FALSCH! Acceptance Criteria sind story-spezifische Fachanforderungen; die DoD ist der globale Qualitätsstandard für JEDES Produkt-Inkrement (Tests, Doku, Code-Review)."
+              "a) FALSE! The Daily Scrum is a synchronization event owned by the Developers for the next 24 hours — NOT a status report to the PO or managers.",
+              "b) TRUE! According to the Scrum Guide 2020, ONLY the Product Owner has the authority to cancel a Sprint.",
+              "c) FALSE! Brooks's Law: 'Adding manpower to a late software project makes it later' (onboarding and communication overhead surge).",
+              "d) TRUE! Review = 'What did we build?' (product feedback with stakeholders); Retrospective = 'How did we work together?' (process improvement within the Scrum Team).",
+              "e) FALSE! Acceptance Criteria are story-specific functional requirements; the DoD is the global quality standard for EVERY Product Increment (tests, docs, code review)."
             ]
           }
         ]
@@ -728,76 +728,76 @@
         "id": "prm-03",
         "tabLabel": "03 · Hybrid, Kanban, OKR & Chow",
         "pdfName": "Arbeitsblatt_PRM_03_Hybrid_Kanban_OKR_Chow.pdf",
-        "title": "PRM — Hybrides PM, Kanban, OKR & Co-Design Lab (Prof. Chow)",
-        "meta": "Prof. Dr. Sabine Jaritz & Prof. Chow · 60 Min. · 60 Punkte · Moderne PM-Frameworks",
-        "allowed": "Achten Sie auf klare Praxisbeispiele, exakte Formeln (Little's Law) und den Unterschied zwischen Output und Outcome!",
+        "title": "PRM — Hybrid PM, Kanban, OKR & Co-Design Lab (Prof. Chow)",
+        "meta": "Prof. Dr. Sabine Jaritz & Prof. Chow · 60 Min. · 60 Points · 100% English Modern PM Frameworks",
+        "allowed": "Use crisp practical examples, exact formulas (Little's Law), and clearly distinguish Output from Outcome!",
         "tasks": [
           {
             "id": "prm-03-t1",
-            "title": "Aufgabe 1: Hybrides Projektmanagement (Water-Scrum-Fall & Stage-Gate)",
+            "title": "Task 1: Hybrid Project Management (Water-Scrum-Fall & Stage-Gate)",
             "points": 15,
             "needsGrid": false,
             "prompt": [
-              "Ein Automobilzulieferer entwickelt ein neues Fahrerassistenzsystem: Hardware-Fertigung und TÜV-Zulassung folgen festen Meilensteinen, die KI-Software entwickelt sich iterativ.",
-              "a) Warum scheitert hier sowohl ein reiner Wasserfall als auch reines Scrum? Begründen Sie mit der Stacey-Matrix.",
-              "b) Erklären Sie das hybride „Stage-Gate + Scrum“-Modell (z. B. Wasserfall-Rahmen für Budget/Meilensteine, agile Sprints in der Entwicklung).",
-              "c) Nennen Sie 2 typische Stolpersteine in hybriden Projekten und wie man sie vermeidet."
+              "An automotive supplier develops a new driver-assistance system: hardware manufacturing and regulatory approval follow fixed milestones, while the AI software evolves iteratively.",
+              "a) Why would both pure Waterfall and pure Scrum fail here? Justify using the Stacey Matrix.",
+              "b) Explain the hybrid 'Stage-Gate + Scrum' model (e.g., waterfall governance frame for budget/milestones combined with agile development sprints).",
+              "c) Name 2 typical pitfalls in hybrid projects and explain how to prevent them."
             ],
             "solution": [
-              "a) Hardware/TÜV sind stabil & reguliert (einfach/kompliziert → Meilensteine nötig); KI-Software hat hohe Unsicherheit (komplex → kurze Feedback-Schleifen nötig). Rein klassisch blockiert Software-Lernen; rein agil kollidiert mit Zulassungsfristen.",
-              "b) Makroebene (Governance, Budgetfreigabe, Hardware-Termine) läuft über Stage-Gate-Meilensteine; Mikroebene (Software-Teams) arbeitet in 2-Wochen-Sprints mit synchronisierten Integrations-Meilensteinen.",
-              "c) Stolpersteine: (1) Kulturkonflikt („Kommando vs. Selbstorganisation“), (2) Schnittstellen-Stau zwischen Hardware- und Software-Taktung. Lösung: Klare Schnittstellen-Verträge, gemeinsame Reviews, hybride PMO-Spielregeln."
+              "a) Hardware/regulatory approval are stable & regulated (Simple/Complicated → fixed milestones needed); AI software has high uncertainty (Complex → short feedback loops needed). Pure Waterfall blocks software learning; pure Scrum clashes with certification deadlines.",
+              "b) Macro level (governance, budget gates, hardware milestones) runs via Stage-Gate; micro level (software teams) works in 2-week Sprints synced to integration milestones.",
+              "c) Pitfalls: (1) Culture clash ('command-and-control vs. self-management'), (2) Interface bottlenecks between hardware and software cadences. Prevention: Clear interface agreements, joint reviews, and hybrid PMO rules."
             ]
           },
           {
             "id": "prm-03-t2",
-            "title": "Aufgabe 2: Kanban-Prinzipien, WIP-Limits & Little's Law",
+            "title": "Task 2: Kanban Principles, WIP Limits & Little's Law",
             "points": 15,
             "needsGrid": true,
             "prompt": [
-              "Ein IT-Support-Team arbeitet mit einem Kanban-Board (Backlog → In Analysis → In Progress → Review → Done). Aktuell befinden sich durchschnittlich WIP = 18 Tickets gleichzeitig in Arbeit; das Team schließt im Schnitt Throughput = 6 Tickets pro Woche ab.",
-              "a) Berechnen Sie die durchschnittliche Durchlaufzeit (Cycle Time) mithilfe von Little's Law (Cycle Time = WIP / Throughput).",
-              "b) Das Team führt ein strenges WIP-Limit ein und senkt WIP auf 9 Tickets bei gleichem Throughput (6/Woche). Wie verändert sich die Cycle Time?",
-              "c) Erklären Sie den Unterschied zwischen Pull-Prinzip und Push-Prinzip sowie Lead Time vs. Cycle Time."
+              "An IT support team uses a Kanban board (Backlog → In Analysis → In Progress → Review → Done). Currently, WIP = 18 tickets are in progress simultaneously, and the team completes an average Throughput = 6 tickets per week.",
+              "a) Calculate the average Cycle Time using Little's Law (Cycle Time = WIP / Throughput).",
+              "b) The team introduces a strict WIP limit reducing WIP to 9 tickets at the same Throughput (6/week). How does Cycle Time change?",
+              "c) Explain the difference between Pull vs. Push systems as well as Lead Time vs. Cycle Time."
             ],
             "solution": [
-              "a) Cycle Time = 18 / 6 = 3 Wochen pro Ticket.",
-              "b) Neue Cycle Time = 9 / 6 = 1,5 Wochen — halbe Durchlaufzeit durch weniger Multitasking und weniger Context Switching („Stop starting, start finishing!“).",
-              "c) Push = Arbeit wird von außen ins Team gedrückt (Überlastung); Pull = Team zieht erst eine neue Aufgabe, wenn das WIP-Limit frei wird. Lead Time = Kundenauftrag bis Fertigstellung (inkl. Wartezeit im Backlog); Cycle Time = Start der aktiven Bearbeitung bis Fertigstellung."
+              "a) Cycle Time = 18 / 6 = 3 weeks per ticket.",
+              "b) New Cycle Time = 9 / 6 = 1.5 weeks — cutting Cycle Time in half via less multitasking and context switching ('Stop starting, start finishing!').",
+              "c) Push = work is forced onto the team from outside (overload); Pull = team pulls a new item only when a WIP slot opens. Lead Time = customer request to completion (incl. backlog wait); Cycle Time = start of active work to completion."
             ]
           },
           {
             "id": "prm-03-t3",
-            "title": "Aufgabe 3: Objectives & Key Results (OKR) — Output vs. Outcome",
+            "title": "Task 3: Objectives & Key Results (OKR) — Output vs. Outcome",
             "points": 15,
             "needsGrid": false,
             "prompt": [
-              "Ein E-Commerce-Team formuliert folgendes OKR: Objective = „Neuen Checkout-Button programmieren“. Key Result 1 = „Bis 30.06. live gehen“, Key Result 2 = „10 Meetings mit Marketing abhalten“.",
-              "a) Kritisieren Sie dieses OKR anhand von 3 OKR-Qualitätskriterien (qualitativ/inspirierend, messbar, Outcome statt Output).",
-              "b) Formulieren Sie ein sauberes, prüfungstaugliches OKR (1 inspirierendes Objective + 2 messbare Outcome-Key-Results) für dasselbe Ziel.",
-              "c) Warum gilt bei ambitionierten OKRs („Moonshots“) ein Zielerreichungsgrad von 0,7 (70 %) bereits als Erfolg — und warum sollten OKRs NICHT an Boni gekoppelt werden?"
+              "An e-commerce team writes this OKR: Objective = 'Code a new checkout button'. Key Result 1 = 'Go live by June 30', Key Result 2 = 'Hold 10 meetings with Marketing'.",
+              "a) Critique this OKR using 3 OKR quality criteria (qualitative/inspiring, measurable, Outcome instead of Output).",
+              "b) Rewrite a clean, exam-ready OKR (1 inspiring Objective + 2 measurable Outcome Key Results) for the same goal.",
+              "c) Why does achieving 0.7 (70%) on ambitious OKRs ('Moonshots') already count as success — and why should OKRs NOT be tied to financial bonuses?"
             ],
             "solution": [
-              "a) Kritik: (1) Objective ist nur eine To-do-Aufgabe statt inspirierendem Ziel; (2) KRs messen nur Aktivität/Output (Button live, 10 Meetings) statt Kundenwirkung (Outcome); (3) keine messbare Geschäftsverbesserung.",
-              "b) Besser: Objective = „Wir bieten das schnellste und reibungsloseste Checkout-Erlebnis der Branche.“ KR 1 = „Senkung der Warenkorb-Abbruchrate von 68 % auf 52 %“. KR 2 = „Verkürzung der durchschnittlichen Checkout-Dauer von 95 Sek. auf unter 45 Sek.“",
-              "c) 0,7 zeigt ambitioniertes Strecken über die Komfortzone hinaus (1,0 deutet oft auf zu leichte „Sandbagging“-Ziele hin). Bonuskopplung zerstört Ambition, weil Teams dann nur noch sichere Minimalziele setzen."
+              "a) Critique: (1) Objective is just a to-do task instead of an inspiring direction; (2) KRs measure pure activity/Output (button live, 10 meetings) instead of customer impact (Outcome); (3) no measurable business improvement.",
+              "b) Improved: Objective = 'Deliver the fastest, most frictionless checkout experience in the industry.' KR 1 = 'Reduce cart abandonment rate from 68% to 52%.' KR 2 = 'Cut average checkout duration from 95 sec to under 45 sec.'",
+              "c) 0.7 proves ambitious stretching beyond the comfort zone (1.0 often signals easy 'sandbagging' goals). Tying OKRs to bonuses kills ambition because teams then only set safe, minimal targets."
             ]
           },
           {
             "id": "prm-03-t4",
-            "title": "Aufgabe 4: Co-Design Lab & Design Thinking (Prof. Chow)",
+            "title": "Task 4: Co-Design Lab & Design Thinking (Prof. Chow)",
             "points": 15,
             "needsGrid": true,
             "prompt": [
-              "Ihre Aufgabe im Co-Design Lab (Prof. Chow): Verbesserung des Campus-ÖPNV für Studierende an der OTH Regensburg.",
-              "a) Skizzieren Sie den „Double Diamond“ (Divergieren vs. Konvergieren im Problemraum und Lösungsraum) im Kästchenfeld.",
-              "b) Formulieren Sie eine präzise „Point-of-View“-(POV)-Aussage (Nutzer + Bedürfnis + überraschender Insight) sowie eine passende „How Might We…“-(HMW)-Frage.",
-              "c) Warum baut man im Design Thinking zuerst „Low-Fidelity“-Papierprototypen statt sofort eine fertige App zu programmieren?"
+              "Your Co-Design Lab brief (Prof. Chow): Improve campus public transit for students at OTH Regensburg.",
+              "a) Sketch the 'Double Diamond' (Diverging vs. Converging in Problem Space and Solution Space) on the grid.",
+              "b) Write a precise 'Point of View' (POV) statement (User + Need + surprising Insight) and a matching 'How Might We…' (HMW) question.",
+              "c) Why does Design Thinking start with 'Low-Fidelity' paper prototypes instead of coding a polished app right away?"
             ],
             "solution": [
-              "a) Double Diamond: 1. Diamant = Problemraum (Discover: divergieren/forschen → Define: konvergieren auf POV/HMW). 2. Diamant = Lösungsraum (Develop: divergieren/Ideate → Deliver: konvergieren/Prototype & Test).",
-              "b) POV-Beispiel: „Pendelnde Studierende brauchen verlässliche Echtzeit-Umsteigeinfos am Hauptbahnhof, weil verpasste Busse zu 20 Min. Verspätung und Stress vor Vorlesungen führen.“ HMW: „How might we make morning bus connections transparent and stress-free within 5 seconds?“",
-              "c) Low-Fidelity-Prototypen sind billig, schnell änderbar und laden Nutzer zu ehrlicher Kritik ein („Fail fast, learn cheap“) — niemand verliebt sich vorzeitig in teuren Code."
+              "a) Double Diamond: 1st Diamond = Problem Space (Discover: diverge/research → Define: converge on POV/HMW). 2nd Diamond = Solution Space (Develop: diverge/Ideate → Deliver: converge/Prototype & Test).",
+              "b) POV example: 'Commuting students need reliable real-time transfer info at the main station because missed buses cause 20-minute delays and stress before lectures.' HMW: 'How might we make morning bus connections transparent and stress-free within 5 seconds?'",
+              "c) Low-fidelity prototypes are cheap, fast to iterate, and invite honest user critique ('Fail fast, learn cheap') — nobody falls in love prematurely with expensive code."
             ]
           }
         ]

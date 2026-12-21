@@ -16,14 +16,19 @@ import { StudyFlowLogo } from './StudyFlowLogo';
 import { ProgressBar, useProgressList } from '../utils/progressStore';
 
 function KlausurTransferTrainer({ lesson, subject, onAwardXp }) {
+  const isEn = subject?.lang === 'en' || subject?.id === 'cc' || subject?.id === 'prm';
   const sections = DEEP_DIVE[lesson.id] || [];
   const transferCards = sections.length > 0
     ? sections.map((sec, idx) => ({
         id: `${lesson.id}-tr-${idx}`,
         title: sec.title,
         prompt: sec.analogy
-          ? `Erkläre in eigenen Worten für die Klausur: ${sec.title}. (Denkhilfe: ${sec.analogy.slice(0, 110)}${sec.analogy.length > 110 ? '…' : ''})`
-          : `Formuliere die klausurrelevante Kernaussage zu „${sec.title}“ in 2–3 präzisen Sätzen.`,
+          ? (isEn
+              ? `Explain in your own words for the exam: ${sec.title}. (Memory hook: ${sec.analogy.slice(0, 110)}${sec.analogy.length > 110 ? '…' : ''})`
+              : `Erkläre in eigenen Worten für die Klausur: ${sec.title}. (Denkhilfe: ${sec.analogy.slice(0, 110)}${sec.analogy.length > 110 ? '…' : ''})`)
+          : (isEn
+              ? `Formulate the exam-relevant core statement on "${sec.title}" in 2–3 concise sentences.`
+              : `Formuliere die klausurrelevante Kernaussage zu „${sec.title}“ in 2–3 präzisen Sätzen.`),
         solution: sec.examPhrase || (sec.points && sec.points[0]) || lesson.summary.merke,
         checkpoints: (sec.points || []).slice(0, 3),
         flow: Array.isArray(sec.flow) && sec.flow.length >= 2 ? sec.flow : null,
@@ -32,8 +37,12 @@ function KlausurTransferTrainer({ lesson, subject, onAwardXp }) {
         {
           id: `${lesson.id}-tr-fallback`,
           title: lesson.title,
-          prompt: `Fasse die wichtigste Kernaussage und typische Klausurfalle zu „${lesson.title}“ kurz zusammen.`,
-          solution: `${lesson.summary.merke} — Achtung Falle: ${lesson.summary.trap}`,
+          prompt: isEn
+            ? `Summarize the key takeaway and classic exam trap for "${lesson.title}".`
+            : `Fasse die wichtigste Kernaussage und typische Klausurfalle zu „${lesson.title}“ kurz zusammen.`,
+          solution: isEn
+            ? `${lesson.summary.merke} — Watch out for the trap: ${lesson.summary.trap}`
+            : `${lesson.summary.merke} — Achtung Falle: ${lesson.summary.trap}`,
           checkpoints: [lesson.summary.tldr],
           flow: null,
         },
@@ -74,10 +83,12 @@ function KlausurTransferTrainer({ lesson, subject, onAwardXp }) {
           </div>
           <div>
             <div className="text-[10px] font-bold uppercase tracking-wider text-[#75c5b5] flex items-center gap-1.5">
-              <StudyFlowLogo size={14} variant="flat" /> Klausur-Transfer &amp; Active Recall
+              <StudyFlowLogo size={14} variant="flat" /> {isEn ? 'Exam Transfer & Active Recall' : 'Klausur-Transfer & Active Recall'}
             </div>
             <h3 className="text-sm font-semibold text-white">
-              Freitext-Training &amp; Wirkungsketten ({masteredCount}/{transferCards.length} sitzen)
+              {isEn
+                ? `Free-Text Training & Causal Chains (${masteredCount}/${transferCards.length} mastered)`
+                : `Freitext-Training & Wirkungsketten (${masteredCount}/${transferCards.length} sitzen)`}
             </h3>
           </div>
         </div>
@@ -109,7 +120,9 @@ function KlausurTransferTrainer({ lesson, subject, onAwardXp }) {
         <div className="p-3.5 rounded-2xl bg-[#0e131b] border border-white/[0.08] space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#e8743b]">
-              🔗 Wirkungskette blind testen ({Math.min(currentFlowCount, card.flow.length)}/{card.flow.length})
+              {isEn
+                ? `🔗 Blind Chain Recall (${Math.min(currentFlowCount, card.flow.length)}/${card.flow.length})`
+                : `🔗 Wirkungskette blind testen (${Math.min(currentFlowCount, card.flow.length)}/${card.flow.length})`}
             </span>
             <div className="flex items-center gap-1.5">
               {currentFlowCount < card.flow.length ? (
@@ -117,14 +130,14 @@ function KlausurTransferTrainer({ lesson, subject, onAwardXp }) {
                   onClick={() => setFlowStep((s) => ({ ...s, [card.id]: (s[card.id] ?? 1) + 1 }))}
                   className="px-2.5 py-1 rounded-full bg-[#e8743b]/15 border border-[#e8743b]/40 text-[#ffb088] text-[11px] font-semibold hover:bg-[#e8743b]/25 transition cursor-pointer"
                 >
-                  Nächsten Schritt aufdecken →
+                  {isEn ? 'Reveal Next Step →' : 'Nächsten Schritt aufdecken →'}
                 </button>
               ) : (
                 <button
                   onClick={() => setFlowStep((s) => ({ ...s, [card.id]: 1 }))}
                   className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/[0.06] text-[#98989d] hover:text-white text-[11px] font-medium transition cursor-pointer"
                 >
-                  <RotateCcw className="w-3 h-3" /> Neu starten
+                  <RotateCcw className="w-3 h-3" /> {isEn ? 'Restart' : 'Neu starten'}
                 </button>
               )}
             </div>
@@ -141,7 +154,7 @@ function KlausurTransferTrainer({ lesson, subject, onAwardXp }) {
                         : 'bg-white/[0.03] border-dashed border-white/[0.15] text-[#636366] select-none'
                     }`}
                   >
-                    {shown ? stepText : `Schritt ${idx + 1} (???)`}
+                    {shown ? stepText : (isEn ? `Step ${idx + 1} (???)` : `Schritt ${idx + 1} (???)`)}
                   </span>
                   {idx < card.flow.length - 1 && (
                     <ArrowRight className="w-3.5 h-3.5 text-[#75c5b5]/60 shrink-0" />
@@ -161,7 +174,9 @@ function KlausurTransferTrainer({ lesson, subject, onAwardXp }) {
           rows={3}
           value={drafts[card.id] || ''}
           onChange={(e) => setDrafts((d) => ({ ...d, [card.id]: e.target.value }))}
-          placeholder="Deine Stichpunkte oder Klausur-Antwort (freiwillig — allein das gedankliche Formulieren stärkt den Abruf)…"
+          placeholder={isEn
+            ? 'Your bullet points or exam answer (optional — formulating it actively boosts recall)…'
+            : 'Deine Stichpunkte oder Klausur-Antwort (freiwillig — allein das gedankliche Formulieren stärkt den Abruf)…'}
           className="w-full rounded-2xl bg-[#0b0f17] border border-white/[0.10] focus:border-[#75c5b5]/60 focus:outline-none px-3.5 py-2.5 text-xs sm:text-sm text-[#f5f5f7] placeholder:text-[#636366] resize-y"
         />
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -170,7 +185,9 @@ function KlausurTransferTrainer({ lesson, subject, onAwardXp }) {
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.08] hover:bg-white/[0.14] text-xs font-semibold text-white transition cursor-pointer"
           >
             {isRevealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-            {isRevealed ? 'Musterlösung ausblenden' : 'Musterlösung vergleichen'}
+            {isRevealed
+              ? (isEn ? 'Hide Model Answer' : 'Musterlösung ausblenden')
+              : (isEn ? 'Compare Model Answer' : 'Musterlösung vergleichen')}
           </button>
 
           {isRevealed && (
@@ -184,7 +201,9 @@ function KlausurTransferTrainer({ lesson, subject, onAwardXp }) {
               }`}
             >
               <CheckCircle2 className="w-3.5 h-3.5" />
-              {isMastered ? 'Sitz sicher (+20 XP)' : 'Verstanden & sitzt (+20 XP)'}
+              {isMastered
+                ? (isEn ? 'Mastered (+20 XP)' : 'Sitz sicher (+20 XP)')
+                : (isEn ? 'Got It & Mastered (+20 XP)' : 'Verstanden & sitzt (+20 XP)')}
             </button>
           )}
         </div>
@@ -192,7 +211,7 @@ function KlausurTransferTrainer({ lesson, subject, onAwardXp }) {
         {isRevealed && (
           <div className="p-4 rounded-2xl bg-[#0e151d] border border-[#75c5b5]/30 space-y-2.5 animate-slide-up">
             <div className="text-[11px] font-bold uppercase tracking-wider text-[#75c5b5]">
-              Muster-Formulierung für volle Punktzahl
+              {isEn ? 'Model Answer for Full Marks' : 'Muster-Formulierung für volle Punktzahl'}
             </div>
             <p className="text-xs sm:text-sm text-[#e8f5f2] leading-relaxed">
               <GlossaryText text={card.solution} subjectShort={subject.short} />
@@ -248,6 +267,7 @@ export default function LessonView({
   }, [lesson.id]);
 
   const isDone = completedLessons.includes(lesson.id);
+  const isEn = subject?.lang === 'en' || subject?.id === 'cc' || subject?.id === 'prm';
 
   return (
     <div className="space-y-5 max-w-4xl mx-auto animate-slide-up">
@@ -257,12 +277,12 @@ export default function LessonView({
           onClick={onBack}
           className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0a84ff] hover:text-[#409cff] cursor-pointer transition"
         >
-          <ArrowLeft className="w-4 h-4" /> Zurück zu {subject.name}
+          <ArrowLeft className="w-4 h-4" /> {isEn ? `Back to ${subject.name}` : `Zurück zu ${subject.name}`}
         </button>
         <div className="flex items-center gap-2 text-xs">
           {isDone && (
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#30d158]/15 text-[#30d158] font-semibold border border-[#30d158]/30">
-              <CheckCircle2 className="w-3.5 h-3.5" /> Abgeschlossen
+              <CheckCircle2 className="w-3.5 h-3.5" /> {isEn ? 'Completed' : 'Abgeschlossen'}
             </span>
           )}
           <span className="px-2.5 py-1 rounded-full bg-white/[0.08] text-[#d1d1d6] tabular-nums">
@@ -291,17 +311,19 @@ export default function LessonView({
       <ProgressBar
         done={isDone ? 4 : visitedSteps.length}
         total={4}
-        label="Lektions-Fortschritt (Video · Original-Folien · Deep-Dive · Übungen)"
+        label={isEn
+          ? 'Lesson Progress (Video · Original Slides · Deep Dive · Exercises)'
+          : 'Lektions-Fortschritt (Video · Original-Folien · Deep-Dive · Übungen)'}
         color={subject.color}
       />
 
       {/* Apple Segmented 4-Step Loop Switcher (inkl. Original-Folien!) */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-2xl sm:rounded-full apple-glass">
         {[
-          { id: 'video', label: '1. Erklärvideo', icon: PlayCircle },
-          { id: 'slides', label: '2. Original-Folien', icon: FileText },
-          { id: 'summary', label: '3. Deep-Dive & Formeln', icon: BookOpen },
-          { id: 'quiz', label: `4. Übungen (${lesson.exercises.length})`, icon: CheckSquare },
+          { id: 'video', label: isEn ? '1. Explainer Video' : '1. Erklärvideo', icon: PlayCircle },
+          { id: 'slides', label: isEn ? '2. Original Slides' : '2. Original-Folien', icon: FileText },
+          { id: 'summary', label: isEn ? '3. Deep Dive & Formulas' : '3. Deep-Dive & Formeln', icon: BookOpen },
+          { id: 'quiz', label: isEn ? `4. Exercises (${lesson.exercises.length})` : `4. Übungen (${lesson.exercises.length})`, icon: CheckSquare },
         ].map((tab) => {
           const Icon = tab.icon;
           const active = step === tab.id;
@@ -330,7 +352,7 @@ export default function LessonView({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="text-xs font-extrabold uppercase tracking-wider text-sky-400 inline-flex items-center gap-1.5">
-                <FileText className="w-4 h-4" /> Original-Vorlesungsfolien (1:1 PDF-Ansicht)
+                <FileText className="w-4 h-4" /> {isEn ? 'Original Lecture Slides (1:1 PDF View)' : 'Original-Vorlesungsfolien (1:1 PDF-Ansicht)'}
               </div>
               <h2 className="text-lg font-extrabold text-white mt-0.5">
                 {slideData?.pdfName || lesson.profPdf?.label || lesson.title}
@@ -346,7 +368,7 @@ export default function LessonView({
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <span className="text-xs font-mono font-bold text-slate-300 px-2">
-                  Folie {slideData.slides[slideIdx]?.page} ({slideIdx + 1}/{slideData.slides.length})
+                  {isEn ? 'Slide' : 'Folie'} {slideData.slides[slideIdx]?.page} ({slideIdx + 1}/{slideData.slides.length})
                 </span>
                 <button
                   type="button"
@@ -373,7 +395,7 @@ export default function LessonView({
                   onClick={(e) => { e.stopPropagation(); setZoomSlide(slideData.slides[slideIdx]); }}
                   className="absolute top-3 right-3 z-10 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-950/90 hover:bg-sky-500 text-sky-200 hover:text-slate-950 border border-sky-400/40 text-xs font-extrabold cursor-pointer"
                 >
-                  <Maximize2 className="w-3.5 h-3.5" /> Vollbild-Zoom
+                  <Maximize2 className="w-3.5 h-3.5" /> {isEn ? 'Fullscreen Zoom' : 'Vollbild-Zoom'}
                 </button>
                 <img
                   src={`${import.meta.env.BASE_URL}lesson-slides/${slideData.slides[slideIdx].file}`}
@@ -397,13 +419,13 @@ export default function LessonView({
                       alt={`Folie ${sl.page}`}
                       className="w-full h-20 object-contain bg-white"
                     />
-                    <div className="text-[10px] font-bold text-slate-700 text-center py-0.5">Folie {sl.page}</div>
+                    <div className="text-[10px] font-bold text-slate-700 text-center py-0.5">{isEn ? 'Slide' : 'Folie'} {sl.page}</div>
                   </button>
                 ))}
               </div>
             </>
           ) : (
-            <p className="text-sm text-slate-400">Original-Folien werden geladen…</p>
+            <p className="text-sm text-slate-400">{isEn ? 'Loading original slides…' : 'Original-Folien werden geladen…'}</p>
           )}
 
           {zoomSlide && (
@@ -417,7 +439,7 @@ export default function LessonView({
               >
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-extrabold text-white">
-                    {slideData?.pdfName} · Folie {zoomSlide.page}
+                    {slideData?.pdfName} · {isEn ? 'Slide' : 'Folie'} {zoomSlide.page}
                   </span>
                   <button
                     type="button"
@@ -455,7 +477,9 @@ export default function LessonView({
           {lesson.scenes && lesson.scenes.length > 0 && (
             <div className="p-5 rounded-[24px] apple-glass space-y-3.5">
               <div className="flex items-center gap-2 text-xs font-semibold text-[#64d2ff]">
-                <Layers className="w-4 h-4" /> Alle Vorlesungspunkte dieser Lektion im Überblick ({lesson.scenes.length} Bausteine)
+                <Layers className="w-4 h-4" /> {isEn
+                  ? `All Lecture Key Points at a Glance (${lesson.scenes.length} Modules)`
+                  : `Alle Vorlesungspunkte dieser Lektion im Überblick (${lesson.scenes.length} Bausteine)`}
               </div>
               <div className="space-y-3">
                 {lesson.scenes.map((sc, sIdx) => (
@@ -495,21 +519,22 @@ export default function LessonView({
 
           <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-[22px] apple-glass">
             <div className="text-xs sm:text-sm text-[#d1d1d6]">
-              <strong className="text-[#f5f5f7]">Nächster Schritt:</strong> Formeln visuell zerlegen oder direkt in die Übungen!
+              <strong className="text-[#f5f5f7]">{isEn ? 'Next Step:' : 'Nächster Schritt:'}</strong>{' '}
+              {isEn ? 'Break down formulas visually or jump straight into exercises!' : 'Formeln visuell zerlegen oder direkt in die Übungen!'}
             </div>
             <div className="flex gap-2">
               <button
                 onClick={() => setStep('summary')}
                 className="px-4 py-2 rounded-full bg-white/[0.09] hover:bg-white/[0.16] text-xs font-semibold text-[#f5f5f7] cursor-pointer transition"
               >
-                Formeln &amp; Spickzettel
+                {isEn ? 'Formulas & Cheat Sheet' : 'Formeln & Spickzettel'}
               </button>
               <button
                 onClick={() => setStep('quiz')}
                 className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-black cursor-pointer transition"
                 style={{ backgroundColor: subject.color }}
               >
-                Direkt zu den Übungen <ArrowRight className="w-4 h-4" />
+                {isEn ? 'Jump to Exercises' : 'Direkt zu den Übungen'} <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -524,14 +549,14 @@ export default function LessonView({
             <div className="rounded-[24px] apple-glass p-4 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-extrabold uppercase tracking-wider text-sky-400 inline-flex items-center gap-1.5">
-                  <FileText className="w-3.5 h-3.5" /> Original-Folie ({slideData.pdfName} · S. {slideData.slides[0].page})
+                  <FileText className="w-3.5 h-3.5" /> {isEn ? 'Original Slide' : 'Original-Folie'} ({slideData.pdfName} · {isEn ? 'p.' : 'S.'} {slideData.slides[0].page})
                 </span>
                 <button
                   type="button"
                   onClick={() => setStep('slides')}
                   className="text-xs font-bold text-sky-300 hover:underline cursor-pointer"
                 >
-                  Alle {slideData.slides.length} Folien öffnen →
+                  {isEn ? `Open all ${slideData.slides.length} slides →` : `Alle ${slideData.slides.length} Folien öffnen →`}
                 </button>
               </div>
               <div
@@ -561,7 +586,7 @@ export default function LessonView({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             <div className="p-4 rounded-[22px] apple-glass space-y-1.5">
               <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#64d2ff]">
-                <Sparkles className="w-4 h-4" /> Kurz &amp; Knapp
+                <Sparkles className="w-4 h-4" /> {isEn ? 'In Short (TL;DR)' : 'Kurz & Knapp'}
               </div>
               <p className="text-sm text-[#e5e5ea] leading-relaxed">
                 <BionicText text={lesson.summary.tldr} enabled={bionicMode} subjectShort={subject.short} />
@@ -570,7 +595,7 @@ export default function LessonView({
 
             <div className="p-4 rounded-[22px] bg-[#30d158]/10 border border-[#30d158]/25 space-y-1.5">
               <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#30d158]">
-                <Lightbulb className="w-4 h-4" /> Merke für die Klausur
+                <Lightbulb className="w-4 h-4" /> {isEn ? 'Exam Key Takeaway' : 'Merke für die Klausur'}
               </div>
               <p className="text-sm text-[#e5e5ea] leading-relaxed">
                 <BionicText text={lesson.summary.merke} enabled={bionicMode} subjectShort={subject.short} />
@@ -579,7 +604,7 @@ export default function LessonView({
 
             <div className="p-4 rounded-[22px] bg-[#ff375f]/10 border border-[#ff375f]/25 space-y-1.5">
               <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#ff375f]">
-                <AlertTriangle className="w-4 h-4" /> Klausurfalle ⚠️
+                <AlertTriangle className="w-4 h-4" /> {isEn ? 'Exam Trap ⚠️' : 'Klausurfalle ⚠️'}
               </div>
               <p className="text-sm text-[#e5e5ea] leading-relaxed">
                 <BionicText text={lesson.summary.trap} enabled={bionicMode} subjectShort={subject.short} />
@@ -588,7 +613,7 @@ export default function LessonView({
 
             <div className="p-4 rounded-[22px] bg-[#141923] border border-[#75c5b5]/30 space-y-2">
               <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#75c5b5]">
-                <Calculator className="w-4 h-4" /> Formel / Schema &amp; Beispiel
+                <Calculator className="w-4 h-4" /> {isEn ? 'Formula / Framework & Example' : 'Formel / Schema & Beispiel'}
               </div>
               <div className="px-3 py-2 rounded-xl bg-black/50 border border-white/[0.08] font-mono text-xs text-[#e5e5ea]">
                 <GlossaryText text={lesson.summary.formula} subjectShort={subject.short} />
@@ -605,7 +630,7 @@ export default function LessonView({
               className="flex items-center gap-1.5 px-5 py-2.5 rounded-full text-sm font-semibold text-black cursor-pointer transition"
               style={{ backgroundColor: subject.color }}
             >
-              Jetzt Übungen zu diesem Thema starten <ArrowRight className="w-4 h-4" />
+              {isEn ? 'Start Exercises for This Topic' : 'Jetzt Übungen zu diesem Thema starten'} <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -619,7 +644,9 @@ export default function LessonView({
             exercises={lesson.exercises}
             subjectColor={subject.color}
             onRecordResult={(exId, ok) => onRecordExercise(exId, ok)}
-            completeLabel={nextLesson ? `Weiter: ${nextLesson.title} →` : 'Fach-Übersicht öffnen →'}
+            completeLabel={nextLesson
+              ? (isEn ? `Next: ${nextLesson.title} →` : `Weiter: ${nextLesson.title} →`)
+              : (isEn ? 'Open Subject Overview →' : 'Fach-Übersicht öffnen →')}
             onCompleteAll={(score, total, navigateNow) => {
               onMarkLessonDone(lesson.id, lesson.xp);
               if (navigateNow) {

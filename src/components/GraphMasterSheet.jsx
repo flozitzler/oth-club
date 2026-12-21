@@ -1,7 +1,111 @@
 import React, { useState, useEffect } from 'react';
-import { Printer, Layers, AlertTriangle, Calculator, ArrowRight, Filter, BookOpen, HelpCircle, Lightbulb, ChevronDown, ChevronUp, ZoomIn, ZoomOut, Maximize2, X, RotateCcw, FileText, CheckCircle2, Circle } from 'lucide-react';
+import { Printer, Layers, AlertTriangle, Calculator, ArrowRight, Filter, BookOpen, HelpCircle, Lightbulb, ChevronDown, ChevronUp, ZoomIn, ZoomOut, Maximize2, X, RotateCcw, FileText, CheckCircle2, Circle, Zap } from 'lucide-react';
 import { GRAPH_GUIDES } from '../data/graphGuides';
 import { ProgressBar, useProgressList } from '../utils/progressStore';
+
+/** Split a chain string on top-level arrows (⇒ or →) without breaking arrows inside (...) or [...] */
+function splitChainSteps(branch) {
+  const steps = [];
+  let current = '';
+  let depth = 0;
+  for (let i = 0; i < branch.length; i++) {
+    const ch = branch[i];
+    if (ch === '(' || ch === '[') depth++;
+    else if (ch === ')' || ch === ']') depth = Math.max(0, depth - 1);
+    if (depth === 0 && (ch === '⇒' || ch === '→')) {
+      if (current.trim()) steps.push(current.trim());
+      current = '';
+    } else {
+      current += ch;
+    }
+  }
+  if (current.trim()) steps.push(current.trim());
+  return steps;
+}
+
+/** Highlight ↑ in emerald and ↓ in rose inside a domino chip */
+function renderArrowHighlightedText(text) {
+  const parts = text.split(/(↑+|↓+)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('↑')) {
+      return <span key={i} className="text-emerald-300 font-black">{part}</span>;
+    }
+    if (part.startsWith('↓')) {
+      return <span key={i} className="text-rose-300 font-black">{part}</span>;
+    }
+    return <React.Fragment key={i}>{part}</React.Fragment>;
+  });
+}
+
+/** Visual Horizontal Domino Chip Flow for shortChain */
+function DominoChainFlow({ shortChain }) {
+  if (!shortChain) return null;
+  const branches = shortChain
+    .split(/\s*\|\|\s*|\s*\|\s*/g)
+    .map((b) => b.trim())
+    .filter(Boolean);
+
+  return (
+    <div className="space-y-2">
+      {branches.map((branch, bIdx) => {
+        const steps = splitChainSteps(branch);
+        return (
+          <div key={bIdx} className="flex flex-wrap items-center gap-1.5">
+            {steps.map((step, sIdx) => {
+              const hasUp = step.includes('↑');
+              const hasDown = step.includes('↓');
+              let pillCls = 'bg-slate-900/95 border-sky-400/35 text-sky-100';
+              if (hasUp && !hasDown) {
+                pillCls = 'bg-emerald-500/15 border-emerald-400/45 text-emerald-100';
+              } else if (hasDown && !hasUp) {
+                pillCls = 'bg-rose-500/15 border-rose-400/45 text-rose-100';
+              } else if (hasUp && hasDown) {
+                pillCls = 'bg-violet-500/15 border-violet-400/40 text-slate-100';
+              }
+              return (
+                <React.Fragment key={sIdx}>
+                  <span className={`inline-flex items-center px-2.5 py-1 rounded-xl border text-[11px] font-mono font-bold leading-snug shadow-sm ${pillCls}`}>
+                    {renderArrowHighlightedText(step)}
+                  </span>
+                  {sIdx < steps.length - 1 && (
+                    <span className="text-sky-400 font-black text-xs select-none" aria-hidden="true">→</span>
+                  )}
+                </React.Fragment>
+              );
+            })}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/** Structured Visual Special-Case Card ("Title: Explanation" → colored ⚡ pill + clean body) */
+function SpecialCaseCard({ text }) {
+  const colonIdx = text.indexOf(':');
+  const hasTitle = colonIdx > 0 && colonIdx <= 78;
+  const title = hasTitle ? text.slice(0, colonIdx).trim() : null;
+  const body = hasTitle ? text.slice(colonIdx + 1).trim() : text;
+
+  return (
+    <div className="rounded-xl bg-slate-950/75 border border-amber-400/25 px-3 py-2.5 space-y-1.5 shadow-sm">
+      {title ? (
+        <>
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[11px] font-extrabold leading-snug">
+            <Zap className="w-3 h-3 text-amber-300 shrink-0" />
+            <span>{title}</span>
+          </div>
+          <p className="text-xs text-amber-50/90 leading-relaxed">{body}</p>
+        </>
+      ) : (
+        <div className="flex items-start gap-2 text-xs text-amber-50/90 leading-relaxed">
+          <Zap className="w-3.5 h-3.5 text-amber-300 shrink-0 mt-0.5" />
+          <span>{body}</span>
+        </div>
+      )}
+    </div>
+  );
+}
 
 /**
  * Prüfungs-Master-Blatt: Alle klausurrelevanten Graphen & Modelle nebeneinander
@@ -21,8 +125,8 @@ const GRAPH_CARDS = [
         <line x1="34" y1="150" x2="34" y2="14" stroke="#94a3b8" strokeWidth="1.8" />
         <text x="242" y="167" fill="#94a3b8" fontSize="10" fontWeight="700"><title>Menge x (produzierte Stückzahl)</title>Menge x</text>
         <text x="10" y="24" fill="#94a3b8" fontSize="10" fontWeight="700"><title>Preis p (in € pro Stück)</title>p</text>
-        {/* Wohlfahrtsverlust-Dreieck exakt zwischen E* (125,77), M (154,95) und MSC(xM) (154,60) */}
-        <polygon points="125,77 154,95 154,60" fill="rgba(251,113,133,0.34)" stroke="#fb7185" strokeWidth="1.2"><title>Wohlfahrtsverlust-Dreieck (WLV) durch Überproduktion ohne Pigou-Steuer</title></polygon>
+        {/* Wohlfahrtsverlust-Dreieck exakt zwischen E* (121,74), M (154,95) und SGK(xM) (154,60) */}
+        <polygon points="121,74 154,95 154,60" fill="rgba(251,113,133,0.34)" stroke="#fb7185" strokeWidth="1.2"><title>Wohlfahrtsverlust-Dreieck (WLV) durch Überproduktion ohne Pigou-Steuer</title></polygon>
         {/* Nachfrage N = GN */}
         <line x1="50" y1="30" x2="236" y2="146" stroke="#38bdf8" strokeWidth="2.4" />
         <text x="218" y="135" fill="#7dd3fc" fontSize="9.5" fontWeight="700"><title>N = GN: Nachfrage = Grenznutzen (engl. D = MSB)</title>N=GN</text>
@@ -38,12 +142,12 @@ const GRAPH_CARDS = [
         {/* Punkte M und E* */}
         <circle cx="154" cy="95" r="4.5" fill="#fbbf24" stroke="#0f172a" strokeWidth="1.5"><title>M = Marktgleichgewicht ohne Staat (zu viel Menge x_M, zu billig)</title></circle>
         <text x="160" y="104" fill="#fde68a" fontSize="10" fontWeight="800"><title>M = Marktgleichgewicht ohne Staat</title>M</text>
-        <circle cx="125" cy="77" r="4.5" fill="#34d399" stroke="#0f172a" strokeWidth="1.5"><title>E* = Soziales Optimum mit Pigou-Steuer (ideale Menge x*)</title></circle>
-        <text x="114" y="69" fill="#6ee7b7" fontSize="10" fontWeight="800"><title>E* = Soziales Optimum mit Pigou-Steuer</title>E*</text>
+        <circle cx="121" cy="74" r="4.5" fill="#34d399" stroke="#0f172a" strokeWidth="1.5"><title>E* = Soziales Optimum mit Pigou-Steuer (ideale Menge x*)</title></circle>
+        <text x="109" y="66" fill="#6ee7b7" fontSize="10" fontWeight="800"><title>E* = Soziales Optimum mit Pigou-Steuer</title>E*</text>
         {/* Projektionen */}
-        <line x1="125" y1="77" x2="125" y2="150" stroke="#34d399" strokeWidth="1" strokeDasharray="3 3" />
+        <line x1="121" y1="74" x2="121" y2="150" stroke="#34d399" strokeWidth="1" strokeDasharray="3 3" />
         <line x1="154" y1="95" x2="154" y2="150" stroke="#fbbf24" strokeWidth="1" strokeDasharray="3 3" />
-        <text x="119" y="164" fill="#6ee7b7" fontSize="9.5" fontWeight="700"><title>x* = gesellschaftlich optimale Menge</title>x*</text>
+        <text x="115" y="164" fill="#6ee7b7" fontSize="9.5" fontWeight="700"><title>x* = gesellschaftlich optimale Menge</title>x*</text>
         <text x="147" y="164" fill="#fde68a" fontSize="9.5" fontWeight="700"><title>x_M = überhöhte Marktmenge ohne Staat</title>x_M</text>
       </svg>
     ),
@@ -76,8 +180,8 @@ const GRAPH_CARDS = [
         <line x1="34" y1="150" x2="34" y2="14" stroke="#94a3b8" strokeWidth="1.8" />
         <text x="242" y="167" fill="#94a3b8" fontSize="10" fontWeight="700"><title>Menge x (z. B. Impfungen oder Bildung)</title>Menge x</text>
         <text x="10" y="24" fill="#94a3b8" fontSize="10" fontWeight="700"><title>Preis p / Nutzen</title>p</text>
-        {/* Wohlfahrtsverlust-Dreieck durch Unterproduktion zwischen M(128,95), E*(158,76) und SGN(xM)=(128,58) */}
-        <polygon points="128,95 158,76 128,58" fill="rgba(251,191,36,0.30)" stroke="#fbbf24" strokeWidth="1.2"><title>Wohlfahrtsverlust-Dreieck durch Unterproduktion ohne Subvention</title></polygon>
+        {/* Wohlfahrtsverlust-Dreieck durch Unterproduktion exakt zwischen M(126,94), E*(158,75) und SGN(xM)=(126,58) */}
+        <polygon points="126,94 158,75 126,58" fill="rgba(251,191,36,0.30)" stroke="#fbbf24" strokeWidth="1.2"><title>Wohlfahrtsverlust-Dreieck durch Unterproduktion ohne Subvention</title></polygon>
         {/* Angebot A = GK */}
         <line x1="50" y1="138" x2="232" y2="32" stroke="#94a3b8" strokeWidth="2.4" />
         <text x="224" y="26" fill="#cbd5e1" fontSize="9.5" fontWeight="700"><title>Angebot A = Grenzkosten GK</title>A=GK</text>
@@ -88,16 +192,16 @@ const GRAPH_CARDS = [
         <line x1="56" y1="18" x2="220" y2="110" stroke="#34d399" strokeWidth="2.6" />
         <text x="222" y="114" fill="#6ee7b7" fontSize="9.5" fontWeight="800"><title>SGN: Sozialer Grenznutzen = GN + EGN</title>SGN</text>
         {/* Subvention Pfeil s = EGN */}
-        <line x1="128" y1="93" x2="128" y2="60" stroke="#fbbf24" strokeWidth="2" strokeDasharray="3 2" />
-        <text x="86" y="79" fill="#fde68a" fontSize="8.8" fontWeight="800"><title>Pigou-Subvention s = EGN</title>s = EGN</text>
+        <line x1="126" y1="92" x2="126" y2="60" stroke="#fbbf24" strokeWidth="2" strokeDasharray="3 2" />
+        <text x="84" y="79" fill="#fde68a" fontSize="8.8" fontWeight="800"><title>Pigou-Subvention s = EGN</title>s = EGN</text>
         {/* Punkte M und E* */}
-        <circle cx="128" cy="95" r="4.5" fill="#38bdf8" stroke="#0f172a" strokeWidth="1.5"><title>M = Marktgleichgewicht (Unterversorgung xM)</title></circle>
-        <text x="115" y="106" fill="#7dd3fc" fontSize="10" fontWeight="800">M</text>
-        <circle cx="158" cy="76" r="4.5" fill="#34d399" stroke="#0f172a" strokeWidth="1.5"><title>E* = Soziales Optimum mit Subvention (x*)</title></circle>
-        <text x="164" y="75" fill="#6ee7b7" fontSize="10" fontWeight="800">E*</text>
-        <line x1="128" y1="95" x2="128" y2="150" stroke="#38bdf8" strokeWidth="1" strokeDasharray="3 3" />
-        <line x1="158" y1="76" x2="158" y2="150" stroke="#34d399" strokeWidth="1" strokeDasharray="3 3" />
-        <text x="120" y="164" fill="#7dd3fc" fontSize="9.5" fontWeight="700">x_M</text>
+        <circle cx="126" cy="94" r="4.5" fill="#38bdf8" stroke="#0f172a" strokeWidth="1.5"><title>M = Marktgleichgewicht (Unterversorgung xM)</title></circle>
+        <text x="113" y="106" fill="#7dd3fc" fontSize="10" fontWeight="800">M</text>
+        <circle cx="158" cy="75" r="4.5" fill="#34d399" stroke="#0f172a" strokeWidth="1.5"><title>E* = Soziales Optimum mit Subvention (x*)</title></circle>
+        <text x="164" y="74" fill="#6ee7b7" fontSize="10" fontWeight="800">E*</text>
+        <line x1="126" y1="94" x2="126" y2="150" stroke="#38bdf8" strokeWidth="1" strokeDasharray="3 3" />
+        <line x1="158" y1="75" x2="158" y2="150" stroke="#34d399" strokeWidth="1" strokeDasharray="3 3" />
+        <text x="118" y="164" fill="#7dd3fc" fontSize="9.5" fontWeight="700">x_M</text>
         <text x="153" y="164" fill="#6ee7b7" fontSize="9.5" fontWeight="700">x*</text>
       </svg>
     ),
@@ -139,9 +243,9 @@ const GRAPH_CARDS = [
         <polyline points="52,30 132,80 132,150" fill="none" stroke="#34d399" strokeWidth="2.7" />
         <text x="58" y="28" fill="#6ee7b7" fontSize="9.5" fontWeight="800">Nᵈ</text>
         {/* Noch stärkere Rezession N1^UB nach Lohnsenkung */}
-        <line x1="102" y1="62" x2="102" y2="150" stroke="#fb7185" strokeWidth="2.3" strokeDasharray="4 2" />
-        <circle cx="158" cy="96" r="4" fill="#94a3b8" />
-        <text x="163" y="95" fill="#cbd5e1" fontSize="8.5" fontWeight="700">Nⱽᴮ</text>
+        <line x1="102" y1="61" x2="102" y2="150" stroke="#fb7185" strokeWidth="2.3" strokeDasharray="4 2" />
+        <circle cx="160" cy="97" r="4" fill="#94a3b8" />
+        <text x="165" y="96" fill="#cbd5e1" fontSize="8.5" fontWeight="700">Nⱽᴮ</text>
         <text x="122" y="164" fill="#6ee7b7" fontSize="9" fontWeight="800">N₀ᵁᴮ</text>
         <text x="90" y="164" fill="#fda4af" fontSize="9" fontWeight="800">N₁ᵁᴮ</text>
         <text x="138" y="138" fill="#fde68a" fontSize="8" fontWeight="700">← Rezession!</text>
@@ -193,16 +297,16 @@ const GRAPH_CARDS = [
         <text x="242" y="140" fill="#7dd3fc" fontSize="9.5" fontWeight="800">PK₁</text>
         <path d="M 60 16 Q 108 84 240 96" fill="none" stroke="#fb7185" strokeWidth="2.5" />
         <text x="242" y="100" fill="#fda4af" fontSize="9.5" fontWeight="800">PK₂</text>
-        {/* Pfeil A -> B und B -> C */}
-        <path d="M 146 115 Q 112 100 94 82" fill="none" stroke="#34d399" strokeWidth="2.2" markerEnd="url(#ms-g)" />
-        <line x1="94" y1="77" x2="145" y2="77" stroke="#fbbf24" strokeWidth="2.2" markerEnd="url(#ms-a)" />
-        {/* Punkte A(152,117), B(88,77), C(152,77) */}
-        <circle cx="152" cy="117" r="4.5" fill="#38bdf8" stroke="#0f172a" strokeWidth="1.4" />
-        <text x="159" y="122" fill="#e0f2fe" fontSize="10" fontWeight="800">A</text>
-        <circle cx="88" cy="77" r="4.5" fill="#34d399" stroke="#0f172a" strokeWidth="1.4" />
-        <text x="74" y="75" fill="#6ee7b7" fontSize="10" fontWeight="800">B</text>
-        <circle cx="152" cy="77" r="4.5" fill="#fb7185" stroke="#0f172a" strokeWidth="1.4" />
-        <text x="159" y="73" fill="#fda4af" fontSize="10" fontWeight="800">C</text>
+        {/* Pfeil A -> B entlang PK1 und B -> C horizontal */}
+        <path d="M 145 117 Q 106 105 86 84" fill="none" stroke="#34d399" strokeWidth="2.2" markerEnd="url(#ms-g)" />
+        <line x1="86" y1="79" x2="145" y2="79" stroke="#fbbf24" strokeWidth="2.2" markerEnd="url(#ms-a)" />
+        {/* Punkte A(152,119) exakt auf PK1∩u*, B(80,79) exakt auf PK1, C(152,79) exakt auf PK2∩u* */}
+        <circle cx="152" cy="119" r="4.5" fill="#38bdf8" stroke="#0f172a" strokeWidth="1.4" />
+        <text x="159" y="124" fill="#e0f2fe" fontSize="10" fontWeight="800">A</text>
+        <circle cx="80" cy="79" r="4.5" fill="#34d399" stroke="#0f172a" strokeWidth="1.4" />
+        <text x="66" y="77" fill="#6ee7b7" fontSize="10" fontWeight="800">B</text>
+        <circle cx="152" cy="79" r="4.5" fill="#fb7185" stroke="#0f172a" strokeWidth="1.4" />
+        <text x="159" y="74" fill="#fda4af" fontSize="10" fontWeight="800">C</text>
       </svg>
     ),
     chain: [
@@ -240,15 +344,15 @@ const GRAPH_CARDS = [
         {/* Konjunkturwelle */}
         <path d="M 38 130 C 66 136, 78 62, 108 56 C 138 50, 148 112, 178 106 C 208 100, 218 28, 250 28" fill="none" stroke="#38bdf8" strokeWidth="2.8" />
         {/* Phasen-Marker */}
-        <circle cx="106" cy="56" r="4" fill="#34d399" />
-        <text x="90" y="45" fill="#6ee7b7" fontSize="8.5" fontWeight="800">Boom</text>
+        <circle cx="108" cy="56" r="4" fill="#34d399" />
+        <text x="92" y="45" fill="#6ee7b7" fontSize="8.5" fontWeight="800">Boom</text>
         <text x="48" y="88" fill="#7dd3fc" fontSize="8" fontWeight="700">Aufschwung</text>
         <text x="122" y="88" fill="#fda4af" fontSize="8" fontWeight="700">Abschwung</text>
-        <circle cx="176" cy="106" r="4" fill="#fb7185" />
-        <text x="158" y="122" fill="#fda4af" fontSize="8.5" fontWeight="800">Talsohle</text>
-        {/* Output Gap Klammer */}
-        <line x1="106" y1="56" x2="106" y2="100" stroke="#fbbf24" strokeWidth="1.8" strokeDasharray="3 2" />
-        <text x="110" y="75" fill="#fde68a" fontSize="7.5" fontWeight="800">+Gap</text>
+        <circle cx="178" cy="106" r="4" fill="#fb7185" />
+        <text x="160" y="122" fill="#fda4af" fontSize="8.5" fontWeight="800">Talsohle</text>
+        {/* Output Gap Klammer exakt zwischen Boom (108,56) und Trend Y*(108)=100 */}
+        <line x1="108" y1="56" x2="108" y2="100" stroke="#fbbf24" strokeWidth="1.8" strokeDasharray="3 2" />
+        <text x="112" y="75" fill="#fde68a" fontSize="7.5" fontWeight="800">+Gap</text>
       </svg>
     ),
     chain: [
@@ -341,10 +445,10 @@ const GRAPH_CARDS = [
         <line x1="26" y1="156" x2="132" y2="156" stroke="#94a3b8" strokeWidth="1.4" />
         <line x1="26" y1="156" x2="26" y2="96" stroke="#94a3b8" strokeWidth="1.4" />
         <text x="6" y="106" fill="#94a3b8" fontSize="8" fontWeight="700">w/p</text>
-        <line x1="36" y1="148" x2="120" y2="104" stroke="#38bdf8" strokeWidth="2.1" />
-        <text x="118" y="106" fill="#7dd3fc" fontSize="7.8" fontWeight="800">Nᵃ</text>
-        <line x1="36" y1="104" x2="120" y2="148" stroke="#fb7185" strokeWidth="2.1" />
-        <text x="118" y="150" fill="#fda4af" fontSize="7.8" fontWeight="800">Nᵈ</text>
+        <line x1="40" y1="148" x2="124" y2="104" stroke="#38bdf8" strokeWidth="2.1" />
+        <text x="122" y="106" fill="#7dd3fc" fontSize="7.8" fontWeight="800">Nᵃ</text>
+        <line x1="40" y1="104" x2="124" y2="148" stroke="#fb7185" strokeWidth="2.1" />
+        <text x="122" y="150" fill="#fda4af" fontSize="7.8" fontWeight="800">Nᵈ</text>
         <circle cx="82" cy="126" r="3.5" fill="#fbbf24" />
         <text x="76" y="168" fill="#fde68a" fontSize="8.5" fontWeight="800">N*</text>
 
@@ -396,26 +500,26 @@ const GRAPH_CARDS = [
         <line x1="34" y1="150" x2="34" y2="14" stroke="#94a3b8" strokeWidth="1.8" />
         <text x="236" y="167" fill="#94a3b8" fontSize="9.5" fontWeight="700">BIP Y</text>
         <text x="6" y="24" fill="#94a3b8" fontSize="9.5" fontWeight="700">Yᵈ</text>
-        {/* 45°-Linie */}
-        <line x1="34" y1="150" x2="210" y2="18" stroke="#94a3b8" strokeWidth="1.8" strokeDasharray="5 4" />
-        <text x="196" y="18" fill="#cbd5e1" fontSize="8.5" fontWeight="800">45° (Y=Yᵈ)</text>
-        {/* Yd0 = Ca + cY + I + G */}
-        <line x1="34" y1="114" x2="246" y2="48" stroke="#38bdf8" strokeWidth="2.4" />
-        <text x="228" y="60" fill="#7dd3fc" fontSize="8.5" fontWeight="800">Yᵈ₀</text>
-        {/* Yd1 (+ ΔG nach oben) */}
-        <line x1="34" y1="90" x2="246" y2="24" stroke="#34d399" strokeWidth="2.6" />
-        <text x="228" y="24" fill="#6ee7b7" fontSize="8.5" fontWeight="800">Yᵈ₁ (+ΔG)</text>
+        {/* Echte 45°-Linie (Steigung exakt 1:1 von (34,150) nach (166,18)) */}
+        <line x1="34" y1="150" x2="166" y2="18" stroke="#94a3b8" strokeWidth="1.8" strokeDasharray="5 4" />
+        <text x="169" y="22" fill="#cbd5e1" fontSize="8.5" fontWeight="800">45° (Y=Yᵈ)</text>
+        {/* Yd0 = Ca + cY + I + G (Steigung c = 0.5) */}
+        <line x1="34" y1="120" x2="214" y2="30" stroke="#38bdf8" strokeWidth="2.4" />
+        <text x="217" y="34" fill="#7dd3fc" fontSize="8.5" fontWeight="800">Yᵈ₀</text>
+        {/* Yd1 (+ ΔG = 20px parallel nach oben) */}
+        <line x1="34" y1="100" x2="204" y2="15" stroke="#34d399" strokeWidth="2.6" />
+        <text x="206" y="18" fill="#6ee7b7" fontSize="8.5" fontWeight="800">Yᵈ₁ (+ΔG)</text>
         {/* Pfeil ΔG */}
-        <line x1="48" y1="108" x2="48" y2="87" stroke="#fbbf24" strokeWidth="2" />
-        <text x="52" y="102" fill="#fde68a" fontSize="8" fontWeight="800">ΔG</text>
-        {/* Gleichgewichte E0(118,87) & E1(172,46) */}
-        <circle cx="118" cy="87" r="4.2" fill="#38bdf8" stroke="#0f172a" strokeWidth="1.3" />
-        <circle cx="172" cy="46" r="4.2" fill="#34d399" stroke="#0f172a" strokeWidth="1.3" />
-        <line x1="118" y1="87" x2="118" y2="150" stroke="#38bdf8" strokeWidth="1.1" strokeDasharray="3 3" />
-        <line x1="172" y1="46" x2="172" y2="150" stroke="#34d399" strokeWidth="1.1" strokeDasharray="3 3" />
-        <text x="112" y="164" fill="#7dd3fc" fontSize="9" fontWeight="800">Y₀</text>
-        <text x="166" y="164" fill="#6ee7b7" fontSize="9" fontWeight="800">Y₁</text>
-        <text x="128" y="142" fill="#fde68a" fontSize="8.2" fontWeight="800">ΔY ≫ ΔG!</text>
+        <line x1="48" y1="113" x2="48" y2="93" stroke="#fbbf24" strokeWidth="2" />
+        <text x="52" y="106" fill="#fde68a" fontSize="8" fontWeight="800">ΔG</text>
+        {/* Exakte Gleichgewichte E0(94,90) & E1(134,50) mit ΔY = 2·ΔG */}
+        <circle cx="94" cy="90" r="4.2" fill="#38bdf8" stroke="#0f172a" strokeWidth="1.3" />
+        <circle cx="134" cy="50" r="4.2" fill="#34d399" stroke="#0f172a" strokeWidth="1.3" />
+        <line x1="94" y1="90" x2="94" y2="150" stroke="#38bdf8" strokeWidth="1.1" strokeDasharray="3 3" />
+        <line x1="134" y1="50" x2="134" y2="150" stroke="#34d399" strokeWidth="1.1" strokeDasharray="3 3" />
+        <text x="88" y="164" fill="#7dd3fc" fontSize="9" fontWeight="800">Y₀</text>
+        <text x="128" y="164" fill="#6ee7b7" fontSize="9" fontWeight="800">Y₁</text>
+        <text x="142" y="142" fill="#fde68a" fontSize="8.2" fontWeight="800">ΔY ≫ ΔG!</text>
       </svg>
     ),
     chain: [
@@ -454,10 +558,10 @@ const GRAPH_CARDS = [
         <line x1="34" y1="30" x2="240" y2="30" stroke="#34d399" strokeWidth="2" />
         <text x="210" y="27" fill="#6ee7b7" fontSize="8" fontWeight="800">I(i₁) [i₁&lt;i₀]</text>
         <circle cx="114" cy="54" r="3.6" fill="#fbbf24" />
-        <circle cx="190" cy="30" r="3.6" fill="#34d399" />
+        <circle cx="191" cy="30" r="3.6" fill="#34d399" />
         {/* Projektionslinien runter ins IS-Diagramm */}
         <line x1="114" y1="54" x2="114" y2="156" stroke="#fbbf24" strokeWidth="1.1" strokeDasharray="3 3" />
-        <line x1="190" y1="30" x2="190" y2="156" stroke="#34d399" strokeWidth="1.1" strokeDasharray="3 3" />
+        <line x1="191" y1="30" x2="191" y2="156" stroke="#34d399" strokeWidth="1.1" strokeDasharray="3 3" />
         {/* Unten: IS (i über Y) */}
         <line x1="34" y1="156" x2="256" y2="156" stroke="#94a3b8" strokeWidth="1.5" />
         <line x1="34" y1="156" x2="34" y2="94" stroke="#94a3b8" strokeWidth="1.5" />
@@ -466,9 +570,9 @@ const GRAPH_CARDS = [
         <line x1="74" y1="98" x2="232" y2="148" stroke="#38bdf8" strokeWidth="2.6" />
         <text x="234" y="148" fill="#7dd3fc" fontSize="9.5" fontWeight="800">IS</text>
         <circle cx="114" cy="111" r="4" fill="#fbbf24" />
-        <circle cx="190" cy="135" r="4" fill="#34d399" />
+        <circle cx="191" cy="135" r="4" fill="#34d399" />
         <text x="108" y="169" fill="#fde68a" fontSize="8.5" fontWeight="800">Y₀</text>
-        <text x="184" y="169" fill="#6ee7b7" fontSize="8.5" fontWeight="800">Y₁</text>
+        <text x="185" y="169" fill="#6ee7b7" fontSize="8.5" fontWeight="800">Y₁</text>
       </svg>
     ),
     chain: [
@@ -510,8 +614,8 @@ const GRAPH_CARDS = [
         <circle cx="76" cy="108" r="3.6" fill="#38bdf8" />
         <circle cx="76" cy="66" r="3.6" fill="#34d399" />
         {/* Projektionen rüber zu LM */}
-        <line x1="76" y1="108" x2="188" y2="108" stroke="#38bdf8" strokeWidth="1" strokeDasharray="3 3" />
-        <line x1="76" y1="66" x2="228" y2="66" stroke="#34d399" strokeWidth="1" strokeDasharray="3 3" />
+        <line x1="76" y1="108" x2="187" y2="108" stroke="#38bdf8" strokeWidth="1" strokeDasharray="3 3" />
+        <line x1="76" y1="66" x2="227" y2="66" stroke="#34d399" strokeWidth="1" strokeDasharray="3 3" />
         {/* Rechts: LM (i über Y) + Shift bei M↑ */}
         <line x1="154" y1="146" x2="266" y2="146" stroke="#94a3b8" strokeWidth="1.5" />
         <line x1="154" y1="146" x2="154" y2="20" stroke="#94a3b8" strokeWidth="1.5" />
@@ -521,8 +625,8 @@ const GRAPH_CARDS = [
         <text x="242" y="42" fill="#fde68a" fontSize="8.5" fontWeight="800">LM₀</text>
         <line x1="184" y1="140" x2="262" y2="64" stroke="#34d399" strokeWidth="2.2" strokeDasharray="4 2" />
         <text x="234" y="138" fill="#6ee7b7" fontSize="8" fontWeight="800">LM₁ (M↑)</text>
-        <circle cx="188" cy="108" r="3.6" fill="#38bdf8" />
-        <circle cx="228" cy="66" r="3.6" fill="#34d399" />
+        <circle cx="187" cy="108" r="3.6" fill="#38bdf8" />
+        <circle cx="227" cy="66" r="3.6" fill="#34d399" />
       </svg>
     ),
     chain: [
@@ -657,11 +761,11 @@ const GRAPH_CARDS = [
         <text x="218" y="16" fill="#6ee7b7" fontSize="7.8" fontWeight="800">LM(P₀)</text>
         <line x1="76" y1="74" x2="182" y2="18" stroke="#fb7185" strokeWidth="2.2" />
         <text x="148" y="16" fill="#fda4af" fontSize="7.8" fontWeight="800">LM(P₁)</text>
-        <circle cx="176" cy="46" r="3.6" fill="#34d399" />
-        <circle cx="144" cy="36" r="3.6" fill="#fb7185" />
+        <circle cx="166" cy="50" r="3.6" fill="#34d399" />
+        <circle cx="140" cy="40" r="3.6" fill="#fb7185" />
         {/* Projektionen runter */}
-        <line x1="176" y1="46" x2="176" y2="156" stroke="#34d399" strokeWidth="1.1" strokeDasharray="3 3" />
-        <line x1="144" y1="36" x2="144" y2="156" stroke="#fb7185" strokeWidth="1.1" strokeDasharray="3 3" />
+        <line x1="166" y1="50" x2="166" y2="156" stroke="#34d399" strokeWidth="1.1" strokeDasharray="3 3" />
+        <line x1="140" y1="40" x2="140" y2="156" stroke="#fb7185" strokeWidth="1.1" strokeDasharray="3 3" />
         {/* Unten: AD (P über Y) */}
         <line x1="34" y1="156" x2="256" y2="156" stroke="#94a3b8" strokeWidth="1.5" />
         <line x1="34" y1="156" x2="34" y2="94" stroke="#94a3b8" strokeWidth="1.5" />
@@ -669,10 +773,10 @@ const GRAPH_CARDS = [
         <text x="242" y="169" fill="#94a3b8" fontSize="9" fontWeight="700">Y</text>
         <line x1="94" y1="98" x2="226" y2="150" stroke="#a78bfa" strokeWidth="2.6" />
         <text x="228" y="150" fill="#c4b5fd" fontSize="9.5" fontWeight="800">AD</text>
-        <circle cx="176" cy="130" r="4" fill="#34d399" />
-        <circle cx="144" cy="117" r="4" fill="#fb7185" />
-        <text x="136" y="169" fill="#fda4af" fontSize="8.5" fontWeight="800">Y₁</text>
-        <text x="170" y="169" fill="#6ee7b7" fontSize="8.5" fontWeight="800">Y₀</text>
+        <circle cx="166" cy="126" r="4" fill="#34d399" />
+        <circle cx="140" cy="116" r="4" fill="#fb7185" />
+        <text x="133" y="169" fill="#fda4af" fontSize="8.5" fontWeight="800">Y₁</text>
+        <text x="160" y="169" fill="#6ee7b7" fontSize="8.5" fontWeight="800">Y₀</text>
       </svg>
     ),
     chain: [
@@ -760,11 +864,11 @@ const GRAPH_CARDS = [
         <text x="188" y="148" fill="#7dd3fc" fontSize="9" fontWeight="800">IS₀</text>
         <line x1="108" y1="24" x2="236" y2="136" stroke="#34d399" strokeWidth="2.5" />
         <text x="228" y="144" fill="#6ee7b7" fontSize="9" fontWeight="800">IS₁</text>
-        {/* E0 und E1 */}
-        <circle cx="151" cy="103" r="4.5" fill="#38bdf8" stroke="#0f172a" strokeWidth="1.4" />
-        <text x="135" y="100" fill="#e0f2fe" fontSize="9.5" fontWeight="800">E₀</text>
-        <circle cx="176" cy="83" r="4.5" fill="#34d399" stroke="#0f172a" strokeWidth="1.4" />
-        <text x="183" y="83" fill="#6ee7b7" fontSize="9.5" fontWeight="800">E₁</text>
+        {/* E0(158,109) & E1(183,89) exakt auf IS ∩ LM */}
+        <circle cx="158" cy="109" r="4.5" fill="#38bdf8" stroke="#0f172a" strokeWidth="1.4" />
+        <text x="142" y="106" fill="#e0f2fe" fontSize="9.5" fontWeight="800">E₀</text>
+        <circle cx="183" cy="89" r="4.5" fill="#34d399" stroke="#0f172a" strokeWidth="1.4" />
+        <text x="190" y="89" fill="#6ee7b7" fontSize="9.5" fontWeight="800">E₁</text>
         <text x="48" y="126" fill="#fda4af" fontSize="8" fontWeight="700">Liquiditätsfalle</text>
       </svg>
     ),
@@ -851,15 +955,15 @@ const GRAPH_CARDS = [
         <line x1="68" y1="30" x2="226" y2="140" stroke="#38bdf8" strokeWidth="2.5" />
         <text x="228" y="144" fill="#7dd3fc" fontSize="9.5" fontWeight="800">AD</text>
         {/* SRAS0 und SRAS1 (Angebotsschock -> Stagflation!) */}
-        <line x1="58" y1="138" x2="228" y2="54" stroke="#34d399" strokeWidth="2.5" />
-        <text x="230" y="58" fill="#6ee7b7" fontSize="9" fontWeight="800">AS₀</text>
-        <line x1="58" y1="104" x2="228" y2="20" stroke="#fb7185" strokeWidth="2.5" />
-        <text x="230" y="24" fill="#fda4af" fontSize="9" fontWeight="800">AS₁</text>
-        {/* E0(150,87) -> E1(120,73) */}
+        <line x1="58" y1="133" x2="228" y2="49" stroke="#34d399" strokeWidth="2.5" />
+        <text x="230" y="53" fill="#6ee7b7" fontSize="9" fontWeight="800">AS₀</text>
+        <line x1="58" y1="99" x2="228" y2="15" stroke="#fb7185" strokeWidth="2.5" />
+        <text x="230" y="20" fill="#fda4af" fontSize="9" fontWeight="800">AS₁</text>
+        {/* Exakte Schnittpunkte E0(150,87) auf AD∩AS0∩Y* und E1(122,67) auf AD∩AS1 */}
         <circle cx="150" cy="87" r="4.5" fill="#34d399" stroke="#0f172a" strokeWidth="1.4" />
         <text x="157" y="96" fill="#6ee7b7" fontSize="9.5" fontWeight="800">E₀</text>
-        <circle cx="122" cy="70" r="4.5" fill="#fb7185" stroke="#0f172a" strokeWidth="1.4" />
-        <text x="104" y="66" fill="#fda4af" fontSize="9.5" fontWeight="800">E₁ (Stagfl.)</text>
+        <circle cx="122" cy="67" r="4.5" fill="#fb7185" stroke="#0f172a" strokeWidth="1.4" />
+        <text x="100" y="61" fill="#fda4af" fontSize="9.5" fontWeight="800">E₁ (Stagfl.)</text>
       </svg>
     ),
     chain: [
@@ -888,20 +992,22 @@ const GRAPH_CARDS = [
     svg: () => (
       <svg viewBox="0 0 280 175" className="w-full h-40">
         {/* Links: Laffer */}
-        <line x1="20" y1="145" x2="132" y2="145" stroke="#94a3b8" strokeWidth="1.5" />
+        <line x1="20" y1="145" x2="134" y2="145" stroke="#94a3b8" strokeWidth="1.5" />
         <line x1="20" y1="145" x2="20" y2="25" stroke="#94a3b8" strokeWidth="1.5" />
         <path d="M 20 145 Q 76 10 128 145" fill="none" stroke="#fbbf24" strokeWidth="2.5" />
-        <line x1="74" y1="78" x2="74" y2="145" stroke="#fbbf24" strokeWidth="1.2" strokeDasharray="3 3" />
-        <circle cx="74" cy="78" r="4" fill="#fbbf24" />
-        <text x="64" y="160" fill="#fde68a" fontSize="9" fontWeight="800">t*</text>
+        <line x1="75" y1="78" x2="75" y2="145" stroke="#fbbf24" strokeWidth="1.2" strokeDasharray="3 3" />
+        <circle cx="75" cy="78" r="4" fill="#fbbf24" />
+        <text x="16" y="159" fill="#94a3b8" fontSize="7.5" fontWeight="700">0%</text>
+        <text x="70" y="160" fill="#fde68a" fontSize="9" fontWeight="800">t*</text>
+        <text x="116" y="159" fill="#94a3b8" fontSize="7.5" fontWeight="700">100%</text>
         <text x="26" y="22" fill="#fde68a" fontSize="9.5" fontWeight="800">Laffer (T)</text>
-        <text x="80" y="74" fill="#fda4af" fontSize="8" fontWeight="700">Prohibitiv!</text>
-        {/* Rechts: Lorenz */}
-        <rect x="160" y="30" width="102" height="115" fill="none" stroke="#475569" strokeWidth="1.2" />
-        <line x1="160" y1="145" x2="262" y2="30" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 3" />
-        <path d="M 160 145 Q 232 135 262 30" fill="rgba(56,189,248,0.22)" stroke="#34d399" strokeWidth="2.5" />
-        <text x="164" y="22" fill="#6ee7b7" fontSize="9.5" fontWeight="800">Lorenz (Gini)</text>
-        <text x="202" y="106" fill="#7dd3fc" fontSize="9" fontWeight="800">Fläche A</text>
+        <text x="81" y="74" fill="#fda4af" fontSize="8" fontWeight="700">Prohibitiv!</text>
+        {/* Rechts: Lorenz (echtes Quadrat 105×105 für exakte 45°-Gleichverteilungsgerade) */}
+        <rect x="160" y="40" width="105" height="105" fill="none" stroke="#475569" strokeWidth="1.2" />
+        <line x1="160" y1="145" x2="265" y2="40" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4 3" />
+        <path d="M 160 145 Q 232 135 265 40" fill="rgba(56,189,248,0.22)" stroke="#34d399" strokeWidth="2.5" />
+        <text x="164" y="28" fill="#6ee7b7" fontSize="9.5" fontWeight="800">Lorenz (Gini)</text>
+        <text x="204" y="110" fill="#7dd3fc" fontSize="9" fontWeight="800">Fläche A</text>
       </svg>
     ),
     chain: [
@@ -1275,8 +1381,8 @@ const GRAPH_CARDS = [
         <line x1="154" y1="88" x2="154" y2="18" stroke="#94a3b8" strokeWidth="1.3" />
         <path d="M 162 24 Q 184 58 260 76" fill="none" stroke="#38bdf8" strokeWidth="2.4" />
         <circle cx="164" cy="28" r="3" fill="#fbbf24" />
-        <circle cx="190" cy="54" r="3" fill="#34d399" />
-        <circle cx="234" cy="70" r="3" fill="#38bdf8" />
+        <circle cx="193" cy="51" r="3" fill="#34d399" />
+        <circle cx="232" cy="68" r="3" fill="#38bdf8" />
         <text x="158" y="13" fill="#7dd3fc" fontSize="7.8" fontWeight="800">80-%-Erfahrungskurve</text>
         <text x="170" y="31" fill="#fde68a" fontSize="7">100 €</text>
         <text x="195" y="55" fill="#6ee7b7" fontSize="7">80 € → 64 €</text>
@@ -1346,68 +1452,73 @@ const GRAPH_CARDS = [
       'O = Nein ⇒ Ungenutzter Vorteil (Xerox!)',
     ],
   },
-  // ===================== PRM (Projektmanagement) =====================
+  // ===================== PRM (Project Management · EN) =====================
   {
     id: 'prm-evm',
     subject: 'PRM',
-    badge: 'PRM · Kap. 4 & 5',
-    title: 'Earned Value Management (EVM) & Kritischer Pfad',
+    badge: 'PRM · Ch. 4 & 5 (EN)',
+    title: 'Earned Value Management (EVM) & Critical Path',
     accent: 'indigo',
     svg: () => (
       <svg viewBox="0 0 280 175" className="w-full h-40">
         <line x1="34" y1="150" x2="262" y2="150" stroke="#94a3b8" strokeWidth="1.8" />
         <line x1="34" y1="150" x2="34" y2="14" stroke="#94a3b8" strokeWidth="1.8" />
-        <text x="234" y="167" fill="#94a3b8" fontSize="10" fontWeight="700">Zeit t</text>
+        <text x="228" y="167" fill="#94a3b8" fontSize="9.5" fontWeight="700">Time t</text>
         <text x="10" y="24" fill="#94a3b8" fontSize="10" fontWeight="700">€</text>
-        {/* Stichtag */}
+        {/* BAC ceiling at top of PV */}
+        <line x1="34" y1="32" x2="236" y2="32" stroke="#38bdf8" strokeWidth="1.1" strokeDasharray="3 3" opacity="0.6" />
+        <text x="40" y="27" fill="#7dd3fc" fontSize="8.5" fontWeight="800">BAC</text>
+        {/* Status Date */}
         <line x1="168" y1="20" x2="168" y2="150" stroke="#94a3b8" strokeWidth="1.4" strokeDasharray="4 4" />
-        <text x="150" y="164" fill="#cbd5e1" fontSize="8.5" fontWeight="700">Stichtag</text>
-        {/* AC (höchste = über Budget!) */}
+        <text x="142" y="164" fill="#cbd5e1" fontSize="8.2" fontWeight="700">Status Date</text>
+        {/* AC (highest = over budget!) */}
         <path d="M 34 150 Q 100 110 168 48" fill="none" stroke="#fb7185" strokeWidth="2.6" />
-        <text x="174" y="50" fill="#fda4af" fontSize="9.5" fontWeight="800">AC (Ist-Kosten)</text>
-        {/* PV (Plan) */}
+        <text x="174" y="50" fill="#fda4af" fontSize="9" fontWeight="800">AC (Actual Cost)</text>
+        {/* PV (Planned Value) */}
         <path d="M 34 150 Q 115 115 236 32" fill="none" stroke="#38bdf8" strokeWidth="2.4" strokeDasharray="5 3" />
-        <text x="238" y="36" fill="#7dd3fc" fontSize="9.5" fontWeight="800">PV</text>
-        {/* EV (Fertigstellungswert, unter PV = Verzug!) */}
+        <text x="239" y="36" fill="#7dd3fc" fontSize="9.5" fontWeight="800">PV</text>
+        {/* EV (Earned Value, below PV = behind schedule!) */}
         <path d="M 34 150 Q 108 128 168 96" fill="none" stroke="#34d399" strokeWidth="2.8" />
-        <text x="174" y="100" fill="#6ee7b7" fontSize="9.5" fontWeight="800">EV (Leistung)</text>
+        <text x="174" y="100" fill="#6ee7b7" fontSize="9" fontWeight="800">EV (Earned Val.)</text>
         {/* CV & SV */}
         <line x1="168" y1="48" x2="168" y2="96" stroke="#fbbf24" strokeWidth="2.2" />
-        <text x="115" y="74" fill="#fde68a" fontSize="8.5" fontWeight="800">CV &lt; 0</text>
+        <text x="115" y="72" fill="#fde68a" fontSize="8.5" fontWeight="800">CV &lt; 0</text>
+        <text x="174" y="84" fill="#7dd3fc" fontSize="7.8" fontWeight="700">SV &lt; 0</text>
       </svg>
     ),
     chain: [
-      'Vergleiche immer EV (geschaffter Wert) gegen AC (ausgegebenes Geld) → Kostenstatus',
-      'Vergleiche EV gegen PV (geplanter Wert bis heute) → Zeitstatus',
-      'CPI < 1 oder CV < 0 ⇒ ÜBER Budget! SPI < 1 oder SV < 0 ⇒ IM VERZUG!',
-      'Netzplan: Kritischer Pfad hat Gesamtpuffer GP = 0 — jede Verzögerung verschiebt das Enddatum!',
+      'Always compare EV (value of completed work) against AC (money spent) → Cost performance',
+      'Always compare EV against PV (planned value up to status date) → Schedule performance',
+      'CPI < 1 or CV < 0 ⇒ OVER BUDGET! SPI < 1 or SV < 0 ⇒ BEHIND SCHEDULE!',
+      'Network Diagram: Critical Path has Total Float TF = 0 — any delay shifts the project end date!',
     ],
     specialCases: [
-      'Merksatz für Open-Book-Klausur: EV steht IMMER vorne (CV = EV − AC, SV = EV − PV, CPI = EV ÷ AC, SPI = EV ÷ PV)!',
-      'EAC-Prognose: Bei unveränderter Effizienz ist das neue Endbudget EAC = BAC ÷ CPI.',
-      'Magisches Dreieck (Zeit · Kosten · Leistung/Qualität): Ein Eck ändern beeinflusst die anderen.',
+      'Open-Book Exam Golden Rule: EV ALWAYS comes first (CV = EV − AC, SV = EV − PV, CPI = EV ÷ AC, SPI = EV ÷ PV)!',
+      'EAC Forecast: Assuming unchanged cost efficiency, forecasted final cost is EAC = BAC ÷ CPI.',
+      'Iron Triangle (Time · Cost · Scope/Quality): Changing one constraint directly impacts the others.',
     ],
     formulas: [
       'CV = EV − AC · CPI = EV ÷ AC',
       'SV = EV − PV · SPI = EV ÷ PV',
-      'EAC = BAC ÷ CPI · GP = SAZ − FAZ',
+      'EAC = BAC ÷ CPI · TF = LS − ES',
     ],
   },
   {
     id: 'prm-stacey-agile',
     subject: 'PRM',
-    badge: 'PRM · Topics 1–6 (Stacey, Agile Tree & Scrum)',
+    badge: 'PRM · Topics 1–6 (EN · Stacey, Agile Tree & Scrum)',
     title: 'Stacey Matrix · Agile Tree · Scrum / Kanban / Scrumban',
     accent: 'indigo',
     svg: () => (
       <svg viewBox="0 0 280 175" className="w-full h-40">
         <line x1="34" y1="148" x2="256" y2="148" stroke="#94a3b8" strokeWidth="1.8" />
         <line x1="34" y1="148" x2="34" y2="18" stroke="#94a3b8" strokeWidth="1.8" />
-        <text x="184" y="166" fill="#94a3b8" fontSize="8.5" fontWeight="700">How (Certainty → far)</text>
+        <text x="176" y="166" fill="#94a3b8" fontSize="8.5" fontWeight="700">How (Certainty → far)</text>
         <text x="6" y="24" fill="#94a3b8" fontSize="8" fontWeight="700">What</text>
         <rect x="42" y="106" width="66" height="36" rx="6" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" strokeWidth="1.6" />
-        <text x="54" y="127" fill="#7dd3fc" fontSize="9" fontWeight="800">SIMPLE</text>
-        <text x="48" y="138" fill="#cbd5e1" fontSize="7">Traditional</text>
+        <text x="54" y="125" fill="#7dd3fc" fontSize="9" fontWeight="800">SIMPLE</text>
+        <text x="48" y="137" fill="#cbd5e1" fontSize="7">Traditional</text>
+        <text x="44" y="96" fill="#94a3b8" fontSize="7" fontWeight="700">Complicated (Hybrid)</text>
         <rect x="114" y="68" width="76" height="46" rx="6" fill="rgba(52,211,153,0.16)" stroke="#34d399" strokeWidth="1.8" />
         <text x="128" y="88" fill="#6ee7b7" fontSize="9.5" fontWeight="800">COMPLEX</text>
         <text x="124" y="102" fill="#e2e8f0" fontSize="8">→ Agile / Scrum!</text>
@@ -1417,82 +1528,82 @@ const GRAPH_CARDS = [
       </svg>
     ),
     chain: [
-      'Iron Triangle: Traditional = Scope fix (plan-driven) · Agile = Time & Cost fix, Scope flexibel (value-driven)',
-      'Gemino (2021): 52,2 % Hybrid · Budget/Zeit kein Unterschied · Stakeholder Success: Agile & Hybrid klar besser!',
-      'Agile Tree (unten = höchste Wirkung!): Mindset (Boden) → Values → Principles → Frameworks → Practices (Blätter)',
-      'Scrum Guide 2020: PO (einziger Sprint-Abbruch!) · Developers (Daily 15m!) · SM (coacht, moderiert Daily NICHT!)',
+      'Iron Triangle: Traditional = Scope fixed (plan-driven) · Agile = Time & Cost fixed, Scope flexible (value-driven)',
+      'Gemino (2021): 52.2 % Hybrid · No budget/time difference · Stakeholder Success: Agile & Hybrid clearly outperform!',
+      'Agile Tree (bottom = highest impact!): Mindset (soil) → Values → Principles → Frameworks → Practices (leaves)',
+      'Scrum Guide 2020: PO (only role to cancel Sprint!) · Developers (Daily 15m!) · SM (coaches, does NOT moderate Daily!)',
     ],
     specialCases: [
-      'Stacey-Falle: In Anarchy ist „Scrum anwenden“ FALSE — erst Klarheit schaffen! Complicated = Traditional ODER Agile.',
-      'Kanban = Pull + WIP-Limit, KEINE Sprints, KEINE neuen Rollen · Scrumban = Planning Buckets (1J/6M/3M) + On-Demand Trigger.',
-      'ADKAR Barrier Point: IMMER beim ERSTEN Score ≤ 3 in Reihenfolge A→D→K→A→R starten (nicht beim niedrigsten!).',
+      'Stacey Trap: In Anarchy, “apply Scrum” is FALSE — create clarity & stabilize first! Complicated = Traditional OR Agile/Hybrid.',
+      'Kanban vs. Scrumban: Kanban = Pull + WIP limits, NO Sprints, NO new roles · Scrumban = Planning Buckets (1Y/6M/3M) + On-Demand Trigger.',
+      'ADKAR Barrier Point: ALWAYS start at the FIRST score ≤ 3 in sequence A→D→K→A→R (never the lowest bar!).',
     ],
     formulas: [
-      'Velocity = Σ Completed SP ÷ Sprints (NICHT geplant!)',
+      'Velocity = Σ Completed SP ÷ Sprints (NOT planned!)',
       'NPS = % Promoters (9–10) − % Detractors (0–6)',
-      'NPV = −I₀ + Σ CF_t ÷ (1 + k)^t  (Invest in t0, erster CF in t1!)',
+      'NPV = −I₀ + Σ CF_t ÷ (1 + k)^t  (Invest in t0, 1st CF in t1!)',
     ],
   },
   {
     id: 'prm-adkar-okr-burndown',
     subject: 'PRM',
-    badge: 'PRM · Topics 4, 8, 9 & 10 (Burndown · ADKAR · OKR)',
-    title: 'Scrum Burndown Chart · ADKAR Barrier Point · OKR-Regeln',
+    badge: 'PRM · Topics 4, 8, 9 & 10 (EN · Burndown · ADKAR · OKR)',
+    title: 'Scrum Burndown Chart · ADKAR Barrier Point · OKR Rules',
     accent: 'indigo',
     svg: () => (
       <svg viewBox="0 0 280 175" className="w-full h-40">
-        {/* Links: Scrum Burndown */}
+        {/* Left: Scrum Burndown */}
         <line x1="20" y1="92" x2="132" y2="92" stroke="#94a3b8" strokeWidth="1.4" />
         <line x1="20" y1="92" x2="20" y2="20" stroke="#94a3b8" strokeWidth="1.4" />
         <text x="22" y="15" fill="#7dd3fc" fontSize="8" fontWeight="800">Sprint Burndown (SP)</text>
         <line x1="20" y1="24" x2="128" y2="92" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 3" />
         <polyline points="20,24 44,30 68,40 92,46 112,68" fill="none" stroke="#fb7185" strokeWidth="2.3" />
-        <text x="66" y="34" fill="#fda4af" fontSize="7.2" fontWeight="800">Über Ideal = Verzug!</text>
+        <text x="58" y="34" fill="#fda4af" fontSize="7.2" fontWeight="800">Above Ideal = Delay!</text>
 
-        {/* Rechts: ADKAR Balken mit Barrier Point */}
+        {/* Right: ADKAR Bars with exact scale 14px/point (y=92 base, score 3 at y=50!) */}
         <text x="150" y="15" fill="#fde68a" fontSize="8" fontWeight="800">ADKAR Barrier Point (≤ 3!)</text>
-        <line x1="150" y1="54" x2="266" y2="54" stroke="#fb7185" strokeWidth="1.2" strokeDasharray="3 2" />
-        <text x="246" y="50" fill="#fda4af" fontSize="7" fontWeight="800">≤ 3</text>
-        <rect x="154" y="32" width="16" height="60" fill="#34d399" rx="2" />
+        <line x1="150" y1="50" x2="266" y2="50" stroke="#fb7185" strokeWidth="1.2" strokeDasharray="3 2" />
+        <text x="246" y="46" fill="#fda4af" fontSize="7" fontWeight="800">≤ 3</text>
+        <rect x="154" y="36" width="16" height="56" fill="#34d399" rx="2" />
         <rect x="176" y="64" width="16" height="28" fill="#fb7185" rx="2" stroke="#ffffff" strokeWidth="1.2" />
         <rect x="198" y="64" width="16" height="28" fill="#fbbf24" rx="2" />
         <rect x="220" y="50" width="16" height="42" fill="#38bdf8" rx="2" />
         <rect x="242" y="78" width="16" height="14" fill="#64748b" rx="2" />
         <text x="158" y="103" fill="#e2e8f0" fontSize="7.5" fontWeight="800">A4  D2!  K2  A3  R1</text>
 
-        {/* Unten: OKR + MTA/DoI */}
+        {/* Bottom: OKR + MTA/DoI */}
         <rect x="14" y="114" width="252" height="50" rx="7" fill="rgba(99,102,241,0.12)" stroke="#818cf8" strokeWidth="1.4" />
-        <text x="22" y="130" fill="#c7d2fe" fontSize="8" fontWeight="800">OKR: Objective (qualitativ, OHNE Zahl!) · Key Results (MIT Zahl, 3–5)</text>
-        <text x="22" y="144" fill="#e2e8f0" fontSize="7.5">3-Monats-Zyklus · 40 % top-down / 60 % bottom-up · 70 % Stretch = Erfolg!</text>
-        <text x="22" y="157" fill="#6ee7b7" fontSize="7.5">MTA steigend = Verzug · DoI 4 = umgesetzt · DoI 5 = Wirkung realisiert!</text>
+        <text x="22" y="130" fill="#c7d2fe" fontSize="8" fontWeight="800">OKR: Objective (qualitative, NO #!) · Key Results (WITH #, 3–5)</text>
+        <text x="22" y="144" fill="#e2e8f0" fontSize="7.5">3-month cycle · 40 % top-down / 60 % bottom-up · 70 % stretch = success!</text>
+        <text x="22" y="157" fill="#6ee7b7" fontSize="7.5">Rising MTA = delay · DoI 4 = implemented · DoI 5 = impact realized!</text>
       </svg>
     ),
     chain: [
-      'Burndown Chart: Zeigt verbleibende Story Points über die Sprint-Tage (Praxis-Tool, KEIN offizielles Scrum-Artefakt!)',
-      'ADKAR-Diagnose (Individuum): Alle Werte ≤ 3 prüfen → IMMER beim ERSTEN Wert ≤ 3 von links (hier Desire = 2!) eingreifen!',
-      'Lewin (Organisation): Unfreeze → Change → Refreeze (Force Field: Driving vs. Restraining Forces)',
-      'OKR: Inspirierendes Objective OHNE Zahl + 3–5 konkret messbare Key Results MIT Zahl (Quarterly, max. 4×4)',
+      'Burndown Chart: Tracks remaining Story Points across Sprint days (practice tool, NOT an official Scrum artifact!)',
+      'ADKAR Diagnosis (Individual): Check all scores ≤ 3 → ALWAYS intervene at the FIRST score ≤ 3 from left (here Desire = 2!)',
+      'Lewin (Organizational): Unfreeze → Change → Refreeze (Force Field: Driving vs. Restraining Forces)',
+      'OKR: Inspiring Objective WITHOUT numbers + 3–5 measurable Key Results WITH numbers (Quarterly, max. 4×4)',
     ],
     specialCases: [
-      'ADKAR-Falle: Bei A=4, D=2, K=2, A=3, R=1 ist DESIRE (2) der Barrier Point — niemals bei Reinforcement (1) starten!',
-      'Ampel-Eskalation (Topic 10): Gelb = im Projektteam lösbar · Rot = Eskalation ans Steering Committee nötig!',
+      'ADKAR Exam Trap: For A=4, D=2, K=2, A=3, R=1, DESIRE (2) is the Barrier Point — NEVER start at Reinforcement (1)!',
+      'Traffic Light Escalation (Topic 10): Yellow = solvable within project team · Red = escalation to Steering Committee required!',
     ],
     formulas: [
-      'ADKAR: Erster Score ≤ 3 von links = Barrier Point!',
-      'OKR: Objective (qualitativ) + Key Results (quantitativ)',
-      'DoI 4 = umgesetzt · DoI 5 = Wirkung realisiert',
+      'ADKAR: First score ≤ 3 from left = Barrier Point!',
+      'OKR: Objective (qualitative) + Key Results (quantitative)',
+      'DoI 4 = implemented · DoI 5 = economic impact realized',
     ],
   },
   {
     id: 'prm-portfolio-dt',
     subject: 'PRM',
-    badge: 'PRM · Topics 13–14 (Portfolio, DT Chow 03.12. & Mock #2)',
-    title: 'Matheson Portfolio-Matrix · Design Thinking (5 Modi) & 3 Cs (Mock #2)',
+    badge: 'PRM · Topics 13–14 (EN · Portfolio, DT Chow 03.12. & Mock #2)',
+    title: 'Matheson Portfolio Matrix · Design Thinking (5 Modes) & 3 Cs (Mock #2)',
     accent: 'indigo',
     svg: () => (
       <svg viewBox="0 0 280 175" className="w-full h-40">
-        {/* Links: Matheson 2x2 */}
-        <text x="16" y="13" fill="#7dd3fc" fontSize="8" fontWeight="800">Matheson Portfolio-Matrix</text>
+        {/* Left: Matheson 2x2 */}
+        <text x="16" y="13" fill="#7dd3fc" fontSize="8" fontWeight="800">Matheson Portfolio Matrix</text>
         <rect x="14" y="18" width="58" height="36" fill="rgba(251,191,36,0.14)" stroke="#fbbf24" strokeWidth="1.2" />
         <text x="24" y="34" fill="#fde68a" fontSize="7.8" fontWeight="800">Oyster</text>
         <text x="18" y="45" fill="#cbd5e1" fontSize="6.6">low F / high P</text>
@@ -1506,32 +1617,32 @@ const GRAPH_CARDS = [
         <text x="75" y="70" fill="#7dd3fc" fontSize="7.2" fontWeight="800">Bread&amp;Butter</text>
         <text x="76" y="81" fill="#cbd5e1" fontSize="6.6">high F / low P</text>
 
-        {/* Rechts: Mock #2 Story Card Front & Back */}
-        <text x="144" y="13" fill="#fde68a" fontSize="8" fontWeight="800">Mock #2 Q2: 2 Story-Karten (3 Cs)</text>
+        {/* Right: Mock #2 Story Card Front & Back */}
+        <text x="144" y="13" fill="#fde68a" fontSize="8" fontWeight="800">Mock #2 Q2: 2 Story Cards (3 Cs)</text>
         <rect x="144" y="18" width="124" height="34" rx="5" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" strokeWidth="1.2" />
-        <text x="150" y="31" fill="#7dd3fc" fontSize="7.4" fontWeight="800">Links: User Story (Card)</text>
+        <text x="150" y="31" fill="#7dd3fc" fontSize="7.4" fontWeight="800">Front: User Story (Card)</text>
         <text x="150" y="44" fill="#e2e8f0" fontSize="6.8">As a [role], I want [goal], so that [val]</text>
         <rect x="144" y="56" width="124" height="34" rx="5" fill="rgba(52,211,153,0.12)" stroke="#34d399" strokeWidth="1.2" />
-        <text x="150" y="69" fill="#6ee7b7" fontSize="7.4" fontWeight="800">Rechts: Acceptance Criteria!</text>
+        <text x="150" y="69" fill="#6ee7b7" fontSize="7.4" fontWeight="800">Back: Acceptance Criteria!</text>
         <text x="150" y="82" fill="#e2e8f0" fontSize="6.8">Confirmation (Given-When-Then)</text>
 
-        {/* Unten: 5 DT Modi + Chow 03.12. */}
+        {/* Bottom: 5 DT Modes + Chow 03.12. */}
         <rect x="14" y="102" width="254" height="60" rx="7" fill="rgba(167,139,250,0.10)" stroke="#a78bfa" strokeWidth="1.4" />
-        <text x="22" y="118" fill="#c4b5fd" fontSize="8.2" fontWeight="800">Design Thinking (iterativ!): Empathize → Define (POV!) → Ideate → Proto → Test</text>
-        <text x="22" y="133" fill="#e2e8f0" fontSize="7.5">• Abduktion (Martin): „logic of what might be“ · IDEO DVFR (+ Responsibility!)</text>
-        <text x="22" y="146" fill="#fde68a" fontSize="7.5">• Chow 03.12.: Open-ended „How might we…“ · Interview: „When was the last time…“</text>
-        <text x="22" y="158" fill="#6ee7b7" fontSize="7.5">• Reinecke 2016: DT = End-User POV, kleine Stichprobe, verborgene Insights!</text>
+        <text x="22" y="118" fill="#c4b5fd" fontSize="8.2" fontWeight="800">Design Thinking (iterative!): Empathize → Define (POV!) → Ideate → Proto → Test</text>
+        <text x="22" y="133" fill="#e2e8f0" fontSize="7.5">• Abduction (Martin): “logic of what might be” · IDEO DVFR (+ Responsibility!)</text>
+        <text x="22" y="146" fill="#fde68a" fontSize="7.5">• Chow 03.12.: Open-ended “How might we…” · Interview: “When was the last time…”</text>
+        <text x="22" y="158" fill="#6ee7b7" fontSize="7.5">• Reinecke 2016: DT = End-User POV, small sample, deep hidden insights!</text>
       </svg>
     ),
     chain: [
-      'Portfolio Management = „doing the right projects“ (NPV > 0; Matheson: Pearls & Oysters statt White Elephants!)',
-      'Design Thinking (5 Modi iterativ): Empathize (Stories statt „usually“!) → Define (POV ohne Lösung!) → Ideate (HMW, Abduktion) → Prototype (low-res) → Test',
-      'User Story (Mock #2 Q2, 9 P.): 2 Elemente = User Story (Card, INVEST) + Acceptance Criteria (Confirmation, Given-When-Then — NICHT „so that“!)',
-      'Zertifikate (Topic 15): De-jure = ISO 21500 / DIN 69901 · De-facto = PMBOK, ICB 4.0, PRINCE2 · Studis: CAPM, IPMA D, PSM I!',
+      'Portfolio Management = “doing the right projects” (NPV > 0; Matheson: fund Pearls & Oysters, stop White Elephants!)',
+      'Design Thinking (5 iterative modes): Empathize (stories, not “usually”!) → Define (POV without solution!) → Ideate (HMW, Abduction) → Prototype (low-res) → Test',
+      'User Story (Mock #2 Q2, 9 pts): 2 elements = User Story (Card, INVEST) + Acceptance Criteria (Confirmation, Given-When-Then — NOT “so that”!)',
+      'Certifications (Topic 15): De-jure = ISO 21500 / DIN 69901 · De-facto = PMBOK, ICB 4.0, PRINCE2 · Students: CAPM, IPMA D, PSM I!',
     ],
     specialCases: [
-      'NPV-Falle (Mock #3): Investition in 2026 = t0, erster Rückfluss 2027 = t1 (−10.000 + 2.000/1,09 + 3.000/1,09² + 6.000/1,09³ = −1.007 € → Reject!).',
-      'Mock #2 Q2 Schreibregel: Immer 1., 2., 3., 4. nummerieren, „Improve“ komplett neu ausformulieren + mit „because…“ begründen!',
+      'NPV Exam Trap (Mock #3): Investment in 2026 = t0 (NOT discounted!), 1st cash inflow 2027 = t1 (−10,000 + 2,000/1.09 + 3,000/1.09² + 6,000/1.09³ = −1,007 € → Reject!).',
+      'Mock #2 Q2 Writing Rule: Always number 1., 2., 3., 4., fully rewrite “Improve” items, and justify every point with “because…”!',
     ],
     formulas: [
       'NPV = −I₀ + Σ CF_t ÷ (1 + k)^t  (t0 = Invest!)',
@@ -1970,7 +2081,7 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
           const isExpanded = showAllTermsGlobal || !!expandedCards[card.id];
           const activeSym = activeTermByCard[card.id];
           const activeTermObj = guide?.terms?.find((t) => t.sym === activeSym);
-          const isEn = card.subject === 'CC';
+          const isEn = card.subject === 'CC' || card.subject === 'PRM';
 
           return (
           <article
@@ -1995,7 +2106,7 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
                 }`}
               >
                 {masteredGraphs.includes(card.id) ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Circle className="w-3.5 h-3.5" />}
-                {masteredGraphs.includes(card.id) ? 'Sitzt ✓' : 'Abhaken'}
+                {masteredGraphs.includes(card.id) ? (isEn ? 'Mastered ✓' : 'Sitzt ✓') : (isEn ? 'Mark Done' : 'Abhaken')}
               </button>
             </div>
 
@@ -2035,7 +2146,7 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
               {visualMode === 'slide' && slideManifest[card.id] ? (
                 <img
                   src={`${import.meta.env.BASE_URL}master-slides/${slideManifest[card.id].file}`}
-                  alt={`Original-Folie: ${card.title}`}
+                  alt={`${isEn ? 'Original Slide' : 'Original-Folie'}: ${card.title}`}
                   loading="lazy"
                   className="w-full h-52 sm:h-56 object-contain rounded-xl bg-white"
                 />
@@ -2149,52 +2260,64 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
               </div>
             )}
 
-            {/* Wirkungskette */}
-            <div className="rounded-2xl bg-sky-500/[0.07] border border-sky-400/25 p-3.5 space-y-2.5">
+            {/* Wirkungskette / Causal & Logic Chain */}
+            <div className="rounded-2xl bg-sky-500/[0.07] border border-sky-400/25 p-3.5 space-y-3">
               <div className="text-[11px] font-extrabold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
-                <ArrowRight className="w-3.5 h-3.5" /> Wirkungskette (Schritt für Schritt)
+                <ArrowRight className="w-3.5 h-3.5" />
+                {isEn ? 'Causal / Logic Chain (Step by Step)' : 'Wirkungskette (Schritt für Schritt)'}
               </div>
               {guide?.shortChain && (
-                <div className="rounded-xl bg-slate-950/90 border border-sky-400/40 px-3 py-2 space-y-1">
+                <div className="rounded-xl bg-slate-950/90 border border-sky-400/35 px-3 py-2.5 space-y-2">
                   <div className="text-[10px] font-extrabold uppercase tracking-wider text-sky-400">
-                    Klausur-Pfeilkette (Vorlesungs-Notation ↑ / ↓)
+                    {isEn ? 'Exam Arrow Chain (Lecture Notation ↑ / ↓)' : 'Klausur-Pfeilkette (Vorlesungs-Notation ↑ / ↓)'}
                   </div>
-                  <div className="font-mono text-[11.5px] font-bold text-sky-100 leading-relaxed break-words">
-                    {guide.shortChain}
-                  </div>
+                  <DominoChainFlow shortChain={guide.shortChain} />
                 </div>
               )}
-              <ol className="space-y-1.5">
-                {card.chain.map((step, idx) => (
-                  <li key={idx} className="flex items-start gap-2 text-xs text-slate-200 leading-relaxed">
-                    <span className="shrink-0 w-5 h-5 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200 font-extrabold text-[10px] flex items-center justify-center mt-0.5">
-                      {idx + 1}
-                    </span>
-                    <span>{step}</span>
-                  </li>
-                ))}
+              <ol className="relative pl-1 space-y-0">
+                {card.chain.map((step, idx) => {
+                  const isLast = idx === card.chain.length - 1;
+                  return (
+                    <li key={idx} className="relative flex items-start gap-2.5 pb-2.5 last:pb-0 text-xs text-slate-200 leading-relaxed">
+                      {!isLast && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute left-[9.5px] top-6 bottom-0 w-px bg-gradient-to-b from-sky-400/60 to-sky-400/15"
+                        />
+                      )}
+                      <div className="relative shrink-0 flex flex-col items-center">
+                        <span className="w-5 h-5 rounded-full bg-sky-500/20 border border-sky-400/50 text-sky-200 font-extrabold text-[10px] flex items-center justify-center mt-0.5 shadow-sm">
+                          {idx + 1}
+                        </span>
+                        {!isLast && (
+                          <span className="text-[9px] text-sky-400/80 leading-none mt-0.5 select-none" aria-hidden="true">▾</span>
+                        )}
+                      </div>
+                      <span className="pt-0.5">{step}</span>
+                    </li>
+                  );
+                })}
               </ol>
             </div>
 
             {/* Sonderfälle, Alternativen & Klausur-Fallen */}
-            <div className="rounded-2xl bg-amber-500/[0.08] border border-amber-400/30 p-3.5 space-y-1.5">
+            <div className="rounded-2xl bg-amber-500/[0.08] border border-amber-400/30 p-3.5 space-y-2">
               <div className="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
-                <AlertTriangle className="w-3.5 h-3.5" /> Sonderfälle, Alternativen &amp; Klausur-Fallen
+                <AlertTriangle className="w-3.5 h-3.5" />
+                {isEn ? 'Special Cases, Alternatives & Exam Traps' : 'Sonderfälle, Alternativen & Klausur-Fallen'}
               </div>
-              <ul className="space-y-1.5">
+              <div className="space-y-2">
                 {card.specialCases.map((sc, idx) => (
-                  <li key={idx} className="text-xs text-amber-50/90 leading-relaxed flex items-start gap-2">
-                    <span className="text-amber-400 font-black mt-0.5">▸</span>
-                    <span>{sc}</span>
-                  </li>
+                  <SpecialCaseCard key={idx} text={sc} />
                 ))}
-              </ul>
+              </div>
             </div>
 
             {/* Formeln (+ Klausur-Rechenbeispiel falls vorhanden) */}
             <div className="rounded-2xl bg-emerald-500/[0.08] border border-emerald-400/25 p-3.5 mt-auto space-y-2.5">
               <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
-                <Calculator className="w-3.5 h-3.5" /> Zugehörige Formeln
+                <Calculator className="w-3.5 h-3.5" />
+                {isEn ? 'Key Formulas & Metrics' : 'Zugehörige Formeln'}
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {card.formulas.map((f, idx) => (
@@ -2209,7 +2332,7 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
               {guide?.calcGuide && (
                 <div className="rounded-xl bg-slate-950/90 border border-emerald-400/35 p-3 space-y-1.5">
                   <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-emerald-300">
-                    Klausur-Rechenbeispiel (Formeln Schritt für Schritt)
+                    {isEn ? 'Exam Calculation Walkthrough (Step by Step)' : 'Klausur-Rechenbeispiel (Formeln Schritt für Schritt)'}
                   </div>
                   <div className="text-[11px] font-mono font-bold text-emerald-100/95">
                     {guide.calcGuide.setup}
@@ -2232,7 +2355,7 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
       {/* Fullscreen Interactive Vector Zoom Lightbox */}
       {zoomCard && (() => {
         const zGuide = GRAPH_GUIDES[zoomCard.id];
-        const zIsEn = zoomCard.subject === 'CC';
+        const zIsEn = zoomCard.subject === 'CC' || zoomCard.subject === 'PRM';
         const zTerm = zGuide?.terms?.find((t) => t.sym === zoomActiveSym);
         return (
           <div
@@ -2256,7 +2379,7 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
                     type="button"
                     onClick={() => setZoomLevel((z) => Math.max(0.75, +(z - 0.25).toFixed(2)))}
                     className="p-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.16] text-white border border-white/15 cursor-pointer"
-                    title="Rauszoomen (−)"
+                    title={zIsEn ? 'Zoom out (−)' : 'Rauszoomen (−)'}
                   >
                     <ZoomOut className="w-4 h-4" />
                   </button>
@@ -2267,7 +2390,7 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
                     type="button"
                     onClick={() => setZoomLevel((z) => Math.min(3, +(z + 0.25).toFixed(2)))}
                     className="p-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.16] text-white border border-white/15 cursor-pointer"
-                    title="Ranzoomen (+)"
+                    title={zIsEn ? 'Zoom in (+)' : 'Ranzoomen (+)'}
                   >
                     <ZoomIn className="w-4 h-4" />
                   </button>
@@ -2275,7 +2398,7 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
                     type="button"
                     onClick={() => { setZoomLevel(1.25); setPan({ x: 0, y: 0 }); }}
                     className="px-2.5 py-2 rounded-xl bg-white/[0.08] hover:bg-white/[0.16] text-slate-200 border border-white/15 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
-                    title="Zurücksetzen (0)"
+                    title={zIsEn ? 'Reset (0)' : 'Zurücksetzen (0)'}
                   >
                     <RotateCcw className="w-3.5 h-3.5" /> Reset
                   </button>
@@ -2283,7 +2406,7 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
                     type="button"
                     onClick={() => setZoomCard(null)}
                     className="p-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-400/40 cursor-pointer ml-1"
-                    title="Schließen (ESC)"
+                    title={zIsEn ? 'Close (ESC)' : 'Schließen (ESC)'}
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -2320,7 +2443,7 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
                   {visualMode === 'slide' && slideManifest[zoomCard.id] ? (
                     <img
                       src={`${import.meta.env.BASE_URL}master-slides/${slideManifest[zoomCard.id].file}`}
-                      alt={`Original-Folie: ${zoomCard.title}`}
+                      alt={`${zIsEn ? 'Original Slide' : 'Original-Folie'}: ${zoomCard.title}`}
                       className="max-w-full max-h-full rounded-xl bg-white shadow-2xl pointer-events-none"
                     />
                   ) : (
@@ -2357,9 +2480,11 @@ export default function GraphMasterSheet({ onOpenGraphTrainer }) {
                     ))}
                   </div>
                   {zGuide?.shortChain && (
-                    <div className="rounded-xl bg-slate-950 border border-sky-400/35 px-3 py-1.5 font-mono text-[11px] font-bold text-sky-100 leading-relaxed">
-                      <span className="text-sky-400 mr-1.5">Pfeilkette:</span>
-                      {zGuide.shortChain}
+                    <div className="rounded-xl bg-slate-950 border border-sky-400/35 px-3 py-2 space-y-1.5">
+                      <div className="text-[10px] font-extrabold uppercase tracking-wider text-sky-400">
+                        {zIsEn ? 'Exam Arrow Chain:' : 'Pfeilkette:'}
+                      </div>
+                      <DominoChainFlow shortChain={zGuide.shortChain} />
                     </div>
                   )}
                   {zTerm ? (

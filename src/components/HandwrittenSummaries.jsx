@@ -18,8 +18,8 @@ import { playFlip } from '../utils/soundFx';
 const SUBJECT_TABS = [
   { id: 'wp', short: 'WP', label: 'Wirtschaftspolitik', tape: '#bae6fd', ink: '#075985', prof: 'Prof. Dr. Ruddies' },
   { id: 'iuf', short: 'IUF', label: 'Int. Unternehmensführung', tape: '#e9d5ff', ink: '#6d28d9', prof: 'Prof. Leffers & Prof. Wörz' },
-  { id: 'prm', short: 'PRM', label: 'Projektmanagement', tape: '#bbf7d0', ink: '#047857', prof: 'Prof. Jaritz & Prof. Chow' },
-  { id: 'cc', short: 'CC (EN)', label: 'Corporate Communications', tape: '#fef08a', ink: '#92400e', prof: 'Prof. Wörz-Hackenberg' },
+  { id: 'prm', short: 'PRM (EN)', label: 'Project Management', tape: '#bbf7d0', ink: '#047857', prof: 'Prof. Jaritz & Prof. Chow', lang: 'en' },
+  { id: 'cc', short: 'CC (EN)', label: 'Corporate Communications', tape: '#fef08a', ink: '#92400e', prof: 'Prof. Wörz-Hackenberg', lang: 'en' },
   { id: 'ups', short: 'UPS', label: 'Unternehmensplanspiel', tape: '#fbcfe8', ink: '#9d174d', prof: 'TOPSIM COPYFIX' },
 ];
 
@@ -39,6 +39,7 @@ export default function HandwrittenSummaries({ initialSubject = 'wp', onAwardXp 
     [subjectId]
   );
   const tabMeta = SUBJECT_TABS.find((t) => t.id === subjectId) || SUBJECT_TABS[0];
+  const isEn = subject?.lang === 'en' || subjectId === 'cc' || subjectId === 'prm';
 
   const { ids: readPages, toggle: togglePage } = useProgressList(`paper_summary_${subjectId}`);
 
@@ -81,7 +82,9 @@ export default function HandwrittenSummaries({ initialSubject = 'wp', onAwardXp 
       return {
         id: lesson.id,
         pageNo: idx + 1,
-        kicker: `Kapitel ${lesson.number || idx + 1} · ${subject.short}`,
+        kicker: isEn
+          ? `Chapter ${lesson.number || idx + 1} · ${subject.short}`
+          : `Kapitel ${lesson.number || idx + 1} · ${subject.short}`,
         title: lesson.title,
         subtitle: lesson.subtitle || '',
         bullets,
@@ -130,13 +133,15 @@ export default function HandwrittenSummaries({ initialSubject = 'wp', onAwardXp 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/15 border border-pink-400/30 text-pink-300 text-xs font-bold mb-1.5">
-              <Highlighter className="w-3.5 h-3.5" /> Handschriftliche Textmarker-Zusammenfassung
+              <Highlighter className="w-3.5 h-3.5" /> {isEn ? 'Handwritten Highlighter Summary' : 'Handschriftliche Textmarker-Zusammenfassung'}
             </div>
             <h1 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-              Alle Folien wie auf Papier zusammengefasst
+              {isEn ? 'All Lecture Slides Summarized Like Paper Notes' : 'Alle Folien wie auf Papier zusammengefasst'}
             </h1>
             <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
-              Echter Collegeblock-Look mit Stabilo-Pastell-Markern, Post-Its &amp; Klausur-Fallen – einfach Seite für Seite durchlesen &amp; abhaken.
+              {isEn
+                ? 'Authentic notebook look with pastel highlighters, sticky notes & exam traps — read page by page and check off.'
+                : 'Echter Collegeblock-Look mit Stabilo-Pastell-Markern, Post-Its & Klausur-Fallen – einfach Seite für Seite durchlesen & abhaken.'}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -145,14 +150,16 @@ export default function HandwrittenSummaries({ initialSubject = 'wp', onAwardXp 
               onClick={() => setShowAllDetails((v) => !v)}
               className="px-3 py-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.14] text-xs font-bold text-white cursor-pointer transition"
             >
-              {showAllDetails ? 'Kompakt-Ansicht' : 'Alle Details'}
+              {showAllDetails
+                ? (isEn ? 'Compact View' : 'Kompakt-Ansicht')
+                : (isEn ? 'All Details' : 'Alle Details')}
             </button>
             <button
               type="button"
               onClick={() => window.print()}
               className="px-3 py-2 rounded-xl bg-pink-500/20 hover:bg-pink-500/30 border border-pink-400/30 text-pink-200 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition"
             >
-              <Printer className="w-3.5 h-3.5" /> Drucken / PDF
+              <Printer className="w-3.5 h-3.5" /> {isEn ? 'Print / PDF' : 'Drucken / PDF'}
             </button>
           </div>
         </div>
@@ -185,27 +192,32 @@ export default function HandwrittenSummaries({ initialSubject = 'wp', onAwardXp 
         {/* Paper Style Selector + Progress Bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
           <div className="flex items-center gap-1.5">
-            <span className="text-[11px] font-bold text-slate-400 mr-1">Papier:</span>
-            {PAPER_STYLES.map((ps) => (
-              <button
-                key={ps.id}
-                type="button"
-                onClick={() => setPaperStyle(ps.id)}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition ${
-                  paperStyle === ps.id
-                    ? 'bg-amber-200 text-slate-900'
-                    : 'bg-white/[0.06] text-slate-400 hover:text-white'
-                }`}
-              >
-                {ps.label}
-              </button>
-            ))}
+            <span className="text-[11px] font-bold text-slate-400 mr-1">{isEn ? 'Paper:' : 'Papier:'}</span>
+            {PAPER_STYLES.map((ps) => {
+              const psLabel = isEn
+                ? (ps.id === 'grid' ? 'Grid (5mm)' : ps.id === 'lined' ? 'Lined' : 'Blank')
+                : ps.label;
+              return (
+                <button
+                  key={ps.id}
+                  type="button"
+                  onClick={() => setPaperStyle(ps.id)}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold cursor-pointer transition ${
+                    paperStyle === ps.id
+                      ? 'bg-amber-200 text-slate-900'
+                      : 'bg-white/[0.06] text-slate-400 hover:text-white'
+                  }`}
+                >
+                  {psLabel}
+                </button>
+              );
+            })}
           </div>
           <div className="flex-1 sm:max-w-xs">
             <ProgressBar
               done={readPages.length}
               total={pages.length}
-              label={`${tabMeta.short}-Blätter durchgelesen`}
+              label={isEn ? `${tabMeta.short} sheets read` : `${tabMeta.short}-Blätter durchgelesen`}
               color="#ec4899"
               compact
             />
@@ -256,7 +268,7 @@ export default function HandwrittenSummaries({ initialSubject = 'wp', onAwardXp 
                         {page.kicker}
                       </span>
                       <span className="sf-hand-body text-xs text-[#64748b]">
-                        {tabMeta.prof} · Blatt {page.pageNo} / {pages.length}
+                        {tabMeta.prof} · {isEn ? `Sheet ${page.pageNo} / ${pages.length}` : `Blatt ${page.pageNo} / ${pages.length}`}
                       </span>
                     </div>
                     <h2 className="sf-hand-title text-2xl sm:text-3xl font-bold text-[#0f172a] leading-tight">
@@ -280,7 +292,9 @@ export default function HandwrittenSummaries({ initialSubject = 'wp', onAwardXp 
                     }`}
                   >
                     {isDone ? <CheckSquare className="w-4 h-4 text-[#16a34a]" /> : <Square className="w-4 h-4" />}
-                    {isDone ? 'Durchgelesen ✓' : 'Als gelesen abhaken'}
+                    {isDone
+                      ? (isEn ? 'Read ✓' : 'Durchgelesen ✓')
+                      : (isEn ? 'Mark as Read' : 'Als gelesen abhaken')}
                   </button>
                 </div>
 
@@ -288,7 +302,7 @@ export default function HandwrittenSummaries({ initialSubject = 'wp', onAwardXp 
                 {page.merksatz && (
                   <div className="relative rounded-xl bg-[#fef9c3] border border-[#fde047] px-4 py-3 shadow-sm -rotate-[0.4deg]">
                     <div className="sf-hand-title text-xs font-bold uppercase tracking-wider text-[#a16207] flex items-center gap-1.5 mb-0.5">
-                      <StickyNote className="w-3.5 h-3.5" /> Kurz &amp; knapp (1-Satz-Merksatz!)
+                      <StickyNote className="w-3.5 h-3.5" /> {isEn ? 'Key Takeaway (1-Sentence Rule!)' : 'Kurz & knapp (1-Satz-Merksatz!)'}
                     </div>
                     <p className="sf-hand-body text-base sm:text-[17px] text-[#1f2937] leading-snug font-medium">
                       {page.merksatz}
@@ -315,7 +329,7 @@ export default function HandwrittenSummaries({ initialSubject = 'wp', onAwardXp 
                           key={i}
                           className="sf-hand-body text-base sm:text-[17px] pl-3 border-l-4 border-[#f472b6] bg-[#fdf2f8]/80 rounded-r-lg py-1.5 pr-3 text-[#831843]"
                         >
-                          <span className="font-bold">★ WICHTIG:</span> {item.text}
+                          <span className="font-bold">{isEn ? '★ IMPORTANT:' : '★ WICHTIG:'}</span> {item.text}
                         </div>
                       );
                     }
@@ -349,7 +363,7 @@ export default function HandwrittenSummaries({ initialSubject = 'wp', onAwardXp 
                 {showAllDetails && page.formulas.length > 0 && (
                   <div className="rounded-xl bg-[#ecfdf5] border border-[#86efac] p-4 space-y-1.5">
                     <div className="sf-hand-title text-base font-bold text-[#065f46]">
-                      <span className="sf-hl-green">📐 Formeln &amp; Rechen-Bausteine</span>
+                      <span className="sf-hl-green">{isEn ? '📐 Formulas & Calculation Blocks' : '📐 Formeln & Rechen-Bausteine'}</span>
                     </div>
                     <ul className="space-y-1">
                       {page.formulas.map((f, idx) => (
@@ -368,7 +382,7 @@ export default function HandwrittenSummaries({ initialSubject = 'wp', onAwardXp 
                     {page.examples.length > 0 && (
                       <div className="rounded-xl bg-[#f0f9ff] border border-[#7dd3fc] p-3.5 space-y-1">
                         <div className="sf-hand-title text-base font-bold text-[#0c4a6e]">
-                          <span className="sf-hl-blue">💡 Beispiel / Eselsbrücke</span>
+                          <span className="sf-hl-blue">{isEn ? '💡 Example / Memory Hook' : '💡 Beispiel / Eselsbrücke'}</span>
                         </div>
                         {page.examples.map((ex, idx) => (
                           <p key={idx} className="sf-hand-body text-sm sm:text-[15.5px] text-[#1e3a8a] leading-snug">
@@ -380,7 +394,7 @@ export default function HandwrittenSummaries({ initialSubject = 'wp', onAwardXp 
                     {page.traps.length > 0 && (
                       <div className="rounded-xl bg-[#fff1f2] border border-[#fda4af] p-3.5 space-y-1">
                         <div className="sf-hand-title text-base font-bold text-[#9f1239]">
-                          <span className="sf-hl-pink">⚠️ Klausur-Falle (Nicht reinfallen!)</span>
+                          <span className="sf-hl-pink">{isEn ? '⚠️ Exam Trap (Watch Out!)' : '⚠️ Klausur-Falle (Nicht reinfallen!)'}</span>
                         </div>
                         {page.traps.map((tr, idx) => (
                           <p key={idx} className="sf-hand-body text-sm sm:text-[15.5px] text-[#881337] leading-snug">
@@ -395,7 +409,7 @@ export default function HandwrittenSummaries({ initialSubject = 'wp', onAwardXp 
                 {/* Bottom Sheet Footer */}
                 <div className="flex items-center justify-between pt-2 border-t border-[#e5dfd3] text-xs text-[#64748b] sf-hand-body">
                   <span>StudyFlow · {tabMeta.label}</span>
-                  <span>Seite {page.pageNo} von {pages.length}</span>
+                  <span>{isEn ? `Page ${page.pageNo} of ${pages.length}` : `Seite ${page.pageNo} von ${pages.length}`}</span>
                 </div>
               </div>
             </article>

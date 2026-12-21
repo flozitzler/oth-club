@@ -1,5 +1,6 @@
 export const ccSubject = {
   id: 'cc',
+  lang: 'en',
   short: 'CC',
   name: 'Corporate Communications',
   prof: 'Prof. Dr. Claudia Wörz-Hackenberg',

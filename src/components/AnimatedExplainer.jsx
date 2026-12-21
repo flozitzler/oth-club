@@ -37,6 +37,7 @@ export default function AnimatedExplainer({
   const [slideStyle, setSlideStyle] = useState(true); // Default: OTH-Vorlesungsfolien-Aufbau mit echten ausgefüllten Folien
   const [lessonSlideEntry, setLessonSlideEntry] = useState(null);
   const [zoomSlideUrl, setZoomSlideUrl] = useState(null);
+  const isEn = subject?.lang === 'en' || subject?.id === 'cc' || subject?.id === 'prm';
 
   useEffect(() => {
     let alive = true;
@@ -251,7 +252,7 @@ export default function AnimatedExplainer({
               mode === 'step' ? 'bg-[#75c5b5] text-slate-950 font-semibold shadow-sm' : 'text-[#98989d] hover:text-white'
             }`}
           >
-            <Zap className="w-3.5 h-3.5" /> Klick-Schritte
+            <Zap className="w-3.5 h-3.5" /> {isEn ? 'Tap Steps' : 'Klick-Schritte'}
           </button>
           {IS_LOCAL && lesson.profPdf && (
             <button
@@ -269,7 +270,7 @@ export default function AnimatedExplainer({
               mode === 'chapter-mp4' ? 'bg-[#539186] text-white shadow-sm' : 'text-[#98989d] hover:text-white'
             }`}
           >
-            <Film className="w-3.5 h-3.5" /> {subject.short} SimpleClub-Video (16:9)
+            <Film className="w-3.5 h-3.5" /> {isEn ? `${subject.short} Explainer Video (16:9)` : `${subject.short} SimpleClub-Video (16:9)`}
           </button>
           {lesson.originalVideo && (
             <button
@@ -278,7 +279,7 @@ export default function AnimatedExplainer({
                 mode === 'orig-video' ? 'bg-[#e8743b] text-white shadow-sm' : 'text-[#98989d] hover:text-white'
               }`}
             >
-              <Play className="w-3.5 h-3.5" /> Kapitel-Langvideo
+              <Play className="w-3.5 h-3.5" /> {isEn ? 'Full Chapter Video' : 'Kapitel-Langvideo'}
             </button>
           )}
         </div>
@@ -294,7 +295,9 @@ export default function AnimatedExplainer({
                   : 'bg-[#1c1c1e]/90 border-white/[0.08] text-[#98989d] hover:text-white'
               }`}
             >
-              <FileText className="w-3.5 h-3.5" /> {slideStyle ? '📄 Folien-Aufbau AN' : '📄 Folien-Aufbau'}
+              <FileText className="w-3.5 h-3.5" /> {slideStyle
+                ? (isEn ? '📄 Slide Layout ON' : '📄 Folien-Aufbau AN')
+                : (isEn ? '📄 Slide Layout' : '📄 Folien-Aufbau')}
             </button>
             {deepBlocks.length > 0 && (
               <button
@@ -305,7 +308,9 @@ export default function AnimatedExplainer({
                     : 'bg-[#1c1c1e]/90 border-white/[0.08] text-[#98989d] hover:text-white'
                 }`}
               >
-                <Sparkles className="w-3.5 h-3.5" /> {showDeepDiveInVideo ? '📚 Deep-Dive im Video AN' : '📚 Deep-Dive im Video'}
+                <Sparkles className="w-3.5 h-3.5" /> {showDeepDiveInVideo
+                  ? (isEn ? '📚 Deep Dive in Clip ON' : '📚 Deep-Dive im Video AN')
+                  : (isEn ? '📚 Deep Dive in Clip' : '📚 Deep-Dive im Video')}
               </button>
             )}
             <button
@@ -316,7 +321,9 @@ export default function AnimatedExplainer({
                   : 'bg-[#1c1c1e]/90 border-white/[0.08] text-[#98989d] hover:text-white'
               }`}
             >
-              <Brain className="w-3.5 h-3.5" /> {eli12 ? '💡 Einfach-Modus AN' : '💡 Einfach erklärt'}
+              <Brain className="w-3.5 h-3.5" /> {eli12
+                ? (isEn ? '💡 Simple Mode ON' : '💡 Einfach-Modus AN')
+                : (isEn ? '💡 Explain Simply' : '💡 Einfach erklärt')}
             </button>
           </div>
         )}
@@ -368,7 +375,7 @@ export default function AnimatedExplainer({
             {midCheckOpen && quickCheckQ && (
               <div className="absolute inset-0 z-30 bg-slate-950/95 backdrop-blur-sm p-6 flex flex-col justify-center items-center text-center space-y-4 animate-slide-up">
                 <span className="text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
-                  ⚡ SimpleClub Zwischen-Check (+15 XP)
+                  {isEn ? '⚡ Mid-Clip Quick Check (+15 XP)' : '⚡ SimpleClub Zwischen-Check (+15 XP)'}
                 </span>
                 <h4 className="text-base sm:text-lg font-extrabold text-white max-w-xl">
                   <BionicText text={quickCheckQ.question} enabled={bionicMode} />
@@ -395,8 +402,8 @@ export default function AnimatedExplainer({
                 ) : (
                   <div className="flex gap-3">
                     {[
-                      { label: '✅ Richtig', val: true },
-                      { label: '❌ Falsch', val: false },
+                      { label: isEn ? '✅ True' : '✅ Richtig', val: true },
+                      { label: isEn ? '❌ False' : '❌ Falsch', val: false },
                     ].map((b) => (
                       <button
                         key={String(b.val)}
@@ -422,7 +429,7 @@ export default function AnimatedExplainer({
                       onClick={resumeAfterCheck}
                       className="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs cursor-pointer"
                     >
-                      Weiter im Clip →
+                      {isEn ? 'Continue Clip →' : 'Weiter im Clip →'}
                     </button>
                   </div>
                 ) : (
@@ -430,7 +437,7 @@ export default function AnimatedExplainer({
                     onClick={resumeAfterCheck}
                     className="text-xs text-slate-500 hover:text-slate-300 cursor-pointer"
                   >
-                    Überspringen &amp; weitersehen
+                    {isEn ? 'Skip & continue watching' : 'Überspringen & weitersehen'}
                   </button>
                 )}
               </div>
@@ -452,10 +459,10 @@ export default function AnimatedExplainer({
                   className="text-[11px] font-bold px-3 py-1 rounded-full text-slate-950"
                   style={{ backgroundColor: subject.color }}
                 >
-                  {scene?.badge || `Folie ${computedSceneIdx + 1}`}
+                  {scene?.badge || `${isEn ? 'Slide' : 'Folie'} ${computedSceneIdx + 1}`}
                 </span>
                 <span className={`text-[11px] font-semibold font-mono ${slideStyle ? 'text-slate-600' : 'text-[#98a2b3]'}`}>
-                  Folie {computedSceneIdx + 1} / {scenes.length}
+                  {isEn ? 'Slide' : 'Folie'} {computedSceneIdx + 1} / {scenes.length}
                 </span>
                 {slideStyle && lessonSlideEntry?.label && (
                   <span className="hidden sm:inline text-[11px] font-medium text-slate-500">
@@ -474,7 +481,7 @@ export default function AnimatedExplainer({
                   className="w-6 h-6 rounded-full object-cover object-top bg-[#1b2434] ring-1 ring-[#75c5b5]/50"
                 />
                 <span className={`text-[11px] font-semibold ${slideStyle ? 'text-slate-800' : 'text-[#f4f6fa]'}`}>
-                  {computedSceneIdx % 2 === 0 ? 'Max' : 'Lea'} erklärt
+                  {computedSceneIdx % 2 === 0 ? 'Max' : 'Lea'} {isEn ? 'explains' : 'erklärt'}
                 </span>
                 {playing ? (
                   <div className="flex items-end gap-0.5 h-3" aria-label="Audio läuft">
@@ -498,7 +505,7 @@ export default function AnimatedExplainer({
                 }`}
               >
                 <div className={`text-[10px] uppercase tracking-widest font-bold ${slideStyle ? 'text-amber-700' : 'text-[#fb923c]'}`}>
-                  💡 Einfach erklärt (ELI12)
+                  {isEn ? '💡 Explained Simply (ELI12)' : '💡 Einfach erklärt (ELI12)'}
                 </div>
                 <div><BionicText text={lesson.summary.tldr} enabled={bionicMode} /></div>
                 {lesson.summary.example && (
@@ -560,7 +567,9 @@ export default function AnimatedExplainer({
                             onClick={() => setStepRevealIdx((n) => n + 1)}
                             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2b7fff] hover:bg-[#4d94ff] text-white font-bold text-xs cursor-pointer shadow"
                           >
-                            Nächsten Punkt aufdecken ({stepRevealIdx}/{bullets.length}) →
+                            {isEn
+                              ? `Reveal Next Point (${stepRevealIdx}/${bullets.length}) →`
+                              : `Nächsten Punkt aufdecken (${stepRevealIdx}/${bullets.length}) →`}
                           </button>
                         ) : computedSceneIdx + 1 < scenes.length ? (
                           <button
@@ -570,11 +579,15 @@ export default function AnimatedExplainer({
                             }}
                             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#75c5b5] hover:opacity-90 text-slate-950 font-bold text-xs cursor-pointer shadow"
                           >
-                            <CheckCircle2 className="w-4 h-4" /> Nächste Szene ({computedSceneIdx + 2}/{scenes.length}) →
+                            <CheckCircle2 className="w-4 h-4" /> {isEn
+                              ? `Next Scene (${computedSceneIdx + 2}/${scenes.length}) →`
+                              : `Nächste Szene (${computedSceneIdx + 2}/${scenes.length}) →`}
                           </button>
                         ) : (
                           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600">
-                            <CheckCircle2 className="w-4 h-4" /> Alle Folien durch! Direkt zu den Übungen 👇
+                            <CheckCircle2 className="w-4 h-4" /> {isEn
+                              ? 'All slides done! Jump straight to exercises 👇'
+                              : 'Alle Folien durch! Direkt zu den Übungen 👇'}
                           </span>
                         )}
                       </div>
@@ -590,7 +603,7 @@ export default function AnimatedExplainer({
                         }`}
                       >
                         <span className={`text-[10px] font-bold uppercase tracking-wider mr-1 ${slideStyle ? 'text-sky-700' : 'text-[#75c5b5]'}`}>
-                          Wirkungskette:
+                          {isEn ? 'Key Flow:' : 'Wirkungskette:'}
                         </span>
                         {activeDeepBlock.flow.map((step, idx) => (
                           <span key={idx} className="inline-flex items-center gap-1.5 min-w-0">
@@ -620,7 +633,7 @@ export default function AnimatedExplainer({
                             : 'bg-[#e8743b]/10 border-[#e8743b]/30 text-[#ffedd5] rounded-2xl'
                         }`}
                       >
-                        <strong className={slideStyle ? 'text-orange-700' : 'text-[#fb923c]'}>🖼️ Bildlich:</strong> {activeDeepBlock.analogy}
+                        <strong className={slideStyle ? 'text-orange-700' : 'text-[#fb923c]'}>{isEn ? '🖼️ Analogy:' : '🖼️ Bildlich:'}</strong> {activeDeepBlock.analogy}
                       </div>
                     )}
 
@@ -657,10 +670,10 @@ export default function AnimatedExplainer({
                       </button>
                       <div className="flex items-center justify-between text-[11px] text-slate-500 px-1">
                         <span className="truncate font-medium">
-                          📄 {lessonSlideEntry?.pdfName || 'Original-Skript'}
+                          📄 {lessonSlideEntry?.pdfName || (isEn ? 'Original Script' : 'Original-Skript')}
                         </span>
                         <span className="font-mono font-bold text-slate-700 shrink-0 ml-2">
-                          S. {activeSlide.page}
+                          {isEn ? 'p.' : 'S.'} {activeSlide.page}
                         </span>
                       </div>
                     </div>
@@ -739,19 +752,19 @@ export default function AnimatedExplainer({
                   style={{ backgroundColor: subject.color }}
                 >
                   {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
-                  {playing ? 'Pause' : 'Erklärclip abspielen'}
+                  {playing ? 'Pause' : (isEn ? 'Play Explainer Clip' : 'Erklärclip abspielen')}
                 </button>
                 <button
                   onClick={() => jumpScene(computedSceneIdx - 1)}
                   className="p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 cursor-pointer"
-                  title="Vorherige Szene"
+                  title={isEn ? 'Previous Scene' : 'Vorherige Szene'}
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
                 <button
                   onClick={() => jumpScene(computedSceneIdx + 1)}
                   className="p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 cursor-pointer"
-                  title="Nächste Szene"
+                  title={isEn ? 'Next Scene' : 'Nächste Szene'}
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
@@ -766,7 +779,7 @@ export default function AnimatedExplainer({
                     }
                   }}
                   className="p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 cursor-pointer"
-                  title="Von vorn"
+                  title={isEn ? 'Restart' : 'Von vorn'}
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                 </button>
@@ -804,7 +817,7 @@ export default function AnimatedExplainer({
         <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-900">
           <div className="px-4 py-2.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between gap-2 text-xs">
             <span className="text-emerald-300 font-semibold">
-              📄 Original-Skript aus „7. Semester OTH Rgb“ · {lesson.profPdf.label}
+              📄 {isEn ? 'Original Lecture Script' : 'Original-Skript aus „7. Semester OTH Rgb“'} · {lesson.profPdf.label}
             </span>
             <a
               href={`/prof-pdf/${encodeURI(lesson.profPdf.path)}#page=${lesson.profPdf.page || 1}`}
@@ -812,7 +825,7 @@ export default function AnimatedExplainer({
               rel="noreferrer"
               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold"
             >
-              Vollbild <ExternalLink className="w-3 h-3" />
+              {isEn ? 'Fullscreen' : 'Vollbild'} <ExternalLink className="w-3 h-3" />
             </a>
           </div>
           <iframe
@@ -836,9 +849,9 @@ export default function AnimatedExplainer({
           </div>
           <div className="px-5 py-3 bg-[#1c1c1e]/90 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs text-[#98989d]">
             <span className="text-[#f5f5f7] font-medium">
-              🎥 {subject.short} · {lesson.originalVideo.label} (separates Themen-Langvideo)
+              🎥 {subject.short} · {lesson.originalVideo.label} ({isEn ? 'full chapter video' : 'separates Themen-Langvideo'})
             </span>
-            <span className="text-[11px] text-[#e8743b] font-medium">Springt direkt zur richtigen Kapitelstelle</span>
+            <span className="text-[11px] text-[#e8743b] font-medium">{isEn ? 'Jumps straight to the chapter timestamp' : 'Springt direkt zur richtigen Kapitelstelle'}</span>
           </div>
         </div>
       ) : (
@@ -864,9 +877,13 @@ export default function AnimatedExplainer({
           </div>
           <div className="px-5 py-3 bg-[#1c1c1e]/90 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs text-[#98989d]">
             <span className="text-[#f5f5f7] font-medium">
-              🎬 {useSubjectFallbackReel ? `${subject.short} Kapitel-Video` : `${lesson.title} · SimpleClub-Erklärvideo`} (16:9)
+              🎬 {useSubjectFallbackReel
+                ? `${subject.short} ${isEn ? 'Chapter Video' : 'Kapitel-Video'}`
+                : `${lesson.title} · ${isEn ? 'Explainer Video' : 'SimpleClub-Erklärvideo'}`} (16:9)
             </span>
-            <span className="text-[11px] text-[#75c5b5] font-medium">1280×720 HD · 2-Host Max &amp; Lea · SimpleClub Wirtschaft Stil</span>
+            <span className="text-[11px] text-[#75c5b5] font-medium">
+              {isEn ? '1280×720 HD · 2-Host Max & Lea · Explainer Style' : '1280×720 HD · 2-Host Max & Lea · SimpleClub Wirtschaft Stil'}
+            </span>
           </div>
         </div>
       )}
