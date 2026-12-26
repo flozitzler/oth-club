@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   Home, Headphones, Zap, GraduationCap, Menu, X, Pencil, Layers, Flame,
   Volume2, VolumeX, Check, Shield, FileCheck2, Waves, Eye, ArrowLeft,
-  Maximize2, Minimize2, Radio, BookOpen, User, Brain, Sparkles, SlidersHorizontal, ChevronDown, Link2, Car, Sun, Moon, Bot, Highlighter, Search
+  Maximize2, Minimize2, Radio, BookOpen, User, Brain, Sparkles, SlidersHorizontal, ChevronDown, Link2, Car, Sun, Moon, Bot, Highlighter, Search, Share2, Copy, MessageCircle, UserPlus
 } from 'lucide-react';
 import { StudyFlowWordmark, StudyFlowGlobalBackdrop } from './components/StudyFlowLogo';
 import { SUBJECTS, SUBJECT_MAP } from './data';
@@ -102,6 +102,7 @@ export default function App() {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [soundOn, setSoundOn] = useState(isSoundEnabled);
   const [sharedToast, setSharedToast] = useState(false);
+  const [shareModalOpen, setShareModalOpen] = useState(false);
   const [accountModalOpen, setAccountModalOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
   const [syncBanner, setSyncBanner] = useState('');
@@ -437,19 +438,57 @@ export default function App() {
     setSoundEnabled(next);
   };
 
-  const handleShareApp = async () => {
-    const url = window.location.href.split('#')[0];
-    const text = `StudyFlow – Interaktive Lern-App fürs 7. Semester OTH Regensburg (WP, IUF, PRM, CC, UPS): 33 16:9-Videos, 5 Altklausuren, 6 Podcasts, Swipe-Karten & Masterblatt 👉 ${url}`;
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: 'StudyFlow', text, url });
-        return;
-      } catch {}
+  const getInviteUrl = () => {
+    try {
+      const u = new URL(window.location.href);
+      return `${u.origin}${u.pathname}?invite=1`;
+    } catch {
+      return 'https://flozitzler.github.io/oth-club/?invite=1';
     }
-    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+  };
+
+  const getInviteText = () =>
+    `Hey! Lern mit mir für die 7.-Semester-Klausuren an der OTH Regensburg (WP, IUF, PRM, CC, UPS) in StudyFlow — mit 35 Erklärvideos, 15 Arbeitsblättern, 34 Podcast-Kapiteln, Graphen-Masterblatt & Probeklausuren. Erstell dir einfach kurz deinen eigenen Account:\n${getInviteUrl()}`;
+
+  const handleShareApp = () => {
+    setShareModalOpen(true);
+    setMobileMenu(false);
+  };
+
+  const handleCopyInvite = async () => {
+    const url = getInviteUrl();
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {}
     setSharedToast(true);
     setTimeout(() => setSharedToast(false), 2600);
   };
+
+  const handleNativeShare = async () => {
+    const url = getInviteUrl();
+    const text = getInviteText();
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: 'StudyFlow · OTH Regensburg', text, url });
+        return;
+      } catch {}
+    }
+    handleCopyInvite();
+  };
+
+  // Auto-open Account Registration Modal when a friend visits via ?invite=1 without an account
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('invite') === '1') {
+        if (!account) {
+          setAccountModalOpen(true);
+        }
+        const cleanUrl = `${window.location.origin}${window.location.pathname}${window.location.hash}`;
+        window.history.replaceState({}, '', cleanUrl);
+      }
+    } catch {}
+  }, [account]);
 
   const navigateTo = (nextView) => {
     setNavHistory((prev) => [...prev.slice(-19), view]);
@@ -970,6 +1009,13 @@ export default function App() {
           onOpenMethods={openMethods}
         />
         <button
+          onClick={handleShareApp}
+          className="w-full py-2.5 px-3 rounded-full bg-gradient-to-r from-[#0ea5e9]/20 to-[#10b981]/20 hover:from-[#0ea5e9]/30 hover:to-[#10b981]/30 border border-[#38bdf8]/35 text-[#e0f2fe] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer transition shadow-sm"
+        >
+          <Share2 className="w-3.5 h-3.5 text-[#38bdf8]" />
+          Mit Freunden teilen
+        </button>
+        <button
           onClick={() => setAccountModalOpen(true)}
           className="w-full py-2.5 px-3 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/[0.1] text-[#f5f5f7] text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition"
         >
@@ -1127,6 +1173,13 @@ export default function App() {
             </div>
           </div>
           <div className="flex items-center gap-2">
+            <button
+              onClick={handleShareApp}
+              className="p-2 rounded-full bg-[#0ea5e9]/20 border border-[#38bdf8]/35 text-[#7dd3fc] cursor-pointer"
+              title="Mit Freunden teilen"
+            >
+              <Share2 className="w-4 h-4" />
+            </button>
             <button
               onClick={() => setAccountModalOpen(true)}
               className="px-2.5 py-1.5 rounded-full bg-white/[0.08] text-[#64d2ff] text-xs font-semibold flex items-center gap-1"
@@ -1330,6 +1383,72 @@ export default function App() {
           onOpenAdmin={account?.isAdmin ? openAdmin : undefined}
           onLogoutAccount={handleLogoutAccount}
         />
+
+        {/* Share with Friends Modal */}
+        {shareModalOpen && (
+          <div
+            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4"
+            onClick={() => setShareModalOpen(false)}
+          >
+            <div
+              className="w-full max-w-md rounded-3xl bg-[#141923] border border-white/15 p-6 shadow-2xl space-y-4 text-[#f5f5f7]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-[11px] font-bold mb-1.5">
+                    <UserPlus className="w-3.5 h-3.5" /> Freunde einladen
+                  </div>
+                  <h2 className="text-lg font-extrabold text-white">StudyFlow mit Freunden teilen</h2>
+                  <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                    Schick deinen Kommilitonen den Einladungslink — beim Öffnen erscheint direkt die Registrierung für ihren eigenen Account.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShareModalOpen(false)}
+                  className="p-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.16] text-slate-300 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="rounded-2xl bg-black/40 border border-white/10 p-3 flex items-center justify-between gap-2">
+                <code className="text-xs text-sky-300 truncate select-all">{getInviteUrl()}</code>
+                <button
+                  type="button"
+                  onClick={handleCopyInvite}
+                  className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold cursor-pointer transition"
+                >
+                  {sharedToast ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  {sharedToast ? 'Kopiert!' : 'Kopieren'}
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(getInviteText())}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="py-2.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5 transition"
+                >
+                  <MessageCircle className="w-4 h-4" /> Per WhatsApp teilen
+                </a>
+                <button
+                  type="button"
+                  onClick={handleNativeShare}
+                  className="py-2.5 px-4 rounded-2xl bg-white/[0.1] hover:bg-white/[0.18] border border-white/15 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition"
+                >
+                  <Share2 className="w-4 h-4" /> Teilen (AirDrop / iMessage)
+                </button>
+              </div>
+
+              <div className="rounded-2xl bg-emerald-500/[0.08] border border-emerald-400/25 p-3 text-[11.5px] text-emerald-100/90 leading-relaxed">
+                <b>Privatsphäre geschützt:</b> Der Einladungslink enthält <b>keinen</b> Zugang zu deinem Account oder Lernfortschritt. Jeder Freund legt sich seinen eigenen Account an.
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* iOS Translucent Bottom Tab Bar on Mobile */}
         <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-30 apple-sidebar border-t border-white/[0.08] grid grid-cols-5 py-2 px-1 text-[10px]">
