@@ -57,6 +57,15 @@ export default function ExamWorksheets({ initialSubject = 'wp', onAwardXp }) {
     setSheetIdxBySubject((prev) => ({ ...prev, [subject.id]: idx }));
   };
 
+  const handlePrintWorksheet = (withSolutions) => {
+    if (typeof withSolutions === 'boolean' && withSolutions !== showSolutions) {
+      setShowSolutions(withSolutions);
+      setTimeout(() => window.print(), 160);
+    } else {
+      window.print();
+    }
+  };
+
   return (
     <div className="max-w-4xl mx-auto space-y-5 pb-24">
       {/* Control Bar (hidden on print) */}
@@ -92,10 +101,17 @@ export default function ExamWorksheets({ initialSubject = 'wp', onAwardXp }) {
             </button>
             <button
               type="button"
-              onClick={() => window.print()}
+              onClick={() => handlePrintWorksheet(false)}
               className="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer shadow-lg transition"
             >
-              <Printer className="w-3.5 h-3.5" /> {isEn ? 'Print DIN-A4 / PDF' : 'Als DIN-A4 drucken / PDF'}
+              <Printer className="w-3.5 h-3.5" /> {isEn ? 'Print Worksheet' : 'Arbeitsblatt drucken'}
+            </button>
+            <button
+              type="button"
+              onClick={() => handlePrintWorksheet(true)}
+              className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer shadow-lg transition"
+            >
+              <Printer className="w-3.5 h-3.5" /> {isEn ? 'Print + Solutions' : 'Mit Lösungen drucken'}
             </button>
           </div>
         </div>

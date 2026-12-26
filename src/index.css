@@ -974,18 +974,34 @@ html.light-mode .sf-ink,
   -webkit-box-decoration-break: clone;
 }
 
-/* Official DIN-A4 Print / PDF styling for OTH Altklausuren */
+/* Official DIN-A4 Print / PDF styling for OTH Altklausuren & Exam Worksheets */
 @media print {
-  body {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
+  body,
+  #root,
+  #root > div,
+  main {
     background: #ffffff !important;
     color: #000000 !important;
-  }
-  aside, header, nav, .no-print {
-    display: none !important;
-  }
-  main {
-    padding: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
     overflow: visible !important;
+    display: block !important;
+    position: static !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  aside,
+  header,
+  nav,
+  .no-print,
+  .print\:hidden {
+    display: none !important;
   }
   .oth-exam-page {
     box-shadow: none !important;
@@ -994,7 +1010,7 @@ html.light-mode .sf-ink,
     page-break-after: always;
     break-after: page;
     margin: 0 !important;
-    padding: 18mm 18mm !important;
+    padding: 8mm 10mm !important;
   }
   .oth-exam-page:last-child {
     page-break-after: auto;

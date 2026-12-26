@@ -323,6 +323,15 @@ export default function ExamSimulator({
     });
   };
 
+  const printFullExam = () => {
+    if (!started) {
+      startExam(false);
+      setTimeout(() => window.print(), 220);
+    } else {
+      window.print();
+    }
+  };
+
   // ============================================================================
   // 1. PAPIER-KLAUSUR: OFFIZIELLES OTH-DECKBLATT (WP, IUF, CC, UPS)
   // ============================================================================
@@ -545,7 +554,14 @@ export default function ExamSimulator({
             onClick={() => startExam(false)}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] bg-[#ced4da] hover:bg-[#adb5bd] text-[#212529] font-medium text-[13.5px] cursor-pointer transition"
           >
-            Ohne Zeitbegrenzung üben
+            {isEn ? 'Practice Without Timer' : 'Ohne Zeitbegrenzung üben'}
+          </button>
+          <button
+            type="button"
+            onClick={printFullExam}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] bg-sky-600 hover:bg-sky-700 text-white font-semibold text-[13.5px] cursor-pointer transition shadow-sm"
+          >
+            <Printer className="w-4 h-4" /> {isEn ? 'Print Exam / PDF' : 'Klausur ausdrucken / PDF'}
           </button>
         </div>
       </div>
@@ -984,8 +1000,16 @@ export default function ExamSimulator({
                   </h2>
                 </div>
 
-                {/* Open-Book PDF-Suche Toggle (CIP-Pool!) */}
-                <div className="no-print flex items-center gap-2">
+                {/* Open-Book PDF-Suche Toggle (CIP-Pool!) + Print */}
+                <div className="no-print flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={printFullExam}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-sky-600 hover:bg-sky-700 text-white text-[12.5px] font-semibold cursor-pointer transition shadow-sm"
+                  >
+                    <Printer className="w-3.5 h-3.5" />
+                    {isEn ? 'Print Exam / PDF' : 'Klausur drucken'}
+                  </button>
                   <button
                     type="button"
                     onClick={() => setOpenBookOpen((v) => !v)}
@@ -1321,14 +1345,13 @@ export default function ExamSimulator({
               Papierklausuren (WP, IUF, CC, UPS) im exakten OTH-DIN-A4-Bogen-Design · PRM als digitale ELO/Moodle-Prüfung (CIP-Pool, Open Book) exakt wie im Mock Exam #1.
             </p>
           </div>
-          {started && (
-            <button
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/[0.09] hover:bg-white/[0.16] border border-white/[0.12] text-xs font-semibold text-[#f5f5f7] cursor-pointer transition"
-            >
-              <Printer className="w-3.5 h-3.5" /> Als PDF / Drucken
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={printFullExam}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sky-500 hover:bg-sky-400 text-white text-xs font-extrabold cursor-pointer shadow-lg transition"
+          >
+            <Printer className="w-3.5 h-3.5" /> {isEn ? 'Print Exam / PDF' : 'Klausur ausdrucken / PDF'}
+          </button>
         </div>
 
         {/* 5-Fach-Klausur-Auswahl mit Format-Badge (Papier vs. Digital ELO) */}
@@ -1406,7 +1429,14 @@ export default function ExamSimulator({
                   onClick={() => startExam(false)}
                   className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] text-[#f5f5f7] font-semibold text-xs sm:text-sm cursor-pointer transition"
                 >
-                  Ohne Zeitdruck üben
+                  {isEn ? 'Practice Without Timer' : 'Ohne Zeitdruck üben'}
+                </button>
+                <button
+                  type="button"
+                  onClick={printFullExam}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs sm:text-sm cursor-pointer shadow-lg transition"
+                >
+                  <Printer className="w-4 h-4" /> {isEn ? 'Print Exam / PDF' : 'Klausur ausdrucken'}
                 </button>
               </div>
               <span className="text-xs text-[#98989d]">{exam.modeTag}</span>
@@ -1451,6 +1481,13 @@ export default function ExamSimulator({
               <span className="px-3 py-1 rounded-full bg-[#ff9f0a]/15 text-[#ffd60a] tabular-nums font-semibold">
                 {earnedPoints} / {exam.totalPoints} P. ({pct} %)
               </span>
+              <button
+                type="button"
+                onClick={printFullExam}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sky-500 hover:bg-sky-400 text-white font-bold cursor-pointer transition shadow-sm"
+              >
+                <Printer className="w-3.5 h-3.5" /> {isEn ? 'Print' : 'Drucken'}
+              </button>
               {!finished ? (
                 <button
                   onClick={submitExam}
