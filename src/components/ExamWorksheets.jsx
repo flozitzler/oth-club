@@ -6,6 +6,7 @@ import {
 import { useProgressList, ProgressBar } from '../utils/progressStore.jsx';
 import { playFlip } from '../utils/soundFx';
 import WORKSHEETS_DATA from '../data/examWorksheetsData.json';
+import { WORKSHEET_SOLUTION_SVGS } from './WorksheetSolutionSvgs';
 
 /**
  * Druckfertige DIN-A4 Klausur-Arbeitsblätter im echten OTH-Prüfungsformat:
@@ -268,11 +269,12 @@ export default function ExamWorksheets({ initialSubject = 'wp', onAwardXp }) {
 
                 {/* Model Solution Box */}
                 {showSolutions && (
-                  <div className="rounded-xl bg-emerald-50 border border-emerald-300 p-4 space-y-1.5 text-xs sm:text-sm text-emerald-950">
+                  <div className="rounded-xl bg-emerald-50 border border-emerald-300 p-4 space-y-2 text-xs sm:text-sm text-emerald-950">
                     <div className="font-extrabold text-emerald-800 flex items-center gap-1.5">
                       <Award className="w-4 h-4" />{' '}
                       {isEn ? `Model Solution (${task.points} pts)` : `Musterlösung (${task.points} P.)`}
                     </div>
+                    {WORKSHEET_SOLUTION_SVGS[task.id] && WORKSHEET_SOLUTION_SVGS[task.id]()}
                     {task.solution.map((s, idx) => (
                       <p key={idx} className="leading-relaxed">{s}</p>
                     ))}
